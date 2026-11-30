@@ -91,7 +91,8 @@
 ---
 
 ## 6. Assinaturas dos Personais (Kiwify)
-- **Plataforma:** Kiwify. **Preço:** Mensal `R$ 19,90/mês` (plano Anual suportado no código, preço ainda não definido).
+- **Plataforma:** Kiwify. **Preços:** Mensal `R$ 19,90/mês` · Anual `R$ 197/ano` (≈ 2 meses grátis, R$ 16,42/mês; definido em 2026-11-30 a partir de pesquisa de mercado: SaaS costuma dar 15–25% no anual, "2 meses grátis" ≈ 17% é o formato mais comum).
+- **Plano anual no app:** constantes `KIWIFY_CHECKOUT_ANUAL_URL`, `PRECO_ANUAL`, `PRECO_ANUAL_EQUIV`. Com o link vazio, a opção anual não aparece (`temPlanoAnual()`). O webhook reconhece o anual pela frequência do plano ou pelo nome contendo "Anual".
 - **Funil:** teste grátis de **7 dias** com acesso completo e sem cartão (`piloto_ate = hoje + 7`, definido em `handle_new_personal_user` / `criar_perfil_personal`). A venda acontece **dentro do app** (aviso nos últimos 3 dias + tela de bloqueio). A página de vendas leva ao cadastro (`ASSINATURA_URL = '/login/?cadastro=personal'`), não ao checkout.
 - **Front (`/login/index.html`):** constantes `KIWIFY_CHECKOUT_URL` e `PRECO_MENSAL`. `pilotInfo()` decide o acesso:
   super admin → liberado · `ativo = false` → bloqueado ("Acesso suspenso") · `assinatura_ate >= hoje` → liberado · `piloto_ate >= hoje` → liberado (teste grátis) · sem nenhuma data → liberado (legado) · senão → bloqueado.

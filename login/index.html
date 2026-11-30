@@ -758,6 +758,10 @@ var SUPABASE_KEY = 'sb_publishable_dnbpFKVkeng3AqfffTNLQg_kXT3C5qQ';
 /* Assinatura do Personal (Kiwify). Cole aqui o link do checkout do plano mensal. */
 var KIWIFY_CHECKOUT_URL = 'https://pay.kiwify.com.br/jerTp8t';
 var PRECO_MENSAL = 'R$ 19,90/mês';
+/* Plano anual: enquanto o link estiver vazio, a opção anual não aparece no app. */
+var KIWIFY_CHECKOUT_ANUAL_URL = '';
+var PRECO_ANUAL = 'R$ 197/ano';
+var PRECO_ANUAL_EQUIV = 'R$ 16,42/mês';
 var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 var DOW=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
@@ -981,9 +985,11 @@ function pilotInfo(){
   return {superAdmin:false,expired:true,days:null,plano:P.plano||'piloto',motivo:P.assinatura_ate?'assinatura':'piloto'};
 }
 function userEmail(){return (SESSION&&SESSION.user&&SESSION.user.email)?SESSION.user.email:''}
-function abrirCheckout(){
-  if(!KIWIFY_CHECKOUT_URL){showMsg('O link de pagamento está sendo configurado. Fale com o suporte do Diário do Personal.');return}
-  window.open(KIWIFY_CHECKOUT_URL,'_blank');
+function temPlanoAnual(){return !!KIWIFY_CHECKOUT_ANUAL_URL}
+function abrirCheckout(plano){
+  var url=(plano==='anual'&&KIWIFY_CHECKOUT_ANUAL_URL)?KIWIFY_CHECKOUT_ANUAL_URL:KIWIFY_CHECKOUT_URL;
+  if(!url){showMsg('O link de pagamento está sendo configurado. Fale com o suporte do Diário do Personal.');return}
+  window.open(url,'_blank');
 }
 async function jaPaguei(){
   await refreshAll();
@@ -997,8 +1003,13 @@ function vBloqueio(pi){
     '<p class="mut" style="margin-top:6px">Seus alunos, agenda, reposições e pagamentos continuam salvos. '+
     (pi.motivo==='inativo'?'Fale com o suporte do Diário do Personal para reativar seu acesso.':'Assine para voltar a usar agora mesmo.')+'</p>';
   if(pi.motivo!=='inativo'){
-    h+='<div class="btns"><button class="b p" onclick="abrirCheckout()">Assinar por '+PRECO_MENSAL+'</button>'+
-      '<button class="b" onclick="jaPaguei()">Já paguei, atualizar</button></div>'+
+    h+=(temPlanoAnual()
+        ?'<div class="btns"><button class="b p" onclick="abrirCheckout(\'anual\')">Anual: '+PRECO_ANUAL+' · 2 meses grátis</button>'+
+          '<button class="b" onclick="abrirCheckout(\'mensal\')">Mensal: '+PRECO_MENSAL+'</button></div>'+
+          '<p class="mut" style="margin-top:6px;font-size:13px">No anual sai por '+PRECO_ANUAL_EQUIV+'.</p>'+
+          '<div class="btns"><button class="b" onclick="jaPaguei()">Já paguei, atualizar</button></div>'
+        :'<div class="btns"><button class="b p" onclick="abrirCheckout(\'mensal\')">Assinar por '+PRECO_MENSAL+'</button>'+
+          '<button class="b" onclick="jaPaguei()">Já paguei, atualizar</button></div>')+
       '<p class="mut" style="margin-top:10px;font-size:13px">Importante: no pagamento, use o mesmo e-mail desta conta'+(userEmail()?' (<b>'+esc(userEmail())+'</b>)':'')+'. A liberação é automática.</p>';
   }
   return h+'</div>';
@@ -2224,7 +2235,7 @@ function personalView(){
   var h='';
   if(pi&&pi.expired)return vBloqueio(pi);
   if(pi&&pi.plano==='piloto'&&pi.days!==null&&pi.days<=3){
-    h+='<div class="alert">Seu teste grátis termina '+(pi.days===0?'hoje':'em '+pi.days+' dia(s)')+'. <a href="#" onclick="abrirCheckout();return false" style="color:inherit;text-decoration:underline">Assinar por '+PRECO_MENSAL+'</a></div>';
+    h+='<div class="alert">Seu teste grátis termina '+(pi.days===0?'hoje':'em '+pi.days+' dia(s)')+'. <a href="#" onclick="abrirCheckout(\'mensal\');return false" style="color:inherit;text-decoration:underline">Assinar por '+PRECO_MENSAL+'</a>'+(temPlanoAnual()?' ou <a href="#" onclick="abrirCheckout(\'anual\');return false" style="color:inherit;text-decoration:underline">'+PRECO_ANUAL+' (2 meses grátis)</a>':'')+'</div>';
   }
   if(late&&ui.tab!=='pag'&&ui.tab!=='adm')h+='<div class="alert">'+late+' aluno(s) com mensalidade atrasada. Veja Pagamentos.</div>';
   if(ui.tab==='adm'&&isSuperAdmin())return h+vAdminPersonais();
