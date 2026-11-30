@@ -1471,9 +1471,10 @@ async function resetPassByCode(){
   if(!email){ui.authErr='Informe o e-mail cadastrado.';snap();return}
   if(code.length!==6){ui.authErr='Digite os 6 dígitos do código vinculado ao seu cadastro.';snap();return}
   if(pass.length<6){ui.authErr='A nova senha deve ter pelo menos 6 caracteres.';snap();return}
-  var rpcRes=await sb.rpc('redefinir_senha_por_codigo',{p_email:email,p_codigo:code,p_nova_senha:pass});
-  if(rpcRes.error){
-    ui.authErr=rpcRes.error.message||'E-mail ou código inválido. Confira com seu personal.';
+  /* _v2: devolve null em caso de sucesso ou a mensagem de erro (limite de 5 tentativas erradas a cada 15 min) */
+  var rpcRes=await sb.rpc('redefinir_senha_por_codigo_v2',{p_email:email,p_codigo:code,p_nova_senha:pass});
+  if(rpcRes.error||rpcRes.data){
+    ui.authErr=rpcRes.data||(rpcRes.error&&rpcRes.error.message)||'E-mail ou código inválido. Confira com seu personal.';
     snap();
     return;
   }
@@ -1546,8 +1547,10 @@ function myAluno(){
 async function claimCode(){
   var c=val('l-code').replace(/\D/g,'');
   if(c.length!==6){ui.login='Digite os 6 dígitos do código.';snap();return}
-  var res=await sb.rpc('claim_code',{p_codigo:c});
-  if(res.error){ui.login=(res.error.message)||'Código inválido. Confira com o seu personal e tente de novo.';snap();return}
+  /* _v2: devolve {aluno_id} ou {erro} (limite de 5 tentativas erradas a cada 15 min) */
+  var res=await sb.rpc('claim_code_v2',{p_codigo:c});
+  var claimErr=res.error?(res.error.message||''):(res.data&&res.data.erro?res.data.erro:(res.data&&res.data.aluno_id?'':'Código inválido.'));
+  if(claimErr){ui.login=claimErr||'Código inválido. Confira com o seu personal e tente de novo.';snap();return}
   ui.login='';
   await refreshAll();
 }

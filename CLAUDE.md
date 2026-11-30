@@ -83,7 +83,7 @@
 2. **Visão do Aluno:**
    - Cabeçalho exibe: `[Logo]` + `DIÁRIO DO PERSONAL` + `nome_profissional` do personal vinculado.
    - Tela de cadastro com seletor `Sou Aluno` / `Sou Personal`. No modo Personal exibe "7 dias grátis com acesso completo, sem cartão". `/login/?cadastro=personal` abre direto o cadastro de Personal (link usado pela página de vendas).
-   - Vinculação via código de 6 dígitos (`claim_code`). Troca/redefinição de senha via e-mail + código de 6 dígitos (`validar_codigo_aluno` / `redefinir_senha_por_codigo`).
+   - Vinculação via código de 6 dígitos (`claim_code_v2`). Troca/redefinição de senha via e-mail + código de 6 dígitos (`validar_codigo_aluno` / `redefinir_senha_por_codigo_v2`), com limite de tentativas.
    - **Início:** Card Hero Obsidian `Treino de hoje`, card de `Frequência e constância`, card `Mensalidade` com **Chave Pix do Personal** + botão copiar, e regras. Botão flutuante de WhatsApp abre conversa com o personal vinculado.
    - **Aulas:** Barra semanal arrastável (Dom → Sáb), Status do mês, Próximas aulas para avisar/desfazer falta, e **Histórico do mês anterior** (100% somente leitura, bloqueando alterações retroativas).
    - **Reposições:** Regra de **validade de 15 dias corridos** a partir da falta (`falta_data`, inclusive cruzando a virada do mês) e **antecedência mínima de 12 horas** para agendar (validado no frontend e na RPC `agendar_reposicao`).
@@ -107,6 +107,8 @@
 
 ## 7. Segurança do Banco — Estado Atual
 - Migration `limpeza_seguranca` (2026-11-30) removeu os legados `horarios_ocupados`, `my_aluno_id`, `is_admin` e a tabela `admins`.
-- Nenhuma função do schema `public` é executável por `anon`, exceto `redefinir_senha_por_codigo` (tela "esqueci a senha"). Funções de trigger não são executáveis via API. Novas funções nascem fechadas para `anon` (default privileges): ao criar uma RPC nova, lembrar do `GRANT EXECUTE ... TO authenticated`.
-- **Pendente:** `redefinir_senha_por_codigo` e `claim_code` aceitam tentativas ilimitadas de código de 6 dígitos (força bruta). A correção exige mudança coordenada front + banco (um `RAISE EXCEPTION` desfaz o registro da tentativa, então a RPC precisa devolver o erro em vez de lançar).
+- Nenhuma função do schema `public` é executável por `anon`, exceto `redefinir_senha_por_codigo_v2` (tela "esqueci a senha"). Funções de trigger não são executáveis via API. Novas funções nascem fechadas para `anon` (default privileges): ao criar uma RPC nova, lembrar do `GRANT EXECUTE ... TO authenticated`.
+- **Limite de tentativas do código de 6 dígitos** (migration `limite_tentativas_codigo`): 5 códigos errados em 15 min bloqueiam a conta/e-mail por 15 min; 20 errados em 15 min bloqueiam o IP. Tentativas ficam em `tentativas_codigo` (só funções `SECURITY DEFINER`; limpeza após 1 dia).
+  - O app usa `redefinir_senha_por_codigo_v2` (retorna `null` ou a mensagem de erro) e `claim_code_v2` (retorna `{aluno_id}` ou `{erro}`). Elas **não** usam `RAISE` em código errado, porque o `RAISE` desfaria o registro da tentativa. `validar_codigo_aluno` ganhou o limite no lugar (retorna `false` e registra; `RAISE` só quando já bloqueado).
+  - **Pendente:** remover `claim_code` e `redefinir_senha_por_codigo` (versões sem limite) depois que o app com as `_v2` estiver no ar.
 - **Pendente (painel do Supabase):** ativar "Leaked Password Protection" em Authentication.
