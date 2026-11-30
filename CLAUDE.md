@@ -8,6 +8,7 @@
   - `/index.html` — Site institucional / Página de vendas para tráfego pago (HTML5 + CSS3 + JS Vanilla estático, sem dependência do Supabase).
   - `/login/index.html` — Aplicação Web / PWA completa (Visão do Personal + Visão do Aluno + Aba Super Admin).
   - `/apple-touch-icon.png` e `/login/apple-touch-icon.png` — Ícone PNG 180×180 para iOS "Adicionar à Tela de Início".
+  - `/login/sw.js`, `/login/manifest.webmanifest`, `/login/icon-192.png`, `/login/icon-512.png` — Service Worker (só notificações push, sem cache) e manifest estático do PWA (o iPhone exige o app instalado na Tela de Início para push).
   - `/supabase-schema.sql` — Schema consolidado do banco (tabelas, triggers, RLS, Realtime e RPCs). Migrations aplicadas ficam em `/supabase/migrations/`.
 
 ---
@@ -111,6 +112,15 @@
   - Prévia sem enviar: `POST .../emails-personal?preview=1` com o header da chave.
   - Teste: `POST .../emails-personal` com `{"tipo":"teste","to":"<email>","nome":"<nome>"}` envia os dois modelos com dados de exemplo e "[TESTE]" no assunto, sem ler nem gravar no banco. Domínio `diariodopersonal.com.br` verificado no Resend em 2026-11-30 (registros DKIM/SPF/DMARC no Registro.br).
   - **Caixa de entrada do domínio:** ImprovMX (grátis) encaminha `*@diariodopersonal.com.br` (ex.: `contato@`) para `(e-mail pessoal removido)`. DNS no Registro.br: MX `10 mx1.improvmx.com` / `20 mx2.improvmx.com` e TXT raiz `v=spf1 include:spf.improvmx.com ~all`. **Não** ligar "Enable receiving" no Resend (conflitaria com esses MX). Secret recomendado: `EMAIL_REPLY_TO = (e-mail pessoal removido)`.
+
+---
+
+## 6.1 Notificações Push no celular do Personal
+- **Quando:** aluno avisa falta, desfaz o aviso, agenda ou desmarca reposição. O app já chama `notificar_personal()` nesses casos; ela grava no feed (🕒) e, **se quem age é o aluno** (`auth.uid() <> personal_id`), chama `_disparar_push()` → `pg_net` → Edge Function `push-personal`.
+- **Tabela `push_inscricoes`** (`endpoint` PK, `user_id`, `p256dh`, `auth`, ...): só leitura do próprio usuário via RLS; escrita só por `registrar_push()` / `remover_push()`. `testar_push()` manda uma notificação de teste para os aparelhos do próprio usuário.
+- **Chaves VAPID:** pública no front (`VAPID_PUBLIC_KEY` em `/login/index.html`) e no Vault (`vapid_public_key`); privada só no Vault (`vapid_private_key`), lida pela Edge Function via `vapid_chaves()` (só `service_role`). Se trocar o par, trocar nos dois lugares e todos precisarão reativar.
+- **Edge Function `push-personal`** (`verify_jwt = false`, header `x-webhook-key` = `WEBHOOK_KEY`): usa `npm:web-push`; remove inscrições que respondem 404/410.
+- **Front:** card "🔔 Avisos no celular" na aba Alunos (abaixo do perfil): Ativar / Enviar teste / Desativar. No iPhone só funciona com o app adicionado à Tela de Início (iOS 16.4+); o card orienta. Ao sair da conta, o aparelho é removido.
 
 ---
 
