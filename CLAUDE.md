@@ -102,7 +102,12 @@
   O casamento é pelo **e-mail do comprador = e-mail da conta**. Compra antes do cadastro fica em `assinaturas_pendentes`.
 - **Checkout Mensal:** `https://pay.kiwify.com.br/jerTp8t` (em `KIWIFY_CHECKOUT_URL` no app). Produto Kiwify "Diário do Personal — Plano Mensal", entrega "apenas receber pagamentos". Webhook cadastrado na Kiwify com todos os eventos; testado em 2026-11-30 (`billet_created` e `order_approved`).
 - **Bloqueio no banco** (migration `bloqueio_personal_no_banco`): `personal_em_dia()` (sem parâmetro, usa `auth.uid()`) repete a regra de `pilotInfo()`. Todas as políticas de **escrita** do Personal exigem `(SELECT public.personal_em_dia())`; a **leitura** continua liberada (dados preservados). As RPCs `registrar_presenca`, `agendar_reposicao` e `desmarcar_reposicao` barram o **dono** bloqueado; o **aluno** segue usando normalmente. Ao mudar a regra de acesso, mudar nos dois lugares (`pilotInfo()` e `personal_em_dia()`).
-- **Pendente:** e-mail de boas-vindas próprio (hoje a Kiwify envia o comprovante).
+- **E-mails próprios (Resend)** — Edge Function `emails-personal` (templates + envio; `verify_jwt = false`, header `x-webhook-key` = `WEBHOOK_KEY`):
+  - **Boas-vindas** no cadastro do Personal (teste de 7 dias + passo a passo: perfil, alunos, horários, horários de reposição, mensagem pronta para convidar alunos, primeiro acesso do aluno, dia a dia). Disparado pelo trigger `trg_email_boas_vindas` em `personais` via `pg_net`; a chave vem do Vault (`webhook_key`, mesmo valor de `WEBHOOK_KEY`).
+  - **Assinatura confirmada** na primeira compra aprovada (não nas renovações), disparado pelo `kiwify-webhook`. Se ainda não houver conta com o e-mail, o texto pede para criar a conta com o mesmo e-mail.
+  - Não repete: colunas `personais.email_boas_vindas_em` / `email_assinatura_em`. Sem `RESEND_API_KEY` a função responde `sem_resend_api_key` e não envia.
+  - Secrets: `RESEND_API_KEY` (obrigatório), `EMAIL_FROM` (padrão `Diário do Personal <contato@diariodopersonal.com.br>`), `EMAIL_REPLY_TO` (opcional). O domínio precisa estar verificado no Resend.
+  - Prévia sem enviar: `POST .../emails-personal?preview=1` com o header da chave.
 
 ---
 
