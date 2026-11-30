@@ -109,6 +109,7 @@
   - Secrets: `RESEND_API_KEY` (obrigatório), `EMAIL_FROM` (padrão `Diário do Personal <contato@diariodopersonal.com.br>`), `EMAIL_REPLY_TO` (opcional). Domínio verificado no Resend.
   - Prévia sem enviar: `POST .../emails-personal?preview=1` com o header da chave.
   - Teste: `POST .../emails-personal` com `{"tipo":"teste","to":"<email>","nome":"<nome>"}` envia os dois modelos com dados de exemplo e "[TESTE]" no assunto, sem ler nem gravar no banco. Domínio `diariodopersonal.com.br` verificado no Resend em 2026-11-30 (registros DKIM/SPF/DMARC no Registro.br).
+  - **Caixa de entrada do domínio:** ImprovMX (grátis) encaminha `*@diariodopersonal.com.br` (ex.: `contato@`) para `diariodopersonal@hotmail.com`. DNS no Registro.br: MX `10 mx1.improvmx.com` / `20 mx2.improvmx.com` e TXT raiz `v=spf1 include:spf.improvmx.com ~all`. **Não** ligar "Enable receiving" no Resend (conflitaria com esses MX). Secret recomendado: `EMAIL_REPLY_TO = diariodopersonal@hotmail.com`.
 
 ---
 
