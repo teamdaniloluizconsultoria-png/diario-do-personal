@@ -100,7 +100,7 @@ BEGIN
       COALESCE(NULLIF(trim(NEW.raw_user_meta_data->>'nome_profissional'), ''), 'Personal Trainer'),
       regexp_replace(COALESCE(NEW.raw_user_meta_data->>'whatsapp', ''), '\D', '', 'g'),
       COALESCE(trim(NEW.raw_user_meta_data->>'pix_key'), ''),
-      (current_date + interval '30 days')::date,
+      ((now() AT TIME ZONE 'America/Sao_Paulo')::date + 7) /* teste grátis de 7 dias (migration teste_gratis_7_dias) */,
       true,
       false
     )
@@ -219,7 +219,7 @@ BEGIN
   IF v_uid IS NULL THEN RAISE EXCEPTION 'Usuário não autenticado.'; END IF;
   IF EXISTS (SELECT 1 FROM public.vinculos WHERE user_id = v_uid) THEN RAISE EXCEPTION 'Esta conta já está vinculada como aluno.'; END IF;
   INSERT INTO public.personais (user_id, nome_profissional, whatsapp, pix_key, piloto_ate, ativo, is_super_admin)
-  VALUES (v_uid, COALESCE(NULLIF(trim(p_nome_profissional), ''), 'Personal Trainer'), regexp_replace(COALESCE(p_whatsapp, ''), '\D', '', 'g'), COALESCE(trim(p_pix_key), ''), (current_date + interval '30 days')::date, true, false)
+  VALUES (v_uid, COALESCE(NULLIF(trim(p_nome_profissional), ''), 'Personal Trainer'), regexp_replace(COALESCE(p_whatsapp, ''), '\D', '', 'g'), COALESCE(trim(p_pix_key), ''), ((now() AT TIME ZONE 'America/Sao_Paulo')::date + 7) /* teste grátis de 7 dias (migration teste_gratis_7_dias) */, true, false)
   ON CONFLICT (user_id) DO NOTHING;
 END;
 $$;
