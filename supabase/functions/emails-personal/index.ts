@@ -204,6 +204,25 @@ Deno.serve(async (req) => {
   const preview = new URL(req.url).searchParams.get("preview") === "1"; // devolve o HTML sem enviar
 
   try {
+    // Teste: envia os dois modelos com dados de exemplo para "to", sem ler nem gravar nada no banco.
+    if (tipo === "teste") {
+      const to = String(body.to || "").trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return Response.json({ ok: false, resultado: "to_invalido" }, { status: 400 });
+      const hoje = new Date();
+      const iso = (d: Date) => d.toISOString().slice(0, 10);
+      const exemplo: Personal = {
+        user_id: "teste", email: to, nome_profissional: String(body.nome || "Personal"),
+        piloto_ate: iso(new Date(hoje.getTime() + 7 * 86400000)), plano: "mensal",
+        assinatura_ate: iso(new Date(hoje.getTime() + 33 * 86400000)), is_super_admin: false,
+        email_boas_vindas_em: null, email_assinatura_em: null,
+      };
+      const m1 = emailBoasVindas(exemplo);
+      const m2 = emailAssinatura(exemplo, "mensal", exemplo.assinatura_ate);
+      const r1 = await enviar(to, { ...m1, subject: "[TESTE] " + m1.subject });
+      const r2 = await enviar(to, { ...m2, subject: "[TESTE] " + m2.subject });
+      return Response.json({ ok: true, resultado: { boas_vindas: r1, assinatura: r2 } });
+    }
+
     if (tipo === "boas_vindas") {
       const { data, error } = await sb.rpc("personal_para_email", { p_user_id: body.user_id ?? null, p_email: body.email ?? null });
       if (error) throw error;
