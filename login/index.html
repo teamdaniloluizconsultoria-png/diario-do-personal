@@ -1450,7 +1450,7 @@ async function signUpEmail(){
 
   if(!res.data.session){
     ui.authErr=isPersonal
-      ?'Conta de Personal criada! Confirme seu e-mail (se ativado) e faça login.'
+      ?'Conta de Personal criada! Confirme seu e-mail (se ativado) e faça login. Também enviamos um e-mail de boas-vindas com o passo a passo; se não encontrar, confira o lixo eletrônico (spam).'
       :'Conta criada! Verifique seu e-mail (se a confirmação estiver ativa) e depois faça login.';
     snap();
     return;
@@ -1460,6 +1460,7 @@ async function signUpEmail(){
     await sb.rpc('criar_perfil_personal',{p_nome_profissional:prof,p_whatsapp:whats,p_pix_key:pix});
     try{localStorage.removeItem('diario_pending_personal')}catch(e){}
     await refreshAll();
+    showMsg('Bem-vindo(a) ao Diário do Personal! Seus 7 dias grátis começaram. Enviamos para '+email+' um e-mail com o passo a passo para começar. Se não encontrar na caixa de entrada, confira o lixo eletrônico (spam) e marque como "Não é spam".');
   }
 }
 
