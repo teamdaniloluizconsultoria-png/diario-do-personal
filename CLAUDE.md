@@ -106,8 +106,9 @@
   - **Boas-vindas** no cadastro do Personal (teste de 7 dias + passo a passo: perfil, alunos, horários, horários de reposição, mensagem pronta para convidar alunos, primeiro acesso do aluno, dia a dia). Disparado pelo trigger `trg_email_boas_vindas` em `personais` via `pg_net`; a chave vem do Vault (`webhook_key`, mesmo valor de `WEBHOOK_KEY`).
   - **Assinatura confirmada** na primeira compra aprovada (não nas renovações), disparado pelo `kiwify-webhook`. Se ainda não houver conta com o e-mail, o texto pede para criar a conta com o mesmo e-mail.
   - Não repete: colunas `personais.email_boas_vindas_em` / `email_assinatura_em`. Sem `RESEND_API_KEY` a função responde `sem_resend_api_key` e não envia.
-  - Secrets: `RESEND_API_KEY` (obrigatório), `EMAIL_FROM` (padrão `Diário do Personal <contato@diariodopersonal.com.br>`), `EMAIL_REPLY_TO` (opcional). O domínio precisa estar verificado no Resend.
+  - Secrets: `RESEND_API_KEY` (obrigatório), `EMAIL_FROM` (padrão `Diário do Personal <contato@diariodopersonal.com.br>`), `EMAIL_REPLY_TO` (opcional). Domínio verificado no Resend.
   - Prévia sem enviar: `POST .../emails-personal?preview=1` com o header da chave.
+  - Teste: `POST .../emails-personal` com `{"tipo":"teste","to":"<email>","nome":"<nome>"}` envia os dois modelos com dados de exemplo e "[TESTE]" no assunto, sem ler nem gravar no banco. Domínio `diariodopersonal.com.br` verificado no Resend em 2026-11-30 (registros DKIM/SPF/DMARC no Registro.br).
 
 ---
 
