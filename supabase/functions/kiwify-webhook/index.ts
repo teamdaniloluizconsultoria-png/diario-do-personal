@@ -12,6 +12,7 @@
 // Regras:
 //   compra aprovada / assinatura renovada -> libera até a próxima cobrança + 3 dias de carência
 //   reembolso / chargeback                -> encerra o acesso (assinatura_ate = ontem)
+//   compra aprovada (1ª vez)              -> também pede o e-mail "assinatura confirmada" (emails-personal)
 //   assinatura cancelada / atrasada       -> só registra o status; vale o período já pago
 //   demais eventos (pix/boleto gerado...) -> só registra no log
 
@@ -155,6 +156,21 @@ Deno.serve(async (req) => {
       });
       if (error) throw error;
       resultado = `${acao}:${plano}:${ate ?? "-"}:${data}`;
+
+      // E-mail "assinatura confirmada" só na primeira compra (não nas renovações mensais).
+      // Falha no e-mail nunca derruba o webhook.
+      if (acao === "ativar" && /order_approved|approved|aprovad/.test(evento) && !/renew|renovad/.test(evento) && email) {
+        try {
+          const r = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/emails-personal`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-webhook-key": webhookKey },
+            body: JSON.stringify({ tipo: "assinatura", email, plano, ate }),
+          });
+          resultado += ` | email:${r.status}`;
+        } catch (e) {
+          resultado += ` | email_erro:${e instanceof Error ? e.message : String(e)}`;
+        }
+      }
     }
   } catch (e) {
     resultado = "erro: " + (e instanceof Error ? e.message : String(e));
