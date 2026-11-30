@@ -1,0 +1,16 @@
+{
+  "name": "Diário do Personal",
+  "short_name": "Diário Personal",
+  "description": "Gestão & Performance para personal trainers: agenda, faltas, reposições e mensalidades.",
+  "lang": "pt-BR",
+  "id": "/login/",
+  "start_url": "/login/",
+  "scope": "/login/",
+  "display": "standalone",
+  "background_color": "#F2F2F7",
+  "theme_color": "#F2F2F7",
+  "icons": [
+    { "src": "/login/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/login/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
