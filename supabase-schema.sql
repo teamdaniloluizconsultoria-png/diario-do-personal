@@ -454,14 +454,8 @@ GRANT EXECUTE ON FUNCTION public.redefinir_senha_por_codigo(text, text, text) TO
 GRANT EXECUTE ON FUNCTION public.notificar_personal(uuid, text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.agenda_ocupacao_personal() TO authenticated;
 -- ============================================================================
--- 8. OBJETOS LEGADOS QUE EXISTEM NO BANCO DE PRODUÇÃO (extraídos em 2026-11-30)
--- Não constavam no schema consolidado acima. O front atual (/login/index.html)
--- NÃO usa nenhuma destas funções. Mantidos aqui só para o arquivo refletir o
--- banco real; candidatos a remoção numa migration futura (exceto o trigger de
--- código, que está em uso).
+-- 8. GERAÇÃO AUTOMÁTICA DO CÓDIGO DE 6 DÍGITOS AO CRIAR ALUNO
 -- ============================================================================
-
--- 8.1 Geração automática do código de 6 dígitos ao criar aluno (EM USO)
 CREATE OR REPLACE FUNCTION public.trg_gerar_codigo_aluno()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE
@@ -480,32 +474,16 @@ DROP TRIGGER IF EXISTS after_aluno_insert ON public.alunos;
 CREATE TRIGGER after_aluno_insert AFTER INSERT ON public.alunos
 FOR EACH ROW EXECUTE FUNCTION public.trg_gerar_codigo_aluno();
 
--- 8.2 Tabela/função de admin da versão single-tenant (substituída por personais.is_super_admin)
-CREATE TABLE IF NOT EXISTS public.admins (
-  user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
-  created_at timestamptz DEFAULT now()
-);
-ALTER TABLE public.admins ENABLE ROW LEVEL SECURITY;
--- Política existente: "admin lê admins" FOR SELECT USING (user_id = auth.uid())
-
-CREATE OR REPLACE FUNCTION public.is_admin()
-RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
-  SELECT EXISTS (SELECT 1 FROM admins WHERE user_id = auth.uid());
-$$;
-
--- 8.3 Duplicata antiga de meu_aluno_id()
-CREATE OR REPLACE FUNCTION public.my_aluno_id()
-RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
-  SELECT aluno_id FROM vinculos WHERE user_id = auth.uid();
-$$;
-
--- 8.4 ATENÇÃO: sem filtro de personal_id — expõe horários de TODOS os personais
--- e é executável por anon. Substituída por agenda_ocupacao_personal().
-CREATE OR REPLACE FUNCTION public.horarios_ocupados(p_data date)
-RETURNS TABLE(hora time) LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
-  SELECT a.hora FROM aulas a JOIN alunos al ON al.id = a.aluno_id
-  WHERE a.dow = extract(dow FROM p_data)::int AND al.tipo = 'presencial'
-  UNION
-  SELECT r.hora FROM reposicoes r JOIN alunos al ON al.id = r.aluno_id
-  WHERE r.data = p_data AND r.hora IS NOT NULL AND al.tipo = 'presencial';
-$$;
+-- ============================================================================
+-- 9. PERMISSÕES DE EXECUÇÃO (migration limpeza_seguranca, 2026-11-30)
+-- Nenhuma função fica aberta para anon, exceto redefinir_senha_por_codigo.
+-- Funções de trigger não são executáveis via API.
+-- ============================================================================
+REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.handle_new_personal_user()    FROM authenticated;
+REVOKE EXECUTE ON FUNCTION public.sync_personal_id_from_aluno() FROM authenticated;
+REVOKE EXECUTE ON FUNCTION public.trg_gerar_codigo_aluno()      FROM authenticated;
+GRANT EXECUTE ON FUNCTION public.meu_aluno_id() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_personal()  TO authenticated;
+GRANT EXECUTE ON FUNCTION public.redefinir_senha_por_codigo(text, text, text) TO anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC, anon;
