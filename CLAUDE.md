@@ -101,7 +101,8 @@
   Eventos: compra aprovada / renovada → `assinatura_ate = próxima cobrança (ou +30/+365 dias) + 3 dias de carência`; reembolso / chargeback → acesso encerrado (ontem); cancelada / atrasada → só registra status, vale o período pago; demais → só log.
   O casamento é pelo **e-mail do comprador = e-mail da conta**. Compra antes do cadastro fica em `assinaturas_pendentes`.
 - **Checkout Mensal:** `https://pay.kiwify.com.br/jerTp8t` (em `KIWIFY_CHECKOUT_URL` no app). Produto Kiwify "Diário do Personal — Plano Mensal", entrega "apenas receber pagamentos". Webhook cadastrado na Kiwify com todos os eventos; testado em 2026-11-30 (`billet_created` e `order_approved`).
-- **Pendente:** e-mail de boas-vindas próprio (hoje a Kiwify envia o comprovante); bloqueio também no banco (RLS), hoje é só na interface.
+- **Bloqueio no banco** (migration `bloqueio_personal_no_banco`): `personal_em_dia()` (sem parâmetro, usa `auth.uid()`) repete a regra de `pilotInfo()`. Todas as políticas de **escrita** do Personal exigem `(SELECT public.personal_em_dia())`; a **leitura** continua liberada (dados preservados). As RPCs `registrar_presenca`, `agendar_reposicao` e `desmarcar_reposicao` barram o **dono** bloqueado; o **aluno** segue usando normalmente. Ao mudar a regra de acesso, mudar nos dois lugares (`pilotInfo()` e `personal_em_dia()`).
+- **Pendente:** e-mail de boas-vindas próprio (hoje a Kiwify envia o comprovante).
 
 ---
 
@@ -110,5 +111,5 @@
 - Nenhuma função do schema `public` é executável por `anon`, exceto `redefinir_senha_por_codigo_v2` (tela "esqueci a senha"). Funções de trigger não são executáveis via API. Novas funções nascem fechadas para `anon` (default privileges): ao criar uma RPC nova, lembrar do `GRANT EXECUTE ... TO authenticated`.
 - **Limite de tentativas do código de 6 dígitos** (migration `limite_tentativas_codigo`): 5 códigos errados em 15 min bloqueiam a conta/e-mail por 15 min; 20 errados em 15 min bloqueiam o IP. Tentativas ficam em `tentativas_codigo` (só funções `SECURITY DEFINER`; limpeza após 1 dia).
   - O app usa `redefinir_senha_por_codigo_v2` (retorna `null` ou a mensagem de erro) e `claim_code_v2` (retorna `{aluno_id}` ou `{erro}`). Elas **não** usam `RAISE` em código errado, porque o `RAISE` desfaria o registro da tentativa. `validar_codigo_aluno` ganhou o limite no lugar (retorna `false` e registra; `RAISE` só quando já bloqueado).
-  - **Pendente:** remover `claim_code` e `redefinir_senha_por_codigo` (versões sem limite) depois que o app com as `_v2` estiver no ar.
+  - As versões sem limite (`claim_code`, `redefinir_senha_por_codigo`) foram removidas (migration `remove_rpcs_sem_limite`).
 - **Pendente (painel do Supabase):** ativar "Leaked Password Protection" em Authentication.
