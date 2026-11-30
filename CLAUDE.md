@@ -48,7 +48,7 @@
 ## 4. Arquitetura Multi-Tenant (Multi-Personal) e Segurança
 - **Isolamento estrito:** Todo dado de negócio pertence a um `personal_id` (`uuid` referenciando `auth.users.id`).
 - **Tabelas no Supabase (`public`):**
-  - `personais` (`user_id` PK, `nome_profissional`, `whatsapp`, `pix_key`, `piloto_ate`, `ativo`, `is_super_admin`, `created_at`)
+  - `personais` (`user_id` PK, `nome_profissional`, `whatsapp`, `pix_key`, `piloto_ate`, `ativo`, `is_super_admin`, `created_at`, `plano`, `assinatura_status`, `assinatura_ate`, `gateway_customer_id`, `gateway_subscription_id`, `assinatura_atualizada_em`)
   - `alunos` (`id`, `personal_id`, `nome`, `tipo`, `valor`, `venc`)
   - `aulas` (`id`, `personal_id`, `aluno_id`, `dow`, `hora`)
   - `reposicoes` (`id`, `personal_id`, `aluno_id`, `falta_data`, `falta_hora`, `data`, `hora`)
@@ -57,6 +57,8 @@
   - `vinculos` (`user_id`, `aluno_id`, `personal_id`)
   - `contatos` (`personal_id`, `aluno_id`, `telefone`)
   - `codigos_acesso` (`personal_id`, `aluno_id`, `codigo`) — código único de 6 dígitos gerado automaticamente pelo trigger `after_aluno_insert` (`trg_gerar_codigo_aluno`) ao criar aluno.
+  - `assinaturas_pendentes` (`email` PK, ...) — compras feitas antes de o Personal criar a conta; aplicadas pelo trigger `trg_aplicar_assinatura_pendente` ao criar o perfil. Só `service_role`.
+  - `kiwify_eventos` — log de todos os webhooks recebidos da Kiwify. Só `service_role`.
   - `app_config` (`personal_id`, `chave`, `valor`, PK `(personal_id, chave)`) — armazena `rep_slots_dow` (horários de reposição por dia da semana) e `aluno_feed` (últimas 40 notificações).
 - **RLS + Triggers:**
   - Trigger `sync_personal_id_from_aluno` garante `personal_id` consistente em todas as tabelas filhas.
@@ -88,14 +90,17 @@
 
 ---
 
-## 6. Próximo Passo Planejado (Roadmap Imediato)
-Implementar monetização e controle automático de assinaturas para os Personal Trainers:
-1. **Planos:** Assinatura **Mensal** e **Anual** (ex.: via Kiwify, Asaas, Mercado Pago ou Stripe).
-2. **Cruzamento Automático via Supabase Edge Function (Webhook):**
-   - Adicionar colunas em `public.personais`: `plano` (`'mensal' | 'anual' | 'piloto'`), `assinatura_ate` (`date`), `gateway_customer_id` (`text`), `gateway_subscription_id` (`text`).
-   - Ao aprovar/renovar pagamento: atualizar `ativo = true` e estender `assinatura_ate` (+30 dias ou +365 dias) pelo e-mail do comprador + disparo de e-mail de confirmação/boas-vindas.
-   - Ao cancelar/inadimplir: atualizar `ativo = false` e bloquear a tela do Personal com aviso de renovação (preservando todos os dados dos alunos).
-   - Conectar os botões de CTA da página de vendas (`/index.html`, variáveis `APP_LOGIN_URL` e `ASSINATURA_URL`) ao checkout escolhido.
+## 6. Assinaturas dos Personais (Kiwify)
+- **Plataforma:** Kiwify. **Preço:** Mensal `R$ 19,90/mês` (plano Anual suportado no código, preço ainda não definido).
+- **Front (`/login/index.html`):** constantes `KIWIFY_CHECKOUT_URL` e `PRECO_MENSAL`. `pilotInfo()` decide o acesso:
+  super admin → liberado · `ativo = false` → bloqueado ("Acesso suspenso") · `assinatura_ate >= hoje` → liberado · `piloto_ate >= hoje` → liberado (teste grátis) · sem nenhuma data → liberado (legado) · senão → bloqueado.
+  Bloqueado: `vBloqueio()` substitui todas as abas do Personal (dados preservados; alunos continuam usando o app). Aviso de fim do teste nos últimos 7 dias. Botão "Já paguei, atualizar" chama `refreshAll()`.
+- **Webhook:** Edge Function `kiwify-webhook` → `https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/kiwify-webhook?key=<WEBHOOK_KEY>`.
+  Secrets: `WEBHOOK_KEY` (obrigatório), `KIWIFY_TOKEN` (opcional, valida `?signature=` HMAC-SHA1 do corpo), `KIWIFY_PRODUTO_ANUAL` (opcional).
+  Eventos: compra aprovada / renovada → `assinatura_ate = próxima cobrança (ou +30/+365 dias) + 3 dias de carência`; reembolso / chargeback → acesso encerrado (ontem); cancelada / atrasada → só registra status, vale o período pago; demais → só log.
+  O casamento é pelo **e-mail do comprador = e-mail da conta**. Compra antes do cadastro fica em `assinaturas_pendentes`.
+- **Checkout Mensal:** `https://pay.kiwify.com.br/jerTp8t` (em `KIWIFY_CHECKOUT_URL` no app e `ASSINATURA_URL` na página de vendas). Produto Kiwify "Diário do Personal — Plano Mensal", entrega "apenas receber pagamentos". Webhook cadastrado na Kiwify com todos os eventos; testado em 2026-11-30 (`billet_created` e `order_approved`).
+- **Pendente:** e-mail de boas-vindas próprio (hoje a Kiwify envia o comprovante); bloqueio também no banco (RLS), hoje é só na interface.
 
 ---
 

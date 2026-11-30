@@ -1,0 +1,167 @@
+// Diário do Personal — Webhook da Kiwify
+// URL: https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/kiwify-webhook?key=<WEBHOOK_KEY>
+// Deploy com verify_jwt = false (a Kiwify não envia JWT do Supabase).
+//
+// Secrets (Supabase → Edge Functions → Secrets):
+//   WEBHOOK_KEY        obrigatório. Chave aleatória que vai na URL cadastrada na Kiwify.
+//   KIWIFY_TOKEN       opcional. Token do webhook exibido na Kiwify. Se definido, exige o
+//                      parâmetro ?signature= = HMAC-SHA1(hex) do corpo bruto com esse token.
+//   KIWIFY_PRODUTO_ANUAL opcional. product_id (ou parte do nome) do produto/plano anual.
+//   SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY são injetados automaticamente.
+//
+// Regras:
+//   compra aprovada / assinatura renovada -> libera até a próxima cobrança + 3 dias de carência
+//   reembolso / chargeback                -> encerra o acesso (assinatura_ate = ontem)
+//   assinatura cancelada / atrasada       -> só registra o status; vale o período já pago
+//   demais eventos (pix/boleto gerado...) -> só registra no log
+
+import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+
+const CARENCIA_DIAS = 3;
+
+type Json = Record<string, unknown>;
+
+function pick(obj: unknown, ...paths: string[]): unknown {
+  for (const path of paths) {
+    let cur: unknown = obj;
+    for (const k of path.split(".")) {
+      if (cur && typeof cur === "object" && k in (cur as Json)) cur = (cur as Json)[k];
+      else { cur = undefined; break; }
+    }
+    if (cur !== undefined && cur !== null && cur !== "") return cur;
+  }
+  return undefined;
+}
+
+function str(v: unknown): string | null {
+  return v === undefined || v === null || v === "" ? null : String(v);
+}
+
+function hojeSP(): Date {
+  const s = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+  return new Date(s + "T00:00:00Z");
+}
+
+function addDias(d: Date, n: number): Date {
+  return new Date(d.getTime() + n * 86400000);
+}
+
+function isoDate(d: Date): string {
+  return d.toISOString().slice(0, 10);
+}
+
+function parseData(v: unknown): Date | null {
+  const s = str(v);
+  if (!s) return null;
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  return new Date(`${m[1]}-${m[2]}-${m[3]}T00:00:00Z`);
+}
+
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let r = 0;
+  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return r === 0;
+}
+
+async function hmacSha1Hex(key: string, body: string): Promise<string> {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(key), { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(body));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function detectarPlano(p: Json): "mensal" | "anual" {
+  const anualCfg = (Deno.env.get("KIWIFY_PRODUTO_ANUAL") || "").trim().toLowerCase();
+  const freq = String(pick(p, "Subscription.plan.frequency", "Subscription.frequency", "subscription.plan.frequency") || "").toLowerCase();
+  const nomes = [
+    pick(p, "Subscription.plan.name"), pick(p, "Product.product_name"), pick(p, "Product.name"),
+    pick(p, "Product.product_id"), pick(p, "Subscription.plan.id"),
+  ].map((x) => String(x || "").toLowerCase()).join(" | ");
+  if (anualCfg && nomes.includes(anualCfg)) return "anual";
+  if (/(year|annual|anual)/.test(freq)) return "anual";
+  if (/\banual\b|annual|yearly/.test(nomes)) return "anual";
+  return "mensal";
+}
+
+function classificar(p: Json): { evento: string; acao: "ativar" | "revogar" | "status" | "ignorar"; status: string | null } {
+  const tipo = String(pick(p, "webhook_event_type", "event", "trigger") || "").toLowerCase();
+  const orderStatus = String(pick(p, "order_status") || "").toLowerCase();
+  const subStatus = str(pick(p, "Subscription.status", "subscription.status"));
+
+  if (/refund|reembols/.test(tipo) || orderStatus === "refunded") return { evento: tipo || orderStatus, acao: "revogar", status: "refunded" };
+  if (/chargeback/.test(tipo) || orderStatus === "chargedback") return { evento: tipo || orderStatus, acao: "revogar", status: "chargedback" };
+  if (/subscription_cancel|cancel/.test(tipo)) return { evento: tipo, acao: "status", status: "canceled" };
+  if (/subscription_late|late|atras/.test(tipo)) return { evento: tipo, acao: "status", status: "late" };
+  if (/order_approved|subscription_renewed|approved|renewed|aprovad|renovad/.test(tipo) || (!tipo && orderStatus === "paid")) {
+    return { evento: tipo || orderStatus, acao: "ativar", status: subStatus || "active" };
+  }
+  return { evento: tipo || orderStatus || "desconhecido", acao: "ignorar", status: subStatus };
+}
+
+Deno.serve(async (req) => {
+  if (req.method !== "POST") return new Response("ok", { status: 200 });
+
+  const url = new URL(req.url);
+  const webhookKey = Deno.env.get("WEBHOOK_KEY") || "";
+  if (!webhookKey || !timingSafeEqual(url.searchParams.get("key") || "", webhookKey)) {
+    return new Response("unauthorized", { status: 401 });
+  }
+
+  const raw = await req.text();
+
+  const kiwifyToken = Deno.env.get("KIWIFY_TOKEN") || "";
+  if (kiwifyToken) {
+    const sig = (url.searchParams.get("signature") || "").toLowerCase();
+    const esperado = await hmacSha1Hex(kiwifyToken, raw);
+    if (!sig || !timingSafeEqual(sig, esperado)) return new Response("invalid signature", { status: 401 });
+  }
+
+  let payload: Json;
+  try {
+    const parsed = JSON.parse(raw);
+    payload = (parsed && typeof parsed === "object" && "order" in parsed && typeof parsed.order === "object") ? parsed.order : parsed;
+  } catch {
+    return new Response("invalid json", { status: 400 });
+  }
+
+  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+    auth: { persistSession: false },
+  });
+
+  const email = str(pick(payload, "Customer.email", "customer.email", "Customer.Email", "email"));
+  const orderId = str(pick(payload, "order_id", "order_ref", "id"));
+  const { evento, acao, status } = classificar(payload);
+
+  let resultado = "ignorado";
+  try {
+    if (acao !== "ignorar") {
+      const plano = detectarPlano(payload);
+      let ate: string | null = null;
+      if (acao === "ativar") {
+        const hoje = hojeSP();
+        const proxima = parseData(pick(payload, "Subscription.next_payment", "subscription.next_payment"));
+        const base = proxima && proxima > hoje ? proxima : addDias(parseData(pick(payload, "approved_date", "created_at")) || hoje, plano === "anual" ? 365 : 30);
+        ate = isoDate(addDias(base, CARENCIA_DIAS));
+      }
+      const { data, error } = await sb.rpc("aplicar_evento_assinatura", {
+        p_email: email,
+        p_acao: acao,
+        p_plano: plano,
+        p_ate: ate,
+        p_status: status,
+        p_customer_id: str(pick(payload, "Customer.id", "customer.id")) || email,
+        p_subscription_id: str(pick(payload, "subscription_id", "Subscription.id", "subscription.id")),
+      });
+      if (error) throw error;
+      resultado = `${acao}:${plano}:${ate ?? "-"}:${data}`;
+    }
+  } catch (e) {
+    resultado = "erro: " + (e instanceof Error ? e.message : String(e));
+  }
+
+  await sb.from("kiwify_eventos").insert({ evento, order_id: orderId, email, resultado, payload });
+
+  if (resultado.startsWith("erro")) return new Response(resultado, { status: 500 }); // a Kiwify tenta de novo
+  return new Response(JSON.stringify({ ok: true, resultado }), { status: 200, headers: { "Content-Type": "application/json" } });
+});
