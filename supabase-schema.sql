@@ -1,0 +1,489 @@
+-- ============================================================================
+-- DIÁRIO DO PERSONAL — SCHEMA CONSOLIDADO MULTI-PERSONAL (SUPABASE)
+-- Contém estrutura, triggers, RLS, Realtime e todas as RPCs atuais
+-- ============================================================================
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- 1. TABELA DE PERFIS DE PERSONAIS
+CREATE TABLE IF NOT EXISTS public.personais (
+  user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  nome_profissional text NOT NULL DEFAULT 'Personal Trainer',
+  whatsapp text NOT NULL DEFAULT '',
+  pix_key text NOT NULL DEFAULT '',
+  piloto_ate date,
+  ativo boolean NOT NULL DEFAULT true,
+  is_super_admin boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- 2. GARANTIA DE COLUNAS MULTI-TENANT E ÍNDICES
+ALTER TABLE public.alunos         ADD COLUMN IF NOT EXISTS personal_id uuid DEFAULT auth.uid();
+ALTER TABLE public.aulas          ADD COLUMN IF NOT EXISTS personal_id uuid DEFAULT auth.uid();
+ALTER TABLE public.reposicoes     ADD COLUMN IF NOT EXISTS personal_id uuid DEFAULT auth.uid();
+ALTER TABLE public.presencas      ADD COLUMN IF NOT EXISTS personal_id uuid DEFAULT auth.uid();
+ALTER TABLE public.pagamentos     ADD COLUMN IF NOT EXISTS personal_id uuid DEFAULT auth.uid();
+ALTER TABLE public.vinculos       ADD COLUMN IF NOT EXISTS personal_id uuid DEFAULT auth.uid();
+ALTER TABLE public.contatos       ADD COLUMN IF NOT EXISTS personal_id uuid DEFAULT auth.uid();
+ALTER TABLE public.codigos_acesso ADD COLUMN IF NOT EXISTS personal_id uuid DEFAULT auth.uid();
+ALTER TABLE public.app_config     ADD COLUMN IF NOT EXISTS personal_id uuid DEFAULT auth.uid();
+
+CREATE INDEX IF NOT EXISTS idx_alunos_personal      ON public.alunos(personal_id);
+CREATE INDEX IF NOT EXISTS idx_aulas_personal       ON public.aulas(personal_id);
+CREATE INDEX IF NOT EXISTS idx_reposicoes_personal  ON public.reposicoes(personal_id);
+CREATE INDEX IF NOT EXISTS idx_presencas_personal   ON public.presencas(personal_id);
+CREATE INDEX IF NOT EXISTS idx_pagamentos_personal  ON public.pagamentos(personal_id);
+CREATE INDEX IF NOT EXISTS idx_vinculos_personal    ON public.vinculos(personal_id);
+CREATE INDEX IF NOT EXISTS idx_vinculos_user        ON public.vinculos(user_id);
+
+-- 3. TRIGGERS DE INTEGRIDADE E ONBOARDING
+CREATE OR REPLACE FUNCTION public.sync_personal_id_from_aluno()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_pid uuid;
+BEGIN
+  SELECT personal_id INTO v_pid FROM public.alunos WHERE id = NEW.aluno_id;
+  IF v_pid IS NOT NULL THEN
+    NEW.personal_id := v_pid;
+  ELSIF NEW.personal_id IS NULL THEN
+    NEW.personal_id := auth.uid();
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_sync_pid_aulas ON public.aulas;
+CREATE TRIGGER trg_sync_pid_aulas BEFORE INSERT ON public.aulas
+FOR EACH ROW EXECUTE FUNCTION public.sync_personal_id_from_aluno();
+
+DROP TRIGGER IF EXISTS trg_sync_pid_reposicoes ON public.reposicoes;
+CREATE TRIGGER trg_sync_pid_reposicoes BEFORE INSERT ON public.reposicoes
+FOR EACH ROW EXECUTE FUNCTION public.sync_personal_id_from_aluno();
+
+DROP TRIGGER IF EXISTS trg_sync_pid_presencas ON public.presencas;
+CREATE TRIGGER trg_sync_pid_presencas BEFORE INSERT ON public.presencas
+FOR EACH ROW EXECUTE FUNCTION public.sync_personal_id_from_aluno();
+
+DROP TRIGGER IF EXISTS trg_sync_pid_pagamentos ON public.pagamentos;
+CREATE TRIGGER trg_sync_pid_pagamentos BEFORE INSERT ON public.pagamentos
+FOR EACH ROW EXECUTE FUNCTION public.sync_personal_id_from_aluno();
+
+DROP TRIGGER IF EXISTS trg_sync_pid_vinculos ON public.vinculos;
+CREATE TRIGGER trg_sync_pid_vinculos BEFORE INSERT ON public.vinculos
+FOR EACH ROW EXECUTE FUNCTION public.sync_personal_id_from_aluno();
+
+DROP TRIGGER IF EXISTS trg_sync_pid_contatos ON public.contatos;
+CREATE TRIGGER trg_sync_pid_contatos BEFORE INSERT ON public.contatos
+FOR EACH ROW EXECUTE FUNCTION public.sync_personal_id_from_aluno();
+
+DROP TRIGGER IF EXISTS trg_sync_pid_codigos ON public.codigos_acesso;
+CREATE TRIGGER trg_sync_pid_codigos BEFORE INSERT ON public.codigos_acesso
+FOR EACH ROW EXECUTE FUNCTION public.sync_personal_id_from_aluno();
+
+CREATE OR REPLACE FUNCTION public.handle_new_personal_user()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  IF COALESCE(NEW.raw_user_meta_data->>'role', '') = 'personal' THEN
+    INSERT INTO public.personais (
+      user_id, nome_profissional, whatsapp, pix_key, piloto_ate, ativo, is_super_admin
+    )
+    VALUES (
+      NEW.id,
+      COALESCE(NULLIF(trim(NEW.raw_user_meta_data->>'nome_profissional'), ''), 'Personal Trainer'),
+      regexp_replace(COALESCE(NEW.raw_user_meta_data->>'whatsapp', ''), '\D', '', 'g'),
+      COALESCE(trim(NEW.raw_user_meta_data->>'pix_key'), ''),
+      (current_date + interval '30 days')::date,
+      true,
+      false
+    )
+    ON CONFLICT (user_id) DO NOTHING;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS on_auth_user_created_personal ON auth.users;
+CREATE TRIGGER on_auth_user_created_personal
+AFTER INSERT ON auth.users
+FOR EACH ROW EXECUTE FUNCTION public.handle_new_personal_user();
+
+-- 4. FUNÇÕES AUXILIARES & RLS
+CREATE OR REPLACE FUNCTION public.meu_aluno_id()
+RETURNS uuid
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT aluno_id FROM public.vinculos WHERE user_id = auth.uid() LIMIT 1;
+$$;
+
+CREATE OR REPLACE FUNCTION public.is_personal()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT EXISTS (SELECT 1 FROM public.personais WHERE user_id = auth.uid());
+$$;
+
+ALTER TABLE public.personais      ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.alunos         ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.aulas          ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.reposicoes     ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.presencas      ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.pagamentos     ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.vinculos       ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.contatos       ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.codigos_acesso ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.app_config     ENABLE ROW LEVEL SECURITY;
+
+-- 5. REALTIME (REPLICA IDENTITY FULL PARA EVENTOS DELETE COM FILTRO)
+ALTER TABLE public.presencas  REPLICA IDENTITY FULL;
+ALTER TABLE public.reposicoes REPLICA IDENTITY FULL;
+ALTER TABLE public.aulas      REPLICA IDENTITY FULL;
+ALTER TABLE public.alunos     REPLICA IDENTITY FULL;
+ALTER TABLE public.pagamentos REPLICA IDENTITY FULL;
+ALTER TABLE public.app_config REPLICA IDENTITY FULL;
+
+DO $$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['presencas','reposicoes','aulas','alunos','pagamentos','app_config']
+  LOOP
+    BEGIN
+      EXECUTE format('ALTER PUBLICATION supabase_realtime ADD TABLE public.%I', t);
+    EXCEPTION WHEN duplicate_object THEN NULL;
+    END;
+  END LOOP;
+END $$;
+
+-- 6. POLÍTICAS RLS (RESUMO ESTRITO)
+DO $$
+DECLARE pol record;
+BEGIN
+  FOR pol IN
+    SELECT schemaname, tablename, policyname FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename IN ('personais','alunos','aulas','reposicoes','presencas','pagamentos','vinculos','contatos','codigos_acesso','app_config')
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS %I ON %I.%I', pol.policyname, pol.schemaname, pol.tablename);
+  END LOOP;
+END $$;
+
+CREATE POLICY "personais_select_self_or_linked" ON public.personais FOR SELECT TO authenticated
+USING (user_id = auth.uid() OR EXISTS (SELECT 1 FROM public.vinculos v WHERE v.user_id = auth.uid() AND v.personal_id = personais.user_id));
+
+CREATE POLICY "alunos_select_tenant"   ON public.alunos FOR SELECT TO authenticated USING (personal_id = auth.uid() OR id = public.meu_aluno_id());
+CREATE POLICY "alunos_insert_personal" ON public.alunos FOR INSERT TO authenticated WITH CHECK (personal_id = auth.uid() AND public.is_personal());
+CREATE POLICY "alunos_update_personal" ON public.alunos FOR UPDATE TO authenticated USING (personal_id = auth.uid()) WITH CHECK (personal_id = auth.uid());
+CREATE POLICY "alunos_delete_personal" ON public.alunos FOR DELETE TO authenticated USING (personal_id = auth.uid());
+
+CREATE POLICY "aulas_select_tenant"  ON public.aulas FOR SELECT TO authenticated USING (personal_id = auth.uid() OR aluno_id = public.meu_aluno_id());
+CREATE POLICY "aulas_write_personal" ON public.aulas FOR ALL    TO authenticated USING (personal_id = auth.uid()) WITH CHECK (personal_id = auth.uid());
+
+CREATE POLICY "reposicoes_select_tenant"  ON public.reposicoes FOR SELECT TO authenticated USING (personal_id = auth.uid() OR aluno_id = public.meu_aluno_id());
+CREATE POLICY "reposicoes_write_personal" ON public.reposicoes FOR ALL    TO authenticated USING (personal_id = auth.uid()) WITH CHECK (personal_id = auth.uid());
+
+CREATE POLICY "presencas_select_tenant"  ON public.presencas FOR SELECT TO authenticated USING (personal_id = auth.uid() OR aluno_id = public.meu_aluno_id());
+CREATE POLICY "presencas_write_personal" ON public.presencas FOR ALL    TO authenticated USING (personal_id = auth.uid()) WITH CHECK (personal_id = auth.uid());
+
+CREATE POLICY "pagamentos_select_tenant"  ON public.pagamentos FOR SELECT TO authenticated USING (personal_id = auth.uid() OR aluno_id = public.meu_aluno_id());
+CREATE POLICY "pagamentos_write_personal" ON public.pagamentos FOR ALL    TO authenticated USING (personal_id = auth.uid()) WITH CHECK (personal_id = auth.uid());
+
+CREATE POLICY "vinculos_select_tenant"   ON public.vinculos FOR SELECT TO authenticated USING (personal_id = auth.uid() OR user_id = auth.uid());
+CREATE POLICY "vinculos_delete_personal" ON public.vinculos FOR DELETE TO authenticated USING (personal_id = auth.uid());
+
+CREATE POLICY "contatos_personal_only" ON public.contatos       FOR ALL TO authenticated USING (personal_id = auth.uid()) WITH CHECK (personal_id = auth.uid());
+CREATE POLICY "codigos_personal_only"  ON public.codigos_acesso FOR ALL TO authenticated USING (personal_id = auth.uid()) WITH CHECK (personal_id = auth.uid());
+
+CREATE POLICY "app_config_select_tenant" ON public.app_config FOR SELECT TO authenticated
+USING (personal_id = auth.uid() OR (chave = 'rep_slots_dow' AND EXISTS (SELECT 1 FROM public.vinculos v WHERE v.user_id = auth.uid() AND v.personal_id = app_config.personal_id)));
+CREATE POLICY "app_config_write_personal" ON public.app_config FOR ALL TO authenticated USING (personal_id = auth.uid()) WITH CHECK (personal_id = auth.uid());
+
+-- 7. FUNÇÕES RPC DO APLICATIVO
+
+CREATE OR REPLACE FUNCTION public.criar_perfil_personal(p_nome_profissional text, p_whatsapp text, p_pix_key text)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_uid uuid := auth.uid();
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'Usuário não autenticado.'; END IF;
+  IF EXISTS (SELECT 1 FROM public.vinculos WHERE user_id = v_uid) THEN RAISE EXCEPTION 'Esta conta já está vinculada como aluno.'; END IF;
+  INSERT INTO public.personais (user_id, nome_profissional, whatsapp, pix_key, piloto_ate, ativo, is_super_admin)
+  VALUES (v_uid, COALESCE(NULLIF(trim(p_nome_profissional), ''), 'Personal Trainer'), regexp_replace(COALESCE(p_whatsapp, ''), '\D', '', 'g'), COALESCE(trim(p_pix_key), ''), (current_date + interval '30 days')::date, true, false)
+  ON CONFLICT (user_id) DO NOTHING;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.atualizar_perfil_personal(p_nome_profissional text, p_whatsapp text, p_pix_key text)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_uid uuid := auth.uid();
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'Usuário não autenticado.'; END IF;
+  UPDATE public.personais
+  SET nome_profissional = COALESCE(NULLIF(trim(p_nome_profissional), ''), nome_profissional),
+      whatsapp = regexp_replace(COALESCE(p_whatsapp, ''), '\D', '', 'g'),
+      pix_key = COALESCE(trim(p_pix_key), '')
+  WHERE user_id = v_uid;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Perfil de Personal não encontrado.'; END IF;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.admin_resumo_personais()
+RETURNS TABLE(user_id uuid, nome_profissional text, whatsapp text, total_alunos bigint, piloto_ate date, ativo boolean, is_super_admin boolean, created_at timestamptz)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.personais p WHERE p.user_id = auth.uid() AND p.is_super_admin = true) THEN
+    RAISE EXCEPTION 'Acesso restrito ao administrador principal.';
+  END IF;
+  RETURN QUERY
+  SELECT p.user_id, p.nome_profissional, p.whatsapp, COUNT(a.id)::bigint, p.piloto_ate, p.ativo, p.is_super_admin, p.created_at
+  FROM public.personais p
+  LEFT JOIN public.alunos a ON a.personal_id = p.user_id
+  GROUP BY p.user_id, p.nome_profissional, p.whatsapp, p.piloto_ate, p.ativo, p.is_super_admin, p.created_at
+  ORDER BY p.is_super_admin DESC, total_alunos DESC, p.created_at DESC;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.claim_code(p_codigo text)
+RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_aluno_id uuid;
+  v_personal_id uuid;
+  v_clean text := regexp_replace(COALESCE(p_codigo, ''), '\D', '', 'g');
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'Usuário não autenticado.'; END IF;
+  IF EXISTS (SELECT 1 FROM public.personais WHERE user_id = v_uid) THEN RAISE EXCEPTION 'Contas de Personal Trainer não podem ser vinculadas como aluno.'; END IF;
+  IF length(v_clean) <> 6 THEN RAISE EXCEPTION 'Código deve ter 6 dígitos.'; END IF;
+  SELECT ca.aluno_id, a.personal_id INTO v_aluno_id, v_personal_id
+  FROM public.codigos_acesso ca JOIN public.alunos a ON a.id = ca.aluno_id
+  WHERE ca.codigo = v_clean LIMIT 1;
+  IF v_aluno_id IS NULL THEN RAISE EXCEPTION 'Código inválido.'; END IF;
+  IF EXISTS (SELECT 1 FROM public.vinculos WHERE aluno_id = v_aluno_id AND user_id <> v_uid) THEN RAISE EXCEPTION 'Este código já foi vinculado a outra conta.'; END IF;
+  DELETE FROM public.vinculos WHERE user_id = v_uid;
+  INSERT INTO public.vinculos (user_id, aluno_id, personal_id) VALUES (v_uid, v_aluno_id, v_personal_id);
+  RETURN v_aluno_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.registrar_presenca(p_aluno_id uuid, p_data date, p_hora time, p_status text, p_is_reposicao boolean DEFAULT false)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_personal_id uuid;
+  v_is_owner boolean := false;
+  v_is_student boolean := false;
+  v_today date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'Usuário não autenticado.'; END IF;
+  SELECT personal_id INTO v_personal_id FROM public.alunos WHERE id = p_aluno_id;
+  IF v_personal_id IS NULL THEN RAISE EXCEPTION 'Aluno não encontrado.'; END IF;
+  v_is_owner := (v_personal_id = v_uid);
+  v_is_student := EXISTS (SELECT 1 FROM public.vinculos WHERE user_id = v_uid AND aluno_id = p_aluno_id);
+  IF NOT v_is_owner AND NOT v_is_student THEN RAISE EXCEPTION 'Sem permissão para alterar este registro.'; END IF;
+  IF NOT v_is_owner THEN
+    IF p_is_reposicao THEN RAISE EXCEPTION 'Aluno não pode alterar presença de reposição.'; END IF;
+    IF p_data < v_today THEN RAISE EXCEPTION 'Não é permitido alterar datas passadas.'; END IF;
+    IF p_status IS NOT NULL AND p_status <> 'j' THEN RAISE EXCEPTION 'Aluno só pode avisar ou desfazer falta antecipada.'; END IF;
+  END IF;
+  IF p_status IS NULL THEN
+    DELETE FROM public.presencas WHERE aluno_id = p_aluno_id AND data = p_data AND date_trunc('minute', hora) = date_trunc('minute', p_hora) AND is_reposicao = p_is_reposicao;
+  ELSE
+    UPDATE public.presencas SET status = p_status, personal_id = v_personal_id
+    WHERE aluno_id = p_aluno_id AND data = p_data AND date_trunc('minute', hora) = date_trunc('minute', p_hora) AND is_reposicao = p_is_reposicao;
+    IF NOT FOUND THEN
+      INSERT INTO public.presencas (personal_id, aluno_id, data, hora, status, is_reposicao)
+      VALUES (v_personal_id, p_aluno_id, p_data, p_hora, p_status, p_is_reposicao);
+    END IF;
+  END IF;
+  IF NOT p_is_reposicao THEN
+    IF p_status = 'j' THEN
+      IF NOT EXISTS (SELECT 1 FROM public.reposicoes WHERE aluno_id = p_aluno_id AND falta_data = p_data AND date_trunc('minute', falta_hora) = date_trunc('minute', p_hora)) THEN
+        INSERT INTO public.reposicoes (personal_id, aluno_id, falta_data, falta_hora) VALUES (v_personal_id, p_aluno_id, p_data, p_hora);
+      END IF;
+    ELSE
+      DELETE FROM public.reposicoes
+      WHERE aluno_id = p_aluno_id AND falta_data = p_data AND (falta_hora IS NULL OR date_trunc('minute', falta_hora) = date_trunc('minute', p_hora)) AND data IS NULL;
+    END IF;
+  END IF;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.agendar_reposicao(p_reposicao_id uuid, p_data date, p_hora time)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_rep record;
+  v_is_owner boolean;
+  v_is_student boolean;
+  v_today date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
+  v_prazo date;
+  v_slot_ts timestamptz;
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'Usuário não autenticado.'; END IF;
+  SELECT * INTO v_rep FROM public.reposicoes WHERE id = p_reposicao_id;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Reposição não encontrada.'; END IF;
+  v_is_owner := (v_rep.personal_id = v_uid);
+  v_is_student := EXISTS (SELECT 1 FROM public.vinculos WHERE user_id = v_uid AND aluno_id = v_rep.aluno_id);
+  IF NOT v_is_owner AND NOT v_is_student THEN RAISE EXCEPTION 'Sem permissão para agendar esta reposição.'; END IF;
+  IF NOT v_is_owner THEN
+    v_prazo := (COALESCE(v_rep.falta_data, v_today) + 15);
+    IF p_data < v_today THEN RAISE EXCEPTION 'Não é possível agendar em data passada.'; END IF;
+    IF v_today > v_prazo THEN RAISE EXCEPTION 'Este crédito expirou após o prazo de 15 dias.'; END IF;
+    IF p_data > v_prazo THEN RAISE EXCEPTION 'A reposição deve ser agendada em até 15 dias a partir da falta.'; END IF;
+    v_slot_ts := ((p_data::text || ' ' || p_hora::text)::timestamp AT TIME ZONE 'America/Sao_Paulo');
+    IF v_slot_ts < (now() + interval '12 hours') THEN RAISE EXCEPTION 'O agendamento exige no mínimo 12 horas de antecedência.'; END IF;
+  END IF;
+  UPDATE public.reposicoes SET data = p_data, hora = p_hora WHERE id = p_reposicao_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.desmarcar_reposicao(p_reposicao_id uuid)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_rep record;
+  v_is_owner boolean;
+  v_is_student boolean;
+  v_today date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'Usuário não autenticado.'; END IF;
+  SELECT * INTO v_rep FROM public.reposicoes WHERE id = p_reposicao_id;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Reposição não encontrada.'; END IF;
+  v_is_owner := (v_rep.personal_id = v_uid);
+  v_is_student := EXISTS (SELECT 1 FROM public.vinculos WHERE user_id = v_uid AND aluno_id = v_rep.aluno_id);
+  IF NOT v_is_owner AND NOT v_is_student THEN RAISE EXCEPTION 'Sem permissão para desmarcar esta reposição.'; END IF;
+  IF NOT v_is_owner AND v_rep.data IS NOT NULL AND v_rep.data < v_today THEN RAISE EXCEPTION 'Não é possível desmarcar reposição de data passada.'; END IF;
+  IF v_rep.data IS NOT NULL AND v_rep.hora IS NOT NULL THEN
+    DELETE FROM public.presencas WHERE aluno_id = v_rep.aluno_id AND data = v_rep.data AND hora = v_rep.hora AND is_reposicao = true;
+  END IF;
+  UPDATE public.reposicoes SET data = NULL, hora = NULL WHERE id = p_reposicao_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.validar_codigo_aluno(p_aluno_id uuid, p_codigo text)
+RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_uid uuid := auth.uid(); v_clean text := regexp_replace(COALESCE(p_codigo, ''), '\D', '', 'g');
+BEGIN
+  IF v_uid IS NULL OR length(v_clean) <> 6 THEN RETURN false; END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.vinculos WHERE user_id = v_uid AND aluno_id = p_aluno_id) THEN RETURN false; END IF;
+  RETURN EXISTS (SELECT 1 FROM public.codigos_acesso WHERE aluno_id = p_aluno_id AND codigo = v_clean);
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.redefinir_senha_por_codigo(p_email text, p_codigo text, p_nova_senha text)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, extensions AS $$
+DECLARE v_user_id uuid; v_clean text := regexp_replace(COALESCE(p_codigo, ''), '\D', '', 'g');
+BEGIN
+  IF length(COALESCE(p_nova_senha, '')) < 6 THEN RAISE EXCEPTION 'A nova senha deve ter pelo menos 6 caracteres.'; END IF;
+  IF length(v_clean) <> 6 THEN RAISE EXCEPTION 'Código inválido.'; END IF;
+  SELECT u.id INTO v_user_id FROM auth.users u
+  JOIN public.vinculos v ON v.user_id = u.id
+  JOIN public.codigos_acesso ca ON ca.aluno_id = v.aluno_id
+  WHERE lower(u.email) = lower(trim(COALESCE(p_email, ''))) AND ca.codigo = v_clean LIMIT 1;
+  IF v_user_id IS NULL THEN RAISE EXCEPTION 'E-mail ou código inválido.'; END IF;
+  UPDATE auth.users SET encrypted_password = crypt(p_nova_senha, gen_salt('bf')), updated_at = now() WHERE id = v_user_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.notificar_personal(p_aluno_id uuid, p_texto text)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_uid uuid := auth.uid(); v_nome text; v_personal_id uuid; v_raw text; v_arr jsonb := '[]'::jsonb; v_ev jsonb; v_hm text;
+BEGIN
+  IF v_uid IS NULL THEN RETURN; END IF;
+  SELECT a.nome, a.personal_id INTO v_nome, v_personal_id FROM public.alunos a
+  WHERE a.id = p_aluno_id AND (a.personal_id = v_uid OR EXISTS (SELECT 1 FROM public.vinculos v WHERE v.user_id = v_uid AND v.aluno_id = a.id));
+  IF v_personal_id IS NULL THEN RETURN; END IF;
+  SELECT valor INTO v_raw FROM public.app_config WHERE personal_id = v_personal_id AND chave = 'aluno_feed';
+  IF v_raw IS NOT NULL AND v_raw <> '' THEN
+    BEGIN v_arr := v_raw::jsonb; IF jsonb_typeof(v_arr) <> 'array' THEN v_arr := '[]'::jsonb; END IF;
+    EXCEPTION WHEN OTHERS THEN v_arr := '[]'::jsonb; END;
+  END IF;
+  v_hm := to_char(now() AT TIME ZONE 'America/Sao_Paulo', 'DD/MM HH24:MI');
+  v_ev := jsonb_build_object('id', 'n_' || floor(extract(epoch from now()) * 1000)::text || '_' || substr(md5(random()::text), 1, 4), 'aluno', v_nome, 'msg', COALESCE(p_texto, ''), 'hora', v_hm, 'read', false);
+  v_arr := jsonb_build_array(v_ev) || v_arr;
+  SELECT COALESCE(jsonb_agg(elem), '[]'::jsonb) INTO v_arr FROM (SELECT elem FROM jsonb_array_elements(v_arr) WITH ORDINALITY AS t(elem, ord) WHERE ord <= 40) sub;
+  INSERT INTO public.app_config (personal_id, chave, valor) VALUES (v_personal_id, 'aluno_feed', v_arr::text)
+  ON CONFLICT (personal_id, chave) DO UPDATE SET valor = EXCLUDED.valor;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.agenda_ocupacao_personal()
+RETURNS TABLE(kind text, data date, dow int, hora text)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_uid uuid := auth.uid(); v_personal_id uuid; v_today date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
+BEGIN
+  IF v_uid IS NULL THEN RETURN; END IF;
+  SELECT personal_id INTO v_personal_id FROM public.vinculos WHERE user_id = v_uid LIMIT 1;
+  IF v_personal_id IS NULL THEN RETURN; END IF;
+  RETURN QUERY
+  SELECT 'fixa'::text, NULL::date, au.dow::int, to_char(au.hora, 'HH24:MI')
+  FROM public.aulas au JOIN public.alunos al ON al.id = au.aluno_id
+  WHERE au.personal_id = v_personal_id AND COALESCE(al.tipo, 'presencial') <> 'online'
+  UNION ALL
+  SELECT 'rep'::text, r.data, NULL::int, to_char(r.hora, 'HH24:MI')
+  FROM public.reposicoes r JOIN public.alunos al ON al.id = r.aluno_id
+  WHERE r.personal_id = v_personal_id AND r.data >= v_today AND COALESCE(al.tipo, 'presencial') <> 'online'
+  UNION ALL
+  SELECT 'liberada'::text, p.data, NULL::int, to_char(p.hora, 'HH24:MI')
+  FROM public.presencas p JOIN public.alunos al ON al.id = p.aluno_id
+  WHERE p.personal_id = v_personal_id AND p.data >= v_today AND p.status = 'j' AND COALESCE(al.tipo, 'presencial') <> 'online';
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.criar_perfil_personal(text, text, text) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.atualizar_perfil_personal(text, text, text) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_resumo_personais() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.claim_code(text) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.registrar_presenca(uuid, date, time, text, boolean) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.agendar_reposicao(uuid, date, time) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.desmarcar_reposicao(uuid) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.validar_codigo_aluno(uuid, text) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.redefinir_senha_por_codigo(text, text, text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.notificar_personal(uuid, text) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.agenda_ocupacao_personal() TO authenticated;
+-- ============================================================================
+-- 8. GERAÇÃO AUTOMÁTICA DO CÓDIGO DE 6 DÍGITOS AO CRIAR ALUNO
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.trg_gerar_codigo_aluno()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_code text;
+BEGIN
+  LOOP
+    v_code := lpad(floor(random() * 1000000)::text, 6, '0');
+    EXIT WHEN NOT EXISTS (SELECT 1 FROM codigos_acesso WHERE codigo = v_code);
+  END LOOP;
+  INSERT INTO codigos_acesso (aluno_id, codigo) VALUES (NEW.id, v_code);
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS after_aluno_insert ON public.alunos;
+CREATE TRIGGER after_aluno_insert AFTER INSERT ON public.alunos
+FOR EACH ROW EXECUTE FUNCTION public.trg_gerar_codigo_aluno();
+
+-- ============================================================================
+-- 9. PERMISSÕES DE EXECUÇÃO (migration limpeza_seguranca, 2026-11-30)
+-- Nenhuma função fica aberta para anon, exceto redefinir_senha_por_codigo.
+-- Funções de trigger não são executáveis via API.
+-- ============================================================================
+REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.handle_new_personal_user()    FROM authenticated;
+REVOKE EXECUTE ON FUNCTION public.sync_personal_id_from_aluno() FROM authenticated;
+REVOKE EXECUTE ON FUNCTION public.trg_gerar_codigo_aluno()      FROM authenticated;
+GRANT EXECUTE ON FUNCTION public.meu_aluno_id() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_personal()  TO authenticated;
+GRANT EXECUTE ON FUNCTION public.redefinir_senha_por_codigo(text, text, text) TO anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC, anon;
