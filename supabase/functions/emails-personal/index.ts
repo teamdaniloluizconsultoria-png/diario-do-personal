@@ -13,6 +13,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const APP_URL = "https://www.diariodopersonal.com.br/login";
 const PRECO = "R$ 19,90/mês";
+const PRECO_ANUAL = "R$ 197/ano";
 
 type Personal = {
   user_id: string;
@@ -116,7 +117,7 @@ Para ficar como app no celular: no <b>iPhone</b>, Safari → botão Compartilhar
 Lá ele vê o treino do dia, <b>avisa falta com antecedência</b> (o que gera um crédito de reposição), <b>agenda a reposição</b> nos horários que você liberou (em até 15 dias e com 12 horas de antecedência) e vê a mensalidade com a sua Chave Pix.`)}
 ${passo(7, "No dia a dia", "Na <b>Agenda</b>, marque cada aula em 1 toque: <b>Presente</b>, <b>Faltou</b> ou <b>Falta avisada</b>. Em <b>Pagamentos</b>, use <b>Marcar como pago</b> e <b>Cobrar no WhatsApp</b> com a mensagem pronta. O relógio 🕒 mostra tudo o que os alunos fizeram.")}
 
-<p style="margin:22px 0 0;color:#3A3A3C;font-size:15px;">Ao fim dos 7 dias, se quiser continuar, é só assinar por <b>${PRECO}</b> direto no app, sem fidelidade. Seus alunos e todo o histórico continuam salvos.</p>
+<p style="margin:22px 0 0;color:#3A3A3C;font-size:15px;">Ao fim dos 7 dias, se quiser continuar, é só assinar direto no app: <b>${PRECO}</b> ou <b>${PRECO_ANUAL}</b> (2 meses grátis), sem fidelidade. Seus alunos e todo o histórico continuam salvos.</p>
 <p style="margin:12px 0 0;">Bons treinos!<br><b>Equipe Diário do Personal</b></p>`;
 
   const text = [
@@ -132,7 +133,7 @@ ${passo(7, "No dia a dia", "Na <b>Agenda</b>, marque cada aula em 1 toque: <b>Pr
     "6) Primeiro acesso do aluno: diariodopersonal.com.br/login > Primeiro acesso · Criar conta > Sou Aluno > código. Depois, Adicionar à Tela de Início.",
     "7) Dia a dia: marque Presente / Faltou / Falta avisada na Agenda; Pagamentos > Marcar como pago / Cobrar no WhatsApp.",
     "",
-    `Depois dos 7 dias: ${PRECO} direto no app, sem fidelidade.`,
+    `Depois dos 7 dias: ${PRECO} ou ${PRECO_ANUAL} (2 meses grátis), direto no app, sem fidelidade.`,
     "Equipe Diário do Personal",
   ].join("\n");
 

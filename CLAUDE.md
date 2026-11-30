@@ -91,7 +91,8 @@
 ---
 
 ## 6. Assinaturas dos Personais (Kiwify)
-- **Plataforma:** Kiwify. **Preço:** Mensal `R$ 19,90/mês` (plano Anual suportado no código, preço ainda não definido).
+- **Plataforma:** Kiwify. **Preços:** Mensal `R$ 19,90/mês` · Anual `R$ 197/ano` (≈ 2 meses grátis, R$ 16,42/mês; definido em 2026-11-30 a partir de pesquisa de mercado: SaaS costuma dar 15–25% no anual, "2 meses grátis" ≈ 17% é o formato mais comum).
+- **Plano anual no app:** constantes `KIWIFY_CHECKOUT_ANUAL_URL`, `PRECO_ANUAL`, `PRECO_ANUAL_EQUIV`. Com o link vazio, a opção anual não aparece (`temPlanoAnual()`). O webhook reconhece o anual pela frequência do plano ou pelo nome contendo "Anual".
 - **Funil:** teste grátis de **7 dias** com acesso completo e sem cartão (`piloto_ate = hoje + 7`, definido em `handle_new_personal_user` / `criar_perfil_personal`). A venda acontece **dentro do app** (aviso nos últimos 3 dias + tela de bloqueio). A página de vendas leva ao cadastro (`ASSINATURA_URL = '/login/?cadastro=personal'`), não ao checkout.
 - **Front (`/login/index.html`):** constantes `KIWIFY_CHECKOUT_URL` e `PRECO_MENSAL`. `pilotInfo()` decide o acesso:
   super admin → liberado · `ativo = false` → bloqueado ("Acesso suspenso") · `assinatura_ate >= hoje` → liberado · `piloto_ate >= hoje` → liberado (teste grátis) · sem nenhuma data → liberado (legado) · senão → bloqueado.
@@ -100,7 +101,7 @@
   Secrets: `WEBHOOK_KEY` (obrigatório), `KIWIFY_TOKEN` (opcional, valida `?signature=` HMAC-SHA1 do corpo), `KIWIFY_PRODUTO_ANUAL` (opcional).
   Eventos: compra aprovada / renovada → `assinatura_ate = próxima cobrança (ou +30/+365 dias) + 3 dias de carência`; reembolso / chargeback → acesso encerrado (ontem); cancelada / atrasada → só registra status, vale o período pago; demais → só log.
   O casamento é pelo **e-mail do comprador = e-mail da conta**. Compra antes do cadastro fica em `assinaturas_pendentes`.
-- **Checkout Mensal:** `https://pay.kiwify.com.br/jerTp8t` (em `KIWIFY_CHECKOUT_URL` no app). Produto Kiwify "Diário do Personal — Plano Mensal", entrega "apenas receber pagamentos". Webhook cadastrado na Kiwify com todos os eventos; testado em 2026-11-30 (`billet_created` e `order_approved`).
+- **Checkout Mensal:** `https://pay.kiwify.com.br/jerTp8t` (em `KIWIFY_CHECKOUT_URL` no app). **Checkout Anual:** `https://pay.kiwify.com.br/RO6J9vb` (em `KIWIFY_CHECKOUT_ANUAL_URL`). Produto Kiwify "Diário do Personal — Plano Mensal", entrega "apenas receber pagamentos". Webhook cadastrado na Kiwify com todos os eventos; testado em 2026-11-30 (`billet_created` e `order_approved`).
 - **Bloqueio no banco** (migration `bloqueio_personal_no_banco`): `personal_em_dia()` (sem parâmetro, usa `auth.uid()`) repete a regra de `pilotInfo()`. Todas as políticas de **escrita** do Personal exigem `(SELECT public.personal_em_dia())`; a **leitura** continua liberada (dados preservados). As RPCs `registrar_presenca`, `agendar_reposicao` e `desmarcar_reposicao` barram o **dono** bloqueado; o **aluno** segue usando normalmente. Ao mudar a regra de acesso, mudar nos dois lugares (`pilotInfo()` e `personal_em_dia()`).
 - **E-mails próprios (Resend)** — Edge Function `emails-personal` (templates + envio; `verify_jwt = false`, header `x-webhook-key` = `WEBHOOK_KEY`):
   - **Boas-vindas** no cadastro do Personal (teste de 7 dias + passo a passo: perfil, alunos, horários, horários de reposição, mensagem pronta para convidar alunos, primeiro acesso do aluno, dia a dia). Disparado pelo trigger `trg_email_boas_vindas` em `personais` via `pg_net`; a chave vem do Vault (`webhook_key`, mesmo valor de `WEBHOOK_KEY`).
@@ -119,4 +120,4 @@
 - **Limite de tentativas do código de 6 dígitos** (migration `limite_tentativas_codigo`): 5 códigos errados em 15 min bloqueiam a conta/e-mail por 15 min; 20 errados em 15 min bloqueiam o IP. Tentativas ficam em `tentativas_codigo` (só funções `SECURITY DEFINER`; limpeza após 1 dia).
   - O app usa `redefinir_senha_por_codigo_v2` (retorna `null` ou a mensagem de erro) e `claim_code_v2` (retorna `{aluno_id}` ou `{erro}`). Elas **não** usam `RAISE` em código errado, porque o `RAISE` desfaria o registro da tentativa. `validar_codigo_aluno` ganhou o limite no lugar (retorna `false` e registra; `RAISE` só quando já bloqueado).
   - As versões sem limite (`claim_code`, `redefinir_senha_por_codigo`) foram removidas (migration `remove_rpcs_sem_limite`).
-- **Pendente (painel do Supabase):** ativar "Leaked Password Protection" em Authentication.
+- **Leaked Password Protection:** só existe no plano **Pro** do Supabase; o projeto está no plano gratuito (verificado em 2026-11-30). Ativar ao migrar para o Pro. Alternativa gratuita (mínimo de 8 caracteres + letras e números) adiada: exige ajustar o app (hoje mínimo 6) e pode gerar `WeakPasswordError` no login de usuários com senha antiga fraca.
