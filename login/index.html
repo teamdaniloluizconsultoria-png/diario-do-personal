@@ -872,6 +872,13 @@ function toggleTheme(){
 
 var S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],repDismissed:{},lemb:''};
 var ui={role:'p',tab:'agenda',date:'',repDow:null,aluno:null,editAlunoId:null,editPerfil:false,mon:null,day:'',sel:null,scope:null,maxDate:null,maxMonth:null,login:'',authErr:'',authMode:'login',authRole:'aluno',pixAt:0,notifOpen:false,feed:[],unread:0,aulasMes:'cur'};
+/* Link direto da página de vendas: /login/?cadastro=personal abre o cadastro de Personal */
+(function(){
+  try{
+    var q=new URLSearchParams(window.location.search);
+    if(q.get('cadastro')==='personal'){ui.authMode='signup';ui.authRole='personal'}
+  }catch(e){}
+})();
 var SESSION=null,UID=null,OWNER=false,loaded=false,notified=false,pollTimer=null,prevSnap=null,rtChannel=null,rtFilterKey=null,isRefreshing=false,refreshQueued=false;
 
 /* ---------- caixa de mensagem sem alert/confirm nativo ---------- */
@@ -1875,7 +1882,7 @@ function authView(){
       '<input class="w" id="auth-email" type="email" autocomplete="email" placeholder="Seu e-mail">'+
       '<input class="w" id="auth-pass" type="password" autocomplete="new-password" placeholder="Crie uma senha (mín. 6 caracteres)" onkeydown="if(event.key===\'Enter\')signUpEmail()">'+
       '</div>'+
-      (isPers?'<p class="mut" style="margin:10px 0 0;font-size:12.5px">Ambiente exclusivo e isolado para gerenciar seus alunos.</p>':'<p class="mut" style="margin:10px 0 0;font-size:12.5px">Após criar a conta, digite o código de 6 dígitos enviado pelo seu personal.</p>')+
+      (isPers?'<p class="mut" style="margin:10px 0 0;font-size:12.5px"><b>7 dias grátis</b> com acesso completo, sem cartão. Ambiente exclusivo e isolado para gerenciar seus alunos.</p>':'<p class="mut" style="margin:10px 0 0;font-size:12.5px">Após criar a conta, digite o código de 6 dígitos enviado pelo seu personal.</p>')+
       '<div class="err" role="alert">'+esc(ui.authErr)+'</div>'+
       '<div class="btns" style="justify-content:center"><button class="b p" onclick="signUpEmail()" style="width:100%">'+(isPers?'Criar conta de Personal':'Cadastrar como Aluno')+'</button></div>'+
       '<div class="btns" style="justify-content:center"><button class="b sm" onclick="ui.authMode=\'login\';ui.authErr=\'\';snap()">Já tenho conta · Entrar</button></div>'+
@@ -2212,7 +2219,7 @@ function personalView(){
   var late=S.alunos.filter(function(a){return pay(a).s==='atrasado'}).length;
   var h='';
   if(pi&&pi.expired)return vBloqueio(pi);
-  if(pi&&pi.plano==='piloto'&&pi.days!==null&&pi.days<=7){
+  if(pi&&pi.plano==='piloto'&&pi.days!==null&&pi.days<=3){
     h+='<div class="alert">Seu teste grátis termina '+(pi.days===0?'hoje':'em '+pi.days+' dia(s)')+'. <a href="#" onclick="abrirCheckout();return false" style="color:inherit;text-decoration:underline">Assinar por '+PRECO_MENSAL+'</a></div>';
   }
   if(late&&ui.tab!=='pag'&&ui.tab!=='adm')h+='<div class="alert">'+late+' aluno(s) com mensalidade atrasada. Veja Pagamentos.</div>';

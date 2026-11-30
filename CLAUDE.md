@@ -82,7 +82,7 @@
    - **Aba Exclusiva Super Admin (`📊 Personais`):** Visível apenas quando `is_super_admin = true` (Danilo), chamando `admin_resumo_personais()` para listar os personais cadastrados e quantos alunos cada um cadastrou.
 2. **Visão do Aluno:**
    - Cabeçalho exibe: `[Logo]` + `DIÁRIO DO PERSONAL` + `nome_profissional` do personal vinculado.
-   - Tela de cadastro com seletor `Sou Aluno` / `Sou Personal` (sem mencionar "piloto 30d").
+   - Tela de cadastro com seletor `Sou Aluno` / `Sou Personal`. No modo Personal exibe "7 dias grátis com acesso completo, sem cartão". `/login/?cadastro=personal` abre direto o cadastro de Personal (link usado pela página de vendas).
    - Vinculação via código de 6 dígitos (`claim_code`). Troca/redefinição de senha via e-mail + código de 6 dígitos (`validar_codigo_aluno` / `redefinir_senha_por_codigo`).
    - **Início:** Card Hero Obsidian `Treino de hoje`, card de `Frequência e constância`, card `Mensalidade` com **Chave Pix do Personal** + botão copiar, e regras. Botão flutuante de WhatsApp abre conversa com o personal vinculado.
    - **Aulas:** Barra semanal arrastável (Dom → Sáb), Status do mês, Próximas aulas para avisar/desfazer falta, e **Histórico do mês anterior** (100% somente leitura, bloqueando alterações retroativas).
@@ -92,14 +92,15 @@
 
 ## 6. Assinaturas dos Personais (Kiwify)
 - **Plataforma:** Kiwify. **Preço:** Mensal `R$ 19,90/mês` (plano Anual suportado no código, preço ainda não definido).
+- **Funil:** teste grátis de **7 dias** com acesso completo e sem cartão (`piloto_ate = hoje + 7`, definido em `handle_new_personal_user` / `criar_perfil_personal`). A venda acontece **dentro do app** (aviso nos últimos 3 dias + tela de bloqueio). A página de vendas leva ao cadastro (`ASSINATURA_URL = '/login/?cadastro=personal'`), não ao checkout.
 - **Front (`/login/index.html`):** constantes `KIWIFY_CHECKOUT_URL` e `PRECO_MENSAL`. `pilotInfo()` decide o acesso:
   super admin → liberado · `ativo = false` → bloqueado ("Acesso suspenso") · `assinatura_ate >= hoje` → liberado · `piloto_ate >= hoje` → liberado (teste grátis) · sem nenhuma data → liberado (legado) · senão → bloqueado.
-  Bloqueado: `vBloqueio()` substitui todas as abas do Personal (dados preservados; alunos continuam usando o app). Aviso de fim do teste nos últimos 7 dias. Botão "Já paguei, atualizar" chama `refreshAll()`.
+  Bloqueado: `vBloqueio()` substitui todas as abas do Personal (dados preservados; alunos continuam usando o app). Aviso de fim do teste nos últimos 3 dias. Botão "Já paguei, atualizar" chama `refreshAll()`.
 - **Webhook:** Edge Function `kiwify-webhook` → `https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/kiwify-webhook?key=<WEBHOOK_KEY>`.
   Secrets: `WEBHOOK_KEY` (obrigatório), `KIWIFY_TOKEN` (opcional, valida `?signature=` HMAC-SHA1 do corpo), `KIWIFY_PRODUTO_ANUAL` (opcional).
   Eventos: compra aprovada / renovada → `assinatura_ate = próxima cobrança (ou +30/+365 dias) + 3 dias de carência`; reembolso / chargeback → acesso encerrado (ontem); cancelada / atrasada → só registra status, vale o período pago; demais → só log.
   O casamento é pelo **e-mail do comprador = e-mail da conta**. Compra antes do cadastro fica em `assinaturas_pendentes`.
-- **Checkout Mensal:** `https://pay.kiwify.com.br/jerTp8t` (em `KIWIFY_CHECKOUT_URL` no app e `ASSINATURA_URL` na página de vendas). Produto Kiwify "Diário do Personal — Plano Mensal", entrega "apenas receber pagamentos". Webhook cadastrado na Kiwify com todos os eventos; testado em 2026-11-30 (`billet_created` e `order_approved`).
+- **Checkout Mensal:** `https://pay.kiwify.com.br/jerTp8t` (em `KIWIFY_CHECKOUT_URL` no app). Produto Kiwify "Diário do Personal — Plano Mensal", entrega "apenas receber pagamentos". Webhook cadastrado na Kiwify com todos os eventos; testado em 2026-11-30 (`billet_created` e `order_approved`).
 - **Pendente:** e-mail de boas-vindas próprio (hoje a Kiwify envia o comprovante); bloqueio também no banco (RLS), hoje é só na interface.
 
 ---
