@@ -99,7 +99,8 @@
   Secrets: `WEBHOOK_KEY` (obrigatório), `KIWIFY_TOKEN` (opcional, valida `?signature=` HMAC-SHA1 do corpo), `KIWIFY_PRODUTO_ANUAL` (opcional).
   Eventos: compra aprovada / renovada → `assinatura_ate = próxima cobrança (ou +30/+365 dias) + 3 dias de carência`; reembolso / chargeback → acesso encerrado (ontem); cancelada / atrasada → só registra status, vale o período pago; demais → só log.
   O casamento é pelo **e-mail do comprador = e-mail da conta**. Compra antes do cadastro fica em `assinaturas_pendentes`.
-- **Pendente:** link do checkout em `KIWIFY_CHECKOUT_URL` e em `ASSINATURA_URL` (`/index.html`); e-mail de boas-vindas próprio (hoje a Kiwify envia o comprovante); bloqueio também no banco (RLS), hoje é só na interface.
+- **Checkout Mensal:** `https://pay.kiwify.com.br/jerTp8t` (em `KIWIFY_CHECKOUT_URL` no app e `ASSINATURA_URL` na página de vendas). Produto Kiwify "Diário do Personal — Plano Mensal", entrega "apenas receber pagamentos". Webhook cadastrado na Kiwify com todos os eventos; testado em 2026-11-30 (`billet_created` e `order_approved`).
+- **Pendente:** e-mail de boas-vindas próprio (hoje a Kiwify envia o comprovante); bloqueio também no banco (RLS), hoje é só na interface.
 
 ---
 
