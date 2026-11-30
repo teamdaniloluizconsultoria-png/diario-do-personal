@@ -574,6 +574,16 @@ section{padding:54px 0}
 .offer-list li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:rgba(255,255,255,.92)}
 .offer-list li svg{width:19px;height:19px;color:#34D399;flex:0 0 19px;margin-top:2px}
 .offer-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.offer-price{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  margin:0 0 22px;padding:16px 18px;border-radius:20px;
+  background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.32);
+}
+.offer-price .trial{font-size:20px;font-weight:800;letter-spacing:-.01em;color:#FFFFFF}
+.offer-price .trial span{color:#34D399}
+.offer-price .then{font-size:14px;color:rgba(255,255,255,.76);margin-top:2px}
+.offer-price .then b{color:#FFFFFF;font-variant-numeric:tabular-nums}
+.offer-note{flex-basis:100%;font-size:13px;color:rgba(255,255,255,.62);margin:12px 0 0}
 .btn-light-ghost{
   background:rgba(255,255,255,.10);
   border:1px solid rgba(255,255,255,.20);
@@ -634,7 +644,7 @@ footer{
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
       <a href="/login" data-login-link class="btn btn-glass btn-sm">Entrar</a>
-      <a href="#assinar" class="btn btn-p btn-sm hide-xs">Iniciar agora</a>
+      <a href="#assinar" class="btn btn-p btn-sm hide-xs">Teste grátis</a>
     </div>
   </div>
 </header>
@@ -654,11 +664,11 @@ footer{
         </p>
         <div class="cta-row">
           <!-- BOTÃO CTA 1 -->
-          <a href="#assinar" class="btn btn-p">Iniciar minha gestão</a>
+          <a href="#assinar" class="btn btn-p">Testar grátis por 7 dias</a>
           <a href="#situacoes" class="btn btn-glass">Ver problemas resolvidos ↓</a>
         </div>
         <div class="micro">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Ativação imediata</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>7 dias grátis, sem cartão</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Funciona no iPhone e Android</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Ambiente 100% isolado</span>
         </div>
@@ -1028,7 +1038,7 @@ footer{
 
       <!-- BOTÃO CTA 2 -->
       <div style="text-align:center;margin-top:38px">
-        <a href="#assinar" class="btn btn-p">Começar minha gestão</a>
+        <a href="#assinar" class="btn btn-p">Começar meus 7 dias grátis</a>
       </div>
     </div>
   </section>
@@ -1086,9 +1096,16 @@ footer{
   <section id="assinar">
     <div class="wrap">
       <div class="offer-box">
-        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>GESTÃO &amp; PERFORMANCE · ACESSO COMPLETO</span>
+        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>GESTÃO &amp; PERFORMANCE · 7 DIAS GRÁTIS</span>
         <h2>Tranquilidade na gestão dos alunos a partir de hoje.</h2>
         <p class="lead">Aplicativo para personais com agenda cheia. Configure em menos de 2 minutos, cadastre seus alunos e envie os códigos de acesso.</p>
+
+        <div class="offer-price">
+          <div>
+            <div class="trial"><span>7 dias grátis</span> com acesso completo</div>
+            <div class="then">Depois, apenas <b>R$&nbsp;19,90/mês</b>. Sem fidelidade.</div>
+          </div>
+        </div>
 
         <ul class="offer-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Agenda diária em 1 toque (Presença, Falta, Falta avisada)</li>
@@ -1101,8 +1118,9 @@ footer{
 
         <!-- BOTÃO CTA 3 -->
         <div class="offer-actions">
-          <a href="/login" data-signup-link class="btn btn-em">Gerenciar meu negócio agora!</a>
+          <a href="/login/?cadastro=personal" data-signup-link class="btn btn-em">Começar meus 7 dias grátis</a>
           <a href="/login" data-login-link class="btn btn-light-ghost">Já tenho conta · Entrar</a>
+          <p class="offer-note">Não pedimos cartão para testar. A assinatura só é oferecida dentro do app, ao final do teste.</p>
         </div>
       </div>
     </div>
@@ -1115,6 +1133,14 @@ footer{
         <h2>Perguntas frequentes</h2>
       </div>
       <div class="faq-list">
+        <details class="glass faq-item">
+          <summary>Como funciona o teste grátis de 7 dias?</summary>
+          <p>Você cria sua conta de Personal e usa o aplicativo completo por 7 dias, sem limite de alunos e sem cadastrar cartão. Ao final do teste, se quiser continuar, assina por R$&nbsp;19,90/mês direto no app. Se não assinar, seus dados ficam guardados e você pode voltar quando quiser.</p>
+        </details>
+        <details class="glass faq-item">
+          <summary>Quanto custa depois do teste? Tem fidelidade?</summary>
+          <p>R$&nbsp;19,90 por mês. Não tem fidelidade: você pode cancelar quando quiser e continua usando até o fim do período já pago.</p>
+        </details>
         <details class="glass faq-item">
           <summary>Preciso baixar algum aplicativo na App Store ou Play Store?</summary>
           <p>Não! Ele abre direto no navegador e você (e seus alunos) podem adicionar na Tela de Início do iPhone ou Android em 2 toques, funcionando com ícone oficial e tela cheia como um app nativo.</p>
@@ -1147,7 +1173,7 @@ footer{
 <script>
 // Rotas de destino para quando publicar no domínio www.diariodopersonal.com.br
 var APP_LOGIN_URL = '/login';
-var ASSINATURA_URL = 'https://pay.kiwify.com.br/jerTp8t';
+var ASSINATURA_URL = '/login/?cadastro=personal'; /* teste grátis de 7 dias; o checkout da Kiwify fica dentro do app */
 
 (function(){
   document.querySelectorAll('[data-login-link]').forEach(function(el){ el.href = APP_LOGIN_URL; });
