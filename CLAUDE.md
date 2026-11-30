@@ -9,7 +9,6 @@
   - `/login/index.html` — Aplicação Web / PWA completa (Visão do Personal + Visão do Aluno + Aba Super Admin).
   - `/apple-touch-icon.png` e `/login/apple-touch-icon.png` — Ícone PNG 180×180 para iOS "Adicionar à Tela de Início".
   - `/supabase-schema.sql` — Schema consolidado do banco (tabelas, triggers, RLS, Realtime e RPCs). Migrations aplicadas ficam em `/supabase/migrations/`.
-  - `/index-*.html` — Versões antigas da página de vendas guardadas como backup (não são servidas por links do site).
 
 ---
 
