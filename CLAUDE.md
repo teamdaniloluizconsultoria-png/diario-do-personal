@@ -8,7 +8,7 @@
   - `/index.html` — Site institucional / Página de vendas para tráfego pago (HTML5 + CSS3 + JS Vanilla estático, sem dependência do Supabase).
   - `/login/index.html` — Aplicação Web / PWA completa (Visão do Personal + Visão do Aluno + Aba Super Admin).
   - `/apple-touch-icon.png` e `/login/apple-touch-icon.png` — Ícone PNG 180×180 para iOS "Adicionar à Tela de Início".
-  - `/supabase-schema.sql` — Schema consolidado do banco (tabelas, triggers, RLS, Realtime e RPCs). A seção 8 lista objetos legados que ainda existem em produção.
+  - `/supabase-schema.sql` — Schema consolidado do banco (tabelas, triggers, RLS, Realtime e RPCs). Migrations aplicadas ficam em `/supabase/migrations/`.
   - `/index-*.html` — Versões antigas da página de vendas guardadas como backup (não são servidas por links do site).
 
 ---
@@ -59,7 +59,6 @@
   - `contatos` (`personal_id`, `aluno_id`, `telefone`)
   - `codigos_acesso` (`personal_id`, `aluno_id`, `codigo`) — código único de 6 dígitos gerado automaticamente pelo trigger `after_aluno_insert` (`trg_gerar_codigo_aluno`) ao criar aluno.
   - `app_config` (`personal_id`, `chave`, `valor`, PK `(personal_id, chave)`) — armazena `rep_slots_dow` (horários de reposição por dia da semana) e `aluno_feed` (últimas 40 notificações).
-  - `admins` — **legado** da versão single-tenant (substituído por `personais.is_super_admin`); não usado pelo front.
 - **RLS + Triggers:**
   - Trigger `sync_personal_id_from_aluno` garante `personal_id` consistente em todas as tabelas filhas.
   - Trigger `handle_new_personal_user` em `auth.users` cria automaticamente o perfil em `personais` quando `raw_user_meta_data->>'role' = 'personal'`.
@@ -101,9 +100,8 @@ Implementar monetização e controle automático de assinaturas para os Personal
 
 ---
 
-## 7. Pendências Técnicas Conhecidas (levantadas na migração, 2026-11-30)
-- **Segurança do banco:** `horarios_ocupados(date)` não filtra por `personal_id` e é executável por `anon` (vaza horários de todos os personais). Front não usa → remover.
-- Funções legadas sem uso no front: `my_aluno_id()`, `is_admin()` e tabela `admins` → remover.
-- Todas as RPCs `SECURITY DEFINER` estão executáveis por `anon` (grant padrão `PUBLIC`). Revogar de `anon`/`PUBLIC`, mantendo `authenticated`, e manter `anon` só em `redefinir_senha_por_codigo`. Funções de trigger (`handle_new_personal_user`, `sync_personal_id_from_aluno`, `trg_gerar_codigo_aluno`) não precisam de `EXECUTE` para ninguém.
-- `redefinir_senha_por_codigo` aceita tentativas ilimitadas de código de 6 dígitos (risco de força bruta) → adicionar limite de tentativas.
-- Ativar "Leaked Password Protection" no Supabase Auth.
+## 7. Segurança do Banco — Estado Atual
+- Migration `limpeza_seguranca` (2026-11-30) removeu os legados `horarios_ocupados`, `my_aluno_id`, `is_admin` e a tabela `admins`.
+- Nenhuma função do schema `public` é executável por `anon`, exceto `redefinir_senha_por_codigo` (tela "esqueci a senha"). Funções de trigger não são executáveis via API. Novas funções nascem fechadas para `anon` (default privileges): ao criar uma RPC nova, lembrar do `GRANT EXECUTE ... TO authenticated`.
+- **Pendente:** `redefinir_senha_por_codigo` e `claim_code` aceitam tentativas ilimitadas de código de 6 dígitos (força bruta). A correção exige mudança coordenada front + banco (um `RAISE EXCEPTION` desfaz o registro da tentativa, então a RPC precisa devolver o erro em vez de lançar).
+- **Pendente (painel do Supabase):** ativar "Leaked Password Protection" em Authentication.
