@@ -842,7 +842,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,.fab:focus-visible
 <div id="drawer" class="drawer" aria-hidden="true"></div>
 <div id="msgbox" class="msgbox" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- supabase-js com versão fixa + SRI (hash do arquivo). Para atualizar: trocar a versão nas duas URLs e recalcular o hash. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
+<script>if(!window.supabase)document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"><\/script>');</script>
 <script>
 var SUPABASE_URL = 'https://jiudjwiicarrzrcpdknt.supabase.co';
 var SUPABASE_KEY = 'sb_publishable_dnbpFKVkeng3AqfffTNLQg_kXT3C5qQ';
@@ -860,6 +862,7 @@ var AUTH_RETORNO = (function(){
   var h=(window.location.hash||'').replace(/^#/,''),q=(window.location.search||'').replace(/^\?/,'');
   var p=new URLSearchParams(h+'&'+q);
   if(p.get('error')||p.get('error_code'))return{erro:p.get('error_code')||p.get('error'),desc:p.get('error_description')||''};
+  if(p.get('type')==='recovery')return{recuperacao:true};
   if(p.get('type')==='signup'||p.get('type')==='email')return{confirmado:true};
   return null;
 })();
@@ -1243,7 +1246,8 @@ function drawerContent(){
   h+='<div class="drawer-sec">Meu perfil profissional</div>'+perfilCard();
   h+='<div class="drawer-sec">Notificações</div>'+pushCard();
   h+='<div class="drawer-sec">Instalar o app</div>'+installCard();
-  h+='<div class="btns" style="margin-top:22px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();signOutApp()">Sair da conta</button></div>';
+  h+='<div class="btns" style="margin-top:22px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();openChangePassModal()">Trocar senha</button></div>';
+  h+='<div class="btns" style="margin-top:8px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();signOutApp()">Sair da conta</button></div>';
   return h;
 }
 
@@ -1253,7 +1257,7 @@ function drawerAluno(){
   h+='<div class="row"><b>'+esc(a?a.nome:'Minha conta')+'</b></div>';
   if(email)h+='<div class="mut" style="margin-top:2px;font-size:13.5px">'+esc(email)+'</div>';
   if(a&&S.perfil&&S.perfil.nome_profissional)h+='<div class="mut" style="margin-top:2px;font-size:13.5px">Personal: '+esc(S.perfil.nome_profissional)+'</div>';
-  if(a)h+='<div class="btns"><button class="b sm" onclick="closeDrawer();openChangePassModal(myAluno())">Trocar senha</button></div>';
+  if(a)h+='<div class="btns"><button class="b sm" onclick="closeDrawer();openChangePassModal()">Trocar senha</button></div>';
   h+='</div>';
   h+='<div class="drawer-sec">Instalar o app</div>'+installCard();
   h+='<div class="btns" style="margin-top:22px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();signOutApp()">Sair da conta</button></div>';
@@ -1863,65 +1867,49 @@ async function signUpEmail(){
   }
 }
 
-async function resetPassByCode(){
+/* Esqueci a senha: link por e-mail (Supabase Auth). O link volta para /login/ e abre "Defina sua nova senha". */
+async function enviarLinkSenha(){
   ui.authErr='';
   var email=val('auth-email').trim();
-  var code=val('auth-code').replace(/\D/g,'');
-  var pass=val('auth-pass');
-  if(!email){ui.authErr='Informe o e-mail cadastrado.';snap();return}
-  if(code.length!==6){ui.authErr='Digite os 6 dígitos do código vinculado ao seu cadastro.';snap();return}
-  if(pass.length<6){ui.authErr='A nova senha deve ter pelo menos 6 caracteres.';snap();return}
-  /* _v2: devolve null em caso de sucesso ou a mensagem de erro (limite de 5 tentativas erradas a cada 15 min) */
-  var rpcRes=await sb.rpc('redefinir_senha_por_codigo_v2',{p_email:email,p_codigo:code,p_nova_senha:pass});
-  if(rpcRes.error||rpcRes.data){
-    ui.authErr=rpcRes.data||(rpcRes.error&&rpcRes.error.message)||'E-mail ou código inválido. Confira com seu personal.';
-    snap();
-    return;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ui.authErr='Informe o e-mail da sua conta.';snap();return}
+  var r=await sb.auth.resetPasswordForEmail(email,{redirectTo:authRedirectUrl()});
+  if(r.error&&/rate|limit|seconds/i.test(r.error.message||'')){
+    ui.authErr='Muitos pedidos seguidos. Aguarde alguns minutos e tente de novo.';snap();return;
   }
-  var loginRes=await sb.auth.signInWithPassword({email:email,password:pass});
-  ui.authMode='login';
-  if(loginRes.error){
-    ui.authErr='Senha alterada com sucesso! Faça login com sua nova senha.';
-    snap();
-    return;
-  }
-  showMsg('Sua senha foi alterada com sucesso!');
+  ui.authMode='login';ui.authErr='';snap();
+  /* mensagem igual exista ou não a conta (não revela quais e-mails estão cadastrados) */
+  showMsg('Se existir uma conta com '+email+', enviamos um link para criar uma nova senha. Abra o e-mail "Redefinir senha · Diário do Personal" e toque no botão. Não achou? Confira o spam / lixo eletrônico.');
 }
 
-function openChangePassModal(aluno){
+/* Nova senha: usada no menu (Trocar senha) e ao voltar do link "Esqueci a senha" */
+function openChangePassModal(recuperacao){
   var box=document.getElementById('msgbox');
   box.hidden=false;
   box.innerHTML='<div class="box" style="text-align:center">'+
-    '<h3 style="font-size:22px;margin-bottom:4px">Trocar senha</h3>'+
-    '<p class="mut" style="margin:0 0 12px">Confirme o código de 6 dígitos vinculado ao seu cadastro e defina sua nova senha.</p>'+
+    '<h3 style="font-size:22px;margin-bottom:4px">'+(recuperacao?'Defina sua nova senha':'Trocar senha')+'</h3>'+
+    '<p class="mut" style="margin:0 0 12px">'+(recuperacao?'Crie uma nova senha para entrar no Diário do Personal.':'Digite a nova senha duas vezes.')+'</p>'+
     '<div class="f">'+
-    '<input class="w" id="cp-code" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos" style="text-align:center;font:700 22px var(--font-disp);letter-spacing:6px">'+
     '<input class="w" id="cp-pass" type="password" autocomplete="new-password" placeholder="Nova senha (mín. 6 caracteres)" style="text-align:center">'+
-    '<input class="w" id="cp-pass2" type="password" autocomplete="new-password" placeholder="Confirme a nova senha" style="text-align:center">'+
+    '<input class="w" id="cp-pass2" type="password" autocomplete="new-password" placeholder="Confirme a nova senha" style="text-align:center" onkeydown="if(event.key===\'Enter\')submitChangePass()">'+
     '</div>'+
     '<div id="cp-err" class="err" role="alert"></div>'+
     '<div class="btns" style="justify-content:center;margin-top:10px">'+
-    '<button class="b sm" onclick="closeMsg()">Cancelar</button>'+
-    '<button class="b sm p" onclick="submitChangePass(\''+aluno.id+'\')">Salvar nova senha</button>'+
+    (recuperacao?'':'<button class="b sm" onclick="closeMsg()">Cancelar</button>')+
+    '<button class="b sm p" onclick="submitChangePass()">Salvar nova senha</button>'+
     '</div></div>';
 }
 
-async function submitChangePass(alunoId){
-  var code=val('cp-code').replace(/\D/g,'');
+async function submitChangePass(){
   var p1=val('cp-pass');
   var p2=val('cp-pass2');
   var errEl=document.getElementById('cp-err');
-  if(code.length!==6){if(errEl)errEl.textContent='Digite os 6 dígitos do código vinculado ao cadastro.';return}
   if(p1.length<6){if(errEl)errEl.textContent='A nova senha deve ter pelo menos 6 caracteres.';return}
   if(p1!==p2){if(errEl)errEl.textContent='As senhas digitadas não coincidem.';return}
-  var check=await sb.rpc('validar_codigo_aluno',{p_aluno_id:alunoId,p_codigo:code});
-  if(check.error||check.data===false){
-    if(errEl)errEl.textContent=(check.error&&check.error.message)||'Código incorreto para este cadastro.';
-    return;
-  }
   var up=await sb.auth.updateUser({password:p1});
   if(up.error){
-    if(errEl)errEl.textContent=up.error.message||'Não foi possível atualizar a senha.';
+    var m=up.error.message||'';
+    if(errEl)errEl.textContent=/different from the old|same/i.test(m)?'A nova senha precisa ser diferente da atual.':
+      (/session|jwt|expired/i.test(m)?'O link expirou. Volte ao login e peça um novo em "Esqueci a senha".':(m||'Não foi possível atualizar a senha.'));
     return;
   }
   closeMsg();
@@ -2266,15 +2254,13 @@ function authView(){
   var isReset=ui.authMode==='reset';
   var heroLogo='<div class="login-brand">'+logoSvg('auth')+'</div>';
   if(isReset){
-    return '<div class="login"><div class="card">'+heroLogo+'<h2>Esqueci / Trocar senha</h2>'+
-      '<p class="mut" style="margin:6px 0 14px">Para alunos: informe seu e-mail, o código de 6 dígitos do seu cadastro e a nova senha.</p>'+
+    return '<div class="login"><div class="card">'+heroLogo+'<h2>Esqueci a senha</h2>'+
+      '<p class="mut" style="margin:6px 0 14px">Informe o e-mail da sua conta. Vamos enviar um link para você criar uma nova senha.</p>'+
       '<div class="f">'+
-      '<input class="w" id="auth-email" type="email" autocomplete="email" placeholder="Seu e-mail cadastrado">'+
-      '<input class="w" id="auth-code" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos">'+
-      '<input class="w" id="auth-pass" type="password" autocomplete="new-password" placeholder="Nova senha (mín. 6 caracteres)" onkeydown="if(event.key===\'Enter\')resetPassByCode()">'+
+      '<input class="w" id="auth-email" type="email" autocomplete="email" placeholder="Seu e-mail cadastrado" onkeydown="if(event.key===\'Enter\')enviarLinkSenha()">'+
       '</div>'+
       '<div class="err" role="alert">'+esc(ui.authErr)+'</div>'+
-      '<div class="btns" style="justify-content:center"><button class="b p" onclick="resetPassByCode()" style="width:100%">Redefinir senha</button></div>'+
+      '<div class="btns" style="justify-content:center"><button class="b p" onclick="enviarLinkSenha()" style="width:100%">Enviar link por e-mail</button></div>'+
       '<div class="btns" style="justify-content:center"><button class="b sm" onclick="ui.authMode=\'login\';ui.authErr=\'\';snap()">Voltar para o login</button></div>'+
       '</div></div>';
   }
@@ -2311,7 +2297,7 @@ function authView(){
     (ui.resendEmail?'<div class="btns" style="justify-content:center"><button class="b sm" onclick="reenviarConfirmacao()">Reenviar e-mail de confirmação</button></div>':'')+
     '<div class="btns" style="justify-content:center"><button class="b p" onclick="signInEmail()" style="width:100%">Entrar</button></div>'+
     '<div class="btns" style="justify-content:center"><button class="b sm" onclick="ui.authMode=\'signup\';ui.authErr=\'\';snap()">Primeiro acesso · Criar conta</button></div>'+
-    '<div class="btns" style="justify-content:center;margin-top:4px"><button class="b sm" style="border-color:transparent;background:none;color:var(--mut);font-size:13px" onclick="ui.authMode=\'reset\';ui.authErr=\'\';snap()">Esqueci a senha / Trocar senha</button></div>'+
+    '<div class="btns" style="justify-content:center;margin-top:4px"><button class="b sm" style="border-color:transparent;background:none;color:var(--mut);font-size:13px" onclick="ui.authMode=\'reset\';ui.authErr=\'\';snap()">Esqueci a senha</button></div>'+
     '</div></div>';
 }
 function loginView(){
@@ -3065,6 +3051,7 @@ async function refreshAll(){
 
   /* O callback não pode aguardar chamadas ao Supabase (trava o supabase-js); roda logo depois */
   sb.auth.onAuthStateChange(function(_event,session){
+    if(_event==='PASSWORD_RECOVERY'&&!AUTH_RETORNO)AUTH_RETORNO={recuperacao:true};
     setTimeout(function(){aoMudarSessao(session)},0);
   });
   async function aoMudarSessao(session){
@@ -3093,7 +3080,10 @@ async function refreshAll(){
   if(AUTH_RETORNO){
     try{history.replaceState(null,'',window.location.pathname)}catch(e){}
     if(AUTH_RETORNO.erro){
-      showMsg('Este link de confirmação expirou ou já foi usado. Entre com seu e-mail e senha; se o app pedir, toque em "Reenviar e-mail de confirmação".');
+      showMsg('Este link expirou ou já foi usado. Se era para confirmar o e-mail, entre com seu e-mail e senha (se o app pedir, toque em "Reenviar e-mail de confirmação"). Se era para trocar a senha, peça um novo link em "Esqueci a senha".');
+    }else if(AUTH_RETORNO.recuperacao){
+      if(UID)openChangePassModal(true);
+      else showMsg('Não foi possível abrir o link de nova senha. Peça um novo em "Esqueci a senha".');
     }else if(AUTH_RETORNO.confirmado){
       showMsg(UID?'E-mail confirmado! Sua conta está pronta. 🎉':'E-mail confirmado! ✅ Agora é só entrar com o seu e-mail e a senha que você criou.');
     }
