@@ -1,0 +1,42 @@
+{
+ "v1": {"titulo":"Como cadastrar um aluno","falas":[
+  "Neste vídeo, você vai ver como cadastrar um aluno no Diário do Personal.",
+  "Abra a aba Alunos. Preencha o nome completo e o WhatsApp do aluno, com DDD.",
+  "Depois, informe o valor da mensalidade e o dia do vencimento.",
+  "Toque em Salvar aluno.",
+  "Pronto! O aluno aparece na lista, com o código de acesso de seis dígitos, que ele vai usar para entrar no app."]},
+ "v2": {"titulo":"Como definir os horários do aluno","falas":[
+  "Agora, vamos definir os horários fixos de treino do aluno.",
+  "Na aba Alunos, no cartão do aluno, escolha o dia da semana e o horário.",
+  "Toque em Adicionar horário.",
+  "Repita para cada dia em que ele treina. Os horários aparecem no cartão e já entram na sua agenda.",
+  "Para remover um horário, é só tocar no xis ao lado dele."]},
+ "v3": {"titulo":"Como enviar o convite do app","falas":[
+  "Com o aluno cadastrado, envie o convite para ele usar o app.",
+  "Toque no menu, e em Mensagens rápidas, escolha Convite para o app.",
+  "A mensagem já vem pronta, com o link de acesso e o código do aluno.",
+  "Escolha o aluno e toque em WhatsApp.",
+  "O WhatsApp abre com o texto pronto. É só enviar."]},
+ "v4": {"titulo":"Como liberar horários para reposição","falas":[
+  "Na Agenda, você escolhe os horários em que pode receber aulas de reposição.",
+  "Primeiro, selecione o dia da semana.",
+  "Depois, toque nos horários livres. Eles ficam verdes.",
+  "Faça o mesmo nos outros dias. Os alunos só conseguem agendar reposição nos horários que você liberou."]},
+ "v5": {"titulo":"Como marcar presença","falas":[
+  "Na Agenda, aparecem as aulas do dia, em ordem de horário.",
+  "Quando o aluno chegar, toque em Presente.",
+  "O botão fica verde, e a presença é registrada na hora.",
+  "Se o aluno não veio e não avisou, toque em Faltou.",
+  "Para ver outro dia, use as setas ao lado da data."]},
+ "v6": {"titulo":"Como registrar uma falta avisada","falas":[
+  "Quando o aluno avisar com antecedência que não vai poder vir, registre uma falta avisada.",
+  "Na Agenda, toque em Falta avisada, na aula dele.",
+  "O aluno ganha um crédito de reposição, válido por quinze dias.",
+  "Esse crédito aparece na aba Reposições, em A agendar. Lá, você ou o próprio aluno escolhem o novo horário."]},
+ "v7": {"titulo":"Como marcar a mensalidade como paga","falas":[
+  "Na aba Pagamentos, você acompanha as mensalidades do mês.",
+  "No topo, aparecem o total recebido e o total em aberto.",
+  "Quando o aluno pagar, toque em Marcar como pago.",
+  "A mensalidade fica como paga, e o valor entra no total recebido.",
+  "Se marcar por engano, é só tocar em Desfazer pagamento."]}
+}

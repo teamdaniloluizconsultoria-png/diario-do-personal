@@ -1,0 +1,108 @@
+/* Supabase simulado e com estado, só para gravar os vídeos tutoriais (dados fictícios). */
+(function(){
+  var D = window.__DADOS;
+  var seq = 1000;
+  function uid(p){ seq++; return (p||'x') + seq; }
+  function wait(){ return new Promise(function(r){ setTimeout(r, 90); }); }
+  function code6(){ return String(100000 + Math.floor(Math.random()*899999)); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function tbl(t){ if(!D[t]) D[t] = []; return D[t]; }
+
+  function Q(t){
+    this.t = t; this.op = 'select'; this.f = []; this.payload = null; this.one = false; this.maybe = false; this.ret = false; this.conf = null;
+  }
+  Q.prototype.select = function(){ if(this.op !== 'select') this.ret = true; return this; };
+  Q.prototype.eq = function(c, v){ this.f.push(function(r){ return !(c in r) || String(r[c]) === String(v); }); return this; };
+  Q.prototype.in = function(c, arr){ this.f.push(function(r){ return arr.indexOf(r[c]) >= 0; }); return this; };
+  Q.prototype.gte = function(c, v){ this.f.push(function(r){ return !(c in r) || r[c] >= v; }); return this; };
+  Q.prototype.lt = function(c, v){ this.f.push(function(r){ return !(c in r) || r[c] < v; }); return this; };
+  Q.prototype.order = function(){ return this; };
+  Q.prototype.limit = function(){ return this; };
+  Q.prototype.single = function(){ this.one = true; return this; };
+  Q.prototype.maybeSingle = function(){ this.maybe = true; return this; };
+  Q.prototype.insert = function(p){ this.op = 'insert'; this.payload = p; return this; };
+  Q.prototype.upsert = function(p, o){ this.op = 'upsert'; this.payload = p; this.conf = o && o.onConflict; return this; };
+  Q.prototype.update = function(p){ this.op = 'update'; this.payload = p; return this; };
+  Q.prototype.delete = function(){ this.op = 'delete'; return this; };
+  Q.prototype.match = function(r){ return this.f.every(function(fn){ return fn(r); }); };
+  Q.prototype.run = function(){
+    var self = this, rows = tbl(this.t), out;
+    if(this.op === 'select'){
+      out = rows.filter(function(r){ return self.match(r); }).map(clone);
+    } else if(this.op === 'insert' || this.op === 'upsert'){
+      var list = Array.isArray(this.payload) ? this.payload : [this.payload];
+      out = list.map(function(p){
+        var r = clone(p);
+        var keys = { alunos:['id'], aulas:['id'], contatos:['aluno_id'], codigos_acesso:['aluno_id'], pagamentos:['aluno_id','mes'], app_config:['personal_id','chave'], presencas:['aluno_id','data','hora'] }[self.t] || ['id'];
+        if(self.op === 'upsert'){
+          var ex = rows.find(function(x){ return keys.every(function(k){ return String(x[k]) === String(r[k]); }); });
+          if(ex){ Object.assign(ex, r); return clone(ex); }
+        }
+        if(!r.id && (self.t === 'alunos' || self.t === 'aulas' || self.t === 'reposicoes')) r.id = uid(self.t[0]);
+        rows.push(r);
+        if(self.t === 'alunos'){
+          tbl('codigos_acesso').push({ personal_id: r.personal_id, aluno_id: r.id, codigo: code6() });
+        }
+        return clone(r);
+      });
+    } else if(this.op === 'update'){
+      out = [];
+      rows.forEach(function(r){ if(self.match(r)){ Object.assign(r, self.payload); out.push(clone(r)); } });
+    } else if(this.op === 'delete'){
+      out = rows.filter(function(r){ return self.match(r); }).map(clone);
+      D[this.t] = rows.filter(function(r){ return !self.match(r); });
+      if(this.t === 'alunos'){
+        var ids = out.map(function(r){ return r.id; });
+        ['aulas','contatos','codigos_acesso','pagamentos','presencas','reposicoes'].forEach(function(t){
+          D[t] = tbl(t).filter(function(r){ return ids.indexOf(r.aluno_id) < 0; });
+        });
+      }
+    }
+    var data = out;
+    if(this.one || this.maybe) data = out[0] || null;
+    if(this.op !== 'select' && !this.ret && !this.one && !this.maybe) data = null;
+    return { data: data, error: null };
+  };
+  Q.prototype.then = function(ok, err){
+    var self = this;
+    return wait().then(function(){ return self.run(); }).then(ok, err);
+  };
+
+  function rpc(name, a){
+    return wait().then(function(){
+      if(name === 'registrar_presenca'){
+        var hora = String(a.p_hora).slice(0,5) + ':00';
+        var pr = tbl('presencas'), al = tbl('alunos').find(function(x){ return x.id === a.p_aluno_id; });
+        var pid = al ? al.personal_id : 'u1';
+        D.presencas = pr.filter(function(r){ return !(r.aluno_id === a.p_aluno_id && r.data === a.p_data && r.hora === hora); });
+        if(a.p_status) D.presencas.push({ personal_id: pid, aluno_id: a.p_aluno_id, data: a.p_data, hora: hora, status: a.p_status, is_reposicao: !!a.p_is_reposicao });
+        if(!a.p_is_reposicao){
+          var rep = tbl('reposicoes');
+          var ex = rep.find(function(r){ return r.aluno_id === a.p_aluno_id && r.falta_data === a.p_data && r.falta_hora === hora; });
+          if(a.p_status === 'j' && !ex) rep.push({ id: uid('r'), personal_id: pid, aluno_id: a.p_aluno_id, falta_data: a.p_data, falta_hora: hora, data: null, hora: null });
+          if(a.p_status !== 'j' && ex && !ex.data) D.reposicoes = rep.filter(function(r){ return r !== ex; });
+        }
+        return { data: null, error: null };
+      }
+      if(name === 'agenda_ocupacao_personal' || name === 'admin_resumo_personais') return { data: [], error: null };
+      return { data: null, error: null };
+    });
+  }
+
+  var sess = { user: { id: 'u1', email: 'ricardo@exemplo.com' }, access_token: 'x' };
+  var ch = { on: function(){ return ch; }, subscribe: function(){ return ch; } };
+  window.supabase = { createClient: function(){
+    return {
+      auth: {
+        getSession: function(){ return Promise.resolve({ data: { session: sess } }); },
+        onAuthStateChange: function(){ return { data: { subscription: { unsubscribe: function(){} } } }; },
+        signOut: function(){ return Promise.resolve({}); },
+        getUser: function(){ return Promise.resolve({ data: { user: sess.user } }); }
+      },
+      from: function(t){ return new Q(t); },
+      rpc: rpc,
+      channel: function(){ return ch; },
+      removeChannel: function(){}
+    };
+  } };
+})();

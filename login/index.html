@@ -551,6 +551,7 @@ body.drawer-on{overflow:hidden}
 .qm-btn .tx b{display:block;font-size:15px}
 .qm-btn .tx span{display:block;font-size:13px;color:var(--mut)}
 .qm-btn .go{color:var(--mut);font-size:18px;flex:0 0 auto}
+.tut-video{display:block;width:100%;max-height:70vh;aspect-ratio:9/16;object-fit:contain;background:#0B0D11;border-radius:16px;margin:12px 0 4px}
 .qm-back{border:0;background:none;color:var(--ac-ink);font:600 15px var(--font-disp);padding:6px 2px;cursor:pointer}
 .qm-preview{white-space:pre-wrap;font-size:13.5px;line-height:1.45;background:var(--sf-fill);border:1px solid var(--ln);border-radius:14px;padding:11px 13px;margin:6px 0 4px;color:var(--ink);max-height:220px;overflow-y:auto}
 .qm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid var(--ln);background:var(--sf);border-radius:14px}
@@ -1204,13 +1205,14 @@ function pushCard(){
 
 /* ---------- menu lateral do Personal ---------- */
 function openDrawer(){
-  ui.drawer=true;ui.qm=null;
+  ui.drawer=true;ui.qm=null;ui.tut=null;
   renderDrawer();
 }
 function closeDrawer(){
   ui.drawer=false;
   var el=document.getElementById('drawer');
   if(!el)return;
+  el.querySelectorAll('video').forEach(function(v){try{v.pause()}catch(e){}});
   el.classList.remove('open');
   el.setAttribute('aria-hidden','true');
   document.body.classList.remove('drawer-on');
@@ -1224,8 +1226,9 @@ function renderDrawer(){
     return;
   }
   var old=el.querySelector('.drawer-panel');
+  if(old&&ui.tut!==null&&ui.tut!==undefined&&old.getAttribute('data-tut')===String(ui.tut))return;
   var scrollTop=old?old.scrollTop:0;
-  el.innerHTML='<div class="drawer-bg" onclick="closeDrawer()"></div><aside class="drawer-panel" role="dialog" aria-label="Menu">'+drawerContent()+'</aside>';
+  el.innerHTML='<div class="drawer-bg" onclick="closeDrawer()"></div><aside class="drawer-panel" role="dialog" aria-label="Menu"'+(ui.tut!==null&&ui.tut!==undefined?' data-tut="'+ui.tut+'"':'')+'>'+drawerContent()+'</aside>';
   var panel=el.querySelector('.drawer-panel');
   if(panel)panel.scrollTop=scrollTop;
   if(!el.classList.contains('open')){
@@ -1236,12 +1239,16 @@ function renderDrawer(){
   document.body.classList.add('drawer-on');
 }
 function drawerContent(){
-  var h='<div class="drawer-hd"><h2>'+(ui.qm?'Mensagem rápida':'Menu')+'</h2><button type="button" class="theme-btn" onclick="closeDrawer()" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+  var h='<div class="drawer-hd"><h2>'+(ui.tut!==null&&ui.tut!==undefined?'Tutorial':(ui.qm?'Mensagem rápida':'Menu'))+'</h2><button type="button" class="theme-btn" onclick="closeDrawer()" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
   if(!OWNER||ui.role!=='p')return h+drawerAluno();
+  if(ui.tut!==null&&ui.tut!==undefined)return h+tutView(ui.tut);
   if(ui.qm)return h+qmView(ui.qm);
   h+='<div class="drawer-sec">Mensagens rápidas</div><div class="qm-list">'+Object.keys(QM).map(function(k){
     var q=QM[k];
     return '<button type="button" class="qm-btn" onclick="ui.qm=\''+k+'\';renderDrawer();var p=document.querySelector(\'.drawer-panel\');if(p)p.scrollTop=0"><span class="ic">'+q.ic+'</span><span class="tx"><b>'+q.t+'</b><span>'+q.d+'</span></span><span class="go">›</span></button>';
+  }).join('')+'</div>';
+  h+='<div class="drawer-sec">Tutoriais em vídeo</div><div class="qm-list">'+TUTORIAIS.map(function(v,i){
+    return '<button type="button" class="qm-btn" onclick="abrirTutorial('+i+')"><span class="ic">▶️</span><span class="tx"><b>'+esc(v.t)+'</b><span>'+esc(v.d)+'</span></span><span class="go">›</span></button>';
   }).join('')+'</div>';
   h+='<div class="drawer-sec">Meu perfil profissional</div>'+perfilCard();
   h+='<div class="drawer-sec">Notificações</div>'+pushCard();
@@ -1317,6 +1324,33 @@ var QM={
     }
   }
 };
+/* ---------- tutoriais em vídeo (arquivos em /login/videos/) ---------- */
+var TUTORIAIS=[
+  {f:'01-cadastrar-aluno',t:'Como cadastrar um aluno',d:'Nome, WhatsApp, mensalidade e vencimento'},
+  {f:'02-horarios-do-aluno',t:'Como definir os horários do aluno',d:'Grade semanal fixa de treinos'},
+  {f:'03-convite-whatsapp',t:'Como enviar o convite do app',d:'Mensagem pronta com link e código'},
+  {f:'04-horarios-de-reposicao',t:'Como liberar horários para reposição',d:'Dias e horários livres para os alunos'},
+  {f:'05-marcar-presenca',t:'Como marcar presença',d:'Presente e Faltou em 1 toque'},
+  {f:'06-falta-avisada',t:'Como registrar uma falta avisada',d:'Gera o crédito de reposição de 15 dias'},
+  {f:'07-mensalidade-paga',t:'Como marcar a mensalidade como paga',d:'Recebido no mês e desfazer'}
+];
+function abrirTutorial(i){
+  ui.qm=null;ui.tut=i;renderDrawer();
+  var p=document.querySelector('.drawer-panel');if(p)p.scrollTop=0;
+}
+function tutView(i){
+  var v=TUTORIAIS[i];
+  if(!v)return '';
+  var h='<button type="button" class="qm-back" onclick="ui.tut=null;renderDrawer()">‹ Voltar</button>';
+  h+='<div class="card" style="margin-top:6px"><div class="row"><b>🎬 '+esc(v.t)+'</b><span class="tag">'+(i+1)+' de '+TUTORIAIS.length+'</span></div>'+
+    '<div class="mut" style="margin-top:2px;font-size:13.5px">'+esc(v.d)+'</div>'+
+    '<video class="tut-video" src="videos/'+v.f+'.mp4" poster="videos/'+v.f+'.jpg" controls playsinline preload="metadata"></video>'+
+    '<div class="btns" style="justify-content:space-between">'+
+    (i>0?'<button type="button" class="b sm" onclick="abrirTutorial('+(i-1)+')">‹ Anterior</button>':'<span></span>')+
+    (i<TUTORIAIS.length-1?'<button type="button" class="b sm p" onclick="abrirTutorial('+(i+1)+')">Próximo ›</button>':'')+
+    '</div></div>';
+  return h;
+}
 function qmView(k){
   var q=QM[k];
   if(!q)return '';
