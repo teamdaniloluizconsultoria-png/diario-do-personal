@@ -5,7 +5,7 @@
 - **Bordão oficial:** *"Quem trabalha por hora, não tem tempo pra perder!"*
 - **Domínio:** `https://www.diariodopersonal.com.br` (GitHub Pages via repositório `teamdaniloluizconsultoria-png/diario-do-personal`, com `CNAME`).
 - **Estrutura de Arquivos:**
-  - `/index.html` — Site institucional / Página de vendas para tráfego pago (HTML5 + CSS3 + JS Vanilla estático, sem dependência do Supabase).
+  - `/index.html` — Site institucional / Página de vendas para tráfego pago (HTML5 + CSS3 + JS Vanilla estático, sem dependência do Supabase). O **preço R$ 19,90/mês fica em evidência** no topo (`.hero-price`) e na oferta (`.offer-price .preco`), com os 7 dias grátis logo abaixo. **Arquivo com CRLF: preservar.**
   - `/login/index.html` — Aplicação Web / PWA completa (Visão do Personal + Visão do Aluno + Aba Super Admin).
   - `/apple-touch-icon.png` e `/login/apple-touch-icon.png` — Ícone PNG 180×180 para iOS "Adicionar à Tela de Início".
   - `/login/sw.js`, `/login/manifest.webmanifest`, `/login/icon-192.png`, `/login/icon-512.png` — Service Worker (só notificações push, sem cache) e manifest estático do PWA (o iPhone exige o app instalado na Tela de Início para push).

@@ -324,6 +324,12 @@ header{
 }
 .hero-lead strong{color:var(--ink);font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* Preço em evidência no topo */
+.hero-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 18px}
+.hero-price .por{font-size:15px;font-weight:600;color:var(--mut)}
+.hero-price .valor{font:800 clamp(40px,7vw,54px)/1 var(--font-disp);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-price .valor small{font-size:.42em;font-weight:700;letter-spacing:0;color:var(--mut);margin-left:2px}
+.hero-price .gratis{flex-basis:100%;font-size:14px;font-weight:700;color:var(--ac-ink)}
 .micro{font-size:13px;color:var(--mut);margin-top:12px;display:flex;flex-wrap:wrap;gap:14px}
 .micro span{display:inline-flex;align-items:center;gap:6px}
 .micro svg{width:15px;height:15px;color:var(--ac);flex:0 0 15px}
@@ -585,6 +591,9 @@ section{padding:54px 0}
 }
 .offer-price .trial{font-size:20px;font-weight:800;letter-spacing:-.01em;color:#FFFFFF}
 .offer-price .trial span{color:#34D399}
+.offer-price .preco{font:800 clamp(46px,9vw,64px)/1 var(--font-disp);letter-spacing:-.03em;color:#FFFFFF;font-variant-numeric:tabular-nums}
+.offer-price .preco small{font-size:.38em;font-weight:700;letter-spacing:0;color:rgba(255,255,255,.76);margin-left:4px}
+.offer-price .gratis-tag{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;background:#10B981;color:#051B11;font-weight:800;font-size:14.5px}
 .offer-price .then{font-size:14px;color:rgba(255,255,255,.76);margin-top:2px}
 .offer-price .then b{color:#FFFFFF;font-variant-numeric:tabular-nums}
 .offer-note{flex-basis:100%;font-size:13px;color:rgba(255,255,255,.62);margin:12px 0 0}
@@ -666,13 +675,18 @@ footer{
         <p class="hero-lead">
           Tenha <strong>tranquilidade na gestão dos alunos</strong>. Organize presenças, faltas avisadas, reposições em até 15 dias e mensalidades em um aplicativo com o seu nome, seu Pix e visual de alto padrão.
         </p>
+        <div class="hero-price" aria-label="Preço">
+          <span class="por">Por apenas</span>
+          <span class="valor">R$&nbsp;19,90<small>/mês</small></span>
+          <span class="gratis">Comece com 7 dias grátis, sem cartão</span>
+        </div>
         <div class="cta-row">
           <!-- BOTÃO CTA 1 -->
           <a href="#assinar" class="btn btn-p">Testar grátis por 7 dias</a>
           <a href="#situacoes" class="btn btn-glass">Ver problemas resolvidos ↓</a>
         </div>
         <div class="micro">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>7 dias grátis, sem cartão</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Sem fidelidade</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Funciona no iPhone e Android</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Ambiente 100% isolado</span>
         </div>
@@ -1123,14 +1137,15 @@ footer{
   <section id="assinar">
     <div class="wrap">
       <div class="offer-box">
-        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>GESTÃO &amp; PERFORMANCE · 7 DIAS GRÁTIS</span>
+        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>GESTÃO &amp; PERFORMANCE · R$ 19,90/MÊS</span>
         <h2>Tranquilidade na gestão dos alunos a partir de hoje.</h2>
         <p class="lead">Aplicativo para personais com agenda cheia. Configure em menos de 2 minutos, cadastre seus alunos e envie os códigos de acesso.</p>
 
         <div class="offer-price">
           <div>
-            <div class="trial"><span>7 dias grátis</span> com acesso completo</div>
-            <div class="then">Depois, apenas <b>R$&nbsp;19,90/mês</b> ou <b>R$&nbsp;197/ano</b> (2 meses grátis). Sem fidelidade.</div>
+            <div class="preco">R$&nbsp;19,90<small>/mês</small></div>
+            <div class="then">ou <b>R$&nbsp;197/ano</b> (2 meses grátis). Sem fidelidade.</div>
+            <div class="gratis-tag">Comece com 7 dias grátis, com acesso completo</div>
           </div>
         </div>
 
