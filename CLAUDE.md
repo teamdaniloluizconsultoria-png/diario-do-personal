@@ -80,7 +80,7 @@
    - **Agenda:** Marcação em 1 toque (`Presente`, `Faltou`, `Falta avisada`) + painel para liberar horários disponíveis de reposição por dia da semana.
    - **Alunos:** Card de edição do próprio Perfil Profissional (`Nome`, `WhatsApp`, `Chave Pix`), cadastro/edição de alunos, grade semanal, código de 6 dígitos e botão rápido de WhatsApp.
    - **Reposições:**
-     - Card **Horários livres**: data em destaque, aviso de qual reposição está sendo agendada e "Ou marque em outro horário" (horário extra) separado.
+     - Card **Horários livres** (Personal e aluno): data em destaque, aviso de qual reposição está sendo agendada, dia sem vaga mostra caixa "Nenhum horário livre neste dia" + **atalhos para os próximos dias com vaga** (`pickDayFull`, respeita 12h e o prazo de 15 dias para o aluno) e, só para o Personal, "Ou marque em outro horário" (horário extra).
      - `A agendar`: **recolhida por padrão** para o Personal (`ui.pendOpen`; o aluno sempre vê aberta). Lista faltas avisadas ainda ativas (`isPendAtiva(r)` cruza `reposicoes` com `presencas` para sumir em tempo real se o aluno cancelar o aviso de falta) e **some sozinha após os 15 dias** da falta (`repPrazo(r) >= hoje`).
      - **Swipe para a esquerda** em `A agendar` oculta o card **apenas visualmente da tela do Personal** (`localStorage`), mantendo o crédito ativo no banco pelos 15 dias do aluno.
      - `Agendadas`: Mostra reposições marcadas e permite desmarcar.
@@ -88,7 +88,8 @@
    - **Últimas Atualizações (`🕒` flutuante):** Sincronizado via `notificar_personal` + `detectChanges`. **Não possui botão de limpar**, apenas **Marcar como visualizado** / **Marcar tudo como visualizado**.
    - **Aba Exclusiva Super Admin (`📊 Personais`):** Visível apenas quando `is_super_admin = true` (Danilo), chamando `admin_resumo_personais()` para listar os personais cadastrados e quantos alunos cada um cadastrou.
 2. **Visão do Aluno:**
-   - Cabeçalho exibe: `[Logo]` + `DIÁRIO DO PERSONAL` + `nome_profissional` do personal vinculado.
+   - Cabeçalho exibe: `[Logo]` + `DIÁRIO DO PERSONAL` + `nome_profissional` do personal vinculado; à direita, tema e **☰ Menu**.
+   - **Menu lateral do aluno** (`drawerAluno()`): Minha conta (nome, e-mail, personal, **Trocar senha**), **Instalar o app** (iPhone/Android) e **Sair da conta**. Não há mais rodapé "Trocar senha · Sair" nas páginas.
    - Tela de cadastro com seletor `Sou Aluno` / `Sou Personal`. No modo Personal exibe "7 dias grátis com acesso completo, sem cartão". `/login/?cadastro=personal` abre direto o cadastro de Personal (link usado pela página de vendas).
    - Vinculação via código de 6 dígitos (`claim_code_v2`). Troca/redefinição de senha via e-mail + código de 6 dígitos (`validar_codigo_aluno` / `redefinir_senha_por_codigo_v2`), com limite de tentativas.
    - **Início:** Card Hero Obsidian `Treino de hoje`, card de `Frequência e constância`, card `Mensalidade` com **Chave Pix do Personal** + botão copiar, e regras. Botão flutuante de WhatsApp abre conversa com o personal vinculado.

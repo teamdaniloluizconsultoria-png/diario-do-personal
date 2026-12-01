@@ -493,6 +493,16 @@ input:focus,select:focus{
 .free-hint{margin:8px 0 0;font-size:13.5px}
 .free-pick{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--ac-soft);color:var(--ac-ink);font-size:13.5px;font-weight:600}
 .free-extra{margin-top:14px;padding-top:12px;border-top:1px dashed var(--ln)}
+.free-empty{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--sf-fill);border:1px dashed var(--ln)}
+.free-empty .ic{font-size:22px;line-height:1.1;flex:0 0 auto}
+.free-empty .tx{min-width:0}
+.free-empty b{display:block;font-size:14.5px}
+.free-empty .tx span{display:block;font-size:13px;color:var(--mut);margin-top:2px;line-height:1.4}
+.free-next{margin-top:12px}
+.free-next .lbl{font-size:12.5px;color:var(--mut)}
+.free-next .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.free-next .chips button{border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:999px;padding:7px 12px;font:700 13px var(--font-disp);font-variant-numeric:tabular-nums;cursor:pointer}
+.free-next .chips button:active{transform:scale(.96)}
 .free-extra-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:6px}
 .free-extra-row input{width:100%;min-width:0}
 
@@ -1184,7 +1194,7 @@ function closeDrawer(){
 function renderDrawer(){
   var el=document.getElementById('drawer');
   if(!el)return;
-  if(!ui.drawer||!OWNER||!UID){
+  if(!ui.drawer||!UID){
     if(el.classList.contains('open'))closeDrawer();
     return;
   }
@@ -1202,6 +1212,7 @@ function renderDrawer(){
 }
 function drawerContent(){
   var h='<div class="drawer-hd"><h2>'+(ui.qm?'Mensagem rápida':'Menu')+'</h2><button type="button" class="theme-btn" onclick="closeDrawer()" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+  if(!OWNER||ui.role!=='p')return h+drawerAluno();
   if(ui.qm)return h+qmView(ui.qm);
   h+='<div class="drawer-sec">Mensagens rápidas</div><div class="qm-list">'+Object.keys(QM).map(function(k){
     var q=QM[k];
@@ -1209,6 +1220,19 @@ function drawerContent(){
   }).join('')+'</div>';
   h+='<div class="drawer-sec">Meu perfil profissional</div>'+perfilCard();
   h+='<div class="drawer-sec">Notificações</div>'+pushCard();
+  h+='<div class="drawer-sec">Instalar o app</div>'+installCard();
+  h+='<div class="btns" style="margin-top:22px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();signOutApp()">Sair da conta</button></div>';
+  return h;
+}
+
+function drawerAluno(){
+  var a=myAluno(),email=userEmail();
+  var h='<div class="drawer-sec">Minha conta</div><div class="card">';
+  h+='<div class="row"><b>'+esc(a?a.nome:'Minha conta')+'</b></div>';
+  if(email)h+='<div class="mut" style="margin-top:2px;font-size:13.5px">'+esc(email)+'</div>';
+  if(a&&S.perfil&&S.perfil.nome_profissional)h+='<div class="mut" style="margin-top:2px;font-size:13.5px">Personal: '+esc(S.perfil.nome_profissional)+'</div>';
+  if(a)h+='<div class="btns"><button class="b sm" onclick="closeDrawer();openChangePassModal(myAluno())">Trocar senha</button></div>';
+  h+='</div>';
   h+='<div class="drawer-sec">Instalar o app</div>'+installCard();
   h+='<div class="btns" style="margin-top:22px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();signOutApp()">Sair da conta</button></div>';
   return h;
@@ -1296,7 +1320,7 @@ function enviarQM(k,id){
 /* ---------- passo a passo: adicionar à Tela de Início ---------- */
 function installCard(){
   var h='<div class="card"><div class="row"><b>📱 Adicionar à Tela de Início</b>'+(isStandalone()?'<span class="tag ok">Instalado</span>':'')+'</div>'+
-    '<div class="mut" style="margin-top:4px;font-size:13.5px">Abre em tela cheia, como um app, e permite receber os avisos no celular.</div>';
+    '<div class="mut" style="margin-top:4px;font-size:13.5px">Abre em tela cheia, como um app, direto pelo ícone'+(OWNER?', e permite receber os avisos no celular':'')+'.</div>';
   h+='<details class="inst"><summary>🍎 iPhone (Safari)</summary><ol class="steps">'+
     '<li>Abra <b>diariodopersonal.com.br/login</b> no <b>Safari</b>.</li>'+
     '<li>Toque no botão <b>Compartilhar</b> (quadrado com uma seta para cima), na barra de baixo.</li>'+
@@ -2260,6 +2284,7 @@ function monthNav(d){
   snap();
 }
 function pickDay(ds){ui.day=ds;snap()}
+function pickDayFull(ds){ui.day=ds;ui.mon={y:parseInt(ds.slice(0,4),10),m:parseInt(ds.slice(5,7),10)-1};snap()}
 function repArea(aluno){
   var t=hoje(),curM=mes();
   if(!ui.mon){var n=new Date();ui.mon={y:n.getFullYear(),m:n.getMonth()}}
@@ -2312,12 +2337,29 @@ function repArea(aluno){
     var pa=al(pickObj.a);
     h+='<div class="free-pick">✓ Agendando: '+(aluno?'aula perdida':esc(pa?firstName(pa):''))+(pickObj.orig?' · falta de '+dmy(pickObj.orig).slice(0,5):'')+'</div>';
   }
+  var proximosDias=function(){
+    if(!pend.length)return [];
+    var lim=aluno?(pickObj?repPrazo(pickObj):maxDate):null;
+    var out=[],d=pd(t);
+    for(var i=0;i<30&&out.length<4;i++){
+      var ds=iso(d);
+      if(lim&&ds>lim)break;
+      if(ds!==ui.day&&slotsFor(ds,aluno?12:0).length)out.push(ds);
+      d.setDate(d.getDate()+1);
+    }
+    return out;
+  };
+  var vazio=function(titulo,sub){
+    var nx=proximosDias();
+    return '<div class="free-empty"><span class="ic">🗓️</span><div class="tx"><b>'+titulo+'</b><span>'+sub+'</span></div></div>'+
+      (nx.length?'<div class="free-next"><div class="lbl">Próximos dias com vaga:</div><div class="chips">'+nx.map(function(ds){return '<button type="button" onclick="pickDayFull(\''+ds+'\')">'+fd(ds)+'</button>'}).join('')+'</div></div>':'');
+  };
   if(outOfDeadline){
-    h+='<p class="mut free-hint">Este dia passa do prazo máximo de 15 dias (até '+dmy(repPrazo(pickObj))+').</p>';
+    h+=vazio('Fora do prazo','Este dia passa do prazo máximo de 15 dias (até '+dmy(repPrazo(pickObj))+'). Escolha um dia anterior.');
+  }else if(slots.length){
+    h+='<div class="slots" style="margin-top:12px">'+slots.map(function(s){return '<button '+(pick?'':'disabled ')+'onclick="schedSlot(\''+s+'\')">'+s+'</button>'}).join('')+'</div>';
   }else{
-    h+=slots.length
-      ?'<div class="slots" style="margin-top:12px">'+slots.map(function(s){return '<button '+(pick?'':'disabled ')+'onclick="schedSlot(\''+s+'\')">'+s+'</button>'}).join('')+'</div>'
-      :'<p class="mut free-hint">Sem horários livres neste dia'+(aluno?' (respeitando 12h de antecedência)':'')+'.</p>';
+    h+=vazio('Nenhum horário livre neste dia',(aluno?'Os horários precisam de pelo menos 12 horas de antecedência. ':'')+'Escolha outro dia no calendário.');
   }
   if(!aluno){
     h+='<div class="free-extra"><div class="mut" style="font-size:13px">Ou marque em outro horário:</div><div class="free-extra-row"><input id="rep-extra" type="time" aria-label="Horário extra"><button class="b sm '+(pick?'p':'')+'" '+(pick?'':'disabled ')+'onclick="schedExtra()">Agendar</button></div></div>';
@@ -2659,8 +2701,7 @@ function studentView(){
   var a=myAluno();
   if(!a)return OWNER?'<div class="empty">Cadastre um aluno para visualizar a área do aluno.</div>':loginView();
   var body=ui.tab==='aulas'?aulasView(a):(ui.tab==='rep'?repArea(a):homeView(a));
-  var foot='<div class="aluno-foot"><button onclick="openChangePassModal(myAluno())">Trocar senha</button>'+(!OWNER?' · <button onclick="signOutApp()">Sair</button>':'')+'</div>';
-  return body+foot;
+  return body;
 }
 function render(){
   var app=document.getElementById('app');
@@ -2701,7 +2742,7 @@ function render(){
     document.getElementById('brand').textContent='Diário do Personal';
   }
 
-  if(OWNER){
+  if(UID){
     seg.hidden=false;
     seg.classList.add('seg-menu');
     seg.innerHTML='<button type="button" class="theme-btn" onclick="openDrawer()" aria-label="Abrir menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>';
