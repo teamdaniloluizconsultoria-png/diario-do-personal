@@ -1149,26 +1149,26 @@ footer{
     <div class="wrap">
       <div class="sec-hd">
         <div class="pill-badge">Faça a conta</div>
-        <h2>Quanto as faltas em cima da hora custam para você?</h2>
-        <p>Coloque os seus números. Em segundos você vê quanto dinheiro fica pelo caminho todo mês.</p>
+        <h2>Quanto vale o seu horário parado?</h2>
+        <p>O aluno já pagou o mês, mas quando ele falta em cima da hora você fica lá, com o horário vazio. É uma hora que você poderia ter vendido para outro aluno. Coloque os seus números:</p>
       </div>
       <div class="glass calc-box">
         <div class="calc-grid">
           <div class="calc-field">
-            <label for="calc-valor">Quanto vale 1 aula sua?<span class="hint">Valor médio da sua hora/aula</span></label>
+            <label for="calc-valor">Quanto vale 1 hora sua?<span class="hint">Valor de uma aula avulsa ou da sua hora/aula</span></label>
             <div class="calc-money"><span>R$</span><input id="calc-valor" type="number" inputmode="decimal" min="10" max="1000" step="5" value="80" aria-label="Valor da aula em reais"></div>
           </div>
           <div class="calc-field">
-            <label for="calc-faltas">Faltas em cima da hora por semana<span class="hint">Aluno que avisa tarde ou nem avisa</span></label>
+            <label for="calc-faltas">Faltas em cima da hora por semana<span class="hint">Avisou tarde demais para você encaixar alguém</span></label>
             <div class="calc-range"><input id="calc-faltas" type="range" min="0" max="10" step="1" value="2"><output id="calc-faltas-out" for="calc-faltas">2</output></div>
           </div>
         </div>
         <div class="calc-res">
-          <div class="calc-card perda"><small>Você deixa de faturar por mês</small><b id="calc-perda">R$ 688</b></div>
-          <div class="calc-card ganho"><small>Se recuperar só metade com reposição organizada</small><b id="calc-ganho">+ R$ 344</b></div>
+          <div class="calc-card perda"><small>Horas paradas por mês, que você poderia ter vendido</small><b id="calc-perda">8,6 h · R$ 688</b></div>
+          <div class="calc-card ganho"><small>Se o aviso chegar antes e você ocupar só metade</small><b id="calc-ganho">+ R$ 344</b></div>
         </div>
-        <div class="calc-paga" id="calc-paga">O Diário do Personal custa <b>R$ 19,90/mês</b>. Ele se paga com <b>1 aula recuperada</b> por mês.</div>
-        <p class="calc-note">Estimativa simples: faltas por semana × 4,3 semanas × valor da aula. A conta é sua; o app ajuda a não deixar o horário vazio, com aviso antecipado e reposição nos horários que você liberar.</p>
+        <div class="calc-paga" id="calc-paga">O Diário do Personal custa <b>R$ 19,90/mês</b>. Ele se paga com <b>1 horário ocupado</b> por mês.</div>
+        <p class="calc-note">Estimativa simples: faltas por semana × 4,3 semanas × valor da hora. Com o aviso de falta pelo app, o horário fica livre antes e pode virar uma aula avulsa, um aluno novo ou a reposição de outro aluno. E, com o prazo de 15 dias, a reposição não se acumula e não vira aula de graça.</p>
         <div class="calc-cta"><a href="/login/?cadastro=personal" data-signup-link class="btn btn-p">Testar grátis por 7 dias</a></div>
       </div>
     </div>
@@ -1273,13 +1273,13 @@ var ASSINATURA_URL = '/login/?cadastro=personal'; /* teste grátis de 7 dias; o 
     var valor=Math.max(0,parseFloat(String(v.value).replace(',','.'))||0);
     var faltas=parseInt(f.value,10)||0;
     document.getElementById('calc-faltas-out').textContent=faltas;
-    var perda=valor*faltas*4.3;
-    document.getElementById('calc-perda').textContent=brl(perda);
+    var horas=faltas*4.3,perda=valor*horas;
+    document.getElementById('calc-perda').textContent=horas.toLocaleString('pt-BR',{maximumFractionDigits:1})+' h · '+brl(perda);
     document.getElementById('calc-ganho').textContent='+ '+brl(perda/2);
     var p=document.getElementById('calc-paga');
-    if(valor<=0){p.innerHTML='Coloque o valor da sua aula para ver a conta.';return}
+    if(valor<=0){p.innerHTML='Coloque o valor da sua hora para ver a conta.';return}
     var n=Math.max(1,Math.ceil(PRECO/valor));
-    p.innerHTML='O Diário do Personal custa <b>R$ 19,90/mês</b>. Ele se paga com <b>'+n+' aula'+(n>1?'s':'')+' recuperada'+(n>1?'s':'')+'</b> por mês'+
+    p.innerHTML='O Diário do Personal custa <b>R$ 19,90/mês</b>. Ele se paga com <b>'+n+' horário'+(n>1?'s':'')+' ocupado'+(n>1?'s':'')+'</b> por mês'+
       (perda/2>PRECO?' e, na sua conta, sobram <b>'+brl(perda/2-PRECO)+'</b> no bolso.':'.');
   }
   v.addEventListener('input',calc);f.addEventListener('input',calc);calc();
