@@ -71,11 +71,17 @@
 
 ## 5. Regras de Negócio Implementadas (Preservar)
 1. **Visão do Personal:**
-   - Cabeçalho exibe: `[Logo]` + `GESTÃO & PERFORMANCE` + `Diário do Personal`.
+   - Cabeçalho exibe: `[Logo]` + `GESTÃO & PERFORMANCE` + `Diário do Personal`; à direita, botão de tema e botão **☰ Menu** (substituiu o "Sair").
+   - **Menu lateral** (abre da direita para a esquerda; `openDrawer()` / `closeDrawer()` / `renderDrawer()`, elemento `#drawer`):
+     - **Mensagens rápidas** (`QM` em `/login/index.html`): escolhe o modelo → escolhe o aluno → abre o WhatsApp com o texto pronto (`enviarQM`). Modelos: **Convite para o app** (link de login + código do aluno), **Mensalidade em atraso** (respeitoso, com a chave Pix; lista só alunos atrasados) e **Aulas para repor** (créditos válidos e prazo de 15 dias; lista só quem tem crédito). Para criar um modelo novo, adicionar uma entrada em `QM` (`ic`, `t`, `d`, `vazio`, `alunos()`, `info(a)`, `msg(a)`).
+     - **Meu perfil profissional** (`perfilCard`) e **Avisos no celular** (`pushCard`), que saíram da aba Alunos.
+     - **Instalar o app**: passo a passo iPhone (Safari) e Android (Chrome) (`installCard`).
+     - **Sair da conta**.
    - **Agenda:** Marcação em 1 toque (`Presente`, `Faltou`, `Falta avisada`) + painel para liberar horários disponíveis de reposição por dia da semana.
    - **Alunos:** Card de edição do próprio Perfil Profissional (`Nome`, `WhatsApp`, `Chave Pix`), cadastro/edição de alunos, grade semanal, código de 6 dígitos e botão rápido de WhatsApp.
    - **Reposições:**
-     - `A agendar`: Lista faltas avisadas ainda ativas (`isPendAtiva(r)` cruza `reposicoes` com `presencas` para sumir em tempo real se o aluno cancelar o aviso de falta).
+     - Card **Horários livres**: data em destaque, aviso de qual reposição está sendo agendada e "Ou marque em outro horário" (horário extra) separado.
+     - `A agendar`: **recolhida por padrão** para o Personal (`ui.pendOpen`; o aluno sempre vê aberta). Lista faltas avisadas ainda ativas (`isPendAtiva(r)` cruza `reposicoes` com `presencas` para sumir em tempo real se o aluno cancelar o aviso de falta) e **some sozinha após os 15 dias** da falta (`repPrazo(r) >= hoje`).
      - **Swipe para a esquerda** em `A agendar` oculta o card **apenas visualmente da tela do Personal** (`localStorage`), mantendo o crédito ativo no banco pelos 15 dias do aluno.
      - `Agendadas`: Mostra reposições marcadas e permite desmarcar.
    - **Pagamentos:** Soma de `Recebido no mês` vs `Em aberto`, ordenação por urgência/atraso e botão `Cobrar no WhatsApp` com mensagem pronta.

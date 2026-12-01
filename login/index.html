@@ -266,6 +266,7 @@ header{
 .theme-btn:hover{color:var(--ink)}
 .theme-btn:active{transform:scale(.94)}
 .theme-btn svg{width:17px;height:17px;display:block}
+.seg.seg-menu{background:none;border:0;padding:0;box-shadow:none}
 .seg{
   flex:0 0 auto;
   display:flex;
@@ -287,6 +288,15 @@ header{
   transition:background .15s,transform .1s;
 }
 .seg button:active{transform:scale(.96)}
+.seg.seg-menu button.theme-btn{
+  width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;
+  border:1px solid var(--ln);background:var(--sf);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px rgba(17,19,24,.04);
+}
+.seg.seg-menu button.theme-btn svg{width:18px;height:18px;display:block}
+.drawer-hd .theme-btn{color:var(--ink)}
+.drawer-hd .theme-btn svg{width:17px;height:17px;display:block}
 
 main{max-width:640px;width:100%;margin:0 auto;padding:16px 14px 0}
 
@@ -474,6 +484,62 @@ input:focus,select:focus{
 }
 .slots button:not(:disabled):hover{background:var(--btn-p-bg);color:var(--btn-p-ink);border-color:transparent}
 .slots button:not(:disabled):active{transform:scale(.96)}
+.slots button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Card Horários livres (aba Reposições) */
+.free-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.free-hd b{font-size:17px;letter-spacing:-.01em}
+.free-day{font:700 13px var(--font-disp);font-variant-numeric:tabular-nums;padding:6px 11px;border-radius:999px;background:var(--sf-fill);border:1px solid var(--ln);color:var(--ink)}
+.free-hint{margin:8px 0 0;font-size:13.5px}
+.free-pick{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--ac-soft);color:var(--ac-ink);font-size:13.5px;font-weight:600}
+.free-extra{margin-top:14px;padding-top:12px;border-top:1px dashed var(--ln)}
+.free-extra-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:6px}
+.free-extra-row input{width:100%;min-width:0}
+
+/* A agendar recolhível */
+.collapse-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:20px 0 10px;padding:12px 14px;border:1px solid var(--ln);border-radius:16px;background:var(--sf);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.collapse-hd .ttl{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.collapse-hd .chev{font-size:13px;color:var(--mut);transition:transform .2s ease}
+.collapse-hd.open .chev{transform:rotate(180deg)}
+
+/* Menu lateral do Personal */
+.drawer{position:fixed;inset:0;z-index:15;visibility:hidden;pointer-events:none}
+.drawer.open{visibility:visible;pointer-events:auto}
+.drawer-bg{position:absolute;inset:0;background:rgba(10,12,16,.40);opacity:0;transition:opacity .25s ease}
+.drawer.open .drawer-bg{opacity:1}
+.drawer-panel{
+  position:absolute;top:0;right:0;bottom:0;width:min(90vw,400px);
+  background:var(--bg);border-left:1px solid var(--ln);box-shadow:-18px 0 48px rgba(0,0,0,.18);
+  transform:translateX(102%);transition:transform .3s cubic-bezier(.22,1,.36,1);
+  overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:calc(env(safe-area-inset-top, 0px) + 12px) 14px calc(env(safe-area-inset-bottom, 0px) + 28px);
+}
+.drawer.open .drawer-panel{transform:none}
+body.drawer-on{overflow:hidden}
+.drawer-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 6px}
+.drawer-hd h2{margin:0;font-size:21px;letter-spacing:-.025em}
+.drawer-sec{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:20px 4px 8px}
+.qm-list{display:grid;gap:8px}
+.qm-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:16px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--glass-shadow)}
+.qm-btn:active{transform:scale(.985)}
+.qm-btn .ic{font-size:22px;flex:0 0 auto;width:28px;text-align:center}
+.qm-btn .tx{min-width:0;flex:1 1 auto}
+.qm-btn .tx b{display:block;font-size:15px}
+.qm-btn .tx span{display:block;font-size:13px;color:var(--mut)}
+.qm-btn .go{color:var(--mut);font-size:18px;flex:0 0 auto}
+.qm-back{border:0;background:none;color:var(--ac-ink);font:600 15px var(--font-disp);padding:6px 2px;cursor:pointer}
+.qm-preview{white-space:pre-wrap;font-size:13.5px;line-height:1.45;background:var(--sf-fill);border:1px solid var(--ln);border-radius:14px;padding:11px 13px;margin:6px 0 4px;color:var(--ink);max-height:220px;overflow-y:auto}
+.qm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid var(--ln);background:var(--sf);border-radius:14px}
+.qm-row .who{min-width:0}
+.qm-row .who b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qm-row .who span{display:block;font-size:12.5px;color:var(--mut)}
+details.inst{margin-top:10px;border:1px solid var(--ln);border-radius:14px;background:var(--sf-fill);padding:2px 12px}
+details.inst summary{cursor:pointer;font-weight:700;padding:10px 0;list-style:none}
+details.inst summary::-webkit-details-marker{display:none}
+details.inst summary::after{content:'▾';float:right;color:var(--mut);transition:transform .2s ease}
+details.inst[open] summary::after{transform:rotate(180deg)}
+.steps{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.55}
+.steps li{margin:3px 0}
 
 /* Swipe para a esquerda em A agendar (Personal) */
 .swipe-wrap{
@@ -749,6 +815,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.fab:focus-visible
 </a>
 <button id="bell-fab" class="bell-fab" onclick="toggleNotifPop()" aria-label="Últimas atualizações dos alunos" hidden>🕒<span id="bell-badge" class="bell-badge" hidden>0</span></button>
 <div id="notif-pop" class="notif-pop" hidden></div>
+<div id="drawer" class="drawer" aria-hidden="true"></div>
 <div id="msgbox" class="msgbox" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1097,6 +1164,153 @@ function pushCard(){
       (est==='ios-instalar'?'<div class="mut" style="margin-top:6px;font-size:13px">No iPhone: Safari → Compartilhar → <b>Adicionar à Tela de Início</b> e abra pelo ícone.</div>':'')+
       '<div class="btns"><button class="b sm p" onclick="ativarPush()">Ativar avisos no celular</button></div>';
   }
+  return h+'</div>';
+}
+
+/* ---------- menu lateral do Personal ---------- */
+function openDrawer(){
+  ui.drawer=true;ui.qm=null;
+  renderDrawer();
+}
+function closeDrawer(){
+  ui.drawer=false;
+  var el=document.getElementById('drawer');
+  if(!el)return;
+  el.classList.remove('open');
+  el.setAttribute('aria-hidden','true');
+  document.body.classList.remove('drawer-on');
+  setTimeout(function(){if(!ui.drawer)el.innerHTML=''},320);
+}
+function renderDrawer(){
+  var el=document.getElementById('drawer');
+  if(!el)return;
+  if(!ui.drawer||!OWNER||!UID){
+    if(el.classList.contains('open'))closeDrawer();
+    return;
+  }
+  var old=el.querySelector('.drawer-panel');
+  var scrollTop=old?old.scrollTop:0;
+  el.innerHTML='<div class="drawer-bg" onclick="closeDrawer()"></div><aside class="drawer-panel" role="dialog" aria-label="Menu">'+drawerContent()+'</aside>';
+  var panel=el.querySelector('.drawer-panel');
+  if(panel)panel.scrollTop=scrollTop;
+  if(!el.classList.contains('open')){
+    void el.offsetWidth;
+    el.classList.add('open');
+  }
+  el.setAttribute('aria-hidden','false');
+  document.body.classList.add('drawer-on');
+}
+function drawerContent(){
+  var h='<div class="drawer-hd"><h2>'+(ui.qm?'Mensagem rápida':'Menu')+'</h2><button type="button" class="theme-btn" onclick="closeDrawer()" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+  if(ui.qm)return h+qmView(ui.qm);
+  h+='<div class="drawer-sec">Mensagens rápidas</div><div class="qm-list">'+Object.keys(QM).map(function(k){
+    var q=QM[k];
+    return '<button type="button" class="qm-btn" onclick="ui.qm=\''+k+'\';renderDrawer();var p=document.querySelector(\'.drawer-panel\');if(p)p.scrollTop=0"><span class="ic">'+q.ic+'</span><span class="tx"><b>'+q.t+'</b><span>'+q.d+'</span></span><span class="go">›</span></button>';
+  }).join('')+'</div>';
+  h+='<div class="drawer-sec">Meu perfil profissional</div>'+perfilCard();
+  h+='<div class="drawer-sec">Notificações</div>'+pushCard();
+  h+='<div class="drawer-sec">Instalar o app</div>'+installCard();
+  h+='<div class="btns" style="margin-top:22px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();signOutApp()">Sair da conta</button></div>';
+  return h;
+}
+
+/* ---------- mensagens rápidas (WhatsApp com texto pronto) ---------- */
+function creditosAluno(a){
+  var t=hoje();
+  return S.rep.filter(function(r){return r.a===a.id&&isPendAtiva(r)&&repPrazo(r)>=t})
+    .sort(function(x,y){return x.orig<y.orig?-1:x.orig>y.orig?1:0});
+}
+var QM={
+  implantacao:{
+    ic:'📲',t:'Convite para o app',d:'Link de acesso + o código de cada aluno',
+    vazio:'Cadastre seus alunos na aba Alunos para enviar o convite.',
+    alunos:function(){return S.alunos.slice().sort(byNome)},
+    info:function(a){return linkedIds()[a.id]?'Já usa o app · código '+codeOf(a):'Código '+(codeOf(a)||'—')},
+    msg:function(a){
+      return 'Oi, '+firstName(a)+'! 😊\n\n'+
+        'Novidade: agora nossos treinos ficam organizados no app *Diário do Personal*. Por lá você vê seus horários, avisa com antecedência quando não puder vir e remarca a reposição sozinho(a), tudo pelo celular.\n\n'+
+        '*Como entrar:*\n'+
+        '1) Acesse www.diariodopersonal.com.br/login\n'+
+        '2) Toque em "Primeiro acesso · Criar conta" e escolha "Sou Aluno"\n'+
+        '3) Crie seu e-mail e senha\n'+
+        '4) Digite o seu código: *'+(codeOf(a)||'------')+'*\n\n'+
+        'Dica: adicione à Tela de Início do celular para abrir como um app. Qualquer dúvida, é só me chamar! 💪';
+    }
+  },
+  atraso:{
+    ic:'💰',t:'Mensalidade em atraso',d:'Lembrete respeitoso, com a sua chave Pix',
+    vazio:'Nenhum aluno com mensalidade em atraso. 🎉',
+    alunos:function(){return S.alunos.filter(function(a){return pay(a).s==='atrasado'}).sort(byNome)},
+    info:function(a){var p=pay(a);return brl(a.valor)+' · venceu em '+dmy(p.due).slice(0,5)},
+    msg:function(a){
+      var p=pay(a),pix=activePix();
+      return 'Oi, '+firstName(a)+'! Tudo bem? 😊\n\n'+
+        'Passando para lembrar, com carinho, que a mensalidade com vencimento em '+dmy(p.due)+' ('+brl(a.valor)+') ainda está em aberto por aqui.\n\n'+
+        (pix?'Chave Pix: '+pix+'\n\n':'')+
+        'Se você já pagou, por favor desconsidere e me avise para eu atualizar. Se precisar combinar algo ou tiver qualquer dúvida, estou à disposição! 🙏';
+    }
+  },
+  creditos:{
+    ic:'🔁',t:'Aulas para repor',d:'Lembra os créditos e o prazo de 15 dias',
+    vazio:'Nenhum aluno com aula de reposição pendente no momento.',
+    alunos:function(){return S.alunos.filter(function(a){return creditosAluno(a).length>0}).sort(byNome)},
+    info:function(a){
+      var c=creditosAluno(a);
+      return c.length+' crédito'+(c.length>1?'s':'')+' · o 1º vence em '+dmy(repPrazo(c[0])).slice(0,5);
+    },
+    msg:function(a){
+      var c=creditosAluno(a),n=c.length;
+      var linhas=c.map(function(r){return '• Falta de '+dmy(r.orig).slice(0,5)+': reponha até '+dmy(repPrazo(r)).slice(0,5)}).join('\n');
+      return 'Oi, '+firstName(a)+'! 💪\n\n'+
+        'Passando para lembrar que você tem *'+n+' aula'+(n>1?'s':'')+' de reposição* disponíve'+(n>1?'is':'l')+':\n'+linhas+'\n\n'+
+        'Cada crédito vale por *15 dias a partir da falta*. É só abrir o app Diário do Personal, ir em *Reposições* e escolher um horário livre. Não deixa vencer! 😉';
+    }
+  }
+};
+function qmView(k){
+  var q=QM[k];
+  if(!q)return '';
+  var list=q.alunos();
+  var h='<button type="button" class="qm-back" onclick="ui.qm=null;renderDrawer()">‹ Voltar</button>';
+  h+='<div class="card" style="margin-top:6px"><div class="row"><b>'+q.ic+' '+q.t+'</b></div><div class="mut" style="margin-top:2px;font-size:13.5px">'+q.d+'</div>';
+  if(list.length){
+    h+='<div class="mut" style="margin-top:12px;font-size:12.5px">Exemplo com '+esc(firstName(list[0]))+':</div><div class="qm-preview">'+esc(q.msg(list[0]))+'</div>';
+  }
+  h+='</div>';
+  if(!list.length)return h+'<div class="empty">'+q.vazio+'</div>';
+  h+='<div class="drawer-sec">Escolha o aluno</div><div class="qm-list">'+list.map(function(a){
+    var tem=!!telOf(a);
+    return '<div class="qm-row"><div class="who"><b>'+esc(a.nome)+'</b><span>'+esc(q.info(a))+(tem?'':' · sem WhatsApp')+'</span></div>'+
+      '<button type="button" class="b sm '+(tem?'wa':'')+'" onclick="enviarQM(\''+k+'\',\''+a.id+'\')">'+(tem?'WhatsApp':'Cadastrar')+'</button></div>';
+  }).join('')+'</div>';
+  return h;
+}
+function enviarQM(k,id){
+  var q=QM[k],a=al(id);
+  if(!q||!a)return;
+  var t=telOf(a);
+  if(!t){showMsg('Cadastre o WhatsApp de '+firstName(a)+' na aba Alunos (botão "Editar dados") para enviar a mensagem.');return}
+  window.open(waLink(t,q.msg(a)),'_blank');
+}
+
+/* ---------- passo a passo: adicionar à Tela de Início ---------- */
+function installCard(){
+  var h='<div class="card"><div class="row"><b>📱 Adicionar à Tela de Início</b>'+(isStandalone()?'<span class="tag ok">Instalado</span>':'')+'</div>'+
+    '<div class="mut" style="margin-top:4px;font-size:13.5px">Abre em tela cheia, como um app, e permite receber os avisos no celular.</div>';
+  h+='<details class="inst"><summary>🍎 iPhone (Safari)</summary><ol class="steps">'+
+    '<li>Abra <b>diariodopersonal.com.br/login</b> no <b>Safari</b>.</li>'+
+    '<li>Toque no botão <b>Compartilhar</b> (quadrado com uma seta para cima), na barra de baixo.</li>'+
+    '<li>Role a lista e toque em <b>Adicionar à Tela de Início</b>.</li>'+
+    '<li>Toque em <b>Adicionar</b>, no canto superior direito.</li>'+
+    '<li>A partir de agora, abra sempre pelo ícone <b>Diário Personal</b>.</li>'+
+  '</ol></details>';
+  h+='<details class="inst"><summary>🤖 Android (Chrome)</summary><ol class="steps">'+
+    '<li>Abra <b>diariodopersonal.com.br/login</b> no <b>Chrome</b>.</li>'+
+    '<li>Toque no menu <b>⋮</b>, no canto superior direito.</li>'+
+    '<li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li>'+
+    '<li>Confirme em <b>Instalar</b> (ou <b>Adicionar</b>).</li>'+
+    '<li>A partir de agora, abra pelo ícone na tela inicial.</li>'+
+  '</ol></details>';
   return h+'</div>';
 }
 
@@ -2088,19 +2302,35 @@ function repArea(aluno){
   var outOfDeadline=!!(aluno&&pickObj&&ui.day>repPrazo(pickObj));
   var h=aluno?comoAgendarCard():'';
   h+='<div class="card">'+calHTML(all,maxDate)+'</div>';
-  h+='<div class="card"><div class="row"><b>Horários livres · '+fd(ui.day)+'</b>'+(aluno?'<span class="mut">Mín. 12h antes · prazo 15d</span>':'')+'</div>';
-  if(!pend.length)h+='<p class="mut" style="margin:8px 0 0">Nenhuma reposição pendente para agendar'+(aluno?' dentro do prazo de 15 dias':'')+'.</p>';
-  else if(!pick)h+='<p class="mut" style="margin:8px 0 0">Escolha abaixo a reposição que vai agendar.</p>';
-  if(outOfDeadline){
-    h+='<div class="slots" style="margin-top:10px"><span class="mut">Este dia passa do prazo máximo de 15 dias (até '+dmy(repPrazo(pickObj))+').</span></div>';
-  }else{
-    h+='<div class="slots" style="margin-top:10px">'+(slots.length?slots.map(function(s){return '<button '+(pick?'':'disabled ')+'onclick="schedSlot(\''+s+'\')">'+s+'</button>'}).join(''):'<span class="mut">Sem horários livres neste dia'+(aluno?' (respeitando 12h de antecedência)':'')+'.</span>')+'</div>';
+  h+='<div class="card"><div class="free-hd"><b>Horários livres</b><span class="free-day">'+fd(ui.day)+'</span></div>';
+  if(aluno)h+='<div class="mut free-hint">Mínimo de 12h de antecedência · prazo de 15 dias após a falta.</div>';
+  if(!pend.length){
+    h+='<p class="mut free-hint">Nenhuma reposição pendente para agendar'+(aluno?' dentro do prazo de 15 dias':'')+'.</p>';
+  }else if(!pick){
+    h+='<p class="mut free-hint">'+(!aluno&&!ui.pendOpen?'Abra <b>A agendar</b> abaixo e toque em <b>Selecionar</b> na reposição que vai marcar.':'Escolha abaixo a reposição que vai agendar.')+'</p>';
+  }else if(pickObj){
+    var pa=al(pickObj.a);
+    h+='<div class="free-pick">✓ Agendando: '+(aluno?'aula perdida':esc(pa?firstName(pa):''))+(pickObj.orig?' · falta de '+dmy(pickObj.orig).slice(0,5):'')+'</div>';
   }
-  if(!aluno)h+='<div class="btns" style="margin-top:12px"><input id="rep-extra" type="time" aria-label="Horário extra"><button class="b sm" '+(pick?'':'disabled ')+'onclick="schedExtra()">Agendar em horário extra</button></div>';
+  if(outOfDeadline){
+    h+='<p class="mut free-hint">Este dia passa do prazo máximo de 15 dias (até '+dmy(repPrazo(pickObj))+').</p>';
+  }else{
+    h+=slots.length
+      ?'<div class="slots" style="margin-top:12px">'+slots.map(function(s){return '<button '+(pick?'':'disabled ')+'onclick="schedSlot(\''+s+'\')">'+s+'</button>'}).join('')+'</div>'
+      :'<p class="mut free-hint">Sem horários livres neste dia'+(aluno?' (respeitando 12h de antecedência)':'')+'.</p>';
+  }
+  if(!aluno){
+    h+='<div class="free-extra"><div class="mut" style="font-size:13px">Ou marque em outro horário:</div><div class="free-extra-row"><input id="rep-extra" type="time" aria-label="Horário extra"><button class="b sm '+(pick?'p':'')+'" '+(pick?'':'disabled ')+'onclick="schedExtra()">Agendar</button></div></div>';
+  }
   h+='</div>';
 
-  if(pend.length){
-    h+='<div class="row" style="margin:20px 2px 10px"><h2 class="h" style="margin:0">A agendar ('+pend.length+')</h2>'+(!aluno?'<span class="mut" style="font-size:12.5px">← Deslize para ocultar</span>':'')+'</div>';
+  var pendAberto=aluno||!!ui.pendOpen;
+  if(pend.length&&!aluno){
+    h+='<button type="button" class="collapse-hd'+(pendAberto?' open':'')+'" onclick="ui.pendOpen=!ui.pendOpen;snap()" aria-expanded="'+(pendAberto?'true':'false')+'"><span class="ttl">A agendar ('+pend.length+')</span><span class="chev">▾</span></button>';
+    if(pendAberto)h+='<div class="mut" style="font-size:12.5px;margin:-4px 4px 10px;text-align:right">← Deslize um card para ocultar da sua tela</div>';
+  }
+  if(pend.length&&pendAberto){
+    if(aluno)h+='<div class="row" style="margin:20px 2px 10px"><h2 class="h" style="margin:0">A agendar ('+pend.length+')</h2></div>';
     h+=pend.map(function(r){
       var a=al(r.a),on=pick===r.id,pz=repPrazo(r);
       var meta=(r.orig?'Falta em '+fd(r.orig)+' · até '+dmy(pz).slice(0,5):'Validade de 15 dias');
@@ -2272,7 +2502,7 @@ function vAgenda(){
   return h;
 }
 function vAlunos(){
-  var h=perfilCard()+pushCard();
+  var h='';
   h+='<div class="card"><h3>Novo aluno</h3><div class="f" style="margin-top:8px">'+
     '<input class="w" id="f-nome" placeholder="Nome completo">'+
     '<input id="f-tel" inputmode="tel" placeholder="WhatsApp com DDD">'+
@@ -2473,7 +2703,8 @@ function render(){
 
   if(OWNER){
     seg.hidden=false;
-    seg.innerHTML='<button onclick="signOutApp()">Sair</button>';
+    seg.classList.add('seg-menu');
+    seg.innerHTML='<button type="button" class="theme-btn" onclick="openDrawer()" aria-label="Abrir menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>';
   }else seg.hidden=true;
 
   app.innerHTML=ui.role==='p'?personalView():studentView();
@@ -2494,10 +2725,11 @@ function render(){
     fab.hidden=true;
   }
   renderBell();
+  renderDrawer();
 }
 function snap(){
   var keep={};
-  document.querySelectorAll('#app input, #app select').forEach(function(el){if(el.id&&el.type!=='checkbox')keep[el.id]=el.value});
+  document.querySelectorAll('#app input, #app select, #drawer input, #drawer select').forEach(function(el){if(el.id&&el.type!=='checkbox')keep[el.id]=el.value});
   var y=window.scrollY;
   render();
   Object.keys(keep).forEach(function(id){var el=document.getElementById(id);if(el)el.value=keep[id]});
