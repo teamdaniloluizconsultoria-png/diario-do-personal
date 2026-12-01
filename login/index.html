@@ -1591,6 +1591,10 @@ async function setReg(k,t,rep,a,date){
     showMsg('Não é possível alterar registros de datas passadas.');
     return;
   }
+  /* Resposta instantânea: mostra na tela já; salva em seguida e desfaz se o servidor recusar */
+  var antes=S.reg[k];
+  if(nt)S.reg[k]=nt;else delete S.reg[k];
+  snap();
   var res=await sb.rpc('registrar_presenca',{
     p_aluno_id:a,
     p_data:aulaDate,
@@ -1598,25 +1602,38 @@ async function setReg(k,t,rep,a,date){
     p_status:nt,
     p_is_reposicao:!!rep
   });
-  if(res.error){werr(res.error.message);return}
+  if(res.error){
+    if(antes)S.reg[k]=antes;else delete S.reg[k];
+    snap();
+    werr(res.error.message);
+    return;
+  }
   if(!OWNER||ui.role==='a'){
     var dtLabel=fd(aulaDate)+' às '+normTime(aulaHora);
     if(nt==='j')await pushAlunoNotif(a,'Avisou que vai faltar ('+dtLabel+')');
     else if(cur==='j'&&!nt)await pushAlunoNotif(a,'Desfez o aviso de falta ('+dtLabel+')');
   }
-  await refreshAll();
+  refreshAll();
 }
 
 async function togglePay(id){
   if(!OWNER||!UID)return;
-  var m=mes(),k=id+'|'+m,res;
-  if(S.pagos[k]){
+  var m=mes(),k=id+'|'+m,res,estavaPago=!!S.pagos[k];
+  /* Resposta instantânea: marca/desmarca na tela já e desfaz se o servidor recusar */
+  if(estavaPago)delete S.pagos[k];else S.pagos[k]=k;
+  snap();
+  if(estavaPago){
     res=await sb.from('pagamentos').delete().eq('aluno_id',id).eq('mes',m).eq('personal_id',UID);
   }else{
     res=await sb.from('pagamentos').insert({personal_id:UID,aluno_id:id,mes:m});
   }
-  if(res.error){werr(res.error.message);return}
-  await refreshAll();
+  if(res.error){
+    if(estavaPago)S.pagos[k]=k;else delete S.pagos[k];
+    snap();
+    werr(res.error.message);
+    return;
+  }
+  refreshAll();
 }
 
 async function addAluno(){
@@ -2889,9 +2906,16 @@ async function refreshAll(){
   if(isRefreshing){refreshQueued=true;return}
   isRefreshing=true;
   try{
-    var perRes=await sb.from('personais').select('user_id,nome_profissional,whatsapp,pix_key,piloto_ate,ativo,is_super_admin,plano,assinatura_ate,assinatura_status').eq('user_id',UID).maybeSingle();
+    /* Desempenho: o servidor fica nos EUA, então cada ida e volta custa ~0,2–0,4 s.
+       As consultas independentes saem juntas (Promise.all): 2–3 rodadas em vez de ~13 em fila. */
+    var COLS_PERS='user_id,nome_profissional,whatsapp,pix_key,piloto_ate,ativo,is_super_admin,plano,assinatura_ate,assinatura_status';
+    var r1=await Promise.all([
+      sb.from('personais').select(COLS_PERS).eq('user_id',UID).maybeSingle(),
+      sb.from('vinculos').select('user_id,aluno_id,personal_id').eq('user_id',UID)
+    ]);
+    var perRes=r1[0],vincProprio=r1[1];
 
-    if(!perRes.data){
+    if(!perRes.data&&!(vincProprio.data&&vincProprio.data.length)){
       try{
         var pendPers=localStorage.getItem('diario_pending_personal');
         if(pendPers){
@@ -2903,7 +2927,7 @@ async function refreshAll(){
               p_pix_key:pdObj.pix_key||''
             });
             localStorage.removeItem('diario_pending_personal');
-            perRes=await sb.from('personais').select('user_id,nome_profissional,whatsapp,pix_key,piloto_ate,ativo,is_super_admin,plano,assinatura_ate,assinatura_status').eq('user_id',UID).maybeSingle();
+            perRes=await sb.from('personais').select(COLS_PERS).eq('user_id',UID).maybeSingle();
           }
         }
       }catch(e){}
@@ -2913,73 +2937,85 @@ async function refreshAll(){
     if(OWNER&&!pushChecked){pushChecked=true;checkPushState()}
     ui.role=OWNER?'p':'a';
     S.perfil=perRes.data||null;
+    S.repDismissed=OWNER?loadRepDismissed():{};
+
+    /* Presenças: só dos últimos meses (histórico do mês anterior, frequência e créditos de 15 dias).
+       Sem esse limite a consulta cresceria para sempre. */
+    var dIni=new Date();dIni.setDate(1);dIni.setMonth(dIni.getMonth()-3);
+    var presDesde=iso(dIni);
+
+    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,occRes=null,pStuRes=null;
+    var myPersonalId;
 
     if(OWNER){
-      S.repDismissed=loadRepDismissed();
+      myPersonalId=UID;
+      var r2=await Promise.all([
+        sb.from('vinculos').select('user_id,aluno_id,personal_id').eq('personal_id',UID),
+        sb.from('app_config').select('chave,valor').eq('personal_id',UID).in('chave',['rep_slots_dow']),
+        sb.from('alunos').select('id,nome,tipo,valor,venc').eq('personal_id',UID),
+        sb.from('aulas').select('id,aluno_id,dow,hora').eq('personal_id',UID),
+        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora').eq('personal_id',UID),
+        sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao').eq('personal_id',UID).gte('data',presDesde),
+        sb.from('pagamentos').select('aluno_id,mes').eq('personal_id',UID),
+        sb.from('contatos').select('aluno_id,telefone').eq('personal_id',UID),
+        sb.from('codigos_acesso').select('aluno_id,codigo').eq('personal_id',UID),
+        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_resumo_personais'):Promise.resolve(null),
+        syncFeedFromCloud()
+      ]);
+      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];
     }else{
-      S.repDismissed={};
-    }
-
-    var vincRes=await sb.from('vinculos').select('user_id,aluno_id,personal_id').eq(OWNER?'personal_id':'user_id',UID);
-    S.vinc={};
-    var myPersonalId=OWNER?UID:null;
-    (vincRes.data||[]).forEach(function(v){
-      S.vinc[v.user_id]=v.aluno_id;
-      if(!OWNER&&v.personal_id)myPersonalId=v.personal_id;
-    });
-    S.personalId=myPersonalId;
-
-    if(!OWNER&&myPersonalId){
-      var pStuRes=await sb.from('personais').select('user_id,nome_profissional,whatsapp,pix_key,piloto_ate,ativo').eq('user_id',myPersonalId).maybeSingle();
+      vincRes=vincProprio;
+      var vin=(vincProprio.data||[])[0];
+      if(!vin){
+        S.vinc={};S.personalId=null;S.repSlots={};
+        S.alunos=[];S.aulas=[];S.rep=[];S.reg={};S.pagos={};S.tel={};S.codigos={};S.occPersonal=[];S.adminPersonais=[];
+        loaded=true;
+        snap();
+        return;
+      }
+      myPersonalId=vin.personal_id;
+      var aId=vin.aluno_id;
+      var r3=await Promise.all([
+        sb.from('personais').select('user_id,nome_profissional,whatsapp,pix_key,piloto_ate,ativo').eq('user_id',myPersonalId).maybeSingle(),
+        sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow']),
+        sb.from('alunos').select('id,nome,tipo,valor,venc').eq('id',aId),
+        sb.from('aulas').select('id,aluno_id,dow,hora').eq('aluno_id',aId),
+        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora').eq('aluno_id',aId),
+        sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao').eq('aluno_id',aId).gte('data',presDesde),
+        sb.from('pagamentos').select('aluno_id,mes').eq('aluno_id',aId),
+        sb.rpc('agenda_ocupacao_personal')
+      ]);
+      pStuRes=r3[0];cfgRes=r3[1];alunosRes=r3[2];aulasRes=r3[3];repRes=r3[4];presRes=r3[5];pagRes=r3[6];occRes=r3[7];
       S.perfil=pStuRes.data||null;
     }
 
+    S.vinc={};
+    (vincRes.data||[]).forEach(function(v){S.vinc[v.user_id]=v.aluno_id});
+    S.personalId=myPersonalId;
+
     S.repSlots={};
-    if(myPersonalId){
-      var cfgRes=await sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow']);
-      (cfgRes.data||[]).forEach(function(row){
-        if(row.chave==='rep_slots_dow'&&row.valor){
-          try{
-            var parsed=JSON.parse(row.valor);
-            if(parsed&&typeof parsed==='object'){S.repSlots=parsed;saveLocalRepSlots()}
-          }catch(e){}
-        }
-      });
-      if(!Object.keys(S.repSlots).length){
-        var loc=loadLocalRepSlots();
-        if(loc)S.repSlots=loc;
+    (cfgRes.data||[]).forEach(function(row){
+      if(row.chave==='rep_slots_dow'&&row.valor){
+        try{
+          var parsed=JSON.parse(row.valor);
+          if(parsed&&typeof parsed==='object'){S.repSlots=parsed;saveLocalRepSlots()}
+        }catch(e){}
       }
+    });
+    if(!Object.keys(S.repSlots).length){
+      var loc=loadLocalRepSlots();
+      if(loc)S.repSlots=loc;
     }
 
-    if(!OWNER&&!S.vinc[UID]){
-      S.alunos=[];S.aulas=[];S.rep=[];S.reg={};S.pagos={};S.tel={};S.codigos={};S.occPersonal=[];S.adminPersonais=[];
-      loaded=true;
-      snap();
-      return;
-    }
-
-    var tenantCol=OWNER?'personal_id':'id';
-    var tenantVal=OWNER?UID:S.vinc[UID];
-
-    var alunosRes=await sb.from('alunos').select('id,nome,tipo,valor,venc').eq(tenantCol,tenantVal);
     S.alunos=(alunosRes.data||[]).map(function(x){
       return {id:x.id,nome:x.nome,tipo:x.tipo,valor:Number(x.valor||0),venc:Number(x.venc||10)};
     });
-
-    var childCol=OWNER?'personal_id':'aluno_id';
-    var childVal=OWNER?UID:S.vinc[UID];
-
-    var aulasRes=await sb.from('aulas').select('id,aluno_id,dow,hora').eq(childCol,childVal);
     S.aulas=(aulasRes.data||[]).map(function(x){
       return {id:x.id,a:x.aluno_id,dow:Number(x.dow),h:normTime(x.hora)};
     });
-
-    var repRes=await sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora').eq(childCol,childVal);
     S.rep=(repRes.data||[]).map(function(r){
       return {id:r.id,a:r.aluno_id,orig:r.falta_data,origH:r.falta_hora?normTime(r.falta_hora):null,data:r.data||null,h:r.hora?normTime(r.hora):null};
     });
-
-    var presRes=await sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao').eq(childCol,childVal);
     S.reg={};
     (presRes.data||[]).forEach(function(p){
       var hh=normTime(p.hora);
@@ -2990,8 +3026,6 @@ async function refreshAll(){
         if(matched)S.reg['R'+matched.id]=p.status;
       }
     });
-
-    var pagRes=await sb.from('pagamentos').select('aluno_id,mes').eq(childCol,childVal);
     S.pagos={};
     (pagRes.data||[]).forEach(function(pg){
       S.pagos[pg.aluno_id+'|'+pg.mes]=pg.aluno_id+'|'+pg.mes;
@@ -3000,30 +3034,17 @@ async function refreshAll(){
     S.tel={};
     S.codigos={};
     S.occPersonal=[];
+    S.adminPersonais=[];
     if(OWNER){
-      var contRes=await sb.from('contatos').select('aluno_id,telefone').eq('personal_id',UID);
-      (contRes.data||[]).forEach(function(c){if(c.telefone)S.tel[c.aluno_id]=c.telefone});
-
-      var codRes=await sb.from('codigos_acesso').select('aluno_id,codigo').eq('personal_id',UID);
-      (codRes.data||[]).forEach(function(c){if(c.codigo)S.codigos[c.aluno_id]=c.codigo});
-
-      if(S.perfil&&S.perfil.is_super_admin){
-        var admListRes=await sb.rpc('admin_resumo_personais');
-        if(!admListRes.error&&Array.isArray(admListRes.data))S.adminPersonais=admListRes.data;
-      }else{
-        S.adminPersonais=[];
-      }
+      (contRes&&contRes.data||[]).forEach(function(c){if(c.telefone)S.tel[c.aluno_id]=c.telefone});
+      (codRes&&codRes.data||[]).forEach(function(c){if(c.codigo)S.codigos[c.aluno_id]=c.codigo});
+      if(admListRes&&!admListRes.error&&Array.isArray(admListRes.data))S.adminPersonais=admListRes.data;
     }else{
-      S.adminPersonais=[];
-      var occRes=await sb.rpc('agenda_ocupacao_personal');
-      if(!occRes.error&&Array.isArray(occRes.data))S.occPersonal=occRes.data;
+      if(occRes&&!occRes.error&&Array.isArray(occRes.data))S.occPersonal=occRes.data;
     }
 
     loaded=true;
-    if(OWNER){
-      await syncFeedFromCloud();
-      detectChanges();
-    }
+    if(OWNER)detectChanges();
     subscribeRealtime();
     if(!notified){notified=true;notify()}
     snap();
@@ -3059,7 +3080,7 @@ async function refreshAll(){
     UID=session&&session.user?session.user.id:null;
     if(UID){
       await refreshAll();
-      if(!pollTimer)pollTimer=setInterval(scheduleRefresh,8000);
+      if(!pollTimer)pollTimer=setInterval(scheduleRefresh,30000);
     }else{
       OWNER=false;prevSnap=null;
       if(rtChannel){try{sb.removeChannel(rtChannel)}catch(e){}rtChannel=null;rtFilterKey=null}
@@ -3073,7 +3094,7 @@ async function refreshAll(){
   UID=SESSION&&SESSION.user?SESSION.user.id:null;
   if(UID){
     await refreshAll();
-    if(!pollTimer)pollTimer=setInterval(scheduleRefresh,8000);
+    if(!pollTimer)pollTimer=setInterval(scheduleRefresh,30000);
   }else{
     render();
   }
