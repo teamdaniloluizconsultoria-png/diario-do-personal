@@ -9,6 +9,7 @@
   - `/login/index.html` — Aplicação Web / PWA completa (Visão do Personal + Visão do Aluno + Aba Super Admin).
   - `/apple-touch-icon.png` e `/login/apple-touch-icon.png` — Ícone PNG 180×180 para iOS "Adicionar à Tela de Início".
   - `/login/sw.js`, `/login/manifest.webmanifest`, `/login/icon-192.png`, `/login/icon-512.png` — Service Worker (só notificações push, sem cache) e manifest estático do PWA (o iPhone exige o app instalado na Tela de Início para push).
+  - `/login/videos/` — tutoriais em vídeo do Personal (MP4 + capa JPG); scripts de geração em `/ferramentas/videos/`.
   - `/supabase-schema.sql` — Schema consolidado do banco (tabelas, triggers, RLS, Realtime e RPCs). Migrations aplicadas ficam em `/supabase/migrations/`.
 
 ---
@@ -79,6 +80,7 @@
    - Cabeçalho exibe: `[Logo]` + `GESTÃO & PERFORMANCE` + `Diário do Personal`; à direita, botão de tema e botão **☰ Menu** (substituiu o "Sair").
    - **Menu lateral** (abre da direita para a esquerda; `openDrawer()` / `closeDrawer()` / `renderDrawer()`, elemento `#drawer`):
      - **Mensagens rápidas** (`QM` em `/login/index.html`): escolhe o modelo → escolhe o aluno → abre o WhatsApp com o texto pronto (`enviarQM`). Modelos: **Convite para o app** (link de login + código do aluno), **Mensalidade em atraso** (respeitoso, com a chave Pix; lista só alunos atrasados) e **Aulas para repor** (créditos válidos e prazo de 15 dias; lista só quem tem crédito). Para criar um modelo novo, adicionar uma entrada em `QM` (`ic`, `t`, `d`, `vazio`, `alunos()`, `info(a)`, `msg(a)`).
+     - **Tutoriais em vídeo** (`TUTORIAIS`, `abrirTutorial(i)`, `tutView(i)`): 7 vídeos verticais narrados em `/login/videos/` (`.mp4` + capa `.jpg`): cadastrar aluno, horários do aluno, convite pelo WhatsApp, horários de reposição, presença, falta avisada e mensalidade paga. Player dentro do menu com Anterior/Próximo; `renderDrawer()` **não** redesenha enquanto o mesmo tutorial está aberto (o vídeo não reinicia nos refreshes) e `closeDrawer()` pausa o vídeo. Para regenerar: `/ferramentas/videos/LEIA-ME.md`.
      - **Meu perfil profissional** (`perfilCard`) e **Avisos no celular** (`pushCard`), que saíram da aba Alunos.
      - **Instalar o app**: passo a passo iPhone (Safari) e Android (Chrome) (`installCard`).
      - **Trocar senha** e **Sair da conta**.
