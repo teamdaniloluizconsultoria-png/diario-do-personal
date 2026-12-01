@@ -493,6 +493,17 @@ input:focus,select:focus{
 .free-hint{margin:8px 0 0;font-size:13.5px}
 .free-pick{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--ac-soft);color:var(--ac-ink);font-size:13.5px;font-weight:600}
 .free-extra{margin-top:14px;padding-top:12px;border-top:1px dashed var(--ln)}
+/* Cobrar hoje (aba Pagamentos) */
+.hoje-card{border:1px solid rgba(217,119,6,.28);background:linear-gradient(180deg,var(--warn-bg),var(--sf))}
+.hoje-card .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hoje-card .hd b{font-size:17px}
+.hoje-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px dashed var(--ln)}
+.hoje-row:first-of-type{border-top:0}
+.hoje-row .who{min-width:0}
+.hoje-row .who b{display:block;font-size:15px}
+.hoje-row .who span{display:block;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.hoje-row .btns{margin-top:0}
+.alert.link{cursor:pointer}
 .free-empty{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--sf-fill);border:1px dashed var(--ln)}
 .free-empty .ic{font-size:22px;line-height:1.1;flex:0 0 auto}
 .free-empty .tx{min-width:0}
@@ -1335,6 +1346,27 @@ function installCard(){
     '<li>Confirme em <b>Instalar</b> (ou <b>Adicionar</b>).</li>'+
     '<li>A partir de agora, abra pelo ícone na tela inicial.</li>'+
   '</ol></details>';
+  return h+'</div>';
+}
+
+/* ---------- vencimentos de hoje ---------- */
+function vencemHoje(){
+  var t=hoje();
+  return S.alunos.filter(function(a){
+    if(!isPres(a))return false;
+    var p=pay(a);
+    return p.due===t&&p.s!=='pago';
+  }).sort(byNome);
+}
+function cobrarHojeCard(){
+  var lst=vencemHoje();
+  if(!lst.length)return '';
+  var h='<div class="card hoje-card"><div class="hd"><b>💰 Cobrar hoje</b><span class="tag warn">'+lst.length+' vencimento'+(lst.length>1?'s':'')+'</span></div>'+
+    '<div class="mut" style="margin:4px 0 6px;font-size:13.5px">Mensalidades que vencem hoje e ainda não foram marcadas como pagas.</div>';
+  h+=lst.map(function(a){
+    return '<div class="hoje-row"><div class="who"><b>'+esc(a.nome)+'</b><span>'+brl(a.valor)+' · vence hoje</span></div>'+
+      '<div class="btns"><button class="b sm wa" onclick="cobrar(\''+a.id+'\')">Cobrar</button><button class="b sm p" onclick="togglePay(\''+a.id+'\')">Pago</button></div></div>';
+  }).join('');
   return h+'</div>';
 }
 
@@ -2626,11 +2658,16 @@ function personalView(){
   if(pi&&pi.plano==='piloto'&&pi.days!==null&&pi.days<=3){
     h+='<div class="alert">Seu teste grátis termina '+(pi.days===0?'hoje':'em '+pi.days+' dia(s)')+'. <a href="#" onclick="abrirCheckout(\'mensal\');return false" style="color:inherit;text-decoration:underline">Assinar por '+PRECO_MENSAL+'</a>'+(temPlanoAnual()?' ou <a href="#" onclick="abrirCheckout(\'anual\');return false" style="color:inherit;text-decoration:underline">'+PRECO_ANUAL+' (2 meses grátis)</a>':'')+'</div>';
   }
+  var vh=vencemHoje();
+  if(vh.length&&ui.tab!=='pag'&&ui.tab!=='adm'){
+    var nomesVh=vh.slice(0,3).map(function(a){return esc(firstName(a))}).join(', ')+(vh.length>3?' e mais '+(vh.length-3):'');
+    h+='<div class="alert link" onclick="tab(\'pag\')">💰 Hoje vence a mensalidade de '+nomesVh+'. Toque para cobrar ›</div>';
+  }
   if(late&&ui.tab!=='pag'&&ui.tab!=='adm')h+='<div class="alert">'+late+' aluno(s) com mensalidade atrasada. Veja Pagamentos.</div>';
   if(ui.tab==='adm'&&isSuperAdmin())return h+vAdminPersonais();
   if(ui.tab==='alunos')return h+vAlunos();
   if(ui.tab==='rep')return h+repArea(null);
-  if(ui.tab==='pag')return h+listaPagto(S.alunos.filter(isPres),false);
+  if(ui.tab==='pag')return h+cobrarHojeCard()+listaPagto(S.alunos.filter(isPres),false);
   return h+vAgenda();
 }
 function toggleNotifPop(){
