@@ -65,7 +65,12 @@
   - Trigger `sync_personal_id_from_aluno` garante `personal_id` consistente em todas as tabelas filhas.
   - Trigger `handle_new_personal_user` em `auth.users` cria automaticamente o perfil em `personais` quando `raw_user_meta_data->>'role' = 'personal'`.
   - Alunos **nunca** leem dados de outros alunos nem de outros personais; a disponibilidade de horários do personal é exposta de forma anônima (apenas data/hora) pela RPC `agenda_ocupacao_personal()`.
-- **Tempo Real:** `REPLICA IDENTITY FULL` + `supabase_realtime` ativo nas tabelas + listener `postgres_changes` no front + refresh em `visibilitychange`/`focus` + polling fallback de `8s`.
+- **Tempo Real:** `REPLICA IDENTITY FULL` + `supabase_realtime` ativo nas tabelas + listener `postgres_changes` no front + refresh em `visibilitychange`/`focus` + polling fallback de `30s` (era 8s; o realtime já cobre o instantâneo).
+- **Desempenho (2026-12-01):** o projeto Supabase fica em `us-east-1` (cada requisição ~0,2–0,4 s do Brasil). Regras:
+  - `refreshAll()` dispara as consultas independentes **juntas** (`Promise.all`): 2–3 rodadas em vez de ~13 em fila (teste com 300 ms/requisição: 3,4 s → 0,7 s para abrir).
+  - Toques que gravam (`setReg`, `togglePay`) atualizam a tela **antes** (otimista), salvam em seguida, desfazem se der erro e chamam `refreshAll()` sem `await`.
+  - `presencas` só dos **últimos 3 meses** (`gte('data', presDesde)`), para a carga não crescer para sempre.
+  - RLS sempre com `(SELECT auth.uid())` / `(SELECT public.meu_aluno_id())` / `(SELECT public.personal_em_dia())` e escrita em políticas separadas por comando (INSERT/UPDATE/DELETE), nunca `FOR ALL` (migration `rls_desempenho`; o advisor de performance do Supabase deve ficar limpo).
 
 ---
 
