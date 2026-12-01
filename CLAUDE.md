@@ -93,7 +93,7 @@
    - **Menu lateral do aluno** (`drawerAluno()`): Minha conta (nome, e-mail, personal, **Trocar senha**), **Instalar o app** (iPhone/Android) e **Sair da conta**. Não há mais rodapé "Trocar senha · Sair" nas páginas.
    - Tela de cadastro com seletor `Sou Aluno` / `Sou Personal`. No modo Personal exibe "7 dias grátis com acesso completo, sem cartão". `/login/?cadastro=personal` abre direto o cadastro de Personal (link usado pela página de vendas).
    - Vinculação via código de 6 dígitos (`claim_code_v2`). Troca/redefinição de senha via e-mail + código de 6 dígitos (`validar_codigo_aluno` / `redefinir_senha_por_codigo_v2`), com limite de tentativas.
-   - **Início:** Card Hero Obsidian `Treino de hoje`, card de `Frequência e constância`, card `Mensalidade` com **Chave Pix do Personal** + botão copiar, e regras. Botão flutuante de WhatsApp abre conversa com o personal vinculado.
+   - **Início:** Card Hero Obsidian `Treino de hoje` (com botão **Avisar que vou faltar** / **Falta avisada · desfazer** só quando há treino fixo ainda por vir hoje; usa `stBtns`/`setReg`, igual à aba Aulas), card de `Frequência e constância`, card `Mensalidade` com **Chave Pix do Personal** + botão copiar, e regras. Botão flutuante de WhatsApp abre conversa com o personal vinculado.
    - **Aulas:** Barra semanal arrastável (Dom → Sáb), Status do mês, Próximas aulas para avisar/desfazer falta, e **Histórico do mês anterior** (100% somente leitura, bloqueando alterações retroativas).
    - **Reposições:** Regra de **validade de 15 dias corridos** a partir da falta (`falta_data`, inclusive cruzando a virada do mês) e **antecedência mínima de 12 horas** para agendar (validado no frontend e na RPC `agendar_reposicao`).
 
