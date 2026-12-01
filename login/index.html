@@ -1752,7 +1752,27 @@ async function signInEmail(){
   var pass=val('auth-pass');
   if(!email||!pass){ui.authErr='Preencha e-mail e senha.';snap();return}
   var res=await sb.auth.signInWithPassword({email:email,password:pass});
-  if(res.error){ui.authErr=res.error.message||'E-mail ou senha inválidos.';snap();return}
+  if(res.error){
+    var m=String(res.error.message||'');
+    if(/not confirmed|confirm/i.test(m)){
+      ui.resendEmail=email;
+      ui.authErr='Seu e-mail ainda não foi confirmado. Abra o link que enviamos para '+email+' (confira também o spam / lixo eletrônico).';
+    }else if(/invalid login credentials/i.test(m)){
+      ui.authErr='E-mail ou senha incorretos.';
+    }else{
+      ui.authErr=m||'Não foi possível entrar. Tente novamente.';
+    }
+    snap();return;
+  }
+  ui.resendEmail='';
+}
+function authRedirectUrl(){return window.location.origin+'/login/'}
+async function reenviarConfirmacao(){
+  var email=ui.resendEmail;
+  if(!email)return;
+  var r=await sb.auth.resend({type:'signup',email:email,options:{emailRedirectTo:authRedirectUrl()}});
+  if(r.error){showMsg('Não foi possível reenviar agora: '+(r.error.message||'tente novamente em alguns minutos')+'.');return}
+  showMsg('Enviamos um novo link de confirmação para '+email+'. Abra o e-mail e toque em "Confirmar e-mail". Se não aparecer, confira o spam / lixo eletrônico.');
 }
 
 async function signUpEmail(){
@@ -1779,13 +1799,15 @@ async function signUpEmail(){
   }
 
   var signOpts=isPersonal?{data:{role:'personal',nome_profissional:prof,whatsapp:whats,pix_key:pix}}:{data:{role:'aluno'}};
+  signOpts.emailRedirectTo=authRedirectUrl();
   var res=await sb.auth.signUp({email:email,password:pass,options:signOpts});
   if(res.error){ui.authErr=res.error.message||'Não foi possível criar a conta.';snap();return}
 
   if(!res.data.session){
-    ui.authErr=isPersonal
-      ?'Conta de Personal criada! Confirme seu e-mail (se ativado) e faça login. Também enviamos um e-mail de boas-vindas com o passo a passo; se não encontrar, confira o lixo eletrônico (spam).'
-      :'Conta criada! Verifique seu e-mail (se a confirmação estiver ativa) e depois faça login.';
+    ui.authMode='login';
+    ui.resendEmail=email;
+    ui.authErr='Quase lá! Enviamos um link de confirmação para '+email+'. Abra o e-mail, toque em "Confirmar e-mail" e depois entre com a sua senha. Não achou? Confira o spam / lixo eletrônico.'+
+      (isPersonal?' Assim que confirmar, chega também o e-mail de boas-vindas com o passo a passo.':'');
     snap();
     return;
   }
@@ -2242,6 +2264,7 @@ function authView(){
     '<input class="w" id="auth-pass" type="password" autocomplete="current-password" placeholder="Sua senha" onkeydown="if(event.key===\'Enter\')signInEmail()">'+
     '</div>'+
     '<div class="err" role="alert">'+esc(ui.authErr)+'</div>'+
+    (ui.resendEmail?'<div class="btns" style="justify-content:center"><button class="b sm" onclick="reenviarConfirmacao()">Reenviar e-mail de confirmação</button></div>':'')+
     '<div class="btns" style="justify-content:center"><button class="b p" onclick="signInEmail()" style="width:100%">Entrar</button></div>'+
     '<div class="btns" style="justify-content:center"><button class="b sm" onclick="ui.authMode=\'signup\';ui.authErr=\'\';snap()">Primeiro acesso · Criar conta</button></div>'+
     '<div class="btns" style="justify-content:center;margin-top:4px"><button class="b sm" style="border-color:transparent;background:none;color:var(--mut);font-size:13px" onclick="ui.authMode=\'reset\';ui.authErr=\'\';snap()">Esqueci a senha / Trocar senha</button></div>'+
