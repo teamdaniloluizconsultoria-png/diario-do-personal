@@ -1318,3 +1318,11 @@ DO $$ BEGIN
   PERFORM cron.unschedule('aviso-vencimentos-do-dia');
 EXCEPTION WHEN OTHERS THEN NULL; END $$;
 SELECT cron.schedule('aviso-vencimentos-do-dia', '0 11 * * *', $$SELECT public.notificar_vencimentos_do_dia()$$);
+
+-- =============================================================================
+-- 19. SENHA POR E-MAIL (migration remove_senha_por_codigo, 2026-12-01) — remove as RPCs da seção 11
+-- =============================================================================
+-- "Esqueci a senha" agora é link por e-mail (Supabase Auth) e "Trocar senha" logado usa updateUser.
+-- O código de 6 dígitos só vincula aluno (claim_code_v2). Nenhuma função de public fica executável por anon.
+DROP FUNCTION IF EXISTS public.redefinir_senha_por_codigo_v2(text, text, text);
+DROP FUNCTION IF EXISTS public.validar_codigo_aluno(uuid, text);
