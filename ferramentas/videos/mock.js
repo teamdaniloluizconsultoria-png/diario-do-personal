@@ -85,19 +85,43 @@
         return { data: null, error: null };
       }
       if(name === 'agenda_ocupacao_personal' || name === 'admin_resumo_personais') return { data: [], error: null };
+      if(name === 'agendar_reposicao'){
+        var r = tbl('reposicoes').find(function(x){ return x.id === a.p_reposicao_id; });
+        if(r){ r.data = a.p_data; r.hora = String(a.p_hora).slice(0,5) + ':00'; }
+        return { data: null, error: null };
+      }
+      if(name === 'desmarcar_reposicao'){
+        var r2 = tbl('reposicoes').find(function(x){ return x.id === a.p_reposicao_id; });
+        if(r2){ r2.data = null; r2.hora = null; }
+        return { data: null, error: null };
+      }
+      if(name === 'claim_code_v2'){
+        var c = tbl('codigos_acesso').find(function(x){ return x.codigo === a.p_codigo; });
+        if(!c || !SESS) return { data: { erro: 'Código inválido.' }, error: null };
+        tbl('vinculos').push({ user_id: SESS.user.id, aluno_id: c.aluno_id, personal_id: c.personal_id });
+        return { data: { aluno_id: c.aluno_id }, error: null };
+      }
       return { data: null, error: null };
     });
   }
 
-  var sess = { user: { id: 'u1', email: 'ricardo@exemplo.com' }, access_token: 'x' };
+  var SESS = window.__SESS === undefined ? { user: { id: 'u1', email: 'ricardo@exemplo.com' }, access_token: 'x' } : window.__SESS;
+  var cbs = [];
   var ch = { on: function(){ return ch; }, subscribe: function(){ return ch; } };
   window.supabase = { createClient: function(){
     return {
       auth: {
-        getSession: function(){ return Promise.resolve({ data: { session: sess } }); },
-        onAuthStateChange: function(){ return { data: { subscription: { unsubscribe: function(){} } } }; },
-        signOut: function(){ return Promise.resolve({}); },
-        getUser: function(){ return Promise.resolve({ data: { user: sess.user } }); }
+        getSession: function(){ return Promise.resolve({ data: { session: SESS } }); },
+        onAuthStateChange: function(cb){ cbs.push(cb); return { data: { subscription: { unsubscribe: function(){} } } }; },
+        signOut: function(){ SESS = null; cbs.forEach(function(cb){ cb('SIGNED_OUT', null); }); return Promise.resolve({}); },
+        getUser: function(){ return Promise.resolve({ data: { user: SESS && SESS.user } }); },
+        signUp: function(o){ return wait().then(function(){ return { data: { session: null, user: { id: window.__NOVO_UID || 's9', email: o.email } }, error: null }; }); },
+        signInWithPassword: function(o){ return wait().then(function(){
+          SESS = { user: { id: window.__NOVO_UID || 's9', email: o.email }, access_token: 'y' };
+          cbs.forEach(function(cb){ cb('SIGNED_IN', SESS); });
+          return { data: { session: SESS, user: SESS.user }, error: null };
+        }); },
+        resend: function(){ return Promise.resolve({ error: null }); }
       },
       from: function(t){ return new Q(t); },
       rpc: rpc,
