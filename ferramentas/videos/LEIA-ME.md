@@ -4,7 +4,7 @@ Os vídeos de `/login/videos/` (vertical 1080×1920) são a tela real do app gra
 **simulado** (`mock.js`, dados fictícios), narração da ElevenLabs (voz "Ruth", `eleven_multilingual_v2`)
 e legenda simples.
 
-1. Narração: um áudio por vídeo com o texto de `roteiros.json`, frases separadas por `<break time="1.0s" />`.
+1. Narração (vídeos `v1`…`v7` do Personal e `a1`…`a3` do aluno): um áudio por vídeo com o texto de `roteiros.json`, frases separadas por `<break time="1.0s" />`.
    Salvar como `v1.mp3` … `v7.mp3` nesta pasta.
 2. Tempos das frases: `silencedetect` (pausas ≥ 0,9 s) → `tempos.json` (`ini`/`fim` de cada frase).
 3. Servir o repositório: `python3 -m http.server 8765` na raiz.

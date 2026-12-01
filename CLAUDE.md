@@ -9,7 +9,7 @@
   - `/login/index.html` — Aplicação Web / PWA completa (Visão do Personal + Visão do Aluno + Aba Super Admin).
   - `/apple-touch-icon.png` e `/login/apple-touch-icon.png` — Ícone PNG 180×180 para iOS "Adicionar à Tela de Início".
   - `/login/sw.js`, `/login/manifest.webmanifest`, `/login/icon-192.png`, `/login/icon-512.png` — Service Worker (só notificações push, sem cache) e manifest estático do PWA (o iPhone exige o app instalado na Tela de Início para push).
-  - `/login/videos/` — tutoriais em vídeo do Personal (MP4 + capa JPG); scripts de geração em `/ferramentas/videos/`.
+  - `/login/videos/` — tutoriais em vídeo do Personal (`01`…`07`) e do aluno (`aluno-01`…`aluno-03`), MP4 + capa JPG; scripts de geração em `/ferramentas/videos/`.
   - `/supabase-schema.sql` — Schema consolidado do banco (tabelas, triggers, RLS, Realtime e RPCs). Migrations aplicadas ficam em `/supabase/migrations/`.
 
 ---
@@ -97,7 +97,7 @@
    - **Aba Exclusiva Super Admin (`📊 Personais`):** Visível apenas quando `is_super_admin = true` (Danilo), chamando `admin_resumo_personais()` para listar os personais cadastrados e quantos alunos cada um cadastrou.
 2. **Visão do Aluno:**
    - Cabeçalho exibe: `[Logo]` + `DIÁRIO DO PERSONAL` + `nome_profissional` do personal vinculado; à direita, tema e **☰ Menu**.
-   - **Menu lateral do aluno** (`drawerAluno()`): Minha conta (nome, e-mail, personal, **Trocar senha** — nova senha 2×, `updateUser`), **Instalar o app** (iPhone/Android) e **Sair da conta**. Não há mais rodapé "Trocar senha · Sair" nas páginas.
+   - **Menu lateral do aluno** (`drawerAluno()`): Minha conta (nome, e-mail, personal, **Trocar senha** — nova senha 2×, `updateUser`), **Tutoriais em vídeo** (`TUTORIAIS_ALUNO`, nesta ordem: avisar falta, agendar reposição, primeiro acesso; `listaTutoriais()` escolhe a lista pelo perfil e o mesmo player `tutView`), **Instalar o app** (iPhone/Android) e **Sair da conta**. Não há mais rodapé "Trocar senha · Sair" nas páginas.
    - Tela de cadastro com seletor `Sou Aluno` / `Sou Personal`. No modo Personal exibe "7 dias grátis com acesso completo, sem cartão". `/login/?cadastro=personal` abre direto o cadastro de Personal (link usado pela página de vendas).
    - Vinculação via código de 6 dígitos (`claim_code_v2`), com limite de tentativas.
    - **Senha (Personal e aluno):** "Esqueci a senha" no login envia link por e-mail (`enviarLinkSenha` → `resetPasswordForEmail`, mensagem igual exista ou não a conta); o link volta para `/login/` (`AUTH_RETORNO.recuperacao` / evento `PASSWORD_RECOVERY`) e abre "Defina sua nova senha" (`openChangePassModal(true)` → `submitChangePass` → `updateUser`). "Trocar senha" logado fica no ☰ Menu dos dois. Modelo do e-mail "Reset Password" em `/supabase/templates/redefinir-senha.html` (assunto "Redefinir senha · Diário do Personal"). O código de 6 dígitos **não** troca mais senha (migration `remove_senha_por_codigo`).
