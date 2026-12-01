@@ -11,7 +11,10 @@ const OUT = process.argv[5];
 const LEAD = 1.0;   // segundos de tela antes da narração
 const TAIL = 1.6;   // segundos depois da narração
 
-const HORA = { v1: '09:10', v2: '09:10', v3: '09:10', v4: '09:10', v5: '18:40', v6: '09:10', v7: '10:05' }[VID];
+const HORA = { v1: '09:10', v2: '09:10', v3: '09:10', v4: '09:10', v5: '18:40', v6: '09:10', v7: '10:05', a1: '06:10', a2: '09:10', a3: '09:10' }[VID];
+const ALUNO = VID[0] === 'a';
+// sessão: personal (u1), aluno Camila já vinculado (s1) ou ninguém logado (primeiro acesso)
+const SESSAO = VID === 'a3' ? null : (ALUNO ? { user: { id: 's1', email: 'camila@email.com' }, access_token: 'x' } : undefined);
 
 // ---------- dados fictícios ----------
 function dados(){
@@ -21,6 +24,13 @@ function dados(){
     al('a4', 'Tiago Mendes', 450, 5), al('a5', 'Juliana Rocha', 400, 15)
   ];
   if (VID !== 'v1') alunos.push(al('a6', 'Mariana Souza', 250, 10));
+  const extra = {};
+  if (VID === 'a2') {
+    extra.reposicoes = [{ id: 'r1', personal_id: 'u1', aluno_id: 'a1', falta_data: '2026-12-07', falta_hora: '07:00:00', data: null, hora: null },
+      { id: 'r0', personal_id: 'u1', aluno_id: 'a1', falta_data: '2026-12-04', falta_hora: '07:00:00', data: null, hora: null }];
+    extra.presencas = [{ personal_id: 'u1', aluno_id: 'a1', data: '2026-12-07', hora: '07:00:00', status: 'j', is_reposicao: false },
+      { personal_id: 'u1', aluno_id: 'a1', data: '2026-12-04', hora: '07:00:00', status: 'j', is_reposicao: false }];
+  }
   const aula = (id, a, dow, h) => ({ id, personal_id: 'u1', aluno_id: a, dow, hora: h + ':00' });
   const aulas = [
     aula('c1', 'a1', 1, '07:00'), aula('c2', 'a1', 3, '07:00'), aula('c3', 'a1', 5, '07:00'),
@@ -35,10 +45,10 @@ function dados(){
     personais: [{ user_id: 'u1', nome_profissional: 'Ricardo Almeida / Personal', whatsapp: '11999998888', pix_key: 'ricardo@pix.com',
       piloto_ate: '2026-12-01', ativo: true, is_super_admin: false, plano: 'mensal', assinatura_ate: '2027-12-31', assinatura_status: 'active' }],
     vinculos: [{ user_id: 's1', aluno_id: 'a1', personal_id: 'u1' }, { user_id: 's2', aluno_id: 'a2', personal_id: 'u1' }],
-    app_config: [{ personal_id: 'u1', chave: 'rep_slots_dow', valor: JSON.stringify(VID === 'v4' ? { 2: ['06:00', '12:00'], 4: ['12:00'] } : { 1: ['06:00', '12:00', '18:00'], 3: ['12:00', '17:00'], 5: ['06:00', '12:00'] }) },
+    app_config: [{ personal_id: 'u1', chave: 'rep_slots_dow', valor: JSON.stringify(VID === 'v4' ? { 2: ['06:00', '12:00'], 4: ['12:00'] } : { 1: ['06:00', '12:00', '18:00'], 3: ['12:00', '17:00'], 4: ['07:00', '12:00', '18:00'], 5: ['06:00', '12:00'] }) },
       { personal_id: 'u1', chave: 'aluno_feed', valor: '[]' }],
     alunos, aulas,
-    reposicoes: [], presencas: [],
+    reposicoes: extra.reposicoes || [], presencas: extra.presencas || [],
     pagamentos: [{ personal_id: 'u1', aluno_id: 'a1', mes: '2026-12' }, { personal_id: 'u1', aluno_id: 'a5', mes: '2026-12' }],
     contatos: alunos.map(a => ({ personal_id: 'u1', aluno_id: a.id, telefone: tel[a.id] })),
     codigos_acesso: alunos.map(a => ({ personal_id: 'u1', aluno_id: a.id, codigo: cod[a.id] }))
@@ -76,16 +86,17 @@ const FX = `
     return r.abort();
   });
   await page.addInitScript(FX);
+  if (SESSAO !== undefined) await page.addInitScript(s => { window.__SESS = s; window.__NOVO_UID = 's9'; }, SESSAO);
   await page.clock.setFixedTime(new Date(`2026-12-09T${HORA}:00-03:00`));
   await page.goto('http://localhost:8765/login/');
-  await page.waitForSelector('.tab-btn');
+  await page.waitForSelector(VID === 'a3' ? '#auth-email' : '.tab-btn');
   await page.waitForTimeout(800);
 
   // ---------- helpers ----------
   const sleep = ms => page.waitForTimeout(ms);
   async function ver(loc) { await loc.evaluate(el => el.scrollIntoView({ behavior: 'smooth', block: 'center' })); await sleep(700); }
   async function tap(loc, opt = {}) { loc = loc.first(); if (!opt.semScroll) await ver(loc); await sleep(250); await loc.click(); await sleep(opt.depois ?? 500); }
-  async function digitar(sel, txt) { const l = page.locator(sel); await ver(l); await l.click(); await l.pressSequentially(txt, { delay: 75 }); await sleep(250); }
+  async function digitar(sel, txt, rapido) { const l = page.locator(sel); if (!rapido) await ver(l); await l.click(); await l.pressSequentially(txt, { delay: rapido ? 38 : 75 }); await sleep(rapido ? 120 : 250); }
   async function destaque(loc, ms = 1800) { loc = loc.first(); await ver(loc); await loc.evaluate(el => el.classList.add('__hl')); await sleep(ms); await loc.evaluate(el => el.classList.remove('__hl')); }
   async function sóToque(loc) { loc = loc.first(); await ver(loc); const b = await loc.boundingBox(); await page.evaluate(([x, y]) => window.__tapAt(x, y), [b.x + b.width / 2, b.y + b.height / 2]); await sleep(600); }
   async function topo() { await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })); await sleep(600); }
@@ -116,6 +127,29 @@ const FX = `
       document.getElementById('__tx').textContent = t;
       document.getElementById('__bub').textContent = t;
     }, texto);
+  }
+  async function caixaEmail() {
+    await page.evaluate(() => {
+      const o = document.createElement('div');
+      o.id = '__mail';
+      o.innerHTML = '<div class="h"><b>Caixa de entrada</b></div>' +
+        '<div class="m"><div class="de"><span class="av">D</span><div><b>Diário do Personal</b><small>para mim · agora</small></div></div>' +
+        '<div class="as">Confirme seu e-mail · Diário do Personal</div>' +
+        '<div class="cx"><div class="top"><small>GESTÃO &amp; PERFORMANCE</small><b>Diário do Personal</b></div>' +
+        '<div class="cp"><h3>Confirme seu e-mail</h3><p>Falta só um passo para começar a usar o <b>Diário do Personal</b>. Toque no botão abaixo para confirmar que este e-mail é seu:</p>' +
+        '<span class="bt" id="__conf">Confirmar e-mail</span></div></div></div>';
+      const st = document.createElement('style');
+      st.textContent = '#__mail{position:fixed;inset:0;z-index:9999;background:#fff;font:15px -apple-system,system-ui,sans-serif;color:#111318;animation:__in .35s ease-out;overflow:hidden}' +
+        '@keyframes __in{from{transform:translateY(100%)}to{transform:none}}' +
+        '#__mail .h{padding:52px 18px 12px;border-bottom:1px solid #eee;font-size:20px}#__mail .m{padding:16px 18px}' +
+        '#__mail .de{display:flex;gap:10px;align-items:center}#__mail .de small{display:block;color:#6E6E73;font-size:12.5px}' +
+        '#__mail .av{width:38px;height:38px;border-radius:50%;background:#10B981;color:#fff;display:grid;place-items:center;font-weight:800}' +
+        '#__mail .as{font-size:19px;font-weight:700;margin:14px 0}#__mail .cx{border-radius:16px;overflow:hidden;border:1px solid #E5E5EA}' +
+        '#__mail .top{background:#111318;color:#fff;padding:16px 18px}#__mail .top small{display:block;color:#10B981;font-weight:700;letter-spacing:.12em;font-size:10px}#__mail .top b{font-size:18px}' +
+        '#__mail .cp{padding:18px}#__mail .cp h3{margin:0 0 8px;font-size:19px}#__mail .cp p{margin:0 0 16px;line-height:1.5;font-size:14.5px}' +
+        '#__mail .bt{display:inline-block;background:#10B981;color:#051B11;font-weight:800;border-radius:999px;padding:12px 22px}';
+      document.head.appendChild(st); document.body.appendChild(o);
+    });
   }
   async function enviarWhats() {
     await sóToque(page.locator('#__snd'));
@@ -176,6 +210,50 @@ const FX = `
         await tap(hd, { depois: 800 });
         await destaque(page.locator('#app .card', { hasText: 'Tiago Mendes' }), 2600);
       }
+    ],
+    a1: [
+      async () => { await sleep(500); await destaque(page.locator('.card.hl'), 2500); },
+      async () => { await tap(page.locator('.hl-falta button', { hasText: 'Avisar que vou faltar' })); },
+      async () => { await destaque(page.locator('.card.hl'), 3500); },
+      async () => {
+        await tap(aba('Aulas'), { semScroll: true, depois: 900 });
+        const c = page.locator('#app .card', { hasText: 'Sexta · 11/12' });
+        await ver(c); await sleep(400); await tap(c.locator('button', { hasText: 'Avisar que vou faltar' }), { semScroll: true, depois: 900 });
+      },
+      async () => { await tap(page.locator('#app .card', { hasText: 'Sexta · 11/12' }).locator('button', { hasText: 'Falta avisada · desfazer' }), { depois: 900 }); }
+    ],
+    a2: [
+      async () => { await sleep(500); await destaque(page.locator('.card.hl'), 3000); },
+      async () => {
+        await tap(aba('Reposições'), { semScroll: true, depois: 900 });
+        await tap(page.locator('button', { hasText: 'Selecionar para agendar' }), { depois: 700 });
+      },
+      async () => { await tap(page.locator('button[aria-label^="10 de "]'), { depois: 700 }); await destaque(page.locator('.slots'), 1800); },
+      async () => { await tap(page.locator('.slots button', { hasText: '18:00' }), { semScroll: true, depois: 1000 }); await destaque(page.locator('#app .card', { hasText: 'Minha reposição' }), 2500); },
+      async () => { await destaque(page.locator('.free-hint').first(), 3000); }
+    ],
+    a3: [
+      async () => { await sleep(600); await destaque(page.locator('.login .card'), 2500); },
+      async () => {
+        await tap(page.locator('button', { hasText: 'Primeiro acesso · Criar conta' }), { semScroll: true, depois: 400 });
+        await tap(page.locator('.role-seg button', { hasText: 'Sou Aluno' }), { semScroll: true, depois: 200 });
+        await digitar('#auth-email', 'mariana@email.com', true); await digitar('#auth-pass', 'treino123', true);
+        await tap(page.locator('button', { hasText: 'Cadastrar como Aluno' }), { semScroll: true, depois: 300 });
+      },
+      async () => {
+        await caixaEmail(); await sleep(1200);
+        await sóToque(page.locator('#__conf'));
+        await page.evaluate(() => { document.getElementById('__mail').remove(); showMsg('E-mail confirmado! ✅ Agora é só entrar com o seu e-mail e a senha que você criou.'); });
+        await sleep(1500); await tap(page.locator('#msgbox button', { hasText: 'OK' }), { semScroll: true, depois: 200 });
+      },
+      async () => {
+        await digitar('#auth-email', 'mariana@email.com', true); await digitar('#auth-pass', 'treino123', true);
+        await tap(page.locator('button.b.p', { hasText: 'Entrar' }), { semScroll: true, depois: 600 });
+        await page.waitForSelector('#l-code');
+        await digitar('#l-code', '836415', true);
+        await tap(page.locator('button.b.p', { hasText: 'Entrar' }), { semScroll: true, depois: 600 });
+      },
+      async () => { await page.waitForSelector('.card.hl'); await destaque(page.locator('.card.hl'), 2500); }
     ],
     v7: [
       async () => { await tap(aba('Pagamentos'), { semScroll: true, depois: 600 }); },

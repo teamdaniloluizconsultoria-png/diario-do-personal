@@ -1240,16 +1240,14 @@ function renderDrawer(){
 }
 function drawerContent(){
   var h='<div class="drawer-hd"><h2>'+(ui.tut!==null&&ui.tut!==undefined?'Tutorial':(ui.qm?'Mensagem rápida':'Menu'))+'</h2><button type="button" class="theme-btn" onclick="closeDrawer()" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
-  if(!OWNER||ui.role!=='p')return h+drawerAluno();
   if(ui.tut!==null&&ui.tut!==undefined)return h+tutView(ui.tut);
+  if(!OWNER||ui.role!=='p')return h+drawerAluno();
   if(ui.qm)return h+qmView(ui.qm);
   h+='<div class="drawer-sec">Mensagens rápidas</div><div class="qm-list">'+Object.keys(QM).map(function(k){
     var q=QM[k];
     return '<button type="button" class="qm-btn" onclick="ui.qm=\''+k+'\';renderDrawer();var p=document.querySelector(\'.drawer-panel\');if(p)p.scrollTop=0"><span class="ic">'+q.ic+'</span><span class="tx"><b>'+q.t+'</b><span>'+q.d+'</span></span><span class="go">›</span></button>';
   }).join('')+'</div>';
-  h+='<div class="drawer-sec">Tutoriais em vídeo</div><div class="qm-list">'+TUTORIAIS.map(function(v,i){
-    return '<button type="button" class="qm-btn" onclick="abrirTutorial('+i+')"><span class="ic">▶️</span><span class="tx"><b>'+esc(v.t)+'</b><span>'+esc(v.d)+'</span></span><span class="go">›</span></button>';
-  }).join('')+'</div>';
+  h+=tutoriaisMenu();
   h+='<div class="drawer-sec">Meu perfil profissional</div>'+perfilCard();
   h+='<div class="drawer-sec">Notificações</div>'+pushCard();
   h+='<div class="drawer-sec">Instalar o app</div>'+installCard();
@@ -1266,6 +1264,7 @@ function drawerAluno(){
   if(a&&S.perfil&&S.perfil.nome_profissional)h+='<div class="mut" style="margin-top:2px;font-size:13.5px">Personal: '+esc(S.perfil.nome_profissional)+'</div>';
   if(a)h+='<div class="btns"><button class="b sm" onclick="closeDrawer();openChangePassModal()">Trocar senha</button></div>';
   h+='</div>';
+  h+=tutoriaisMenu();
   h+='<div class="drawer-sec">Instalar o app</div>'+installCard();
   h+='<div class="btns" style="margin-top:22px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();signOutApp()">Sair da conta</button></div>';
   return h;
@@ -1289,8 +1288,9 @@ var QM={
         '*Como entrar:*\n'+
         '1) Acesse www.diariodopersonal.com.br/login\n'+
         '2) Toque em "Primeiro acesso · Criar conta" e escolha "Sou Aluno"\n'+
-        '3) Crie seu e-mail e senha\n'+
+        '3) Crie seu e-mail e senha e confirme no e-mail que vai chegar (veja também o spam)\n'+
         '4) Digite o seu código: *'+(codeOf(a)||'------')+'*\n\n'+
+        '▶ Vídeo de 40 segundos mostrando o passo a passo:\nwww.diariodopersonal.com.br/login/videos/aluno-03-primeiro-acesso.mp4\n\n'+
         'Dica: adicione à Tela de Início do celular para abrir como um app. Qualquer dúvida, é só me chamar! 💪';
     }
   },
@@ -1334,20 +1334,31 @@ var TUTORIAIS=[
   {f:'06-falta-avisada',t:'Como registrar uma falta avisada',d:'Gera o crédito de reposição de 15 dias'},
   {f:'07-mensalidade-paga',t:'Como marcar a mensalidade como paga',d:'Recebido no mês e desfazer'}
 ];
+var TUTORIAIS_ALUNO=[
+  {f:'aluno-01-avisar-falta',t:'Como avisar que vai faltar',d:'Pela tela inicial ou pela aba Aulas'},
+  {f:'aluno-02-agendar-reposicao',t:'Como agendar uma reposição',d:'Escolha o dia e um horário livre'},
+  {f:'aluno-03-primeiro-acesso',t:'Como fazer o primeiro acesso',d:'Criar conta, confirmar o e-mail e usar o código'}
+];
+function listaTutoriais(){return (OWNER&&ui.role==='p')?TUTORIAIS:TUTORIAIS_ALUNO}
+function tutoriaisMenu(){
+  return '<div class="drawer-sec">Tutoriais em vídeo</div><div class="qm-list">'+listaTutoriais().map(function(v,i){
+    return '<button type="button" class="qm-btn" onclick="abrirTutorial('+i+')"><span class="ic">▶️</span><span class="tx"><b>'+esc(v.t)+'</b><span>'+esc(v.d)+'</span></span><span class="go">›</span></button>';
+  }).join('')+'</div>';
+}
 function abrirTutorial(i){
   ui.qm=null;ui.tut=i;renderDrawer();
   var p=document.querySelector('.drawer-panel');if(p)p.scrollTop=0;
 }
 function tutView(i){
-  var v=TUTORIAIS[i];
+  var L=listaTutoriais(),v=L[i];
   if(!v)return '';
   var h='<button type="button" class="qm-back" onclick="ui.tut=null;renderDrawer()">‹ Voltar</button>';
-  h+='<div class="card" style="margin-top:6px"><div class="row"><b>🎬 '+esc(v.t)+'</b><span class="tag">'+(i+1)+' de '+TUTORIAIS.length+'</span></div>'+
+  h+='<div class="card" style="margin-top:6px"><div class="row"><b>🎬 '+esc(v.t)+'</b><span class="tag">'+(i+1)+' de '+L.length+'</span></div>'+
     '<div class="mut" style="margin-top:2px;font-size:13.5px">'+esc(v.d)+'</div>'+
     '<video class="tut-video" src="videos/'+v.f+'.mp4" poster="videos/'+v.f+'.jpg" controls playsinline preload="metadata"></video>'+
     '<div class="btns" style="justify-content:space-between">'+
     (i>0?'<button type="button" class="b sm" onclick="abrirTutorial('+(i-1)+')">‹ Anterior</button>':'<span></span>')+
-    (i<TUTORIAIS.length-1?'<button type="button" class="b sm p" onclick="abrirTutorial('+(i+1)+')">Próximo ›</button>':'')+
+    (i<L.length-1?'<button type="button" class="b sm p" onclick="abrirTutorial('+(i+1)+')">Próximo ›</button>':'')+
     '</div></div>';
   return h;
 }

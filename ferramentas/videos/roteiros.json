@@ -1,42 +1,100 @@
 {
- "v1": {"titulo":"Como cadastrar um aluno","falas":[
-  "Neste vídeo, você vai ver como cadastrar um aluno no Diário do Personal.",
-  "Abra a aba Alunos. Preencha o nome completo e o WhatsApp do aluno, com DDD.",
-  "Depois, informe o valor da mensalidade e o dia do vencimento.",
-  "Toque em Salvar aluno.",
-  "Pronto! O aluno aparece na lista, com o código de acesso de seis dígitos, que ele vai usar para entrar no app."]},
- "v2": {"titulo":"Como definir os horários do aluno","falas":[
-  "Agora, vamos definir os horários fixos de treino do aluno.",
-  "Na aba Alunos, no cartão do aluno, escolha o dia da semana e o horário.",
-  "Toque em Adicionar horário.",
-  "Repita para cada dia em que ele treina. Os horários aparecem no cartão e já entram na sua agenda.",
-  "Para remover um horário, é só tocar no xis ao lado dele."]},
- "v3": {"titulo":"Como enviar o convite do app","falas":[
-  "Com o aluno cadastrado, envie o convite para ele usar o app.",
-  "Toque no menu, e em Mensagens rápidas, escolha Convite para o app.",
-  "A mensagem já vem pronta, com o link de acesso e o código do aluno.",
-  "Escolha o aluno e toque em WhatsApp.",
-  "O WhatsApp abre com o texto pronto. É só enviar."]},
- "v4": {"titulo":"Como liberar horários para reposição","falas":[
-  "Na Agenda, você escolhe os horários em que pode receber aulas de reposição.",
-  "Primeiro, selecione o dia da semana.",
-  "Depois, toque nos horários livres. Eles ficam verdes.",
-  "Faça o mesmo nos outros dias. Os alunos só conseguem agendar reposição nos horários que você liberou."]},
- "v5": {"titulo":"Como marcar presença","falas":[
-  "Na Agenda, aparecem as aulas do dia, em ordem de horário.",
-  "Quando o aluno chegar, toque em Presente.",
-  "O botão fica verde, e a presença é registrada na hora.",
-  "Se o aluno não veio e não avisou, toque em Faltou.",
-  "Para ver outro dia, use as setas ao lado da data."]},
- "v6": {"titulo":"Como registrar uma falta avisada","falas":[
-  "Quando o aluno avisar com antecedência que não vai poder vir, registre uma falta avisada.",
-  "Na Agenda, toque em Falta avisada, na aula dele.",
-  "O aluno ganha um crédito de reposição, válido por quinze dias.",
-  "Esse crédito aparece na aba Reposições, em A agendar. Lá, você ou o próprio aluno escolhem o novo horário."]},
- "v7": {"titulo":"Como marcar a mensalidade como paga","falas":[
-  "Na aba Pagamentos, você acompanha as mensalidades do mês.",
-  "No topo, aparecem o total recebido e o total em aberto.",
-  "Quando o aluno pagar, toque em Marcar como pago.",
-  "A mensalidade fica como paga, e o valor entra no total recebido.",
-  "Se marcar por engano, é só tocar em Desfazer pagamento."]}
+ "v1": {
+  "titulo": "Como cadastrar um aluno",
+  "falas": [
+   "Neste vídeo, você vai ver como cadastrar um aluno no Diário do Personal.",
+   "Abra a aba Alunos. Preencha o nome completo e o WhatsApp do aluno, com DDD.",
+   "Depois, informe o valor da mensalidade e o dia do vencimento.",
+   "Toque em Salvar aluno.",
+   "Pronto! O aluno aparece na lista, com o código de acesso de seis dígitos, que ele vai usar para entrar no app."
+  ]
+ },
+ "v2": {
+  "titulo": "Como definir os horários do aluno",
+  "falas": [
+   "Agora, vamos definir os horários fixos de treino do aluno.",
+   "Na aba Alunos, no cartão do aluno, escolha o dia da semana e o horário.",
+   "Toque em Adicionar horário.",
+   "Repita para cada dia em que ele treina. Os horários aparecem no cartão e já entram na sua agenda.",
+   "Para remover um horário, é só tocar no xis ao lado dele."
+  ]
+ },
+ "v3": {
+  "titulo": "Como enviar o convite do app",
+  "falas": [
+   "Com o aluno cadastrado, envie o convite para ele usar o app.",
+   "Toque no menu, e em Mensagens rápidas, escolha Convite para o app.",
+   "A mensagem já vem pronta, com o link de acesso e o código do aluno.",
+   "Escolha o aluno e toque em WhatsApp.",
+   "O WhatsApp abre com o texto pronto. É só enviar."
+  ]
+ },
+ "v4": {
+  "titulo": "Como liberar horários para reposição",
+  "falas": [
+   "Na Agenda, você escolhe os horários em que pode receber aulas de reposição.",
+   "Primeiro, selecione o dia da semana.",
+   "Depois, toque nos horários livres. Eles ficam verdes.",
+   "Faça o mesmo nos outros dias. Os alunos só conseguem agendar reposição nos horários que você liberou."
+  ]
+ },
+ "v5": {
+  "titulo": "Como marcar presença",
+  "falas": [
+   "Na Agenda, aparecem as aulas do dia, em ordem de horário.",
+   "Quando o aluno chegar, toque em Presente.",
+   "O botão fica verde, e a presença é registrada na hora.",
+   "Se o aluno não veio e não avisou, toque em Faltou.",
+   "Para ver outro dia, use as setas ao lado da data."
+  ]
+ },
+ "v6": {
+  "titulo": "Como registrar uma falta avisada",
+  "falas": [
+   "Quando o aluno avisar com antecedência que não vai poder vir, registre uma falta avisada.",
+   "Na Agenda, toque em Falta avisada, na aula dele.",
+   "O aluno ganha um crédito de reposição, válido por quinze dias.",
+   "Esse crédito aparece na aba Reposições, em A agendar. Lá, você ou o próprio aluno escolhem o novo horário."
+  ]
+ },
+ "v7": {
+  "titulo": "Como marcar a mensalidade como paga",
+  "falas": [
+   "Na aba Pagamentos, você acompanha as mensalidades do mês.",
+   "No topo, aparecem o total recebido e o total em aberto.",
+   "Quando o aluno pagar, toque em Marcar como pago.",
+   "A mensalidade fica como paga, e o valor entra no total recebido.",
+   "Se marcar por engano, é só tocar em Desfazer pagamento."
+  ]
+ },
+ "a1": {
+  "titulo": "Como avisar que vai faltar",
+  "falas": [
+   "Se você não puder ir ao treino, avise pelo app, com antecedência.",
+   "Na tela inicial, no card Treino de hoje, toque em Avisar que vou faltar.",
+   "Pronto! Seu personal recebe o aviso na hora, e você ganha um crédito para repor a aula em até quinze dias.",
+   "Para avisar sobre outro dia, abra a aba Aulas e, em Próximas aulas, toque em Avisar que vou faltar.",
+   "Se mudar de ideia, é só tocar de novo para desfazer o aviso."
+  ]
+ },
+ "a2": {
+  "titulo": "Como agendar uma reposição",
+  "falas": [
+   "Quando você avisa uma falta, ganha um crédito de reposição, válido por quinze dias.",
+   "Abra a aba Reposições. Em A agendar, toque em Selecionar para agendar, na aula perdida.",
+   "Escolha o dia no calendário. Aparecem os horários livres do seu personal.",
+   "Toque no horário que preferir. Pronto! A reposição aparece em Agendadas, e o seu personal é avisado.",
+   "Lembre-se: é preciso agendar com pelo menos doze horas de antecedência, dentro do prazo de quinze dias."
+  ]
+ },
+ "a3": {
+  "titulo": "Como fazer o primeiro acesso",
+  "falas": [
+   "Para entrar no app pela primeira vez, abra o link que o seu personal enviou pelo WhatsApp.",
+   "Toque em Primeiro acesso, escolha Sou Aluno, e crie seu e-mail e senha.",
+   "Abra o e-mail de confirmação que você recebeu, e toque em Confirmar e-mail.",
+   "Depois, entre com seu e-mail e senha, e digite o código de seis dígitos que o seu personal te passou.",
+   "Pronto! Agora você vê seus treinos, avisa faltas e agenda reposições pelo celular."
+  ]
+ }
 }
