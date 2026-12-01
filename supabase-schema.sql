@@ -1165,3 +1165,156 @@ REVOKE SELECT ON public.personais FROM anon, authenticated;
 GRANT SELECT (user_id, nome_profissional, whatsapp, pix_key, piloto_ate, ativo, is_super_admin,
               plano, assinatura_ate, assinatura_status)
   ON public.personais TO authenticated;
+
+-- ============================================================================
+-- 17. BOAS-VINDAS SÓ APÓS CONFIRMAR O E-MAIL (migration boas_vindas_apos_confirmacao)
+-- ============================================================================
+-- Com "Confirm email" ligado no Supabase Auth, o cadastro cria auth.users e personais ANTES
+-- da confirmação. Para não mandar e-mail a endereços que a pessoa não comprovou ser dona:
+--   * ao criar o perfil (personais), só envia se o e-mail já estiver confirmado;
+--   * ao confirmar o e-mail (auth.users.email_confirmed_at passa de NULL para valor), envia.
+-- Com a confirmação desligada (auto-confirm), o e-mail já nasce confirmado e o envio
+-- continua acontecendo na criação do perfil. A Edge Function não repete o envio
+-- (personais.email_boas_vindas_em).
+
+CREATE OR REPLACE FUNCTION public._pedir_email_boas_vindas(p_user_id uuid)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_key text;
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.personais WHERE user_id = p_user_id AND NOT is_super_admin AND email_boas_vindas_em IS NULL) THEN
+    RETURN;
+  END IF;
+  SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'webhook_key' LIMIT 1;
+  IF v_key IS NULL THEN RETURN; END IF;
+  PERFORM net.http_post(
+    url := 'https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/emails-personal',
+    body := jsonb_build_object('tipo', 'boas_vindas', 'user_id', p_user_id),
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
+  );
+EXCEPTION WHEN OTHERS THEN
+  RETURN; -- e-mail nunca pode impedir cadastro ou confirmação
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public._pedir_email_boas_vindas(uuid) FROM PUBLIC, anon, authenticated;
+
+-- Criação do perfil: só envia se o e-mail já está confirmado
+CREATE OR REPLACE FUNCTION public.disparar_email_boas_vindas()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF NEW.is_super_admin THEN RETURN NEW; END IF;
+  IF EXISTS (SELECT 1 FROM auth.users WHERE id = NEW.user_id AND email_confirmed_at IS NOT NULL) THEN
+    PERFORM public._pedir_email_boas_vindas(NEW.user_id);
+  END IF;
+  RETURN NEW;
+EXCEPTION WHEN OTHERS THEN
+  RETURN NEW;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.disparar_email_boas_vindas() FROM PUBLIC, anon, authenticated;
+
+-- Confirmação do e-mail: envia as boas-vindas
+CREATE OR REPLACE FUNCTION public.disparar_boas_vindas_na_confirmacao()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF OLD.email_confirmed_at IS NULL AND NEW.email_confirmed_at IS NOT NULL THEN
+    PERFORM public._pedir_email_boas_vindas(NEW.id);
+  END IF;
+  RETURN NEW;
+EXCEPTION WHEN OTHERS THEN
+  RETURN NEW;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.disparar_boas_vindas_na_confirmacao() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS on_auth_user_confirmed_boas_vindas ON auth.users;
+CREATE TRIGGER on_auth_user_confirmed_boas_vindas
+AFTER UPDATE OF email_confirmed_at ON auth.users
+FOR EACH ROW EXECUTE FUNCTION public.disparar_boas_vindas_na_confirmacao();
+
+-- ============================================================================
+-- 18. AVISO DIÁRIO DE VENCIMENTOS (migrations aviso_vencimentos + aviso_vencimentos_data_opcional)
+-- ============================================================================
+-- Todo dia às 08:00 (America/Sao_Paulo = 11:00 UTC), para cada Personal com alunos presenciais
+-- cuja mensalidade vence hoje e ainda não foi marcada como paga no mês:
+--   * um item por aluno em "Últimas atualizações" (app_config.aluno_feed);
+--   * uma notificação push por Personal (push-personal), com os nomes.
+-- Dia de vencimento = least(coalesce(venc,10),28), igual a pay() no front.
+-- Não repete no mesmo dia: app_config chave 'venc_aviso_data'.
+
+CREATE EXTENSION IF NOT EXISTS pg_cron;
+
+-- Acrescenta um item ao feed do Personal (mesmo formato de notificar_personal; máx. 40 itens)
+CREATE OR REPLACE FUNCTION public._feed_adicionar(p_personal_id uuid, p_titulo text, p_msg text)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_raw text; v_arr jsonb := '[]'::jsonb; v_ev jsonb;
+BEGIN
+  SELECT valor INTO v_raw FROM public.app_config WHERE personal_id = p_personal_id AND chave = 'aluno_feed';
+  IF v_raw IS NOT NULL AND v_raw <> '' THEN
+    BEGIN v_arr := v_raw::jsonb; IF jsonb_typeof(v_arr) <> 'array' THEN v_arr := '[]'::jsonb; END IF;
+    EXCEPTION WHEN OTHERS THEN v_arr := '[]'::jsonb; END;
+  END IF;
+  v_ev := jsonb_build_object(
+    'id', 'v_' || floor(extract(epoch from clock_timestamp()) * 1000)::text || '_' || substr(md5(random()::text), 1, 4),
+    'aluno', p_titulo, 'msg', COALESCE(p_msg, ''),
+    'hora', to_char(now() AT TIME ZONE 'America/Sao_Paulo', 'DD/MM HH24:MI'), 'read', false);
+  v_arr := jsonb_build_array(v_ev) || v_arr;
+  SELECT COALESCE(jsonb_agg(elem), '[]'::jsonb) INTO v_arr
+  FROM (SELECT elem FROM jsonb_array_elements(v_arr) WITH ORDINALITY AS t(elem, ord) WHERE ord <= 40) sub;
+  INSERT INTO public.app_config (personal_id, chave, valor) VALUES (p_personal_id, 'aluno_feed', v_arr::text)
+  ON CONFLICT (personal_id, chave) DO UPDATE SET valor = EXCLUDED.valor;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public._feed_adicionar(uuid, text, text) FROM PUBLIC, anon, authenticated;
+
+-- p_data: só para teste/reprocessamento; o agendamento chama sem parâmetro (= hoje em São Paulo).
+CREATE OR REPLACE FUNCTION public.notificar_vencimentos_do_dia(p_data date DEFAULT NULL)
+RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_hoje date := COALESCE(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
+  v_mes text := to_char(COALESCE(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date), 'YYYY-MM');
+  v_dia int := extract(day FROM COALESCE(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date))::int;
+  r record; a record; v_qtd int; v_nomes text; v_personais int := 0;
+BEGIN
+  FOR r IN
+    SELECT DISTINCT al.personal_id FROM public.alunos al
+    WHERE least(coalesce(al.venc, 10), 28) = v_dia
+      AND coalesce(al.tipo, 'presencial') <> 'online'
+      AND NOT EXISTS (SELECT 1 FROM public.pagamentos pg WHERE pg.aluno_id = al.id AND pg.mes = v_mes)
+  LOOP
+    IF EXISTS (SELECT 1 FROM public.app_config WHERE personal_id = r.personal_id AND chave = 'venc_aviso_data' AND valor = v_hoje::text) THEN
+      CONTINUE;
+    END IF;
+    v_qtd := 0; v_nomes := '';
+    FOR a IN
+      SELECT al.nome, al.valor FROM public.alunos al
+      WHERE al.personal_id = r.personal_id
+        AND least(coalesce(al.venc, 10), 28) = v_dia
+        AND coalesce(al.tipo, 'presencial') <> 'online'
+        AND NOT EXISTS (SELECT 1 FROM public.pagamentos pg WHERE pg.aluno_id = al.id AND pg.mes = v_mes)
+      ORDER BY al.nome
+    LOOP
+      PERFORM public._feed_adicionar(r.personal_id, a.nome,
+        '💰 Mensalidade vence hoje (R$ ' || replace(to_char(coalesce(a.valor, 0), 'FM999999990.00'), '.', ',') || '). Veja em Pagamentos → Cobrar hoje.');
+      v_qtd := v_qtd + 1;
+      v_nomes := v_nomes || CASE WHEN v_qtd > 1 THEN ', ' ELSE '' END || split_part(a.nome, ' ', 1);
+    END LOOP;
+    INSERT INTO public.app_config (personal_id, chave, valor) VALUES (r.personal_id, 'venc_aviso_data', v_hoje::text)
+    ON CONFLICT (personal_id, chave) DO UPDATE SET valor = EXCLUDED.valor;
+    PERFORM public._disparar_push(
+      r.personal_id,
+      CASE WHEN v_qtd = 1 THEN '💰 Vencimento hoje' ELSE '💰 ' || v_qtd || ' vencimentos hoje' END,
+      CASE WHEN v_qtd = 1 THEN 'Hoje vence a mensalidade de ' || v_nomes || '. Abra Pagamentos para cobrar.'
+           ELSE 'Vencem hoje: ' || v_nomes || '. Abra Pagamentos para cobrar.' END,
+      'vencimentos');
+    v_personais := v_personais + 1;
+  END LOOP;
+  RETURN v_personais;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.notificar_vencimentos_do_dia(date) FROM PUBLIC, anon, authenticated;
+
+-- Agenda: todo dia às 11:00 UTC = 08:00 em São Paulo (Brasil sem horário de verão)
+DO $$ BEGIN
+  PERFORM cron.unschedule('aviso-vencimentos-do-dia');
+EXCEPTION WHEN OTHERS THEN NULL; END $$;
+SELECT cron.schedule('aviso-vencimentos-do-dia', '0 11 * * *', $$SELECT public.notificar_vencimentos_do_dia()$$);
