@@ -463,6 +463,10 @@ section{padding:54px 0}
   padding:5px 8px;border-radius:999px;
   background:var(--sf-fill);border:1px solid var(--ln);color:var(--ink);
 }
+.m-menu{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:600 13px/1 var(--font-sans);background:var(--sf-fill);border:1px solid var(--ln);color:var(--ink)}
+.m-today{border-color:rgba(217,119,6,.45);background:linear-gradient(180deg,rgba(217,119,6,.10),transparent 70%),var(--sf, transparent)}
+.m-tag.warn{background:var(--warn-bg, #FEF3C7);color:var(--warn-ink, #92400E)}
+.m-hero-stu .m-pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24);color:#fff}
 .m-pill.ok{background:var(--ok);border-color:transparent;color:#fff}
 .m-pill.warn{background:var(--warn);border-color:transparent;color:#fff}
 .m-pill.bad{background:var(--bad);border-color:transparent;color:#fff}
@@ -692,7 +696,7 @@ footer{
                   <div class="m-title">Diário do Personal</div>
                 </div>
               </div>
-              <span class="m-pill">Sair</span>
+              <span class="m-menu" aria-label="Menu">☰</span>
             </div>
 
             <div class="m-body">
@@ -880,7 +884,7 @@ footer{
                     <div class="m-title">Diário do Personal</div>
                   </div>
                 </div>
-                <span class="m-pill">Sair</span>
+                <span class="m-menu" aria-label="Menu">☰</span>
               </div>
               <div class="m-body">
                 <div class="m-card">
@@ -937,9 +941,16 @@ footer{
                     <div class="m-title">Diário do Personal</div>
                   </div>
                 </div>
-                <span class="m-pill">Sair</span>
+                <span class="m-menu" aria-label="Menu">☰</span>
               </div>
               <div class="m-body">
+                <div class="m-card m-today">
+                  <div class="m-row"><b style="font-size:12.5px">💰 Cobrar hoje</b><span class="m-tag warn">1 vencimento</span></div>
+                  <div class="m-row" style="margin-top:6px"><span style="font-size:11.5px"><b>Bruno Alencar</b> · R$ 450,00</span>
+                    <span class="m-btns" style="margin-top:0"><span class="m-pill">Cobrar</span><span class="m-pill" style="background:var(--btn-p-bg);color:var(--btn-p-ink)">Pago</span></span>
+                  </div>
+                </div>
+
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
                   <div class="m-card" style="padding:9px"><span style="font-size:10px;color:var(--mut)">Recebido no mês</span><b style="display:block;font:700 16px var(--font-disp);margin-top:2px">R$ 6.480,00</b></div>
                   <div class="m-card" style="padding:9px"><span style="font-size:10px;color:var(--mut)">Em aberto</span><b style="display:block;font:700 16px var(--font-disp);margin-top:2px">R$ 900,00</b></div>
@@ -962,10 +973,6 @@ footer{
                   </div>
                 </div>
 
-                <div class="m-card">
-                  <div class="m-row"><b style="font-size:13px">Bruno Alencar</b><span class="m-tag ok">Pago</span></div>
-                  <div style="font-size:11px;color:var(--mut);margin-top:3px">R$ 450,00 · vencimento 05/05</div>
-                </div>
               </div>
               <div class="m-dock">
                 <div class="m-tab"><span>🗓</span>Agenda</div>
@@ -977,7 +984,7 @@ footer{
           </div>
           <div class="screen-lbl">
             <h3>Financeiro sem constrangimento</h3>
-            <p>Saiba exatamente quem pagou e cobre atrasos no WhatsApp com mensagem pronta em 1 clique.</p>
+            <p>Às 08:00 o app avisa no seu celular quem vence hoje. Cobre no WhatsApp com mensagem pronta e marque como pago em 1 toque.</p>
           </div>
         </div>
 
@@ -999,6 +1006,7 @@ footer{
                     <div class="m-title">Ricardo Almeida / Personal</div>
                   </div>
                 </div>
+                <span class="m-menu" aria-label="Menu">☰</span>
               </div>
               <div class="m-body">
                 <div style="font:700 16px var(--font-disp);padding:0 2px">Seja bem-vindo(a), Camila!</div>
@@ -1007,6 +1015,7 @@ footer{
                   <div class="lbl">Treino de hoje</div>
                   <div class="big">Hoje você tem treino às 18:00</div>
                   <div class="sub">Treino fixo · você tem 1 reposição (prazo 15 dias)</div>
+                  <div class="m-btns" style="margin-top:8px"><span class="m-pill">Avisar que vou faltar</span></div>
                 </div>
 
                 <div class="m-card">
@@ -1031,7 +1040,7 @@ footer{
           </div>
           <div class="screen-lbl">
             <h3>Seu aluno com experiência VIP</h3>
-            <p>Ele acessa com o código de 6 dígitos, vê o <b>seu nome</b>, sua <b>chave Pix</b> e seu WhatsApp em um app nativo.</p>
+            <p>Ele avisa a falta em 1 toque na tela inicial, acessa com o código de 6 dígitos e vê o <b>seu nome</b>, sua <b>chave Pix</b> e seu WhatsApp em um app nativo.</p>
           </div>
         </div>
       </div>
@@ -1067,8 +1076,8 @@ footer{
 
         <div class="glass ben-card">
           <div class="ben-ico">🔔</div>
-          <h3>Sininho em tempo real</h3>
-          <p>Receba avisos instantâneos sempre que um aluno informar falta antecipada, desmarcar ou agendar uma reposição — sem poluir seu WhatsApp.</p>
+          <h3>Avisos no seu celular</h3>
+          <p>Receba uma notificação na hora, mesmo com o app fechado, sempre que um aluno avisar falta, desmarcar ou agendar uma reposição — sem poluir seu WhatsApp.</p>
         </div>
 
         <div class="glass ben-card">
@@ -1087,6 +1096,24 @@ footer{
           <div class="ben-ico">🔒</div>
           <h3>Com a sua cara e 100% isolado</h3>
           <p>Seus alunos só acessam com o código exclusivo gerado por você, vendo o seu nome profissional e o botão direto para o seu WhatsApp.</p>
+        </div>
+
+        <div class="glass ben-card">
+          <div class="ben-ico">💬</div>
+          <h3>Mensagens prontas no WhatsApp</h3>
+          <p>Convite para o app com o código do aluno, cobrança educada com a sua chave Pix e lembrete de aulas para repor: escolha o aluno e a mensagem já sai pronta.</p>
+        </div>
+
+        <div class="glass ben-card">
+          <div class="ben-ico">💰</div>
+          <h3>Cobrar hoje, sem esquecer</h3>
+          <p>Todo dia às 08:00 o app avisa quem vence a mensalidade. Na aba Pagamentos, botões Cobrar e Pago resolvem tudo em segundos.</p>
+        </div>
+
+        <div class="glass ben-card">
+          <div class="ben-ico">🙋</div>
+          <h3>Falta avisada em 1 toque</h3>
+          <p>No dia do treino, o aluno vê o botão "Avisar que vou faltar" logo na tela inicial. Você é avisado na hora e pode encaixar outro aluno.</p>
         </div>
       </div>
     </div>
@@ -1110,9 +1137,10 @@ footer{
         <ul class="offer-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Agenda diária em 1 toque (Presença, Falta, Falta avisada)</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Reposição automática (regra 15 dias + 12h antes)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Controle financeiro com Pix e cobrança via WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Controle financeiro com Pix, "Cobrar hoje" e aviso diário de vencimentos</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>App personalizado com seu Nome, WhatsApp e Pix</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Notificações em tempo real no painel do Personal</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Avisos no seu celular quando o aluno falta ou remarca</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Mensagens prontas no WhatsApp (convite, cobrança e reposição)</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Instala na Tela de Início do iPhone e Android</li>
         </ul>
 
@@ -1155,7 +1183,7 @@ footer{
         </details>
         <details class="glass faq-item">
           <summary>Posso personalizar meu Nome, WhatsApp e Chave Pix depois?</summary>
-          <p>Sim! Na aba Alunos do seu painel você edita seu Nome Profissional, WhatsApp e Chave Pix a qualquer momento, atualizando instantaneamente para todos os seus alunos.</p>
+          <p>Sim! No ☰ Menu do app, em "Meu perfil profissional", você edita seu Nome Profissional, WhatsApp e Chave Pix a qualquer momento, atualizando instantaneamente para todos os seus alunos.</p>
         </details>
       </div>
     </div>
