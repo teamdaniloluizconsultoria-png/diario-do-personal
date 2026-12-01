@@ -1423,3 +1423,12 @@ END $$;
 CREATE INDEX IF NOT EXISTS idx_contatos_personal ON public.contatos (personal_id);
 CREATE INDEX IF NOT EXISTS idx_codigos_personal ON public.codigos_acesso (personal_id);
 CREATE INDEX IF NOT EXISTS idx_presencas_personal_data ON public.presencas (personal_id, data);
+
+-- =============================================================================
+-- 21. REVISÃO DE SEGURANÇA 2 (migration revisao_seguranca_2, 2026-12-02)
+-- =============================================================================
+-- Privilégios de tabela enxutos (anon sem tabelas; sem TRUNCATE/TRIGGER/REFERENCES),
+-- registrar_presenca e agendar_reposicao com validação completa para o aluno, e
+-- notificar_personal com limite de tamanho e de frequência.
+-- Texto completo (substitui as versões anteriores dessas funções):
+-- supabase/migrations/20261202_revisao_seguranca_2.sql
