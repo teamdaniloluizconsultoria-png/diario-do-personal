@@ -855,6 +855,14 @@ var PRECO_ANUAL = 'R$ 197/ano';
 var PRECO_ANUAL_EQUIV = 'R$ 16,42/mês';
 /* Notificações push: chave pública VAPID (a privada fica no Vault do Supabase). */
 var VAPID_PUBLIC_KEY = 'BCAcDneencTL6c4jawNDzO5Q-tOfFIyJ_bRKNHTHCin1cIxjaUQEkDulE6pCJ4Xvm3j_EyHMxGkCLxnnZ6lttBM';
+/* Retorno do link do e-mail (confirmação): guardado antes de o supabase-js limpar o endereço */
+var AUTH_RETORNO = (function(){
+  var h=(window.location.hash||'').replace(/^#/,''),q=(window.location.search||'').replace(/^\?/,'');
+  var p=new URLSearchParams(h+'&'+q);
+  if(p.get('error')||p.get('error_code'))return{erro:p.get('error_code')||p.get('error'),desc:p.get('error_description')||''};
+  if(p.get('type')==='signup'||p.get('type')==='email')return{confirmado:true};
+  return null;
+})();
 var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 var DOW=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
@@ -3055,7 +3063,11 @@ async function refreshAll(){
     if(UID)scheduleRefresh();
   });
 
-  sb.auth.onAuthStateChange(async function(_event,session){
+  /* O callback não pode aguardar chamadas ao Supabase (trava o supabase-js); roda logo depois */
+  sb.auth.onAuthStateChange(function(_event,session){
+    setTimeout(function(){aoMudarSessao(session)},0);
+  });
+  async function aoMudarSessao(session){
     SESSION=session;
     UID=session&&session.user?session.user.id:null;
     if(UID){
@@ -3067,16 +3079,24 @@ async function refreshAll(){
       if(pollTimer){clearInterval(pollTimer);pollTimer=null}
       render();
     }
-  });
+  }
 
   var cur=await sb.auth.getSession();
   SESSION=cur.data&&cur.data.session?cur.data.session:null;
   UID=SESSION&&SESSION.user?SESSION.user.id:null;
   if(UID){
     await refreshAll();
-    pollTimer=setInterval(scheduleRefresh,8000);
+    if(!pollTimer)pollTimer=setInterval(scheduleRefresh,8000);
   }else{
     render();
+  }
+  if(AUTH_RETORNO){
+    try{history.replaceState(null,'',window.location.pathname)}catch(e){}
+    if(AUTH_RETORNO.erro){
+      showMsg('Este link de confirmação expirou ou já foi usado. Entre com seu e-mail e senha; se o app pedir, toque em "Reenviar e-mail de confirmação".');
+    }else if(AUTH_RETORNO.confirmado){
+      showMsg(UID?'E-mail confirmado! Sua conta está pronta. 🎉':'E-mail confirmado! ✅ Agora é só entrar com o seu e-mail e a senha que você criou.');
+    }
   }
 })();
 </script>
