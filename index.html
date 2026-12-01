@@ -553,31 +553,6 @@ section{padding:54px 0}
 .ben-card h3{font-size:19px;margin-bottom:6px}
 .ben-card p{margin:0;font-size:14.5px;color:var(--mut)}
 
-/* Calculadora de retorno */
-.calc-box{max-width:780px;margin:0 auto;padding:26px 20px}
-@media(min-width:640px){.calc-box{padding:34px 36px}}
-.calc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-@media(min-width:640px){.calc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.calc-field label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
-.calc-field .hint{display:block;font-weight:500;font-size:13px;color:var(--mut);margin-top:2px}
-.calc-money{display:flex;align-items:center;gap:8px;background:var(--sf-fill);border:1px solid var(--ln);border-radius:16px;padding:0 14px}
-.calc-money span{font-weight:700;color:var(--mut)}
-.calc-money input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:700 22px/1 var(--font-disp);padding:14px 0;font-variant-numeric:tabular-nums;outline:none}
-.calc-range{display:flex;align-items:center;gap:12px}
-.calc-range input{flex:1;min-width:0;accent-color:var(--ac);height:28px}
-.calc-range output{min-width:44px;text-align:center;font:800 22px var(--font-disp);font-variant-numeric:tabular-nums;background:var(--sf-fill);border:1px solid var(--ln);border-radius:12px;padding:8px 6px}
-.calc-res{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-@media(min-width:640px){.calc-res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.calc-card{border-radius:18px;padding:16px 18px;border:1px solid var(--ln);background:var(--sf-fill)}
-.calc-card small{display:block;font-size:13.5px;color:var(--mut);font-weight:600}
-.calc-card b{display:block;font:800 30px/1.15 var(--font-disp);margin-top:4px;font-variant-numeric:tabular-nums}
-.calc-card.perda b{color:var(--bad-ink)}
-.calc-card.ganho b{color:var(--ac-ink)}
-.calc-paga{margin-top:14px;border-radius:18px;padding:16px 18px;background:linear-gradient(155deg,#1A1E26 0%,#111318 100%);color:#fff;font-size:16px;line-height:1.5}
-.calc-paga b{color:#34D399}
-.calc-note{margin:12px 2px 0;font-size:12.5px;color:var(--mut)}
-.calc-cta{margin-top:18px;text-align:center}
-
 /* Seção Oferta / Assinar */
 .offer-box{
   max-width:780px;
@@ -1144,36 +1119,6 @@ footer{
     </div>
   </section>
 
-  <!-- CALCULADORA: quanto as faltas em cima da hora custam -->
-  <section id="calculadora">
-    <div class="wrap">
-      <div class="sec-hd">
-        <div class="pill-badge">Faça a conta</div>
-        <h2>Quanto as faltas em cima da hora custam para você?</h2>
-        <p>Coloque os seus números. Em segundos você vê quanto dinheiro fica pelo caminho todo mês.</p>
-      </div>
-      <div class="glass calc-box">
-        <div class="calc-grid">
-          <div class="calc-field">
-            <label for="calc-valor">Quanto vale 1 aula sua?<span class="hint">Valor médio da sua hora/aula</span></label>
-            <div class="calc-money"><span>R$</span><input id="calc-valor" type="number" inputmode="decimal" min="10" max="1000" step="5" value="80" aria-label="Valor da aula em reais"></div>
-          </div>
-          <div class="calc-field">
-            <label for="calc-faltas">Faltas em cima da hora por semana<span class="hint">Aluno que avisa tarde ou nem avisa</span></label>
-            <div class="calc-range"><input id="calc-faltas" type="range" min="0" max="10" step="1" value="2"><output id="calc-faltas-out" for="calc-faltas">2</output></div>
-          </div>
-        </div>
-        <div class="calc-res">
-          <div class="calc-card perda"><small>Você deixa de faturar por mês</small><b id="calc-perda">R$ 688</b></div>
-          <div class="calc-card ganho"><small>Se recuperar só metade com reposição organizada</small><b id="calc-ganho">+ R$ 344</b></div>
-        </div>
-        <div class="calc-paga" id="calc-paga">O Diário do Personal custa <b>R$ 19,90/mês</b>. Ele se paga com <b>1 aula recuperada</b> por mês.</div>
-        <p class="calc-note">Estimativa simples: faltas por semana × 4,3 semanas × valor da aula. A conta é sua; o app ajuda a não deixar o horário vazio, com aviso antecipado e reposição nos horários que você liberar.</p>
-        <div class="calc-cta"><a href="/login/?cadastro=personal" data-signup-link class="btn btn-p">Testar grátis por 7 dias</a></div>
-      </div>
-    </div>
-  </section>
-
   <!-- OFERTA / ASSINATURA (CTA 3) -->
   <section id="assinar">
     <div class="wrap">
@@ -1261,28 +1206,6 @@ var ASSINATURA_URL = '/login/?cadastro=personal'; /* teste grátis de 7 dias; o 
 (function(){
   document.querySelectorAll('[data-login-link]').forEach(function(el){ el.href = APP_LOGIN_URL; });
   document.querySelectorAll('[data-signup-link]').forEach(function(el){ el.href = ASSINATURA_URL; });
-})();
-
-/* Calculadora de retorno */
-(function(){
-  var v=document.getElementById('calc-valor'),f=document.getElementById('calc-faltas');
-  if(!v||!f)return;
-  var PRECO=19.90;
-  function brl(n){return 'R$ '+Math.round(n).toLocaleString('pt-BR')}
-  function calc(){
-    var valor=Math.max(0,parseFloat(String(v.value).replace(',','.'))||0);
-    var faltas=parseInt(f.value,10)||0;
-    document.getElementById('calc-faltas-out').textContent=faltas;
-    var perda=valor*faltas*4.3;
-    document.getElementById('calc-perda').textContent=brl(perda);
-    document.getElementById('calc-ganho').textContent='+ '+brl(perda/2);
-    var p=document.getElementById('calc-paga');
-    if(valor<=0){p.innerHTML='Coloque o valor da sua aula para ver a conta.';return}
-    var n=Math.max(1,Math.ceil(PRECO/valor));
-    p.innerHTML='O Diário do Personal custa <b>R$ 19,90/mês</b>. Ele se paga com <b>'+n+' aula'+(n>1?'s':'')+' recuperada'+(n>1?'s':'')+'</b> por mês'+
-      (perda/2>PRECO?' e, na sua conta, sobram <b>'+brl(perda/2-PRECO)+'</b> no bolso.':'.');
-  }
-  v.addEventListener('input',calc);f.addEventListener('input',calc);calc();
 })();
 
 function isDarkTheme(){
