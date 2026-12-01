@@ -32,7 +32,7 @@ def quadro(titulo, n, total):
     d = ImageDraw.Draw(img)
     # marca (centralizada)
     fm = fonte(FONT_SB, 26)
-    marca = 'DIÁRIO DO PERSONAL  ·  TUTORIAL %d DE %d' % (n, total)
+    marca = ('DIÁRIO DO PERSONAL  ·  PARA O ALUNO  ·  %d DE %d' if PARA_ALUNO else 'DIÁRIO DO PERSONAL  ·  TUTORIAL %d DE %d') % (n, total)
     wm = d.textlength(marca, font=fm) + 28
     x0 = (W - wm) / 2
     d.ellipse((x0, 94, x0 + 14, 108), fill='#10B981')
@@ -107,7 +107,12 @@ def run(cmd):
         print(r.stderr[-3000:]); sys.exit(1)
 
 
+PARA_ALUNO = False
+
+
 def main(vid, n, total, nome_saida):
+    global PARA_ALUNO
+    PARA_ALUNO = vid.startswith('a')
     R = json.load(open(os.path.join(BASE, 'roteiros.json')))[vid]
     T = json.load(open(os.path.join(BASE, 'tempos.json')))[vid]
     out = os.path.join(BASE, 'out', vid)

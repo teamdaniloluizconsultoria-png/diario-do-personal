@@ -13,6 +13,12 @@ import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const APP_URL = "https://www.diariodopersonal.com.br/login";
 const PRECO = "R$ 19,90/mês";
+const VIDEOS_URL = "https://www.diariodopersonal.com.br/login/videos/";
+// Tutoriais em vídeo (os mesmos do app: ☰ Menu → Tutoriais em vídeo)
+const VIDEO = {
+  cadastro: "01-cadastrar-aluno", horarios: "02-horarios-do-aluno", convite: "03-convite-whatsapp",
+  reposicao: "04-horarios-de-reposicao", presenca: "05-marcar-presenca", falta: "06-falta-avisada", pago: "07-mensalidade-paga",
+};
 const PRECO_ANUAL = "R$ 197/ano";
 
 type Personal = {
@@ -87,6 +93,10 @@ function passo(n: number, titulo: string, texto: string): string {
 </tr></table>`;
 }
 
+function linkVideo(arquivo: string, texto = "Ver vídeo (30 s)"): string {
+  return `<a href="${VIDEOS_URL}${arquivo}.mp4" style="display:inline-block;margin-top:6px;color:#059669;font-weight:700;font-size:14px;text-decoration:none;">▶ ${esc(texto)}</a>`;
+}
+
 function caixa(conteudo: string): string {
   return `<div style="background:#F2F2F7;border-radius:14px;padding:14px 16px;margin:8px 0 18px;font-size:15px;color:#111318;">${conteudo}</div>`;
 }
@@ -105,17 +115,25 @@ function emailBoasVindas(p: Personal): { subject: string; html: string; text: st
 <p style="margin:0 0 4px;">Seu <b>teste grátis de 7 dias</b> já começou${ate ? ` e vai até <b>${ate}</b>` : ""}, com acesso completo e sem cartão.</p>
 ${botao("Abrir o Diário do Personal", APP_URL)}
 
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 4px;background:#F2F2F7;border-radius:16px;"><tr>
+<td width="112" style="padding:14px 0 14px 14px;" valign="top"><a href="${VIDEOS_URL}${VIDEO.cadastro}.mp4"><img src="${VIDEOS_URL}${VIDEO.cadastro}.jpg" width="98" alt="Tutorial em vídeo" style="display:block;width:98px;height:auto;border-radius:12px;border:0;"></a></td>
+<td style="padding:14px 16px;" valign="middle"><div style="font-weight:800;font-size:16px;">🎬 Prefere ver em vídeo?</div>
+<div style="color:#3A3A3C;font-size:14.5px;margin-top:2px;">Preparamos vídeos curtos, de 30 segundos, mostrando cada passo. Toque em <b>▶ Ver vídeo</b> em cada item abaixo. Eles também ficam no app, em <b>☰ Menu → Tutoriais em vídeo</b>.</div>
+${linkVideo(VIDEO.cadastro, "Começar pelo 1º vídeo")}</td>
+</tr></table>
+
 <h2 style="font-size:19px;margin:26px 0 14px;">Passo a passo para começar</h2>
-${passo(1, "Complete seu perfil profissional", "Na aba <b>Alunos</b>, toque em <b>Editar meus dados profissionais</b> e preencha seu nome, WhatsApp e Chave Pix. É isso que seus alunos vão ver no app deles.")}
-${passo(2, "Cadastre seus alunos", "Ainda na aba <b>Alunos</b>, no card <b>Novo aluno</b>, informe nome, WhatsApp, valor da mensalidade e dia do vencimento. Toque em <b>Salvar aluno</b>. Cada aluno ganha automaticamente um <b>código de 6 dígitos</b>, que aparece no card dele.")}
-${passo(3, "Monte os horários de cada aluno", "No card do aluno, escolha o <b>dia da semana</b> e o <b>horário</b> e toque em <b>Adicionar horário</b>. Repita para cada dia em que ele treina. Pronto: as aulas passam a aparecer sozinhas na sua <b>Agenda</b>.")}
-${passo(4, "Libere os horários de reposição", "Na aba <b>Agenda</b>, desça até <b>Horários disponíveis para reposição</b>. Escolha o dia da semana e toque nos horários em que você <b>realmente tem espaço livre na rotina</b>. Só esses horários aparecem para o aluno remarcar uma falta. Dica: libere poucos horários no começo e vá ajustando conforme sua semana.")}
-${passo(5, "Recomende o app aos seus alunos", "No card de cada aluno, toque em <b>WhatsApp</b> e envie uma mensagem como esta (troque XXXXXX pelo código dele):")}
+${passo(1, "Complete seu perfil profissional", "Toque no <b>☰ Menu</b> (canto superior direito), em <b>Meu perfil profissional</b> → <b>Editar meus dados profissionais</b>, e preencha seu nome, WhatsApp e Chave Pix. É isso que seus alunos vão ver no app deles.")}
+${passo(2, "Cadastre seus alunos", "Ainda na aba <b>Alunos</b>, no card <b>Novo aluno</b>, informe nome, WhatsApp, valor da mensalidade e dia do vencimento. Toque em <b>Salvar aluno</b>. Cada aluno ganha automaticamente um <b>código de 6 dígitos</b>, que aparece no card dele.<br>" + linkVideo(VIDEO.cadastro))}
+${passo(3, "Monte os horários de cada aluno", "No card do aluno, escolha o <b>dia da semana</b> e o <b>horário</b> e toque em <b>Adicionar horário</b>. Repita para cada dia em que ele treina. Pronto: as aulas passam a aparecer sozinhas na sua <b>Agenda</b>.<br>" + linkVideo(VIDEO.horarios))}
+${passo(4, "Libere os horários de reposição", "Na aba <b>Agenda</b>, desça até <b>Horários disponíveis para reposição</b>. Escolha o dia da semana e toque nos horários em que você <b>realmente tem espaço livre na rotina</b>. Só esses horários aparecem para o aluno remarcar uma falta. Dica: libere poucos horários no começo e vá ajustando conforme sua semana.<br>" + linkVideo(VIDEO.reposicao))}
+${passo(5, "Convide seus alunos para o app", "No <b>☰ Menu</b>, em <b>Mensagens rápidas</b>, toque em <b>Convite para o app</b>, escolha o aluno e toque em <b>WhatsApp</b>. A mensagem já vai pronta, com o link e o código dele. Ela fica mais ou menos assim:<br>" + linkVideo(VIDEO.convite))}
 ${caixa(`<i>${esc(msgAluno)}</i>`)}
 ${passo(6, "Oriente o aluno no primeiro acesso", `O aluno entra em <b>diariodopersonal.com.br/login</b>, toca em <b>Primeiro acesso · Criar conta</b>, escolhe <b>Sou Aluno</b>, cria e-mail e senha e digita o código de 6 dígitos uma única vez.<br>
 Para ficar como app no celular: no <b>iPhone</b>, Safari → botão Compartilhar → <b>Adicionar à Tela de Início</b>; no <b>Android</b>, Chrome → menu ⋮ → <b>Adicionar à tela inicial</b>.<br>
 Lá ele vê o treino do dia, <b>avisa falta com antecedência</b> (o que gera um crédito de reposição), <b>agenda a reposição</b> nos horários que você liberou (em até 15 dias e com 12 horas de antecedência) e vê a mensalidade com a sua Chave Pix.`)}
-${passo(7, "No dia a dia", "Na <b>Agenda</b>, marque cada aula em 1 toque: <b>Presente</b>, <b>Faltou</b> ou <b>Falta avisada</b>. Em <b>Pagamentos</b>, use <b>Marcar como pago</b> e <b>Cobrar no WhatsApp</b> com a mensagem pronta. O relógio 🕒 mostra tudo o que os alunos fizeram.")}
+${passo(7, "No dia a dia", "Na <b>Agenda</b>, marque cada aula em 1 toque: <b>Presente</b>, <b>Faltou</b> ou <b>Falta avisada</b>. Em <b>Pagamentos</b>, use <b>Marcar como pago</b> e <b>Cobrar no WhatsApp</b> com a mensagem pronta. O relógio 🕒 mostra tudo o que os alunos fizeram.<br>" +
+  linkVideo(VIDEO.presenca, "Vídeo: marcar presença") + " &nbsp; " + linkVideo(VIDEO.falta, "Vídeo: falta avisada") + " &nbsp; " + linkVideo(VIDEO.pago, "Vídeo: mensalidade paga"))}
 
 <p style="margin:22px 0 0;color:#3A3A3C;font-size:15px;">Ao fim dos 7 dias, se quiser continuar, é só assinar direto no app: <b>${PRECO}</b> ou <b>${PRECO_ANUAL}</b> (2 meses grátis), sem fidelidade. Seus alunos e todo o histórico continuam salvos.</p>
 <p style="margin:12px 0 0;">Bons treinos!<br><b>Equipe Diário do Personal</b></p>`;
@@ -124,11 +142,13 @@ ${passo(7, "No dia a dia", "Na <b>Agenda</b>, marque cada aula em 1 toque: <b>Pr
     `Bem-vindo(a), ${nome}!`,
     `Seu teste grátis de 7 dias já começou${ate ? ` e vai até ${ate}` : ""}. Acesse: ${APP_URL}`,
     "",
-    "1) Perfil: aba Alunos > Editar meus dados profissionais (nome, WhatsApp, Chave Pix).",
-    "2) Alunos: aba Alunos > Novo aluno > Salvar aluno. Cada aluno ganha um código de 6 dígitos.",
-    "3) Horários: no card do aluno, escolha dia e horário > Adicionar horário.",
-    "4) Reposição: aba Agenda > Horários disponíveis para reposição > escolha o dia e toque nos horários livres da sua rotina.",
-    "5) Convide: no card do aluno, toque em WhatsApp e envie:",
+    "Vídeos de 30 s de cada passo: no app, em Menu > Tutoriais em vídeo.",
+    "",
+    "1) Perfil: Menu > Meu perfil profissional > Editar meus dados profissionais (nome, WhatsApp, Chave Pix).",
+    `2) Alunos: aba Alunos > Novo aluno > Salvar aluno. Cada aluno ganha um código de 6 dígitos. Vídeo: ${VIDEOS_URL}${VIDEO.cadastro}.mp4`,
+    `3) Horários: no card do aluno, escolha dia e horário > Adicionar horário. Vídeo: ${VIDEOS_URL}${VIDEO.horarios}.mp4`,
+    `4) Reposição: aba Agenda > Horários disponíveis para reposição > escolha o dia e toque nos horários livres da sua rotina. Vídeo: ${VIDEOS_URL}${VIDEO.reposicao}.mp4`,
+    `5) Convide: Menu > Mensagens rápidas > Convite para o app > escolha o aluno > WhatsApp. Vídeo: ${VIDEOS_URL}${VIDEO.convite}.mp4. A mensagem fica assim:`,
     `   "${msgAluno}"`,
     "6) Primeiro acesso do aluno: diariodopersonal.com.br/login > Primeiro acesso · Criar conta > Sou Aluno > código. Depois, Adicionar à Tela de Início.",
     "7) Dia a dia: marque Presente / Faltou / Falta avisada na Agenda; Pagamentos > Marcar como pago / Cobrar no WhatsApp.",
