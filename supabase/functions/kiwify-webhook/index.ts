@@ -15,6 +15,7 @@
 //   compra aprovada (1ª vez)              -> também pede o e-mail "assinatura confirmada" (emails-personal)
 //   assinatura cancelada / atrasada       -> só registra o status; vale o período já pago
 //   demais eventos (pix/boleto gerado...) -> só registra no log
+// Log (kiwify_eventos): só campos mínimos (payloadMinimo), retenção de 180 dias.
 
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -100,6 +101,26 @@ function classificar(p: Json): { evento: string; acao: "ativar" | "revogar" | "s
   return { evento: tipo || orderStatus || "desconhecido", acao: "ignorar", status: subStatus };
 }
 
+// LGPD: o log guarda só o necessário para suporte e auditoria (sem CPF, endereço, telefone,
+// IP, cartão ou comissões). Registros com mais de RETENCAO_DIAS dias são apagados.
+const RETENCAO_DIAS = 180;
+function payloadMinimo(p: Json): Json {
+  return {
+    webhook_event_type: str(pick(p, "webhook_event_type", "event", "trigger")),
+    order_status: str(pick(p, "order_status")),
+    payment_method: str(pick(p, "payment_method")),
+    approved_date: str(pick(p, "approved_date")),
+    created_at: str(pick(p, "created_at")),
+    product_id: str(pick(p, "Product.product_id")),
+    product_name: str(pick(p, "Product.product_name", "Product.name")),
+    subscription_id: str(pick(p, "subscription_id", "Subscription.id")),
+    subscription_status: str(pick(p, "Subscription.status")),
+    plan_name: str(pick(p, "Subscription.plan.name")),
+    plan_frequency: str(pick(p, "Subscription.plan.frequency")),
+    next_payment: str(pick(p, "Subscription.next_payment")),
+  };
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("ok", { status: 200 });
 
@@ -176,7 +197,8 @@ Deno.serve(async (req) => {
     resultado = "erro: " + (e instanceof Error ? e.message : String(e));
   }
 
-  await sb.from("kiwify_eventos").insert({ evento, order_id: orderId, email, resultado, payload });
+  await sb.from("kiwify_eventos").insert({ evento, order_id: orderId, email, resultado, payload: payloadMinimo(payload) });
+  await sb.from("kiwify_eventos").delete().lt("recebido_em", new Date(Date.now() - RETENCAO_DIAS * 86400000).toISOString());
 
   if (resultado.startsWith("erro")) return new Response(resultado, { status: 500 }); // a Kiwify tenta de novo
   return new Response(JSON.stringify({ ok: true, resultado }), { status: 200, headers: { "Content-Type": "application/json" } });
