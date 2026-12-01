@@ -2652,18 +2652,12 @@ function listaPagto(lst,online){
 /* ---------- navegação e renderização ---------- */
 function personalView(){
   var pi=pilotInfo();
-  var late=S.alunos.filter(function(a){return pay(a).s==='atrasado'}).length;
   var h='';
   if(pi&&pi.expired)return vBloqueio(pi);
   if(pi&&pi.plano==='piloto'&&pi.days!==null&&pi.days<=3){
     h+='<div class="alert">Seu teste grátis termina '+(pi.days===0?'hoje':'em '+pi.days+' dia(s)')+'. <a href="#" onclick="abrirCheckout(\'mensal\');return false" style="color:inherit;text-decoration:underline">Assinar por '+PRECO_MENSAL+'</a>'+(temPlanoAnual()?' ou <a href="#" onclick="abrirCheckout(\'anual\');return false" style="color:inherit;text-decoration:underline">'+PRECO_ANUAL+' (2 meses grátis)</a>':'')+'</div>';
   }
-  var vh=vencemHoje();
-  if(vh.length&&ui.tab!=='pag'&&ui.tab!=='adm'){
-    var nomesVh=vh.slice(0,3).map(function(a){return esc(firstName(a))}).join(', ')+(vh.length>3?' e mais '+(vh.length-3):'');
-    h+='<div class="alert link" onclick="tab(\'pag\')">💰 Hoje vence a mensalidade de '+nomesVh+'. Toque para cobrar ›</div>';
-  }
-  if(late&&ui.tab!=='pag'&&ui.tab!=='adm')h+='<div class="alert">'+late+' aluno(s) com mensalidade atrasada. Veja Pagamentos.</div>';
+  /* Avisos de pagamento (vence hoje / atrasados) ficam só na aba Pagamentos: Agenda limpa */
   if(ui.tab==='adm'&&isSuperAdmin())return h+vAdminPersonais();
   if(ui.tab==='alunos')return h+vAlunos();
   if(ui.tab==='rep')return h+repArea(null);
