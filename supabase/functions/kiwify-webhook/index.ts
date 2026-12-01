@@ -4,8 +4,11 @@
 //
 // Secrets (Supabase → Edge Functions → Secrets):
 //   WEBHOOK_KEY        obrigatório. Chave aleatória que vai na URL cadastrada na Kiwify.
-//   KIWIFY_TOKEN       opcional. Token do webhook exibido na Kiwify. Se definido, exige o
-//                      parâmetro ?signature= = HMAC-SHA1(hex) do corpo bruto com esse token.
+//   KIWIFY_TOKEN       opcional. Token do webhook exibido na Kiwify. Se definido, confere o
+//                      parâmetro ?signature= = HMAC-SHA1(hex) do corpo bruto com esse token e
+//                      registra o resultado no log (assinatura:ok / falhou / ausente).
+//   KIWIFY_EXIGIR_ASSINATURA  "1" para RECUSAR (401) eventos sem assinatura válida. Só ligar depois
+//                      de ver "assinatura:ok" no log com um evento real da Kiwify.
 //   KIWIFY_PRODUTO_ANUAL opcional. product_id (ou parte do nome) do produto/plano anual.
 //   SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY são injetados automaticamente.
 //
@@ -132,11 +135,16 @@ Deno.serve(async (req) => {
 
   const raw = await req.text();
 
+  // Assinatura da Kiwify: modo "só conferir" até KIWIFY_EXIGIR_ASSINATURA = "1"
   const kiwifyToken = Deno.env.get("KIWIFY_TOKEN") || "";
+  let assinatura = "sem_token";
   if (kiwifyToken) {
     const sig = (url.searchParams.get("signature") || "").toLowerCase();
     const esperado = await hmacSha1Hex(kiwifyToken, raw);
-    if (!sig || !timingSafeEqual(sig, esperado)) return new Response("invalid signature", { status: 401 });
+    assinatura = !sig ? "ausente" : (timingSafeEqual(sig, esperado) ? "ok" : "falhou");
+    if (assinatura !== "ok" && Deno.env.get("KIWIFY_EXIGIR_ASSINATURA") === "1") {
+      return new Response("invalid signature", { status: 401 });
+    }
   }
 
   let payload: Json;
@@ -197,6 +205,7 @@ Deno.serve(async (req) => {
     resultado = "erro: " + (e instanceof Error ? e.message : String(e));
   }
 
+  resultado += ` | assinatura:${assinatura}`;
   await sb.from("kiwify_eventos").insert({ evento, order_id: orderId, email, resultado, payload: payloadMinimo(payload) });
   await sb.from("kiwify_eventos").delete().lt("recebido_em", new Date(Date.now() - RETENCAO_DIAS * 86400000).toISOString());
 
