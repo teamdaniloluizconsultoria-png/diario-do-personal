@@ -1876,7 +1876,7 @@ function concederCard(){
   if(!lista.length)return h+'<div class="card"><span class="mut">Cadastre seus alunos na aba Alunos para conceder créditos.</span></div>';
   var qtd='';
   for(var i=1;i<=10;i++)qtd+='<option value="'+i+'">'+i+' crédito'+(i>1?'s':'')+'</option>';
-  h+='<div class="card"><div class="mut" style="font-size:14px;margin-bottom:10px">O aluno agenda no app dele, nos seus horários livres, até a validade.</div>'+
+  h+='<div class="card"><div class="mut" style="font-size:14px;margin-bottom:10px">O aluno agenda no app dele, nos seus horários livres, até a validade. O motivo aparece para o aluno.</div>'+
     '<div class="f">'+
       '<select class="w" id="cr-aluno" aria-label="Aluno"><option value="">Escolha o aluno</option>'+lista.map(function(a){return '<option value="'+a.id+'">'+esc(a.nome)+'</option>'}).join('')+'</select>'+
       '<select id="cr-qtd" aria-label="Quantidade de créditos">'+qtd+'</select>'+
