@@ -11,7 +11,7 @@ const OUT = process.argv[5];
 const LEAD = 1.0;   // segundos de tela antes da narração
 const TAIL = 1.6;   // segundos depois da narração
 
-const HORA = { v1: '09:10', v2: '09:10', v3: '09:10', v4: '09:10', v5: '18:40', v6: '09:10', v7: '10:05', a1: '06:10', a2: '09:10', a3: '09:10' }[VID];
+const HORA = { v1: '09:10', v2: '09:10', v3: '09:10', v4: '09:10', v5: '18:40', v6: '09:10', v7: '10:05', v8: '09:10', a1: '06:10', a2: '09:10', a3: '09:10' }[VID];
 const ALUNO = VID[0] === 'a';
 // sessão: personal (u1), aluno Camila já vinculado (s1) ou ninguém logado (primeiro acesso)
 const SESSAO = VID === 'a3' ? null : (ALUNO ? { user: { id: 's1', email: 'camila@email.com' }, access_token: 'x' } : undefined);
@@ -261,6 +261,31 @@ const FX = `
       async () => { await tap(btnNoCard('Fernanda Costa', 'Marcar como pago'), { depois: 900 }); },
       async () => { await destaque(card('Fernanda Costa'), 1200); await topo(); await destaque(page.locator('.sum'), 1800); },
       async () => { await tap(btnNoCard('Fernanda Costa', 'Desfazer pagamento'), { depois: 900 }); }
+    ],
+    v8: [
+      async () => {
+        await tap(aba('Reposições'), { semScroll: true, depois: 900 });
+        await tap(page.locator('.collapse-hd', { hasText: 'Conceder crédito de aula' }), { semScroll: true, depois: 900 });
+        await destaque(page.locator('#app .card', { hasText: 'O aluno agenda no app dele' }), 2200);
+      },
+      async () => { await sleep(2100); await page.fill('#cr-motivo', ''); await digitar('#cr-motivo', 'Aula de antes do app', true); await destaque(page.locator('#cr-motivo'), 2000); },
+      async () => { await sleep(1000); await page.fill('#cr-motivo', ''); await digitar('#cr-motivo', 'Aula extra paga à parte', true); await destaque(page.locator('#cr-motivo'), 3000); },
+      async () => { await sleep(1000); await page.fill('#cr-motivo', ''); await digitar('#cr-motivo', 'Acordo: repor após os 15 dias', true); await destaque(page.locator('#cr-motivo'), 3800); await page.fill('#cr-motivo', ''); await page.locator('#cr-motivo').evaluate(e => e.blur()); },
+      async () => {
+        await page.selectOption('#cr-aluno', 'a6'); await destaque(page.locator('#cr-aluno'), 900);
+        await page.selectOption('#cr-qtd', '2'); await destaque(page.locator('#cr-qtd'), 900);
+        await destaque(page.locator('#cr-val'), 900);
+      },
+      async () => {
+        await digitar('#cr-motivo', 'Aula extra paga à parte', true);
+        await destaque(page.locator('#cr-motivo'), 900);
+        await destaque(page.locator('#app .card .mut', { hasText: 'O motivo fica só para você' }), 3000);
+      },
+      async () => {
+        await tap(page.locator('button.b.p', { hasText: 'Conceder crédito' }), { depois: 2200 });
+        await tap(page.locator('#msgbox button').first(), { semScroll: true, depois: 700 });
+        await destaque(page.locator('.swipe-wrap', { hasText: 'Mariana Souza' }).first(), 2600);
+      }
     ]
   }[VID];
   if (!ROTEIRO || ROTEIRO.length !== INICIOS.length) throw new Error('roteiro x falas: ' + (ROTEIRO && ROTEIRO.length) + ' / ' + INICIOS.length);
