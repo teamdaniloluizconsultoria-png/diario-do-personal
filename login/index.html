@@ -1400,7 +1400,7 @@ var QM={
     },
     msg:function(a){
       var c=creditosAluno(a),n=c.length;
-      var linhas=c.map(function(r){return r.manual?'• Aula extra'+(r.motivo?' ('+r.motivo+')':'')+': agende até '+dmy(repPrazo(r)).slice(0,5):'• Falta de '+dmy(r.orig).slice(0,5)+': reponha até '+dmy(repPrazo(r)).slice(0,5)}).join('\n');
+      var linhas=c.map(function(r){return r.manual?'• Aula extra: agende até '+dmy(repPrazo(r)).slice(0,5):'• Falta de '+dmy(r.orig).slice(0,5)+': reponha até '+dmy(repPrazo(r)).slice(0,5)}).join('\n');
       var temFalta=c.some(function(r){return !r.manual});
       return 'Oi, '+firstName(a)+'! 💪\n\n'+
         'Passando para lembrar que você tem *'+n+' aula'+(n>1?'s':'')+' de reposição* disponíve'+(n>1?'is':'l')+':\n'+linhas+'\n\n'+
@@ -1416,7 +1416,8 @@ var TUTORIAIS=[
   {f:'04-horarios-de-reposicao',t:'Como liberar horários para reposição',d:'Dias e horários livres para os alunos'},
   {f:'05-marcar-presenca',t:'Como marcar presença',d:'Presente e Faltou em 1 toque'},
   {f:'06-falta-avisada',t:'Como registrar uma falta avisada',d:'Gera o crédito de reposição de 15 dias'},
-  {f:'07-mensalidade-paga',t:'Como marcar a mensalidade como paga',d:'Recebido no mês e desfazer'}
+  {f:'07-mensalidade-paga',t:'Como marcar a mensalidade como paga',d:'Recebido no mês e desfazer'},
+  {f:'08-conceder-credito',t:'Como conceder crédito de aula',d:'Aulas antigas, extras pagas e acordos'}
 ];
 var TUTORIAIS_ALUNO=[
   {f:'aluno-01-avisar-falta',t:'Como avisar que vai faltar',d:'Pela tela inicial ou pela aba Aulas'},
@@ -1876,13 +1877,15 @@ function concederCard(){
   if(!lista.length)return h+'<div class="card"><span class="mut">Cadastre seus alunos na aba Alunos para conceder créditos.</span></div>';
   var qtd='';
   for(var i=1;i<=10;i++)qtd+='<option value="'+i+'">'+i+' crédito'+(i>1?'s':'')+'</option>';
-  h+='<div class="card"><div class="mut" style="font-size:14px;margin-bottom:10px">O aluno agenda no app dele, nos seus horários livres, até a validade. O motivo aparece para o aluno.</div>'+
+  h+='<div class="card"><div class="mut" style="font-size:14px;margin-bottom:10px">O aluno agenda no app dele, nos seus horários livres, até a validade.</div>'+
     '<div class="f">'+
       '<select class="w" id="cr-aluno" aria-label="Aluno"><option value="">Escolha o aluno</option>'+lista.map(function(a){return '<option value="'+a.id+'">'+esc(a.nome)+'</option>'}).join('')+'</select>'+
       '<select id="cr-qtd" aria-label="Quantidade de créditos">'+qtd+'</select>'+
       '<select id="cr-val" aria-label="Validade"><option value="15">Vale 15 dias</option><option value="30" selected>Vale 30 dias</option><option value="60">Vale 60 dias</option><option value="90">Vale 90 dias</option></select>'+
-      '<input class="w" id="cr-motivo" maxlength="80" placeholder="Motivo (opcional): ex. aula extra">'+
-    '</div><div class="btns"><button class="b p" onclick="concederCredito()">Conceder crédito</button></div></div>';
+      '<input class="w" id="cr-motivo" maxlength="80" placeholder="Motivo (opcional, só você vê)">'+
+    '</div>'+
+    '<div class="mut" style="font-size:13px;margin-top:10px">🔒 O motivo fica só para você. O aluno vê apenas “Aula extra”.</div>'+
+    '<div class="btns"><button class="b p" onclick="concederCredito()">Conceder crédito</button></div></div>';
   return h;
 }
 async function concederCredito(){
@@ -2636,7 +2639,7 @@ function repArea(aluno){
       var a=al(r.a),on=pick===r.id,pz=repPrazo(r);
       var meta=r.manual?'Crédito manual · até '+dmy(pz).slice(0,5):(r.orig?'Falta em '+fd(r.orig)+' · até '+dmy(pz).slice(0,5):'Validade de 15 dias');
       var cardInner='<div class="row"><b>'+(aluno?(r.manual?'Aula extra':'Aula perdida'):esc(a?a.nome:''))+'</b><span class="mut">'+meta+'</span></div>'+
-        (r.manual&&r.motivo?'<div class="mut" style="font-size:13px;margin-top:2px">'+esc(r.motivo)+'</div>':'')+
+        (!aluno&&r.manual&&r.motivo?'<div class="mut" style="font-size:13px;margin-top:2px">🔒 '+esc(r.motivo)+'</div>':'')+
         '<div class="btns"><button class="b sm '+(on?'p':'')+'" onclick="selRep(\''+r.id+'\')">'+(on?'Selecionada':'Selecionar para agendar')+'</button>'+
         (!aluno&&r.manual?'<button class="b sm" onclick="removerCredito(\''+r.id+'\')">Remover crédito</button>':'')+'</div>';
       if(aluno){
@@ -3135,7 +3138,7 @@ async function refreshAll(){
     var dIni=new Date();dIni.setDate(1);dIni.setMonth(dIni.getMonth()-3);
     var presDesde=iso(dIni);
 
-    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,occRes=null,pStuRes=null;
+    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,occRes=null,pStuRes=null,motRes=null;
     var myPersonalId;
 
     if(OWNER){
@@ -3145,15 +3148,16 @@ async function refreshAll(){
         sb.from('app_config').select('chave,valor').eq('personal_id',UID).in('chave',['rep_slots_dow']),
         sb.from('alunos').select('id,nome,tipo,valor,venc').eq('personal_id',UID),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('personal_id',UID),
-        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade,motivo').eq('personal_id',UID),
+        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade').eq('personal_id',UID),
         sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao').eq('personal_id',UID).gte('data',presDesde),
         sb.from('pagamentos').select('aluno_id,mes').eq('personal_id',UID),
         sb.from('contatos').select('aluno_id,telefone').eq('personal_id',UID),
         sb.from('codigos_acesso').select('aluno_id,codigo').eq('personal_id',UID),
         (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_resumo_personais'):Promise.resolve(null),
-        syncFeedFromCloud()
+        syncFeedFromCloud(),
+        sb.from('creditos_motivos').select('reposicao_id,motivo').eq('personal_id',UID)
       ]);
-      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];
+      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];motRes=r2[11];
     }else{
       vincRes=vincProprio;
       var vin=(vincProprio.data||[])[0];
@@ -3171,7 +3175,7 @@ async function refreshAll(){
         sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow']),
         sb.from('alunos').select('id,nome,tipo,valor,venc').eq('id',aId),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('aluno_id',aId),
-        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade,motivo').eq('aluno_id',aId),
+        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade').eq('aluno_id',aId),
         sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao').eq('aluno_id',aId).gte('data',presDesde),
         sb.from('pagamentos').select('aluno_id,mes').eq('aluno_id',aId),
         sb.rpc('agenda_ocupacao_personal')
@@ -3204,8 +3208,11 @@ async function refreshAll(){
     S.aulas=(aulasRes.data||[]).map(function(x){
       return {id:x.id,a:x.aluno_id,dow:Number(x.dow),h:normTime(x.hora)};
     });
+    /* Motivo do crédito manual: só o Personal lê (tabela creditos_motivos); o aluno vê apenas "Aula extra". */
+    var motivos={};
+    ((motRes&&motRes.data)||[]).forEach(function(m){motivos[m.reposicao_id]=m.motivo||''});
     S.rep=(repRes.data||[]).map(function(r){
-      return {id:r.id,a:r.aluno_id,orig:r.falta_data||null,origH:r.falta_hora?normTime(r.falta_hora):null,data:r.data||null,h:r.hora?normTime(r.hora):null,manual:r.origem==='manual',validade:r.validade||null,motivo:r.motivo||''};
+      return {id:r.id,a:r.aluno_id,orig:r.falta_data||null,origH:r.falta_hora?normTime(r.falta_hora):null,data:r.data||null,h:r.hora?normTime(r.hora):null,manual:r.origem==='manual',validade:r.validade||null,motivo:OWNER?(motivos[r.id]||''):''};
     });
     S.reg={};
     (presRes.data||[]).forEach(function(p){

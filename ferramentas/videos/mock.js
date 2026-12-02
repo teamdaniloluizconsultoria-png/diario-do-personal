@@ -95,6 +95,19 @@
         if(r2){ r2.data = null; r2.hora = null; }
         return { data: null, error: null };
       }
+      if(name === 'conceder_creditos'){
+        for(var i = 0; i < a.p_qtd; i++){
+          var mid = uid('m');
+          tbl('reposicoes').push({ id: mid, personal_id: 'u1', aluno_id: a.p_aluno_id, falta_data: null, falta_hora: null, data: null, hora: null, origem: 'manual', validade: a.p_validade });
+          if(a.p_motivo) tbl('creditos_motivos').push({ reposicao_id: mid, personal_id: 'u1', motivo: a.p_motivo });
+        }
+        return { data: a.p_qtd, error: null };
+      }
+      if(name === 'remover_credito'){
+        D.reposicoes = tbl('reposicoes').filter(function(r){ return r.id !== a.p_reposicao_id; });
+        D.creditos_motivos = tbl('creditos_motivos').filter(function(r){ return r.reposicao_id !== a.p_reposicao_id; });
+        return { data: null, error: null };
+      }
       if(name === 'claim_code_v2'){
         var c = tbl('codigos_acesso').find(function(x){ return x.codigo === a.p_codigo; });
         if(!c || !SESS) return { data: { erro: 'Código inválido.' }, error: null };
