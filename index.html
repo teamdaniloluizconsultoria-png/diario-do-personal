@@ -630,6 +630,21 @@ footer{
 }
 .foot-in{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:8px}
 </style>
+<!-- Meta Pixel (medição dos anúncios): visita ao site + clique para começar o teste grátis -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2326555251465144');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></noscript>
+<!-- Fim do Meta Pixel -->
 </head>
 <body>
 
@@ -1217,6 +1232,7 @@ footer{
     <strong>Diário do Personal · Gestão &amp; Performance</strong>
     <span>Quem trabalha por hora, não tem tempo pra perder!</span>
     <a href="/login" data-login-link style="color:var(--ac-ink);font-weight:600;text-decoration:none;margin-top:4px">Acessar plataforma (/login) →</a>
+    <small style="color:var(--mut);font-size:12px;margin-top:8px;max-width:560px">Privacidade: este site usa o Pixel da Meta só para medir os resultados dos nossos anúncios (visitas e cliques para o teste grátis). Não usamos isso dentro do aplicativo e não compartilhamos dados dos seus alunos.</small>
   </div>
 </footer>
 
@@ -1228,6 +1244,10 @@ var ASSINATURA_URL = '/login/?cadastro=personal'; /* teste grátis de 7 dias; o 
 (function(){
   document.querySelectorAll('[data-login-link]').forEach(function(el){ el.href = APP_LOGIN_URL; });
   document.querySelectorAll('[data-signup-link]').forEach(function(el){ el.href = ASSINATURA_URL; });
+  /* Meta Pixel: clique em qualquer botão que leva ao cadastro do teste grátis */
+  document.querySelectorAll('[data-signup-link], a[href="#assinar"]').forEach(function(el){
+    el.addEventListener('click', function(){ try{ if(window.fbq) fbq('track', 'Lead', {content_name: el.textContent.trim().slice(0,60)}); }catch(e){} });
+  });
 })();
 
 function isDarkTheme(){

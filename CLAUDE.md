@@ -5,7 +5,7 @@
 - **Bordão oficial:** *"Quem trabalha por hora, não tem tempo pra perder!"*
 - **Domínio:** `https://www.diariodopersonal.com.br` (GitHub Pages via repositório `teamdaniloluizconsultoria-png/diario-do-personal`, com `CNAME`).
 - **Estrutura de Arquivos:**
-  - `/index.html` — Site institucional / Página de vendas para tráfego pago (HTML5 + CSS3 + JS Vanilla estático, sem dependência do Supabase). O **preço R$ 19,90/mês fica em evidência** no topo (`.hero-price`) e na oferta (`.offer-price .preco`), com os 7 dias grátis logo abaixo. **Arquivo com CRLF: preservar.**
+  - `/index.html` — Site institucional / Página de vendas para tráfego pago (HTML5 + CSS3 + JS Vanilla estático, sem dependência do Supabase). O **preço R$ 19,90/mês fica em evidência** no topo (`.hero-price`) e na oferta (`.offer-price .preco`), com os 7 dias grátis logo abaixo. **Arquivo com CRLF: preservar.** **Meta Pixel** `2326555251465144` no `<head>`: `PageView` e `Lead` (clique em `[data-signup-link]` / `#assinar`); aviso de privacidade no rodapé.
   - `/login/index.html` — Aplicação Web / PWA completa (Visão do Personal + Visão do Aluno + Aba Super Admin).
   - `/apple-touch-icon.png` e `/login/apple-touch-icon.png` — Ícone PNG 180×180 para iOS "Adicionar à Tela de Início".
   - `/login/sw.js`, `/login/manifest.webmanifest`, `/login/icon-192.png`, `/login/icon-512.png` — Service Worker (só notificações push, sem cache) e manifest estático do PWA (o iPhone exige o app instalado na Tela de Início para push).
@@ -154,7 +154,8 @@
   - `agendar_reposicao` (aluno): exige falta ainda avisada e horário **liberado** pelo Personal (`rep_slots_dow`) ou vaga de falta avisada, e **livre** (sem aula fixa nem outra reposição). Ao mudar a regra de horários livres no app (`slotsFor`/`occ`), mudar aqui também.
   - `notificar_personal`: texto até 200 caracteres e no máximo 30 avisos a cada 15 min por usuário (chave `notif:<uid>` em `tentativas_codigo`).
   - Front: removida injeção (XSS) na aba 📊 Personais (o nome do Personal ia dentro de `onclick`; agora vai em `data-url` com `esc`). Regra: **nunca** montar `onclick` com texto vindo de usuário; usar atributo `data-*` com `esc()`.
-  - `/login/index.html` tem **CSP** em `<meta>`: scripts só do site + jsDelivr/unpkg; conexões só com o Supabase do projeto (https/wss). Recurso externo novo exige incluir o domínio na CSP.
+  - `/login/index.html` tem **CSP** em `<meta>`: scripts só do site + jsDelivr/unpkg + `connect.facebook.net`; conexões só com o Supabase do projeto (https/wss) e a Meta (`www.facebook.com`). Recurso externo novo exige incluir o domínio na CSP.
+  - **Meta Pixel no app:** só é carregado em `metaCadastroConcluido()`, no cadastro de **Personal** (`CompleteRegistration`). Nada é enviado à Meta no uso do app nem no cadastro de aluno.
 - **Limite de tentativas do código de 6 dígitos** (migration `limite_tentativas_codigo`): 5 códigos errados em 15 min bloqueiam a conta/e-mail por 15 min; 20 errados em 15 min bloqueiam o IP. Tentativas ficam em `tentativas_codigo` (só funções `SECURITY DEFINER`; limpeza após 1 dia).
   - O app usa `redefinir_senha_por_codigo_v2` (retorna `null` ou a mensagem de erro) e `claim_code_v2` (retorna `{aluno_id}` ou `{erro}`). Elas **não** usam `RAISE` em código errado, porque o `RAISE` desfaria o registro da tentativa. `validar_codigo_aluno` ganhou o limite no lugar (retorna `false` e registra; `RAISE` só quando já bloqueado).
   - As versões sem limite (`claim_code`, `redefinir_senha_por_codigo`) foram removidas (migration `remove_rpcs_sem_limite`).
