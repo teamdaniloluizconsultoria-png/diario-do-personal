@@ -96,5 +96,36 @@
    "Depois, entre com seu e-mail e senha, e digite o código de seis dígitos que o seu personal te passou.",
    "Pronto! Agora você vê seus treinos, avisa faltas e agenda reposições pelo celular."
   ]
+ },
+ "v8": {
+  "titulo": "Como conceder crédito de aula",
+  "falas": [
+   "Com o crédito de aula, você libera aulas para o aluno agendar, mesmo sem falta.",
+   "Use em três casos. Primeiro: aulas de antes do app.",
+   "Segundo: aulas extras, que o aluno paga a mais, além do combinado.",
+   "Terceiro: créditos vencidos, quando vocês combinaram repor depois dos quinze dias.",
+   "Escolha o aluno, a quantidade e a validade.",
+   "Toque no motivo. Ele fica só com você: o aluno vê apenas Aula extra.",
+   "Toque em Conceder. O aluno agenda no app dele, nos seus horários livres."
+  ],
+  "destaques": {
+   "titulo": "QUANDO USAR O CRÉDITO",
+   "titulo_t": 8.6,
+   "fim_t": 31.3,
+   "itens": [
+    {
+     "t": 10.85,
+     "texto": "Aulas de antes do app"
+    },
+    {
+     "t": 15.8,
+     "texto": "Aulas extras pagas à parte"
+    },
+    {
+     "t": 23.35,
+     "texto": "Acordo para repor após 15 dias"
+    }
+   ]
+  }
  }
 }
