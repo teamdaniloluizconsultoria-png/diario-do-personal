@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://jiudjwiicarrzrcpdknt.supabase.co wss://jiudjwiicarrzrcpdknt.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.facebook.com; font-src 'self' data:; media-src 'self'; connect-src 'self' https://jiudjwiicarrzrcpdknt.supabase.co wss://jiudjwiicarrzrcpdknt.supabase.co https://www.facebook.com https://connect.facebook.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" id="meta-theme-color" content="#F2F2F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1885,6 +1885,20 @@ async function reenviarConfirmacao(){
   showMsg('Enviamos um novo link de confirmação para '+email+'. Abra o e-mail e toque em "Confirmar e-mail". Se não aparecer, confira o spam / lixo eletrônico.');
 }
 
+/* Meta Pixel: carregado só no momento do cadastro de Personal (o app não é rastreado) */
+var META_PIXEL_ID='2326555251465144';
+function metaCadastroConcluido(){
+  try{
+    if(!window.fbq){
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init',META_PIXEL_ID);
+    }
+    fbq('track','CompleteRegistration',{content_name:'Personal - teste 7 dias'});
+  }catch(e){}
+}
+
 async function signUpEmail(){
   ui.authErr='';
   var email=val('auth-email').trim();
@@ -1912,6 +1926,7 @@ async function signUpEmail(){
   signOpts.emailRedirectTo=authRedirectUrl();
   var res=await sb.auth.signUp({email:email,password:pass,options:signOpts});
   if(res.error){ui.authErr=res.error.message||'Não foi possível criar a conta.';snap();return}
+  if(isPersonal)metaCadastroConcluido();
 
   if(!res.data.session){
     ui.authMode='login';
