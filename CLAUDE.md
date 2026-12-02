@@ -25,6 +25,7 @@
   - **Nunca** abreviar código ao editar os arquivos HTML; manter tudo funcional e autocontido.
   - Sempre prevenir overflow horizontal no iOS Safari (`overflow-x: clip`, `minmax(0, 1fr)` nos CSS Grids, `font-size: 16px` em `input, select` para impedir auto-zoom no iPhone).
   - Sempre atualizar o `<header>` mantendo `top: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 8px);` para não criar faixa esfumaçada na barra de status do iOS PWA.
+  - **Tela de abertura** (`#splash` em `/login/index.html`): HTML/CSS puro no topo do `<body>` (logo com o check girando uma vez, "Diário do Personal", "Gestão & Performance" e barrinha de carregamento), aparece na hora ao abrir o app (Personal, aluno e login) e some com `esconderSplash()` no fim do `boot()`, quando a primeira tela está pronta. Fica no mínimo 0,9 s desde a abertura e no máximo 10 s (`setTimeout` de segurança em script próprio, independente do supabase-js); `showMsg` também a esconde. O tema salvo é aplicado por um script no `<head>` antes da primeira pintura.
 
 ---
 
