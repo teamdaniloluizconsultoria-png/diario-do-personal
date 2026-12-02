@@ -13,3 +13,8 @@ e legenda simples.
 6. Copiar o `.mp4` e gerar a capa: `ffmpeg -ss 4 -i X.mp4 -frames:v 1 -vf scale=540:-1 X.jpg`.
 
 Se uma tela do app mudar, regrave só o vídeo afetado (o áudio pode ser reaproveitado).
+
+**Vídeo 08 (conceder crédito de aula):** narração com `eleven_turbo_v2_5` (mesma voz Ruth; custa metade dos créditos
+do `eleven_multilingual_v2`). Montado com `python3 compose.py v8 8 0 final/08-conceder-credito.mp4` — total `0`
+mostra só "TUTORIAL 8" (os vídeos 1–7 dizem "DE 7"). Os cartões dos três motivos vêm de `destaques` em
+`roteiros.json` (`titulo`, `titulo_t`, `fim_t` e `itens[].t` em segundos do áudio).
