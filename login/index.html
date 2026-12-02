@@ -1103,6 +1103,7 @@ function prevMes(){var d=new Date(),p=new Date(d.getFullYear(),d.getMonth()-1,1)
 
 /* ---------- regra de validade de 15 dias para reposições ---------- */
 function repPrazo(r){
+  if(r&&r.manual)return r.validade?String(r.validade):hoje();
   var orig=(r&&r.orig)?String(r.orig):hoje();
   var d=pd(orig);
   d.setDate(d.getDate()+15);
@@ -1110,6 +1111,7 @@ function repPrazo(r){
 }
 function isPendAtiva(r){
   if(!r||r.data)return false;
+  if(r.manual)return true;
   if(!r.orig)return true;
   if(r.origH)return S.reg[r.a+'|'+r.orig+'|'+r.origH]==='j';
   var pref=r.a+'|'+r.orig+'|';
@@ -1355,7 +1357,7 @@ function drawerAluno(){
 function creditosAluno(a){
   var t=hoje();
   return S.rep.filter(function(r){return r.a===a.id&&isPendAtiva(r)&&repPrazo(r)>=t})
-    .sort(function(x,y){return x.orig<y.orig?-1:x.orig>y.orig?1:0});
+    .sort(function(x,y){var px=repPrazo(x),py=repPrazo(y);return px<py?-1:px>py?1:0});
 }
 var QM={
   implantacao:{
@@ -1389,7 +1391,7 @@ var QM={
     }
   },
   creditos:{
-    ic:'🔁',t:'Aulas para repor',d:'Lembra os créditos e o prazo de 15 dias',
+    ic:'🔁',t:'Aulas para repor',d:'Lembra os créditos e o prazo de cada um',
     vazio:'Nenhum aluno com aula de reposição pendente no momento.',
     alunos:function(){return S.alunos.filter(function(a){return creditosAluno(a).length>0}).sort(byNome)},
     info:function(a){
@@ -1398,10 +1400,11 @@ var QM={
     },
     msg:function(a){
       var c=creditosAluno(a),n=c.length;
-      var linhas=c.map(function(r){return '• Falta de '+dmy(r.orig).slice(0,5)+': reponha até '+dmy(repPrazo(r)).slice(0,5)}).join('\n');
+      var linhas=c.map(function(r){return r.manual?'• Aula extra'+(r.motivo?' ('+r.motivo+')':'')+': agende até '+dmy(repPrazo(r)).slice(0,5):'• Falta de '+dmy(r.orig).slice(0,5)+': reponha até '+dmy(repPrazo(r)).slice(0,5)}).join('\n');
+      var temFalta=c.some(function(r){return !r.manual});
       return 'Oi, '+firstName(a)+'! 💪\n\n'+
         'Passando para lembrar que você tem *'+n+' aula'+(n>1?'s':'')+' de reposição* disponíve'+(n>1?'is':'l')+':\n'+linhas+'\n\n'+
-        'Cada crédito vale por *15 dias a partir da falta*. É só abrir o app Diário do Personal, ir em *Reposições* e escolher um horário livre. Não deixa vencer! 😉';
+        (temFalta?'Cada crédito de falta vale por *15 dias a partir da falta*. ':'')+'É só abrir o app Diário do Personal, ir em *Reposições* e escolher um horário livre. Não deixa vencer! 😉';
     }
   }
 };
@@ -1864,6 +1867,51 @@ async function unsched(id){
   await refreshAll();
 }
 
+/* ---------- crédito manual de aula (concedido pelo Personal) ---------- */
+function concederCard(){
+  var lista=S.alunos.filter(isPres).slice().sort(byNome);
+  var aberto=!!ui.credOpen;
+  var h='<button type="button" class="collapse-hd'+(aberto?' open':'')+'" style="margin-top:4px" onclick="ui.credOpen=!ui.credOpen;snap()" aria-expanded="'+(aberto?'true':'false')+'"><span class="ttl">➕ Conceder crédito de aula</span><span class="chev">▾</span></button>';
+  if(!aberto)return h;
+  if(!lista.length)return h+'<div class="card"><span class="mut">Cadastre seus alunos na aba Alunos para conceder créditos.</span></div>';
+  var qtd='';
+  for(var i=1;i<=10;i++)qtd+='<option value="'+i+'">'+i+' crédito'+(i>1?'s':'')+'</option>';
+  h+='<div class="card"><div class="mut" style="font-size:14px;margin-bottom:10px">O aluno agenda no app dele, nos seus horários livres, até a validade.</div>'+
+    '<div class="f">'+
+      '<select class="w" id="cr-aluno" aria-label="Aluno"><option value="">Escolha o aluno</option>'+lista.map(function(a){return '<option value="'+a.id+'">'+esc(a.nome)+'</option>'}).join('')+'</select>'+
+      '<select id="cr-qtd" aria-label="Quantidade de créditos">'+qtd+'</select>'+
+      '<select id="cr-val" aria-label="Validade"><option value="15">Vale 15 dias</option><option value="30" selected>Vale 30 dias</option><option value="60">Vale 60 dias</option><option value="90">Vale 90 dias</option></select>'+
+      '<input class="w" id="cr-motivo" maxlength="80" placeholder="Motivo (opcional): ex. aula extra">'+
+    '</div><div class="btns"><button class="b p" onclick="concederCredito()">Conceder crédito</button></div></div>';
+  return h;
+}
+async function concederCredito(){
+  if(!OWNER||!UID)return;
+  var aid=val('cr-aluno'),qtd=parseInt(val('cr-qtd'),10)||1,dias=parseInt(val('cr-val'),10)||30;
+  var motivo=val('cr-motivo').trim().slice(0,80);
+  var a=al(aid);
+  if(!a){showMsg('Escolha o aluno que vai receber o crédito.');return}
+  var d=pd(hoje());d.setDate(d.getDate()+dias);
+  var validade=iso(d);
+  var res=await sb.rpc('conceder_creditos',{p_aluno_id:aid,p_qtd:qtd,p_validade:validade,p_motivo:motivo||null});
+  if(res.error){werr(res.error.message);return}
+  ['cr-aluno','cr-motivo'].forEach(function(x){var e=document.getElementById(x);if(e)e.value=''});
+  ui.credOpen=false;
+  ui.pendOpen=true;
+  await refreshAll();
+  showMsg(qtd+' crédito'+(qtd>1?'s':'')+' de aula para '+firstName(a)+', válido'+(qtd>1?'s':'')+' até '+dmy(validade)+'. '+firstName(a)+' já pode agendar no app, nos seus horários livres. Para avisar, use ☰ Menu → Mensagens rápidas → Aulas para repor.');
+}
+function removerCredito(id){
+  if(!OWNER||!UID)return;
+  var r=S.rep.find(function(x){return x.id===id});
+  var a=r?al(r.a):null;
+  showMsg('Remover este crédito de aula'+(a?' de '+firstName(a):'')+'? Ele some também do app do aluno.',async function(){
+    var res=await sb.rpc('remover_credito',{p_reposicao_id:id});
+    if(res.error){werr(res.error.message);return}
+    await refreshAll();
+  });
+}
+
 async function schedSlot(h){
   var id=pickId(ui.scope);
   if(!id){showMsg('Escolha primeiro a reposição que vai agendar.');return}
@@ -1871,7 +1919,7 @@ async function schedSlot(h){
   if(ui.scope){
     var prazo=repPrazo(targetRep);
     if(hoje()>prazo){
-      showMsg('Este crédito expirou após o prazo de 15 dias.');
+      showMsg(targetRep&&targetRep.manual?'Este crédito venceu em '+dmy(prazo)+'.':'Este crédito expirou após o prazo de 15 dias.');
       return;
     }
     if(ui.day<hoje()){
@@ -1879,7 +1927,7 @@ async function schedSlot(h){
       return;
     }
     if(ui.day>prazo){
-      showMsg('A reposição deve ser realizada dentro do prazo de 15 dias a partir da falta (até '+dmy(prazo)+').');
+      showMsg(targetRep&&targetRep.manual?'Este crédito vale até '+dmy(prazo)+'. Escolha um dia até essa data.':'A reposição deve ser realizada dentro do prazo de 15 dias a partir da falta (até '+dmy(prazo)+').');
       return;
     }
     var slotDt=new Date(ui.day+'T'+normTime(h)+':00');
@@ -2177,7 +2225,7 @@ function regrasCard(){
 }
 function comoAgendarCard(){
   return '<div class="card"><h3>Como agendar sua reposição</h3>'+
-    '<ol class="rules"><li>Selecione abaixo a aula pendente em <b>A agendar</b>.</li><li>Escolha no calendário um <b>dia disponível dentro do prazo de 15 dias</b> após a falta (exige no mínimo <b>12 horas de antecedência</b>).</li><li>Toque em um dos <b>horários disponíveis</b> (incluindo vagas liberadas por aviso prévio de outros alunos) para confirmar.</li></ol></div>';
+    '<ol class="rules"><li>Selecione abaixo a aula pendente em <b>A agendar</b>.</li><li>Escolha no calendário um <b>dia disponível dentro do prazo</b>: 15 dias após a falta ou, nas <b>aulas extras</b>, a validade do crédito (exige no mínimo <b>12 horas de antecedência</b>).</li><li>Toque em um dos <b>horários disponíveis</b> (incluindo vagas liberadas por aviso prévio de outros alunos) para confirmar.</li></ol></div>';
 }
 function freqCard(a){
   if(isOnl(a)){
@@ -2223,7 +2271,7 @@ function homeView(a){
   var h='<div class="greet"><h2>Seja bem-vindo(a), '+esc(a.nome)+'!</h2></div>';
   h+='<div class="card hl"><span class="lbl">Treino de hoje</span><div class="big" style="margin-top:4px">'+esc(st.title)+'</div><div class="mut" style="margin-top:4px">'+esc(st.sub)+'</div>'+
     (st.it?'<div class="hl-falta">'+stBtns(st.it,hoje(),true,st.st)+'</div>':'')+
-    (pend?'<div style="margin-top:8px;color:#34D399"><b>Você tem '+pend+' reposição(ões) para agendar (prazo de 15 dias).</b> Veja na aba Reposições.</div>':'')+'</div>';
+    (pend?'<div style="margin-top:8px;color:#34D399"><b>Você tem '+pend+' aula(s) para agendar.</b> Veja o prazo de cada uma na aba Reposições.</div>':'')+'</div>';
   h+=freqCard(a);
   h+=finCard(a);
   h+=regrasCard();
@@ -2536,17 +2584,17 @@ function repArea(aluno){
 
   var slots=slotsFor(ui.day,aluno?12:0);
   var outOfDeadline=!!(aluno&&pickObj&&ui.day>repPrazo(pickObj));
-  var h=aluno?comoAgendarCard():'';
+  var h=aluno?comoAgendarCard():concederCard();
   h+='<div class="card">'+calHTML(all,maxDate)+'</div>';
   h+='<div class="card"><div class="free-hd"><b>Horários livres</b><span class="free-day">'+fd(ui.day)+'</span></div>';
-  if(aluno)h+='<div class="mut free-hint">Mínimo de 12h de antecedência · prazo de 15 dias após a falta.</div>';
+  if(aluno)h+='<div class="mut free-hint">Mínimo de 12h de antecedência · '+(pickObj&&pickObj.manual?'crédito válido até '+dmy(repPrazo(pickObj)).slice(0,5):'prazo de 15 dias após a falta')+'.</div>';
   if(!pend.length){
-    h+='<p class="mut free-hint">Nenhuma reposição pendente para agendar'+(aluno?' dentro do prazo de 15 dias':'')+'.</p>';
+    h+='<p class="mut free-hint">Nenhuma reposição pendente para agendar'+(aluno?' dentro do prazo':'')+'.</p>';
   }else if(!pick){
     h+='<p class="mut free-hint">'+(!aluno&&!ui.pendOpen?'Abra <b>A agendar</b> abaixo e toque em <b>Selecionar</b> na reposição que vai marcar.':'Escolha abaixo a reposição que vai agendar.')+'</p>';
   }else if(pickObj){
     var pa=al(pickObj.a);
-    h+='<div class="free-pick">✓ Agendando: '+(aluno?'aula perdida':esc(pa?firstName(pa):''))+(pickObj.orig?' · falta de '+dmy(pickObj.orig).slice(0,5):'')+'</div>';
+    h+='<div class="free-pick">✓ Agendando: '+(aluno?(pickObj.manual?'aula extra':'aula perdida'):esc(pa?firstName(pa):''))+(pickObj.manual?' · crédito até '+dmy(repPrazo(pickObj)).slice(0,5):(pickObj.orig?' · falta de '+dmy(pickObj.orig).slice(0,5):''))+'</div>';
   }
   var proximosDias=function(){
     if(!pend.length)return [];
@@ -2566,7 +2614,7 @@ function repArea(aluno){
       (nx.length?'<div class="free-next"><div class="lbl">Próximos dias com vaga:</div><div class="chips">'+nx.map(function(ds){return '<button type="button" onclick="pickDayFull(\''+ds+'\')">'+fd(ds)+'</button>'}).join('')+'</div></div>':'');
   };
   if(outOfDeadline){
-    h+=vazio('Fora do prazo','Este dia passa do prazo máximo de 15 dias (até '+dmy(repPrazo(pickObj))+'). Escolha um dia anterior.');
+    h+=vazio('Fora do prazo',pickObj.manual?'Este crédito vale até '+dmy(repPrazo(pickObj))+'. Escolha um dia anterior.':'Este dia passa do prazo máximo de 15 dias (até '+dmy(repPrazo(pickObj))+'). Escolha um dia anterior.');
   }else if(slots.length){
     h+='<div class="slots" style="margin-top:12px">'+slots.map(function(s){return '<button '+(pick?'':'disabled ')+'onclick="schedSlot(\''+s+'\')">'+s+'</button>'}).join('')+'</div>';
   }else{
@@ -2586,9 +2634,11 @@ function repArea(aluno){
     if(aluno)h+='<div class="row" style="margin:20px 2px 10px"><h2 class="h" style="margin:0">A agendar ('+pend.length+')</h2></div>';
     h+=pend.map(function(r){
       var a=al(r.a),on=pick===r.id,pz=repPrazo(r);
-      var meta=(r.orig?'Falta em '+fd(r.orig)+' · até '+dmy(pz).slice(0,5):'Validade de 15 dias');
-      var cardInner='<div class="row"><b>'+(aluno?'Aula perdida':esc(a?a.nome:''))+'</b><span class="mut">'+meta+'</span></div>'+
-        '<div class="btns"><button class="b sm '+(on?'p':'')+'" onclick="selRep(\''+r.id+'\')">'+(on?'Selecionada':'Selecionar para agendar')+'</button></div>';
+      var meta=r.manual?'Crédito manual · até '+dmy(pz).slice(0,5):(r.orig?'Falta em '+fd(r.orig)+' · até '+dmy(pz).slice(0,5):'Validade de 15 dias');
+      var cardInner='<div class="row"><b>'+(aluno?(r.manual?'Aula extra':'Aula perdida'):esc(a?a.nome:''))+'</b><span class="mut">'+meta+'</span></div>'+
+        (r.manual&&r.motivo?'<div class="mut" style="font-size:13px;margin-top:2px">'+esc(r.motivo)+'</div>':'')+
+        '<div class="btns"><button class="b sm '+(on?'p':'')+'" onclick="selRep(\''+r.id+'\')">'+(on?'Selecionada':'Selecionar para agendar')+'</button>'+
+        (!aluno&&r.manual?'<button class="b sm" onclick="removerCredito(\''+r.id+'\')">Remover crédito</button>':'')+'</div>';
       if(aluno){
         return '<div class="card">'+cardInner+'</div>';
       }
@@ -2602,7 +2652,7 @@ function repArea(aluno){
     h+='<div style="text-align:center;margin:4px 0 12px"><span class="mut">'+hiddenCount+' oculto(s) da sua tela · </span><button type="button" class="b sm" onclick="restoreDismissedRep()">Mostrar novamente</button></div>';
   }
   if(expiredCount>0){
-    h+='<div class="card"><span class="mut">'+expiredCount+' aula(s) em haver expiraram após o prazo de 15 dias.</span></div>';
+    h+='<div class="card"><span class="mut">'+expiredCount+' aula(s) para repor passaram do prazo e expiraram.</span></div>';
   }
   h+='<h2 class="h">Agendadas ('+sch.length+')</h2>'+(sch.length?sch.map(function(r){
     var a=al(r.a);
@@ -3095,7 +3145,7 @@ async function refreshAll(){
         sb.from('app_config').select('chave,valor').eq('personal_id',UID).in('chave',['rep_slots_dow']),
         sb.from('alunos').select('id,nome,tipo,valor,venc').eq('personal_id',UID),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('personal_id',UID),
-        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora').eq('personal_id',UID),
+        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade,motivo').eq('personal_id',UID),
         sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao').eq('personal_id',UID).gte('data',presDesde),
         sb.from('pagamentos').select('aluno_id,mes').eq('personal_id',UID),
         sb.from('contatos').select('aluno_id,telefone').eq('personal_id',UID),
@@ -3121,7 +3171,7 @@ async function refreshAll(){
         sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow']),
         sb.from('alunos').select('id,nome,tipo,valor,venc').eq('id',aId),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('aluno_id',aId),
-        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora').eq('aluno_id',aId),
+        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade,motivo').eq('aluno_id',aId),
         sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao').eq('aluno_id',aId).gte('data',presDesde),
         sb.from('pagamentos').select('aluno_id,mes').eq('aluno_id',aId),
         sb.rpc('agenda_ocupacao_personal')
@@ -3155,7 +3205,7 @@ async function refreshAll(){
       return {id:x.id,a:x.aluno_id,dow:Number(x.dow),h:normTime(x.hora)};
     });
     S.rep=(repRes.data||[]).map(function(r){
-      return {id:r.id,a:r.aluno_id,orig:r.falta_data,origH:r.falta_hora?normTime(r.falta_hora):null,data:r.data||null,h:r.hora?normTime(r.hora):null};
+      return {id:r.id,a:r.aluno_id,orig:r.falta_data||null,origH:r.falta_hora?normTime(r.falta_hora):null,data:r.data||null,h:r.hora?normTime(r.hora):null,manual:r.origem==='manual',validade:r.validade||null,motivo:r.motivo||''};
     });
     S.reg={};
     (presRes.data||[]).forEach(function(p){
