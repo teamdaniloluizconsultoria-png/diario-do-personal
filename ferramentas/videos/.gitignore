@@ -1,0 +1,4 @@
+# Arquivos gerados ao gravar/montar os tutoriais (não versionar)
+out/
+final/
+*.mp3
