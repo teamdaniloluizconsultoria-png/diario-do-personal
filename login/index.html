@@ -1867,7 +1867,7 @@ async function unsched(id){
   await refreshAll();
 }
 
-/* ---------- crédito manual: aulas extras ou aulas em haver de antes do app ---------- */
+/* ---------- crédito manual de aula (concedido pelo Personal) ---------- */
 function concederCard(){
   var lista=S.alunos.filter(isPres).slice().sort(byNome);
   var aberto=!!ui.credOpen;
@@ -1876,12 +1876,12 @@ function concederCard(){
   if(!lista.length)return h+'<div class="card"><span class="mut">Cadastre seus alunos na aba Alunos para conceder créditos.</span></div>';
   var qtd='';
   for(var i=1;i<=10;i++)qtd+='<option value="'+i+'">'+i+' crédito'+(i>1?'s':'')+'</option>';
-  h+='<div class="card"><div class="mut" style="font-size:14px;margin-bottom:10px">Para <b>aulas extras</b> ou <b>aulas em haver</b> de antes do app. O aluno agenda no app dele, nos horários livres, até a validade.</div>'+
+  h+='<div class="card"><div class="mut" style="font-size:14px;margin-bottom:10px">O aluno agenda no app dele, nos seus horários livres, até a validade.</div>'+
     '<div class="f">'+
       '<select class="w" id="cr-aluno" aria-label="Aluno"><option value="">Escolha o aluno</option>'+lista.map(function(a){return '<option value="'+a.id+'">'+esc(a.nome)+'</option>'}).join('')+'</select>'+
       '<select id="cr-qtd" aria-label="Quantidade de créditos">'+qtd+'</select>'+
       '<select id="cr-val" aria-label="Validade"><option value="15">Vale 15 dias</option><option value="30" selected>Vale 30 dias</option><option value="60">Vale 60 dias</option><option value="90">Vale 90 dias</option></select>'+
-      '<input class="w" id="cr-motivo" maxlength="80" placeholder="Motivo (opcional): aulas em haver, aula extra…">'+
+      '<input class="w" id="cr-motivo" maxlength="80" placeholder="Motivo (opcional): ex. aula extra">'+
     '</div><div class="btns"><button class="b p" onclick="concederCredito()">Conceder crédito</button></div></div>';
   return h;
 }
@@ -2652,7 +2652,7 @@ function repArea(aluno){
     h+='<div style="text-align:center;margin:4px 0 12px"><span class="mut">'+hiddenCount+' oculto(s) da sua tela · </span><button type="button" class="b sm" onclick="restoreDismissedRep()">Mostrar novamente</button></div>';
   }
   if(expiredCount>0){
-    h+='<div class="card"><span class="mut">'+expiredCount+' aula(s) em haver passaram do prazo e expiraram.</span></div>';
+    h+='<div class="card"><span class="mut">'+expiredCount+' aula(s) para repor passaram do prazo e expiraram.</span></div>';
   }
   h+='<h2 class="h">Agendadas ('+sch.length+')</h2>'+(sch.length?sch.map(function(r){
     var a=al(r.a);
