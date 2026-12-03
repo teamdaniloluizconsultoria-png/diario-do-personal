@@ -3104,9 +3104,9 @@ async function refreshAll(){
   try{
     /* Desempenho: o servidor fica nos EUA, então cada ida e volta custa ~0,2–0,4 s.
        As consultas independentes saem juntas (Promise.all): 2–3 rodadas em vez de ~13 em fila. */
-    var COLS_PERS='user_id,nome_profissional,whatsapp,pix_key,piloto_ate,ativo,is_super_admin,plano,assinatura_ate,assinatura_status';
+    /* Perfil do próprio Personal (com teste/assinatura) só pela função meu_perfil_personal(); o aluno não lê essas colunas. */
     var r1=await Promise.all([
-      sb.from('personais').select(COLS_PERS).eq('user_id',UID).maybeSingle(),
+      sb.rpc('meu_perfil_personal').maybeSingle(),
       sb.from('vinculos').select('user_id,aluno_id,personal_id').eq('user_id',UID)
     ]);
     var perRes=r1[0],vincProprio=r1[1];
@@ -3123,7 +3123,7 @@ async function refreshAll(){
               p_pix_key:pdObj.pix_key||''
             });
             localStorage.removeItem('diario_pending_personal');
-            perRes=await sb.from('personais').select(COLS_PERS).eq('user_id',UID).maybeSingle();
+            perRes=await sb.rpc('meu_perfil_personal').maybeSingle();
           }
         }
       }catch(e){}
@@ -3173,7 +3173,7 @@ async function refreshAll(){
       myPersonalId=vin.personal_id;
       var aId=vin.aluno_id;
       var r3=await Promise.all([
-        sb.from('personais').select('user_id,nome_profissional,whatsapp,pix_key,piloto_ate,ativo').eq('user_id',myPersonalId).maybeSingle(),
+        sb.from('personais').select('user_id,nome_profissional,whatsapp,pix_key').eq('user_id',myPersonalId).maybeSingle(),
         sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow']),
         sb.from('alunos').select('id,nome,tipo,valor,venc').eq('id',aId),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('aluno_id',aId),
