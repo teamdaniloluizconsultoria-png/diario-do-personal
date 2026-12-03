@@ -1,0 +1,7 @@
+# Instruções para os robôs de busca (Google e outros)
+User-agent: *
+Allow: /
+Disallow: /ferramentas/
+Disallow: /supabase/
+
+Sitemap: https://www.diariodopersonal.com.br/sitemap.xml
