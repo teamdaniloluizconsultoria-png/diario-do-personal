@@ -334,7 +334,9 @@ header{
 .hero-price .por{font-size:15px;font-weight:600;color:var(--mut)}
 .hero-price .valor{font:800 clamp(40px,7vw,54px)/1 var(--font-disp);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
 .hero-price .valor small{font-size:.42em;font-weight:700;letter-spacing:0;color:var(--mut);margin-left:2px}
-.hero-price .gratis{flex-basis:100%;font-size:14px;font-weight:700;color:var(--ac-ink)}
+.hero-price .gratis{display:inline-block;margin-top:4px;padding:9px 16px;border-radius:999px;background:#10B981;color:#051B11;font-size:14.5px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(16,185,129,.35);transition:transform .15s ease,filter .15s ease}
+.hero-price .gratis:hover{filter:brightness(1.06)}
+.hero-price .gratis:active{transform:scale(.97)}
 .micro{font-size:13px;color:var(--mut);margin-top:12px;display:flex;flex-wrap:wrap;gap:14px}
 .micro span{display:inline-flex;align-items:center;gap:6px}
 .micro svg{width:15px;height:15px;color:var(--ac);flex:0 0 15px}
@@ -603,7 +605,9 @@ section{padding:54px 0}
 .offer-price .trial span{color:#34D399}
 .offer-price .preco{font:800 clamp(46px,9vw,64px)/1 var(--font-disp);letter-spacing:-.03em;color:#FFFFFF;font-variant-numeric:tabular-nums}
 .offer-price .preco small{font-size:.38em;font-weight:700;letter-spacing:0;color:rgba(255,255,255,.76);margin-left:4px}
-.offer-price .gratis-tag{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;background:#10B981;color:#051B11;font-weight:800;font-size:14.5px}
+.offer-price .gratis-tag:hover{filter:brightness(1.06)}
+.offer-price .gratis-tag:active{transform:scale(.97)}
+.offer-price .gratis-tag{display:inline-block;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(16,185,129,.35);transition:transform .15s ease,filter .15s ease;margin-top:10px;padding:7px 14px;border-radius:999px;background:#10B981;color:#051B11;font-weight:800;font-size:14.5px}
 .offer-price .then{font-size:14px;color:rgba(255,255,255,.76);margin-top:2px}
 .offer-price .then b{color:#FFFFFF;font-variant-numeric:tabular-nums}
 .offer-note{flex-basis:100%;font-size:13px;color:rgba(255,255,255,.62);margin:12px 0 0}
@@ -682,7 +686,7 @@ src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></n
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
       <a href="/login" data-login-link class="btn btn-glass btn-sm">Entrar</a>
-      <a href="#assinar" class="btn btn-p btn-sm hide-xs">Teste grátis</a>
+      <a href="/login/?cadastro=personal" data-signup-link class="btn btn-p btn-sm hide-xs">Teste grátis</a>
     </div>
   </div>
 </header>
@@ -703,11 +707,11 @@ src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></n
         <div class="hero-price" aria-label="Preço">
           <span class="por">Por apenas</span>
           <span class="valor">R$&nbsp;19,90<small>/mês</small></span>
-          <span class="gratis">Comece com 7 dias grátis, sem cartão</span>
+          <a href="/login/?cadastro=personal" data-signup-link class="gratis">Comece com 7 dias grátis, sem cartão →</a>
         </div>
         <div class="cta-row">
           <!-- BOTÃO CTA 1 -->
-          <a href="#assinar" class="btn btn-p">Testar grátis por 7 dias</a>
+          <a href="/login/?cadastro=personal" data-signup-link class="btn btn-p">Testar grátis por 7 dias</a>
           <a href="#situacoes" class="btn btn-glass">Ver problemas resolvidos ↓</a>
         </div>
         <div class="micro">
@@ -1088,7 +1092,7 @@ src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></n
 
       <!-- BOTÃO CTA 2 -->
       <div style="text-align:center;margin-top:38px">
-        <a href="#assinar" class="btn btn-p">Começar meus 7 dias grátis</a>
+        <a href="/login/?cadastro=personal" data-signup-link class="btn btn-p">Começar meus 7 dias grátis</a>
       </div>
     </div>
   </section>
@@ -1172,7 +1176,7 @@ src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></n
           <div>
             <div class="preco">R$&nbsp;19,90<small>/mês</small></div>
             <div class="then">ou <b>R$&nbsp;197/ano</b> (2 meses grátis). Sem fidelidade.</div>
-            <div class="gratis-tag">Comece com 7 dias grátis, com acesso completo</div>
+            <a href="/login/?cadastro=personal" data-signup-link class="gratis-tag">Comece com 7 dias grátis, com acesso completo →</a>
           </div>
         </div>
 
@@ -1249,9 +1253,17 @@ var ASSINATURA_URL = '/login/?cadastro=personal'; /* teste grátis de 7 dias; o 
 (function(){
   document.querySelectorAll('[data-login-link]').forEach(function(el){ el.href = APP_LOGIN_URL; });
   document.querySelectorAll('[data-signup-link]').forEach(function(el){ el.href = ASSINATURA_URL; });
-  /* Meta Pixel: clique em qualquer botão que leva ao cadastro do teste grátis */
-  document.querySelectorAll('[data-signup-link], a[href="#assinar"]').forEach(function(el){
-    el.addEventListener('click', function(){ try{ if(window.fbq) fbq('track', 'Lead', {content_name: el.textContent.trim().slice(0,60)}); }catch(e){} });
+  /* Todo botão de "7 dias grátis" leva direto ao cadastro de Personal.
+     Meta Pixel: registra o Lead e só depois abre o cadastro (senão a troca de página pode cortar o envio). */
+  document.querySelectorAll('[data-signup-link]').forEach(function(el){
+    el.addEventListener('click', function(ev){
+      var destino = el.href;
+      try{ if(window.fbq) fbq('track', 'Lead', {content_name: el.textContent.trim().slice(0,60)}); }catch(e){}
+      if(window.fbq && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey){
+        ev.preventDefault();
+        setTimeout(function(){ window.location.href = destino; }, 250);
+      }
+    });
   });
 })();
 
