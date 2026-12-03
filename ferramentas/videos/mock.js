@@ -69,6 +69,12 @@
   };
 
   function rpc(name, a){
+    /* igual ao supabase-js: a resposta aceita .single() / .maybeSingle() */
+    var pr = rpcExec(name, a);
+    pr.single = pr.maybeSingle = function(){ return pr; };
+    return pr;
+  }
+  function rpcExec(name, a){
     return wait().then(function(){
       if(name === 'registrar_presenca'){
         var hora = String(a.p_hora).slice(0,5) + ':00';
@@ -94,6 +100,10 @@
         var r2 = tbl('reposicoes').find(function(x){ return x.id === a.p_reposicao_id; });
         if(r2){ r2.data = null; r2.hora = null; }
         return { data: null, error: null };
+      }
+      if(name === 'meu_perfil_personal'){
+        var eu = SESS && tbl('personais').find(function(x){ return x.user_id === SESS.user.id; });
+        return { data: eu ? clone(eu) : null, error: null };
       }
       if(name === 'conceder_creditos'){
         for(var i = 0; i < a.p_qtd; i++){
