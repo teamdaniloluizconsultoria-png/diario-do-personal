@@ -3097,6 +3097,24 @@ function subscribeRealtime(){
   rtChannel.subscribe();
 }
 
+/* Papel (Personal/aluno) da conta neste aparelho: só para desconfiar de resposta vazia ao abrir o app. */
+function lerPapel(uid){
+  try{return localStorage.getItem('diario_papel_'+uid)||''}catch(e){return ''}
+}
+function salvarPapel(uid,papel){
+  try{
+    if(papel)localStorage.setItem('diario_papel_'+uid,papel);
+    else localStorage.removeItem('diario_papel_'+uid);
+  }catch(e){}
+}
+function telaSemConexao(){
+  var app=document.getElementById('app');
+  if(!app)return;
+  app.innerHTML='<div class="card" style="text-align:center;margin-top:24px"><h2 class="h">Sem conexão no momento</h2>'
+    +'<p class="mut" style="margin:8px 0 16px">Não foi possível carregar seus dados. Confira a internet; o app tenta de novo sozinho.</p>'
+    +'<button class="b" onclick="refreshAll()">Tentar de novo</button></div>';
+}
+
 async function refreshAll(){
   if(!UID)return;
   if(isRefreshing){refreshQueued=true;return}
@@ -3105,11 +3123,36 @@ async function refreshAll(){
     /* Desempenho: o servidor fica nos EUA, então cada ida e volta custa ~0,2–0,4 s.
        As consultas independentes saem juntas (Promise.all): 2–3 rodadas em vez de ~13 em fila. */
     /* Perfil do próprio Personal (com teste/assinatura) só pela função meu_perfil_personal(); o aluno não lê essas colunas. */
-    var r1=await Promise.all([
-      sb.rpc('meu_perfil_personal').maybeSingle(),
-      sb.from('vinculos').select('user_id,aluno_id,personal_id').eq('user_id',UID)
-    ]);
+    var consultarPapel=function(){
+      return Promise.all([
+        sb.rpc('meu_perfil_personal').maybeSingle(),
+        sb.from('vinculos').select('user_id,aluno_id,personal_id').eq('user_id',UID)
+      ]);
+    };
+    var r1=await consultarPapel();
     var perRes=r1[0],vincProprio=r1[1];
+
+    /* Ao abrir o app depois de um tempo, o login guardado já expirou e está sendo renovado: a primeira
+       consulta pode sair sem login (ou falhar por internet oscilando). Antes, o app lia isso como
+       "não é Personal nem tem vínculo" e mostrava a caixa do código de 6 dígitos para o Personal.
+       Agora: com erro, ou sem perfil para quem já era Personal neste aparelho, renova o login e tenta de novo. */
+    var papelSalvo=lerPapel(UID);
+    var duvidoso=function(){
+      return !!(perRes.error||vincProprio.error||(!perRes.data&&papelSalvo==='p'));
+    };
+    for(var tentativa=1;tentativa<=3&&duvidoso();tentativa++){
+      await new Promise(function(ok){setTimeout(ok,700*tentativa)});
+      try{await sb.auth.refreshSession()}catch(e){}
+      if(!UID)return;
+      r1=await consultarPapel();
+      perRes=r1[0];vincProprio=r1[1];
+    }
+    if(perRes.error||vincProprio.error){
+      /* continua sem conseguir: mantém a tela atual (ou mostra o aviso de conexão) e tenta de novo depois */
+      if(!loaded)telaSemConexao();
+      setTimeout(scheduleRefresh,6000);
+      return;
+    }
 
     if(!perRes.data&&!(vincProprio.data&&vincProprio.data.length)){
       try{
@@ -3130,6 +3173,7 @@ async function refreshAll(){
     }
 
     OWNER=!!(perRes.data&&perRes.data.user_id);
+    salvarPapel(UID,OWNER?'p':((vincProprio.data&&vincProprio.data.length)?'a':''));
     if(OWNER&&!pushChecked){pushChecked=true;checkPushState()}
     ui.role=OWNER?'p':'a';
     S.perfil=perRes.data||null;
