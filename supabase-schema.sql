@@ -1803,10 +1803,12 @@ $$;
 REVOKE EXECUTE ON FUNCTION public.meu_perfil_personal() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.meu_perfil_personal() TO authenticated;
 
--- Parte 2 (aplicar só depois que o app novo estiver no ar): o aluno deixa de ler o status de
--- teste/assinatura do Personal. O Personal lê o próprio perfil por meu_perfil_personal().
--- REVOKE SELECT (piloto_ate, ativo, is_super_admin, plano, assinatura_ate, assinatura_status)
---   ON public.personais FROM authenticated;
+-- Parte 2 (migration perfil_privado_parte2, aplicada em 2026-12-04, com o app novo no ar): o aluno
+-- deixa de ler o status de teste/assinatura do Personal. O Personal lê o próprio perfil por
+-- meu_perfil_personal(); personal_em_dia() e admin_resumo_personais() são SECURITY DEFINER.
+-- Depois disto, "authenticated" só lê de personais: user_id, nome_profissional, whatsapp, pix_key.
+REVOKE SELECT (piloto_ate, ativo, is_super_admin, plano, assinatura_ate, assinatura_status)
+  ON public.personais FROM authenticated;
 
 -- 26) Revisão de segurança 5 (migration revisao_seguranca_5, 2026-12-04)
 --
