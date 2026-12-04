@@ -1,0 +1,14 @@
+# O repositório é PÚBLICO: segredos e arquivos locais nunca entram aqui.
+# Segredos ficam só nos secrets das Edge Functions e no Vault do Supabase.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+supabase/.temp/
+supabase/.branches/
+.claude/settings.local.json
+node_modules/
+.DS_Store
+Thumbs.db
