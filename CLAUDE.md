@@ -89,6 +89,9 @@
      - **Meu perfil profissional** (`perfilCard`) e **Avisos no celular** (`pushCard`), que saíram da aba Alunos.
      - **Instalar o app**: passo a passo iPhone (Safari) e Android (Chrome) (`installCard`).
      - **Trocar senha** e **Sair da conta**.
+   - **Monte sua semana** (`ui.mw`, `vMonteSemana()`, `abrirMonteSemana()`, 2026-12-05): montagem guiada da grade em 3–5 min. Passo 1: dias (padrão Seg–Sex) e primeiro/último horário (padrão 06–21h). Passo 2: um dia por vez, "Segunda — quem você atende?", um campo por hora (vazio ou "livre" = livre; vários nomes com `,` `+` `/` ou " e "; sugestões de nomes por `<datalist>`; mostra "Já na grade"); botões **Repetir este dia em** copiam só para horas vazias do outro dia. Passo 3: resumo (novos em verde) e **Salvar minha semana** → `insert` em lote em `alunos` (`valor 0`, `venc 10`, presencial) e `aulas`. Nome igual a aluno existente (sem diferenciar acento/maiúscula, `mwChave`) reaproveita o aluno; aula já existente não duplica; nada é apagado. Entradas: card na Agenda e na aba Alunos quando não há aulas, botão na aba Alunos e item "Minha semana" no ☰ Menu.
+     - **Completar dados:** card `completarCard()` na aba Alunos ("Falta o WhatsApp da Camila e de mais 4 alunos") e tag "Falta WhatsApp e mensalidade" (`faltaDados`); tocar no nome abre a edição (`completarAluno`).
+     - **Aluno sem mensalidade (valor 0):** `pay()` devolve `s:'sem'` → tag "Valor a definir", fora do **Cobrar hoje**, das mensagens de atraso e sem botão de cobrar; no banco, `notificar_vencimentos_do_dia()` ignora `valor <= 0` (migration `vencimento_sem_valor`).
    - **Agenda:** Marcação em 1 toque (`Presente`, `Faltou`, `Falta avisada`) + painel para liberar horários disponíveis de reposição por dia da semana.
    - **Alunos:** Card de edição do próprio Perfil Profissional (`Nome`, `WhatsApp`, `Chave Pix`), cadastro/edição de alunos, grade semanal, código de 6 dígitos e botão rápido de WhatsApp.
    - **Reposições:**

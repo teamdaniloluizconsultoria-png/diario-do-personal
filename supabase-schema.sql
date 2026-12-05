@@ -1279,6 +1279,7 @@ BEGIN
     SELECT DISTINCT al.personal_id FROM public.alunos al
     WHERE least(coalesce(al.venc, 10), 28) = v_dia
       AND coalesce(al.tipo, 'presencial') <> 'online'
+      AND coalesce(al.valor, 0) > 0 -- sem mensalidade (Monte sua semana): sem aviso
       AND NOT EXISTS (SELECT 1 FROM public.pagamentos pg WHERE pg.aluno_id = al.id AND pg.mes = v_mes)
   LOOP
     IF EXISTS (SELECT 1 FROM public.app_config WHERE personal_id = r.personal_id AND chave = 'venc_aviso_data' AND valor = v_hoje::text) THEN
@@ -1290,6 +1291,7 @@ BEGIN
       WHERE al.personal_id = r.personal_id
         AND least(coalesce(al.venc, 10), 28) = v_dia
         AND coalesce(al.tipo, 'presencial') <> 'online'
+        AND coalesce(al.valor, 0) > 0
         AND NOT EXISTS (SELECT 1 FROM public.pagamentos pg WHERE pg.aluno_id = al.id AND pg.mes = v_mes)
       ORDER BY al.nome
     LOOP
