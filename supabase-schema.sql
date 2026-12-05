@@ -2158,3 +2158,1045 @@ GRANT EXECUTE ON FUNCTION public.agendar_reposicao(uuid, date, time without time
 GRANT EXECUTE ON FUNCTION public.desmarcar_reposicao(uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.atualizar_perfil_personal(text, text, text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.criar_perfil_personal(text, text, text) TO authenticated;
+
+
+-- =====================================================================
+-- 27) Pausar aluno (migration pausa_aluno, 2026-12-05)
+-- =====================================================================
+-- Pausar aluno (férias, viagem, lesão) — 2026-12-05
+-- Só o Personal define a pausa: a tabela alunos só é gravável pelo dono (políticas alunos_*_personal).
+-- Durante a pausa: as aulas fixas do aluno não acontecem (somem da agenda), o horário fica livre para
+-- reposição, não há cobrança nem lembretes, e o aluno não consegue avisar falta (não gera crédito).
+-- pausa_fim NULL = sem data de volta definida.
+
+ALTER TABLE public.alunos ADD COLUMN IF NOT EXISTS pausa_inicio date;
+ALTER TABLE public.alunos ADD COLUMN IF NOT EXISTS pausa_fim date;
+ALTER TABLE public.alunos DROP CONSTRAINT IF EXISTS alunos_pausa_valida;
+ALTER TABLE public.alunos ADD CONSTRAINT alunos_pausa_valida
+  CHECK (pausa_fim IS NULL OR (pausa_inicio IS NOT NULL AND pausa_fim >= pausa_inicio));
+
+-- Uso interno (chamada pelas funções do banco)
+CREATE OR REPLACE FUNCTION public._aluno_pausado(p_aluno_id uuid, p_data date)
+RETURNS boolean LANGUAGE sql STABLE SET search_path = public AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.alunos a
+    WHERE a.id = p_aluno_id AND a.pausa_inicio IS NOT NULL
+      AND a.pausa_inicio <= p_data AND (a.pausa_fim IS NULL OR p_data <= a.pausa_fim)
+  );
+$$;
+REVOKE EXECUTE ON FUNCTION public._aluno_pausado(uuid, date) FROM PUBLIC, anon, authenticated;
+
+-- registrar_presenca: o aluno não avisa falta num dia de pausa (senão ganharia crédito de reposição)
+CREATE OR REPLACE FUNCTION public.registrar_presenca(p_aluno_id uuid, p_data date, p_hora time without time zone, p_status text, p_is_reposicao boolean DEFAULT false)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_personal_id uuid;
+  v_is_owner boolean := false;
+  v_is_student boolean := false;
+  v_agora timestamp := (now() AT TIME ZONE 'America/Sao_Paulo');
+  v_today date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
+  v_atual text;
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'Usuário não autenticado.'; END IF;
+  SELECT personal_id INTO v_personal_id FROM public.alunos WHERE id = p_aluno_id;
+  IF v_personal_id IS NULL THEN RAISE EXCEPTION 'Aluno não encontrado.'; END IF;
+  v_is_owner := (v_personal_id = v_uid);
+  v_is_student := EXISTS (SELECT 1 FROM public.vinculos WHERE user_id = v_uid AND aluno_id = p_aluno_id);
+  IF NOT v_is_owner AND NOT v_is_student THEN RAISE EXCEPTION 'Sem permissão para alterar este registro.'; END IF;
+  IF v_is_owner AND NOT public.personal_em_dia() THEN
+    RAISE EXCEPTION 'Seu acesso ao Diário do Personal está bloqueado. Assine para voltar a usar.';
+  END IF;
+  IF NOT v_is_owner THEN
+    IF p_is_reposicao THEN RAISE EXCEPTION 'Aluno não pode alterar presença de reposição.'; END IF;
+    IF p_data < v_today THEN RAISE EXCEPTION 'Não é permitido alterar datas passadas.'; END IF;
+    IF p_status IS NOT NULL AND p_status <> 'j' THEN RAISE EXCEPTION 'Aluno só pode avisar ou desfazer falta antecipada.'; END IF;
+    IF p_data > v_today + 60 THEN RAISE EXCEPTION 'Só é possível avisar falta para os próximos 60 dias.'; END IF;
+    IF NOT EXISTS (SELECT 1 FROM public.aulas au WHERE au.aluno_id = p_aluno_id
+                     AND au.dow = extract(dow FROM p_data)::int
+                     AND date_trunc('minute', au.hora) = date_trunc('minute', p_hora)) THEN
+      RAISE EXCEPTION 'Não há aula sua neste dia e horário.';
+    END IF;
+    -- dia de pausa combinada com o Personal: não há aula, então não há falta para avisar
+    IF p_status = 'j' AND public._aluno_pausado(p_aluno_id, p_data) THEN
+      RAISE EXCEPTION 'Suas aulas estão pausadas nesse dia (combinado com o seu Personal).';
+    END IF;
+    -- avisar e desfazer só antes do horário da aula
+    IF (p_data + p_hora) <= v_agora THEN
+      RAISE EXCEPTION 'Este horário já passou.';
+    END IF;
+    -- o aluno nunca altera o "Presente"/"Faltou" marcado pelo Personal
+    SELECT status INTO v_atual FROM public.presencas
+    WHERE aluno_id = p_aluno_id AND data = p_data AND date_trunc('minute', hora) = date_trunc('minute', p_hora)
+      AND is_reposicao = false
+    LIMIT 1;
+    IF v_atual IS NOT NULL AND v_atual <> 'j' THEN
+      RAISE EXCEPTION 'Este registro foi feito pelo seu Personal e não pode ser alterado por aqui.';
+    END IF;
+    IF p_status IS NULL THEN
+      IF v_atual IS NULL THEN RETURN; END IF; -- nada para desfazer
+      -- não desfaz o aviso se a reposição desta falta já foi agendada (ficaria com as duas aulas)
+      IF EXISTS (SELECT 1 FROM public.reposicoes r
+                 WHERE r.aluno_id = p_aluno_id AND r.origem = 'falta' AND r.falta_data = p_data
+                   AND date_trunc('minute', r.falta_hora) = date_trunc('minute', p_hora)
+                   AND r.data IS NOT NULL) THEN
+        RAISE EXCEPTION 'Você já agendou a reposição desta falta. Desmarque a reposição antes de desfazer o aviso.';
+      END IF;
+    END IF;
+  END IF;
+  IF p_status IS NULL THEN
+    DELETE FROM public.presencas
+    WHERE aluno_id = p_aluno_id AND data = p_data AND date_trunc('minute', hora) = date_trunc('minute', p_hora) AND is_reposicao = p_is_reposicao;
+  ELSE
+    UPDATE public.presencas SET status = p_status, personal_id = v_personal_id
+    WHERE aluno_id = p_aluno_id AND data = p_data AND date_trunc('minute', hora) = date_trunc('minute', p_hora) AND is_reposicao = p_is_reposicao;
+    IF NOT FOUND THEN
+      INSERT INTO public.presencas (personal_id, aluno_id, data, hora, status, is_reposicao)
+      VALUES (v_personal_id, p_aluno_id, p_data, p_hora, p_status, p_is_reposicao);
+    END IF;
+  END IF;
+  IF NOT p_is_reposicao THEN
+    IF p_status = 'j' THEN
+      IF NOT EXISTS (SELECT 1 FROM public.reposicoes WHERE aluno_id = p_aluno_id AND falta_data = p_data AND date_trunc('minute', falta_hora) = date_trunc('minute', p_hora)) THEN
+        INSERT INTO public.reposicoes (personal_id, aluno_id, falta_data, falta_hora) VALUES (v_personal_id, p_aluno_id, p_data, p_hora);
+      END IF;
+    ELSE
+      DELETE FROM public.reposicoes
+      WHERE aluno_id = p_aluno_id AND origem = 'falta' AND falta_data = p_data
+        AND (falta_hora IS NULL OR date_trunc('minute', falta_hora) = date_trunc('minute', p_hora)) AND data IS NULL;
+    END IF;
+  END IF;
+END;
+$function$;
+REVOKE EXECUTE ON FUNCTION public.registrar_presenca(uuid, date, time without time zone, text, boolean) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.registrar_presenca(uuid, date, time without time zone, text, boolean) TO authenticated;
+
+-- Ocupação anônima dos horários (para o aluno ver as vagas de reposição):
+--  - 'fixa' agora traz o período de pausa do aluno daquele horário (sem nome), para o app liberar a vaga
+--    nos dias de pausa;
+--  - 'liberada' (falta avisada) só conta aula fixa (não reposição) e não repete aluno já pausado no dia.
+DROP FUNCTION IF EXISTS public.agenda_ocupacao_personal();
+CREATE FUNCTION public.agenda_ocupacao_personal()
+RETURNS TABLE(kind text, data date, dow int, hora text, pausa_de date, pausa_ate date)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_uid uuid := auth.uid(); v_personal_id uuid; v_today date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
+BEGIN
+  IF v_uid IS NULL THEN RETURN; END IF;
+  SELECT v.personal_id INTO v_personal_id FROM public.vinculos v WHERE v.user_id = v_uid LIMIT 1;
+  IF v_personal_id IS NULL THEN RETURN; END IF;
+  RETURN QUERY
+  SELECT 'fixa'::text, NULL::date, au.dow::int, to_char(au.hora, 'HH24:MI'), al.pausa_inicio, al.pausa_fim
+  FROM public.aulas au JOIN public.alunos al ON al.id = au.aluno_id
+  WHERE au.personal_id = v_personal_id AND COALESCE(al.tipo, 'presencial') <> 'online'
+  UNION ALL
+  SELECT 'rep'::text, r.data, NULL::int, to_char(r.hora, 'HH24:MI'), NULL::date, NULL::date
+  FROM public.reposicoes r JOIN public.alunos al ON al.id = r.aluno_id
+  WHERE r.personal_id = v_personal_id AND r.data >= v_today AND COALESCE(al.tipo, 'presencial') <> 'online'
+  UNION ALL
+  SELECT 'liberada'::text, p.data, NULL::int, to_char(p.hora, 'HH24:MI'), NULL::date, NULL::date
+  FROM public.presencas p JOIN public.alunos al ON al.id = p.aluno_id
+  WHERE p.personal_id = v_personal_id AND p.data >= v_today AND p.status = 'j' AND NOT p.is_reposicao
+    AND COALESCE(al.tipo, 'presencial') <> 'online'
+    AND NOT public._aluno_pausado(p.aluno_id, p.data);
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.agenda_ocupacao_personal() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.agenda_ocupacao_personal() TO authenticated;
+
+-- Aviso diário de vencimento: não avisa aluno pausado nem sem mensalidade
+CREATE OR REPLACE FUNCTION public.notificar_vencimentos_do_dia(p_data date DEFAULT NULL)
+RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_hoje date := COALESCE(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
+  v_mes text := to_char(COALESCE(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date), 'YYYY-MM');
+  v_dia int := extract(day FROM COALESCE(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date))::int;
+  r record; a record; v_qtd int; v_nomes text; v_personais int := 0;
+BEGIN
+  FOR r IN
+    SELECT DISTINCT al.personal_id FROM public.alunos al
+    WHERE least(coalesce(al.venc, 10), 28) = v_dia
+      AND coalesce(al.tipo, 'presencial') <> 'online'
+      AND coalesce(al.valor, 0) > 0
+      AND NOT public._aluno_pausado(al.id, v_hoje)
+      AND NOT EXISTS (SELECT 1 FROM public.pagamentos pg WHERE pg.aluno_id = al.id AND pg.mes = v_mes)
+  LOOP
+    IF EXISTS (SELECT 1 FROM public.app_config WHERE personal_id = r.personal_id AND chave = 'venc_aviso_data' AND valor = v_hoje::text) THEN
+      CONTINUE;
+    END IF;
+    v_qtd := 0; v_nomes := '';
+    FOR a IN
+      SELECT al.nome, al.valor FROM public.alunos al
+      WHERE al.personal_id = r.personal_id
+        AND least(coalesce(al.venc, 10), 28) = v_dia
+        AND coalesce(al.tipo, 'presencial') <> 'online'
+        AND coalesce(al.valor, 0) > 0
+        AND NOT public._aluno_pausado(al.id, v_hoje)
+        AND NOT EXISTS (SELECT 1 FROM public.pagamentos pg WHERE pg.aluno_id = al.id AND pg.mes = v_mes)
+      ORDER BY al.nome
+    LOOP
+      PERFORM public._feed_adicionar(r.personal_id, a.nome,
+        '💰 Mensalidade vence hoje (R$ ' || replace(to_char(coalesce(a.valor, 0), 'FM999999990.00'), '.', ',') || '). Veja em Pagamentos → Cobrar hoje.');
+      v_qtd := v_qtd + 1;
+      v_nomes := v_nomes || CASE WHEN v_qtd > 1 THEN ', ' ELSE '' END || split_part(a.nome, ' ', 1);
+    END LOOP;
+    INSERT INTO public.app_config (personal_id, chave, valor) VALUES (r.personal_id, 'venc_aviso_data', v_hoje::text)
+    ON CONFLICT (personal_id, chave) DO UPDATE SET valor = EXCLUDED.valor;
+    PERFORM public._disparar_push(
+      r.personal_id,
+      CASE WHEN v_qtd = 1 THEN '💰 Vencimento hoje' ELSE '💰 ' || v_qtd || ' vencimentos hoje' END,
+      CASE WHEN v_qtd = 1 THEN 'Hoje vence a mensalidade de ' || v_nomes || '. Abra Pagamentos para cobrar.'
+           ELSE 'Vencem hoje: ' || v_nomes || '. Abra Pagamentos para cobrar.' END,
+      'vencimentos');
+    v_personais := v_personais + 1;
+  END LOOP;
+  RETURN v_personais;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.notificar_vencimentos_do_dia(date) FROM PUBLIC, anon, authenticated;
+
+
+-- =====================================================================
+-- 28) Alunos por horário: dupla ou grupo opcional (migration vagas_por_horario, 2026-12-05)
+-- =====================================================================
+-- Aulas em dupla ou grupo (vagas por horário) — 2026-12-05
+-- Padrão: 1 aluno por horário (como sempre foi). O Personal pode ligar "dupla ou grupo" no app e escolher
+-- quantos alunos cabem em cada horário (app_config.vagas_horario = 2..10). Com vagas, o aluno também pode
+-- repor numa turma que ainda tem lugar.
+
+-- O aluno lê o número de vagas do seu Personal (além dos horários de reposição)
+DROP POLICY IF EXISTS app_config_select_tenant ON public.app_config;
+CREATE POLICY app_config_select_tenant ON public.app_config FOR SELECT TO authenticated
+  USING (personal_id = (SELECT auth.uid())
+         OR (chave IN ('rep_slots_dow', 'vagas_horario') AND EXISTS (SELECT 1 FROM public.vinculos v
+               WHERE v.user_id = (SELECT auth.uid()) AND v.personal_id = app_config.personal_id)));
+
+-- Uso interno: vagas por horário do Personal (1 quando não configurado ou inválido; no máximo 10)
+CREATE OR REPLACE FUNCTION public._vagas_horario(p_personal_id uuid)
+RETURNS integer LANGUAGE sql STABLE SET search_path = public AS $$
+  SELECT COALESCE((
+    SELECT CASE WHEN c.valor ~ '^[0-9]{1,2}$' THEN least(greatest(c.valor::int, 1), 10) END
+    FROM public.app_config c WHERE c.personal_id = p_personal_id AND c.chave = 'vagas_horario'
+  ), 1);
+$$;
+REVOKE EXECUTE ON FUNCTION public._vagas_horario(uuid) FROM PUBLIC, anon, authenticated;
+
+-- agendar_reposicao (regras do aluno; o Personal dono continua sem travas):
+--   disponível = horário liberado pelo Personal (rep_slots_dow)
+--                OU vaga aberta por aula fixa que não vai acontecer (falta avisada ou aluno pausado no dia)
+--                OU turma com vagas (vagas_horario > 1 e há aula fixa no horário);
+--   ocupado    = aulas fixas que acontecem + reposições já marcadas >= vagas do horário;
+--   e o aluno não agenda reposição dentro da própria pausa.
+-- Com vagas = 1 o resultado é o mesmo de antes, exceto num horário com 2 alunos fixos em que só um avisou
+-- falta: antes a vaga era aceita; agora o horário continua ocupado pelo outro aluno.
+CREATE OR REPLACE FUNCTION public.agendar_reposicao(p_reposicao_id uuid, p_data date, p_hora time without time zone)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_rep record;
+  v_is_owner boolean;
+  v_is_student boolean;
+  v_today date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
+  v_prazo date;
+  v_slot_ts timestamptz;
+  v_hm text := to_char(p_hora, 'HH24:MI');
+  v_dow int := extract(dow FROM p_data)::int;
+  v_slots jsonb;
+  v_vagas int;
+  v_fixas int;
+  v_abertas int;
+  v_reps int;
+  v_liberado boolean;
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'Usuário não autenticado.'; END IF;
+  SELECT * INTO v_rep FROM public.reposicoes WHERE id = p_reposicao_id;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Reposição não encontrada.'; END IF;
+  v_is_owner := (v_rep.personal_id = v_uid);
+  v_is_student := EXISTS (SELECT 1 FROM public.vinculos WHERE user_id = v_uid AND aluno_id = v_rep.aluno_id);
+  IF NOT v_is_owner AND NOT v_is_student THEN RAISE EXCEPTION 'Sem permissão para agendar esta reposição.'; END IF;
+  IF v_is_owner AND NOT public.personal_em_dia() THEN
+    RAISE EXCEPTION 'Seu acesso ao Diário do Personal está bloqueado. Assine para voltar a usar.';
+  END IF;
+  IF NOT v_is_owner THEN
+    -- uma reposição que já aconteceu não pode ser remarcada (o aluno ganharia outra aula)
+    IF v_rep.data IS NOT NULL AND (v_rep.data + COALESCE(v_rep.hora, '00:00'::time)) <= (now() AT TIME ZONE 'America/Sao_Paulo') THEN
+      RAISE EXCEPTION 'Esta reposição já aconteceu e não pode ser remarcada.';
+    END IF;
+    IF p_data < v_today THEN RAISE EXCEPTION 'Não é possível agendar em data passada.'; END IF;
+    IF v_rep.origem = 'manual' THEN
+      v_prazo := COALESCE(v_rep.validade, v_today);
+      IF v_today > v_prazo THEN RAISE EXCEPTION 'Este crédito venceu em %.', to_char(v_prazo, 'DD/MM'); END IF;
+      IF p_data > v_prazo THEN RAISE EXCEPTION 'Este crédito vale até %. Escolha um dia até essa data.', to_char(v_prazo, 'DD/MM'); END IF;
+    ELSE
+      v_prazo := (COALESCE(v_rep.falta_data, v_today) + 15);
+      IF v_today > v_prazo THEN RAISE EXCEPTION 'Este crédito expirou após o prazo de 15 dias.'; END IF;
+      IF p_data > v_prazo THEN RAISE EXCEPTION 'A reposição deve ser agendada em até 15 dias a partir da falta.'; END IF;
+    END IF;
+    v_slot_ts := ((p_data::text || ' ' || p_hora::text)::timestamp AT TIME ZONE 'America/Sao_Paulo');
+    IF v_slot_ts < (now() + interval '12 hours') THEN RAISE EXCEPTION 'O agendamento exige no mínimo 12 horas de antecedência.'; END IF;
+    IF v_rep.origem = 'falta' AND v_rep.falta_data IS NOT NULL AND v_rep.falta_hora IS NOT NULL AND NOT EXISTS (
+         SELECT 1 FROM public.presencas pr WHERE pr.aluno_id = v_rep.aluno_id AND pr.data = v_rep.falta_data
+           AND date_trunc('minute', pr.hora) = date_trunc('minute', v_rep.falta_hora) AND pr.status = 'j' AND NOT pr.is_reposicao) THEN
+      RAISE EXCEPTION 'Esta falta não está mais avisada.';
+    END IF;
+    -- pausa combinada com o Personal: sem aulas (nem reposição) no período
+    IF public._aluno_pausado(v_rep.aluno_id, p_data) THEN
+      RAISE EXCEPTION 'Suas aulas estão pausadas nesse dia (combinado com o seu Personal).';
+    END IF;
+    BEGIN
+      SELECT valor::jsonb INTO v_slots FROM public.app_config WHERE personal_id = v_rep.personal_id AND chave = 'rep_slots_dow';
+    EXCEPTION WHEN OTHERS THEN v_slots := NULL; END;
+    v_vagas := public._vagas_horario(v_rep.personal_id);
+    -- aulas fixas neste dia e horário: as que acontecem e as que deixaram vaga (falta avisada ou pausa)
+    SELECT count(*) FILTER (WHERE NOT x.livre), count(*) FILTER (WHERE x.livre)
+      INTO v_fixas, v_abertas
+    FROM (
+      SELECT (public._aluno_pausado(au.aluno_id, p_data)
+              OR EXISTS (SELECT 1 FROM public.presencas pr
+                         WHERE pr.aluno_id = au.aluno_id AND pr.data = p_data
+                           AND to_char(pr.hora, 'HH24:MI') = v_hm AND pr.status = 'j' AND NOT pr.is_reposicao)) AS livre
+      FROM public.aulas au JOIN public.alunos al ON al.id = au.aluno_id
+      WHERE au.personal_id = v_rep.personal_id AND au.dow = v_dow AND to_char(au.hora, 'HH24:MI') = v_hm
+        AND COALESCE(al.tipo, 'presencial') <> 'online'
+    ) x;
+    SELECT count(*) INTO v_reps FROM public.reposicoes r
+    WHERE r.personal_id = v_rep.personal_id AND r.id <> p_reposicao_id
+      AND r.data = p_data AND to_char(r.hora, 'HH24:MI') = v_hm;
+    v_liberado := (v_slots IS NOT NULL AND jsonb_typeof(v_slots -> v_dow::text) = 'array'
+                   AND EXISTS (SELECT 1 FROM jsonb_array_elements_text(v_slots -> v_dow::text) s WHERE left(s, 5) = v_hm))
+                  OR v_abertas > 0
+                  OR (v_vagas > 1 AND v_fixas > 0);
+    IF NOT v_liberado THEN
+      RAISE EXCEPTION 'Este horário não está disponível para reposição.';
+    END IF;
+    IF v_fixas + v_reps >= v_vagas THEN
+      RAISE EXCEPTION 'Este horário já está ocupado.';
+    END IF;
+  END IF;
+  UPDATE public.reposicoes SET data = p_data, hora = p_hora WHERE id = p_reposicao_id;
+END;
+$function$;
+REVOKE EXECUTE ON FUNCTION public.agendar_reposicao(uuid, date, time without time zone) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.agendar_reposicao(uuid, date, time without time zone) TO authenticated;
+
+
+-- =====================================================================
+-- 29) Lembretes automáticos no celular do aluno (migration lembretes_alunos, 2026-12-05)
+-- =====================================================================
+-- Lembretes automáticos no celular do aluno — 2026-12-05
+-- Todo dia às 20:00 (São Paulo), para cada aluno que ativou os avisos no celular (☰ Menu do aluno):
+--   1) aula de amanhã (treino fixo que vai acontecer e/ou reposição marcada);
+--   2) reposição vencendo em 3 dias (crédito ainda não agendado);
+--   3) mensalidade vencendo amanhã (sem a chave Pix na notificação: ela aparece ao abrir o app).
+-- Só para Personal com acesso em dia (teste grátis ou assinatura): Personal que parou de usar não deixa
+-- o aluno recebendo lembrete de uma agenda velha. Aluno pausado não recebe. O Personal pode desligar
+-- cada tipo no app (app_config.lembretes_alunos = {"aula":true,"credito":true,"mensalidade":true}).
+
+-- 1) Regra de acesso do Personal num lugar só (a mesma de pilotInfo() no app)
+CREATE OR REPLACE FUNCTION public._personal_ativo(p_personal_id uuid)
+RETURNS boolean LANGUAGE sql STABLE SET search_path = public AS $$
+  SELECT COALESCE((
+    SELECT p.is_super_admin OR (
+      p.ativo AND (
+        (p.assinatura_ate IS NOT NULL AND p.assinatura_ate >= t.hoje) OR
+        (p.piloto_ate IS NOT NULL AND p.piloto_ate >= t.hoje) OR
+        (p.piloto_ate IS NULL AND p.assinatura_ate IS NULL)
+      )
+    )
+    FROM public.personais p, (SELECT (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje) t
+    WHERE p.user_id = p_personal_id
+  ), false);
+$$;
+REVOKE EXECUTE ON FUNCTION public._personal_ativo(uuid) FROM PUBLIC, anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.personal_em_dia()
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT public._personal_ativo(auth.uid());
+$$;
+REVOKE EXECUTE ON FUNCTION public.personal_em_dia() FROM PUBLIC, anon;
+GRANT  EXECUTE ON FUNCTION public.personal_em_dia() TO authenticated;
+
+-- 2) Push com link para uma aba do app (ex.: /login/?aba=rep). A Edge Function push-personal só aceita
+--    /login/ com ?aba= de letras; qualquer outra coisa vira /login/.
+DROP FUNCTION IF EXISTS public._disparar_push(uuid, text, text, text);
+CREATE FUNCTION public._disparar_push(p_user_id uuid, p_titulo text, p_corpo text, p_tag text DEFAULT NULL, p_url text DEFAULT NULL)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_key text;
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.push_inscricoes WHERE user_id = p_user_id) THEN RETURN; END IF;
+  SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'webhook_key' LIMIT 1;
+  IF v_key IS NULL THEN RETURN; END IF;
+  PERFORM net.http_post(
+    url := 'https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/push-personal',
+    body := jsonb_build_object('user_id', p_user_id, 'title', p_titulo, 'body', p_corpo, 'tag', p_tag, 'url', p_url),
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
+  );
+EXCEPTION WHEN OTHERS THEN
+  RETURN; -- push nunca pode impedir a ação de quem chamou
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public._disparar_push(uuid, text, text, text, text) FROM PUBLIC, anon, authenticated;
+
+-- 3) Teste de notificação com o texto certo para Personal e para aluno
+CREATE OR REPLACE FUNCTION public.testar_push()
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE v_uid uuid := auth.uid(); n int; v_chave text;
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'Usuário não autenticado.'; END IF;
+  v_chave := 'pushteste:' || v_uid::text;
+  IF public._codigo_bloqueado(v_chave, 5) THEN
+    RAISE EXCEPTION 'Você já enviou vários testes seguidos. Aguarde 15 minutos e tente de novo.';
+  END IF;
+  PERFORM public._registrar_tentativa(ARRAY[v_chave]);
+  SELECT count(*) INTO n FROM public.push_inscricoes WHERE user_id = v_uid;
+  IF EXISTS (SELECT 1 FROM public.personais WHERE user_id = v_uid) THEN
+    PERFORM public._disparar_push(v_uid, 'Diário do Personal', 'Tudo certo! Você vai receber aqui os avisos de falta e reposição dos seus alunos. 💪', 'teste');
+  ELSE
+    PERFORM public._disparar_push(v_uid, 'Diário do Personal', 'Tudo certo! Você vai receber aqui os lembretes das suas aulas, reposições e mensalidade. 💪', 'teste');
+  END IF;
+  RETURN n;
+END;
+$function$;
+REVOKE EXECUTE ON FUNCTION public.testar_push() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.testar_push() TO authenticated;
+
+-- 4) "07:00" · "07:00 e 18:00" · "07:00, 12:00 e 18:00"
+CREATE OR REPLACE FUNCTION public._juntar_lista(p text[])
+RETURNS text LANGUAGE sql IMMUTABLE SET search_path = public AS $$
+  SELECT CASE
+    WHEN p IS NULL OR array_length(p, 1) IS NULL THEN ''
+    WHEN array_length(p, 1) = 1 THEN p[1]
+    ELSE array_to_string(p[1:array_length(p, 1) - 1], ', ') || ' e ' || p[array_length(p, 1)]
+  END;
+$$;
+REVOKE EXECUTE ON FUNCTION public._juntar_lista(text[]) FROM PUBLIC, anon, authenticated;
+
+-- 5) Monta os lembretes do dia (não envia nada; usada pelo envio e pelos testes)
+CREATE OR REPLACE FUNCTION public._lembretes_alunos(p_data date)
+RETURNS TABLE(destino uuid, do_personal uuid, lembrete text, titulo text, corpo text, link text)
+LANGUAGE plpgsql STABLE SET search_path = public AS $$
+DECLARE
+  v_amanha date := p_data + 1;
+  v_dow int := extract(dow FROM p_data + 1)::int;
+  v_dias text[] := ARRAY['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  v_quando text;
+  r record;
+  v_cfg jsonb;
+  v_fixas text[];
+  v_reps text[];
+  v_qtd int;
+  v_com text;
+BEGIN
+  v_quando := v_dias[v_dow + 1] || ', ' || to_char(v_amanha, 'DD/MM');
+  FOR r IN
+    SELECT v.user_id AS u, v.aluno_id AS aid, v.personal_id AS pid, al.valor AS mensal, al.venc AS dia_venc,
+           trim(split_part(COALESCE(pe.nome_profissional, ''), '/', 1)) AS pers,
+           (COALESCE(pe.pix_key, '') <> '') AS tem_pix,
+           (SELECT c.valor FROM public.app_config c WHERE c.personal_id = v.personal_id AND c.chave = 'lembretes_alunos') AS cfg
+    FROM public.vinculos v
+    JOIN public.alunos al ON al.id = v.aluno_id AND al.personal_id = v.personal_id
+    JOIN public.personais pe ON pe.user_id = v.personal_id
+    WHERE COALESCE(al.tipo, 'presencial') <> 'online'
+      AND EXISTS (SELECT 1 FROM public.push_inscricoes s WHERE s.user_id = v.user_id)
+      AND public._personal_ativo(v.personal_id)
+      AND NOT public._aluno_pausado(v.aluno_id, v_amanha)
+  LOOP
+    v_cfg := '{}'::jsonb;
+    IF r.cfg IS NOT NULL THEN
+      BEGIN
+        v_cfg := r.cfg::jsonb;
+      EXCEPTION WHEN OTHERS THEN
+        v_cfg := '{}'::jsonb;
+      END;
+      IF jsonb_typeof(v_cfg) <> 'object' THEN v_cfg := '{}'::jsonb; END IF;
+    END IF;
+    v_com := CASE WHEN r.pers <> '' THEN ' com ' || r.pers ELSE '' END;
+
+    -- 1) aula de amanhã: fixas que vão acontecer (sem falta avisada) + reposições marcadas
+    IF COALESCE(v_cfg ->> 'aula', 'true') <> 'false' THEN
+      SELECT array_agg(to_char(au.hora, 'HH24:MI') ORDER BY au.hora) INTO v_fixas
+      FROM public.aulas au
+      WHERE au.aluno_id = r.aid AND au.dow = v_dow
+        AND NOT EXISTS (SELECT 1 FROM public.presencas pr
+                        WHERE pr.aluno_id = r.aid AND pr.data = v_amanha AND NOT pr.is_reposicao
+                          AND date_trunc('minute', pr.hora) = date_trunc('minute', au.hora));
+      SELECT array_agg(to_char(rp.hora, 'HH24:MI') ORDER BY rp.hora) INTO v_reps
+      FROM public.reposicoes rp
+      WHERE rp.aluno_id = r.aid AND rp.data = v_amanha AND rp.hora IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM public.presencas pr
+                        WHERE pr.aluno_id = r.aid AND pr.data = v_amanha AND pr.is_reposicao AND pr.status = 'j'
+                          AND date_trunc('minute', pr.hora) = date_trunc('minute', rp.hora));
+      IF v_fixas IS NOT NULL OR v_reps IS NOT NULL THEN
+        destino := r.u; do_personal := r.pid; lembrete := 'aula'; link := '/login/?aba=aulas';
+        IF v_reps IS NULL THEN
+          IF array_length(v_fixas, 1) = 1 THEN
+            titulo := 'Treino amanhã às ' || v_fixas[1];
+            corpo := 'Seu treino' || v_com || ' é amanhã (' || v_quando || ') às ' || v_fixas[1] || '.';
+          ELSE
+            titulo := 'Treinos amanhã: ' || public._juntar_lista(v_fixas);
+            corpo := 'Seus treinos' || v_com || ' são amanhã (' || v_quando || ') às ' || public._juntar_lista(v_fixas) || '.';
+          END IF;
+          corpo := corpo || ' Não vai conseguir ir? Avise no app antes do horário e garanta a sua reposição.';
+        ELSIF v_fixas IS NULL THEN
+          titulo := 'Reposição amanhã às ' || public._juntar_lista(v_reps);
+          corpo := 'Sua reposição' || v_com || ' é amanhã (' || v_quando || ') às ' || public._juntar_lista(v_reps)
+                   || '. Se não puder ir, desmarque no app antes do horário.';
+        ELSE
+          titulo := 'Amanhã: treino às ' || public._juntar_lista(v_fixas) || ' e reposição às ' || public._juntar_lista(v_reps);
+          corpo := 'Amanhã (' || v_quando || ')' || v_com || ': treino às ' || public._juntar_lista(v_fixas)
+                   || ' e reposição às ' || public._juntar_lista(v_reps)
+                   || '. Não vai conseguir ir? Avise ou desmarque no app antes do horário.';
+        END IF;
+        RETURN NEXT;
+      END IF;
+    END IF;
+
+    -- 2) reposição vencendo em 3 dias (crédito ainda não agendado e ainda válido)
+    IF COALESCE(v_cfg ->> 'credito', 'true') <> 'false' THEN
+      SELECT count(*) INTO v_qtd
+      FROM public.reposicoes rp
+      WHERE rp.aluno_id = r.aid AND rp.data IS NULL
+        AND ((rp.origem = 'manual' AND rp.validade = p_data + 3)
+          OR (rp.origem = 'falta' AND rp.falta_data + 15 = p_data + 3
+              AND EXISTS (SELECT 1 FROM public.presencas pr
+                          WHERE pr.aluno_id = rp.aluno_id AND pr.data = rp.falta_data AND pr.status = 'j' AND NOT pr.is_reposicao
+                            AND date_trunc('minute', pr.hora) = date_trunc('minute', rp.falta_hora))));
+      IF v_qtd > 0 THEN
+        destino := r.u; do_personal := r.pid; lembrete := 'credito'; link := '/login/?aba=rep';
+        titulo := CASE WHEN v_qtd = 1 THEN 'Sua reposição vence em 3 dias' ELSE 'Suas ' || v_qtd || ' reposições vencem em 3 dias' END;
+        corpo := 'Você tem ' || CASE WHEN v_qtd = 1 THEN '1 aula' ELSE v_qtd || ' aulas' END || ' para repor até '
+                 || v_dias[extract(dow FROM p_data + 3)::int + 1] || ', ' || to_char(p_data + 3, 'DD/MM')
+                 || '. Agende no app, em Reposições, para não perder.';
+        RETURN NEXT;
+      END IF;
+    END IF;
+
+    -- 3) mensalidade vencendo amanhã (mesma regra de dia de pay() no app)
+    IF COALESCE(v_cfg ->> 'mensalidade', 'true') <> 'false'
+       AND COALESCE(r.mensal, 0) > 0
+       AND least(COALESCE(r.dia_venc, 10), 28) = extract(day FROM v_amanha)::int
+       AND NOT EXISTS (SELECT 1 FROM public.pagamentos pg WHERE pg.aluno_id = r.aid AND pg.mes = to_char(v_amanha, 'YYYY-MM')) THEN
+      destino := r.u; do_personal := r.pid; lembrete := 'mensalidade'; link := '/login/';
+      titulo := 'Mensalidade vence amanhã';
+      corpo := 'Sua mensalidade de R$ ' || replace(to_char(r.mensal, 'FM999999990.00'), '.', ',')
+               || ' vence amanhã (' || to_char(v_amanha, 'DD/MM') || ').'
+               || CASE WHEN r.tem_pix THEN ' Toque para abrir o app e copiar a chave Pix.' ELSE ' Toque para ver no app.' END;
+      RETURN NEXT;
+    END IF;
+  END LOOP;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public._lembretes_alunos(date) FROM PUBLIC, anon, authenticated;
+
+-- 6) Envio do dia (pg_cron). Não repete no mesmo dia (app_config.lembretes_alunos_data por Personal).
+--    p_data: só para teste/reprocessamento (= hoje em São Paulo quando vazio).
+CREATE OR REPLACE FUNCTION public.lembretes_alunos_do_dia(p_data date DEFAULT NULL)
+RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_hoje date := COALESCE(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
+  x record;
+  v_n int := 0;
+  v_feitos uuid[] := '{}';
+BEGIN
+  FOR x IN
+    SELECT l.destino, l.do_personal, l.lembrete, l.titulo, l.corpo, l.link
+    FROM public._lembretes_alunos(v_hoje) l
+    WHERE NOT EXISTS (SELECT 1 FROM public.app_config c
+                      WHERE c.personal_id = l.do_personal AND c.chave = 'lembretes_alunos_data' AND c.valor = v_hoje::text)
+  LOOP
+    PERFORM public._disparar_push(x.destino, x.titulo, x.corpo, 'lembrete-' || x.lembrete, x.link);
+    v_n := v_n + 1;
+    IF NOT (x.do_personal = ANY (v_feitos)) THEN v_feitos := v_feitos || x.do_personal; END IF;
+  END LOOP;
+  INSERT INTO public.app_config (personal_id, chave, valor)
+  SELECT f, 'lembretes_alunos_data', v_hoje::text FROM unnest(v_feitos) AS f
+  ON CONFLICT (personal_id, chave) DO UPDATE SET valor = EXCLUDED.valor;
+  RETURN v_n;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.lembretes_alunos_do_dia(date) FROM PUBLIC, anon, authenticated;
+
+-- 7) Para o Personal ver quais alunos ativaram os lembretes no celular (só os dele)
+CREATE OR REPLACE FUNCTION public.lembretes_alunos_ativos()
+RETURNS TABLE(aluno_id uuid) LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT DISTINCT v.aluno_id FROM public.vinculos v
+  WHERE v.personal_id = auth.uid()
+    AND EXISTS (SELECT 1 FROM public.push_inscricoes s WHERE s.user_id = v.user_id);
+$$;
+REVOKE EXECUTE ON FUNCTION public.lembretes_alunos_ativos() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.lembretes_alunos_ativos() TO authenticated;
+
+-- 8) Agenda: todo dia às 23:00 UTC = 20:00 em São Paulo
+DO $$ BEGIN
+  PERFORM cron.unschedule('lembretes-alunos');
+EXCEPTION WHEN OTHERS THEN NULL; END $$;
+SELECT cron.schedule('lembretes-alunos', '0 23 * * *', $$SELECT public.lembretes_alunos_do_dia()$$);
+
+
+-- =====================================================================
+-- 30) E-mails durante o teste grátis (migration emails_teste_gratis, 2026-12-05)
+-- =====================================================================
+-- E-mails durante o teste grátis — 2026-12-05
+-- Para o Personal que ainda não assinou, com e-mail confirmado e conta ativa (nunca para o super admin):
+--   teste_d3  — 3º dia (faltam 5): dica conforme o que ele já fez (montar a semana / convidar alunos / reposição)
+--   teste_d5  — 5º dia (faltam 3): resumo do que já organizou + como continuar
+--   teste_d7  — 7º dia (faltam 1): o teste termina amanhã
+--   teste_fim — dia seguinte ao fim: os dados continuam salvos, como voltar
+-- O texto fica na Edge Function emails-personal; cada tipo sai uma vez só (tabela emails_enviados).
+-- O envio diário é ligado à parte, depois da aprovação dos textos (e junto com o app novo no ar):
+--   SELECT cron.schedule('emails-teste-gratis', '0 12 * * *', $$SELECT public.emails_teste_do_dia()$$);
+--   (12:00 UTC = 09:00 em São Paulo)
+
+CREATE TABLE IF NOT EXISTS public.emails_enviados (
+  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  tipo text NOT NULL,
+  enviado_em timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, tipo)
+);
+ALTER TABLE public.emails_enviados ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.emails_enviados FROM PUBLIC, anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.emails_enviados TO service_role;
+
+-- Pede um e-mail à Edge Function emails-personal (chave do Vault, igual ao boas-vindas)
+CREATE OR REPLACE FUNCTION public._pedir_email(p_user_id uuid, p_tipo text)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_key text;
+BEGIN
+  SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'webhook_key' LIMIT 1;
+  IF v_key IS NULL THEN RETURN; END IF;
+  PERFORM net.http_post(
+    url := 'https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/emails-personal',
+    body := jsonb_build_object('tipo', p_tipo, 'user_id', p_user_id),
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
+  );
+EXCEPTION WHEN OTHERS THEN
+  RETURN;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public._pedir_email(uuid, text) FROM PUBLIC, anon, authenticated;
+
+-- Quem recebe qual e-mail hoje (não envia nada; usada pelo envio e para conferir)
+CREATE OR REPLACE FUNCTION public._emails_teste_pendentes(p_data date)
+RETURNS TABLE(destino uuid, tipo_email text)
+LANGUAGE sql STABLE SET search_path = public AS $$
+  SELECT x.uid, x.tipo_email
+  FROM (
+    SELECT p.user_id AS uid,
+           CASE p.piloto_ate - p_data WHEN 5 THEN 'teste_d3' WHEN 3 THEN 'teste_d5' WHEN 1 THEN 'teste_d7' WHEN -1 THEN 'teste_fim' END AS tipo_email
+    FROM public.personais p JOIN auth.users u ON u.id = p.user_id
+    WHERE NOT p.is_super_admin AND p.ativo AND p.piloto_ate IS NOT NULL
+      AND u.email_confirmed_at IS NOT NULL
+      AND (p.assinatura_ate IS NULL OR p.assinatura_ate < p_data)
+      AND (p.piloto_ate - p_data) IN (5, 3, 1, -1)
+  ) x
+  WHERE NOT EXISTS (SELECT 1 FROM public.emails_enviados e WHERE e.user_id = x.uid AND e.tipo = x.tipo_email);
+$$;
+REVOKE EXECUTE ON FUNCTION public._emails_teste_pendentes(date) FROM PUBLIC, anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.emails_teste_do_dia(p_data date DEFAULT NULL)
+RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_hoje date := COALESCE(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
+  r record;
+  v_n int := 0;
+BEGIN
+  FOR r IN SELECT e.destino, e.tipo_email FROM public._emails_teste_pendentes(v_hoje) e LOOP
+    PERFORM public._pedir_email(r.destino, r.tipo_email);
+    v_n := v_n + 1;
+  END LOOP;
+  RETURN v_n;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.emails_teste_do_dia(date) FROM PUBLIC, anon, authenticated;
+
+-- A Edge Function conta o que o Personal já fez para personalizar o texto (só service_role)
+CREATE OR REPLACE FUNCTION public.progresso_personal(p_user_id uuid)
+RETURNS TABLE(alunos bigint, horarios bigint, alunos_no_app bigint)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT (SELECT count(*) FROM public.alunos a WHERE a.personal_id = p_user_id),
+         (SELECT count(*) FROM public.aulas au WHERE au.personal_id = p_user_id),
+         (SELECT count(DISTINCT v.aluno_id) FROM public.vinculos v WHERE v.personal_id = p_user_id);
+$$;
+REVOKE EXECUTE ON FUNCTION public.progresso_personal(uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.progresso_personal(uuid) TO service_role;
+
+
+-- =====================================================================
+-- 31) Funil no painel 📊 Personais (migration funil_admin, 2026-12-05)
+-- =====================================================================
+-- Funil no painel 📊 Personais (só o super admin) — 2026-12-05
+-- Para cada Personal: cadastro, e-mail confirmado, alunos, horários na grade, alunos que entraram no app
+-- e assinatura. O app monta o funil: cadastrou → confirmou o e-mail → cadastrou aluno → montou horários
+-- → aluno entrou no app → assinou.
+CREATE OR REPLACE FUNCTION public.admin_funil_personais()
+RETURNS TABLE(user_id uuid, nome_profissional text, whatsapp text, created_at timestamptz, email_confirmado boolean,
+              total_alunos bigint, total_aulas bigint, alunos_no_app bigint,
+              piloto_ate date, assinatura_ate date, plano text, ativo boolean, is_super_admin boolean)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.personais pa WHERE pa.user_id = auth.uid() AND pa.is_super_admin = true) THEN
+    RAISE EXCEPTION 'Acesso restrito ao administrador principal.';
+  END IF;
+  RETURN QUERY
+  SELECT p.user_id, p.nome_profissional, p.whatsapp, p.created_at, (u.email_confirmed_at IS NOT NULL),
+         (SELECT count(*) FROM public.alunos a WHERE a.personal_id = p.user_id),
+         (SELECT count(*) FROM public.aulas au WHERE au.personal_id = p.user_id),
+         (SELECT count(DISTINCT v.aluno_id) FROM public.vinculos v WHERE v.personal_id = p.user_id),
+         p.piloto_ate, p.assinatura_ate, p.plano, p.ativo, p.is_super_admin
+  FROM public.personais p LEFT JOIN auth.users u ON u.id = p.user_id
+  ORDER BY p.is_super_admin DESC, p.created_at DESC;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.admin_funil_personais() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_funil_personais() TO authenticated;
+
+
+-- =====================================================================
+-- 32) Texto dos lembretes do aluno (migration lembretes_alunos_texto, 2026-12-05) — substitui _lembretes_alunos da seção 29
+-- =====================================================================
+-- Lembretes do aluno: texto mais claro quando há treino e reposição no mesmo dia — 2026-12-05
+-- Antes: "Amanhã: treino às 07:00 e 18:00 e reposição às 12:00". Agora o título é "Amanhã: treino e reposição"
+-- e o texto separa com ponto e vírgula: "treino às 07:00 e 18:00; reposição às 12:00".
+-- Monta os lembretes do dia (não envia nada; usada pelo envio e pelos testes)
+CREATE OR REPLACE FUNCTION public._lembretes_alunos(p_data date)
+RETURNS TABLE(destino uuid, do_personal uuid, lembrete text, titulo text, corpo text, link text)
+LANGUAGE plpgsql STABLE SET search_path = public AS $$
+DECLARE
+  v_amanha date := p_data + 1;
+  v_dow int := extract(dow FROM p_data + 1)::int;
+  v_dias text[] := ARRAY['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  v_quando text;
+  r record;
+  v_cfg jsonb;
+  v_fixas text[];
+  v_reps text[];
+  v_qtd int;
+  v_com text;
+BEGIN
+  v_quando := v_dias[v_dow + 1] || ', ' || to_char(v_amanha, 'DD/MM');
+  FOR r IN
+    SELECT v.user_id AS u, v.aluno_id AS aid, v.personal_id AS pid, al.valor AS mensal, al.venc AS dia_venc,
+           trim(split_part(COALESCE(pe.nome_profissional, ''), '/', 1)) AS pers,
+           (COALESCE(pe.pix_key, '') <> '') AS tem_pix,
+           (SELECT c.valor FROM public.app_config c WHERE c.personal_id = v.personal_id AND c.chave = 'lembretes_alunos') AS cfg
+    FROM public.vinculos v
+    JOIN public.alunos al ON al.id = v.aluno_id AND al.personal_id = v.personal_id
+    JOIN public.personais pe ON pe.user_id = v.personal_id
+    WHERE COALESCE(al.tipo, 'presencial') <> 'online'
+      AND EXISTS (SELECT 1 FROM public.push_inscricoes s WHERE s.user_id = v.user_id)
+      AND public._personal_ativo(v.personal_id)
+      AND NOT public._aluno_pausado(v.aluno_id, v_amanha)
+  LOOP
+    v_cfg := '{}'::jsonb;
+    IF r.cfg IS NOT NULL THEN
+      BEGIN
+        v_cfg := r.cfg::jsonb;
+      EXCEPTION WHEN OTHERS THEN
+        v_cfg := '{}'::jsonb;
+      END;
+      IF jsonb_typeof(v_cfg) <> 'object' THEN v_cfg := '{}'::jsonb; END IF;
+    END IF;
+    v_com := CASE WHEN r.pers <> '' THEN ' com ' || r.pers ELSE '' END;
+
+    -- 1) aula de amanhã: fixas que vão acontecer (sem falta avisada) + reposições marcadas
+    IF COALESCE(v_cfg ->> 'aula', 'true') <> 'false' THEN
+      SELECT array_agg(to_char(au.hora, 'HH24:MI') ORDER BY au.hora) INTO v_fixas
+      FROM public.aulas au
+      WHERE au.aluno_id = r.aid AND au.dow = v_dow
+        AND NOT EXISTS (SELECT 1 FROM public.presencas pr
+                        WHERE pr.aluno_id = r.aid AND pr.data = v_amanha AND NOT pr.is_reposicao
+                          AND date_trunc('minute', pr.hora) = date_trunc('minute', au.hora));
+      SELECT array_agg(to_char(rp.hora, 'HH24:MI') ORDER BY rp.hora) INTO v_reps
+      FROM public.reposicoes rp
+      WHERE rp.aluno_id = r.aid AND rp.data = v_amanha AND rp.hora IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM public.presencas pr
+                        WHERE pr.aluno_id = r.aid AND pr.data = v_amanha AND pr.is_reposicao AND pr.status = 'j'
+                          AND date_trunc('minute', pr.hora) = date_trunc('minute', rp.hora));
+      IF v_fixas IS NOT NULL OR v_reps IS NOT NULL THEN
+        destino := r.u; do_personal := r.pid; lembrete := 'aula'; link := '/login/?aba=aulas';
+        IF v_reps IS NULL THEN
+          IF array_length(v_fixas, 1) = 1 THEN
+            titulo := 'Treino amanhã às ' || v_fixas[1];
+            corpo := 'Seu treino' || v_com || ' é amanhã (' || v_quando || ') às ' || v_fixas[1] || '.';
+          ELSE
+            titulo := 'Treinos amanhã: ' || public._juntar_lista(v_fixas);
+            corpo := 'Seus treinos' || v_com || ' são amanhã (' || v_quando || ') às ' || public._juntar_lista(v_fixas) || '.';
+          END IF;
+          corpo := corpo || ' Não vai conseguir ir? Avise no app antes do horário e garanta a sua reposição.';
+        ELSIF v_fixas IS NULL THEN
+          titulo := 'Reposição amanhã às ' || public._juntar_lista(v_reps);
+          corpo := 'Sua reposição' || v_com || ' é amanhã (' || v_quando || ') às ' || public._juntar_lista(v_reps)
+                   || '. Se não puder ir, desmarque no app antes do horário.';
+        ELSE
+          titulo := 'Amanhã: treino e reposição';
+          corpo := 'Amanhã (' || v_quando || ')' || v_com || ': treino às ' || public._juntar_lista(v_fixas)
+                   || '; reposição às ' || public._juntar_lista(v_reps)
+                   || '. Não vai conseguir ir? Avise ou desmarque no app antes do horário.';
+        END IF;
+        RETURN NEXT;
+      END IF;
+    END IF;
+
+    -- 2) reposição vencendo em 3 dias (crédito ainda não agendado e ainda válido)
+    IF COALESCE(v_cfg ->> 'credito', 'true') <> 'false' THEN
+      SELECT count(*) INTO v_qtd
+      FROM public.reposicoes rp
+      WHERE rp.aluno_id = r.aid AND rp.data IS NULL
+        AND ((rp.origem = 'manual' AND rp.validade = p_data + 3)
+          OR (rp.origem = 'falta' AND rp.falta_data + 15 = p_data + 3
+              AND EXISTS (SELECT 1 FROM public.presencas pr
+                          WHERE pr.aluno_id = rp.aluno_id AND pr.data = rp.falta_data AND pr.status = 'j' AND NOT pr.is_reposicao
+                            AND date_trunc('minute', pr.hora) = date_trunc('minute', rp.falta_hora))));
+      IF v_qtd > 0 THEN
+        destino := r.u; do_personal := r.pid; lembrete := 'credito'; link := '/login/?aba=rep';
+        titulo := CASE WHEN v_qtd = 1 THEN 'Sua reposição vence em 3 dias' ELSE 'Suas ' || v_qtd || ' reposições vencem em 3 dias' END;
+        corpo := 'Você tem ' || CASE WHEN v_qtd = 1 THEN '1 aula' ELSE v_qtd || ' aulas' END || ' para repor até '
+                 || v_dias[extract(dow FROM p_data + 3)::int + 1] || ', ' || to_char(p_data + 3, 'DD/MM')
+                 || '. Agende no app, em Reposições, para não perder.';
+        RETURN NEXT;
+      END IF;
+    END IF;
+
+    -- 3) mensalidade vencendo amanhã (mesma regra de dia de pay() no app)
+    IF COALESCE(v_cfg ->> 'mensalidade', 'true') <> 'false'
+       AND COALESCE(r.mensal, 0) > 0
+       AND least(COALESCE(r.dia_venc, 10), 28) = extract(day FROM v_amanha)::int
+       AND NOT EXISTS (SELECT 1 FROM public.pagamentos pg WHERE pg.aluno_id = r.aid AND pg.mes = to_char(v_amanha, 'YYYY-MM')) THEN
+      destino := r.u; do_personal := r.pid; lembrete := 'mensalidade'; link := '/login/';
+      titulo := 'Mensalidade vence amanhã';
+      corpo := 'Sua mensalidade de R$ ' || replace(to_char(r.mensal, 'FM999999990.00'), '.', ',')
+               || ' vence amanhã (' || to_char(v_amanha, 'DD/MM') || ').'
+               || CASE WHEN r.tem_pix THEN ' Toque para abrir o app e copiar a chave Pix.' ELSE ' Toque para ver no app.' END;
+      RETURN NEXT;
+    END IF;
+  END LOOP;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public._lembretes_alunos(date) FROM PUBLIC, anon, authenticated;
+
+-- =====================================================================
+-- 33) Primeiros passos: metas do Personal e do aluno (migration metas_primeiros_passos, 2026-12-05) — substitui admin_funil_personais da seção 31
+-- =====================================================================
+-- Metas de primeiros passos (Personal e aluno) — 2026-12-05
+-- O app mostra o checklist "🎯 Primeiros passos" e marca cada meta sozinho quando ela é cumprida:
+--   Personal: 1) alunos e horários  2) WhatsApp + convite para os alunos  3) app na Tela de Início
+--             4) avisos no celular  5) horários liberados para reposição
+--   Aluno:    1) app na Tela de Início  2) lembretes no celular
+-- Quase tudo o app já sabe pelos dados (alunos, aulas, contatos, vinculos, push_inscricoes e
+-- app_config 'rep_slots_dow'). Faltavam duas informações:
+--   * alunos.convite_em: quando o Personal enviou o convite do app pela mensagem pronta (o app grava
+--     ao abrir o WhatsApp com o texto do convite).
+--   * metas_concluidas: o que só o aparelho sabe (o app aberto pelo ícone da Tela de Início), gravado
+--     por registrar_meta(). Cada conta tem no máximo uma linha por meta.
+
+-- 1) Convite enviado
+ALTER TABLE public.alunos ADD COLUMN IF NOT EXISTS convite_em timestamptz;
+
+-- 2) Metas registradas pelo aparelho (leitura só da própria conta; escrita só pela função)
+CREATE TABLE IF NOT EXISTS public.metas_concluidas (
+  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  meta text NOT NULL CHECK (meta IN ('app_instalado')),
+  feito_em timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, meta)
+);
+ALTER TABLE public.metas_concluidas ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.metas_concluidas FROM PUBLIC, anon, authenticated;
+GRANT SELECT ON public.metas_concluidas TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.metas_concluidas TO service_role;
+DROP POLICY IF EXISTS metas_select_own ON public.metas_concluidas;
+CREATE POLICY metas_select_own ON public.metas_concluidas FOR SELECT TO authenticated
+  USING (user_id = (SELECT auth.uid()));
+
+-- Devolve true quando a meta foi registrada agora (false se já estava registrada)
+CREATE OR REPLACE FUNCTION public.registrar_meta(p_meta text)
+RETURNS boolean
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_uid uuid := auth.uid();
+BEGIN
+  IF v_uid IS NULL THEN
+    RAISE EXCEPTION 'Faça login para continuar.';
+  END IF;
+  IF p_meta IS NULL OR p_meta NOT IN ('app_instalado') THEN
+    RAISE EXCEPTION 'Meta inválida.';
+  END IF;
+  INSERT INTO public.metas_concluidas (user_id, meta) VALUES (v_uid, p_meta)
+  ON CONFLICT (user_id, meta) DO NOTHING;
+  RETURN FOUND;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.registrar_meta(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.registrar_meta(text) TO authenticated;
+
+-- 3) O Personal liberou ao menos um horário de reposição? (app_config 'rep_slots_dow' = {"1":["06:00"],...})
+--    Texto inválido conta como "não" (o painel do administrador nunca quebra por um valor estranho).
+CREATE OR REPLACE FUNCTION public._tem_horario_reposicao(p_personal_id uuid)
+RETURNS boolean
+LANGUAGE plpgsql STABLE SET search_path = public AS $$
+DECLARE
+  v jsonb;
+BEGIN
+  SELECT c.valor::jsonb INTO v
+  FROM public.app_config c
+  WHERE c.personal_id = p_personal_id AND c.chave = 'rep_slots_dow';
+  IF v IS NULL OR jsonb_typeof(v) <> 'object' THEN
+    RETURN false;
+  END IF;
+  RETURN EXISTS (
+    SELECT 1 FROM jsonb_each(v) e
+    WHERE jsonb_typeof(e.value) = 'array' AND jsonb_array_length(e.value) > 0
+  );
+EXCEPTION WHEN others THEN
+  RETURN false;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public._tem_horario_reposicao(uuid) FROM PUBLIC, anon, authenticated;
+
+-- 4) Funil do painel 📊 Personais: + os primeiros passos de cada Personal
+--    (o tipo de retorno mudou, por isso DROP + CREATE)
+DROP FUNCTION IF EXISTS public.admin_funil_personais();
+CREATE FUNCTION public.admin_funil_personais()
+RETURNS TABLE(user_id uuid, nome_profissional text, whatsapp text, created_at timestamptz, email_confirmado boolean,
+              total_alunos bigint, total_aulas bigint, alunos_no_app bigint,
+              piloto_ate date, assinatura_ate date, plano text, ativo boolean, is_super_admin boolean,
+              alunos_com_whats bigint, alunos_convidados bigint,
+              app_instalado boolean, avisos_ativos boolean, reposicao_liberada boolean)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.personais pa WHERE pa.user_id = auth.uid() AND pa.is_super_admin = true) THEN
+    RAISE EXCEPTION 'Acesso restrito ao administrador principal.';
+  END IF;
+  RETURN QUERY
+  SELECT p.user_id, p.nome_profissional, p.whatsapp, p.created_at, (u.email_confirmed_at IS NOT NULL),
+         (SELECT count(*) FROM public.alunos a WHERE a.personal_id = p.user_id),
+         (SELECT count(*) FROM public.aulas au WHERE au.personal_id = p.user_id),
+         (SELECT count(DISTINCT v.aluno_id) FROM public.vinculos v WHERE v.personal_id = p.user_id),
+         p.piloto_ate, p.assinatura_ate, p.plano, p.ativo, p.is_super_admin,
+         (SELECT count(*) FROM public.alunos a
+            WHERE a.personal_id = p.user_id
+              AND EXISTS (SELECT 1 FROM public.contatos ct WHERE ct.aluno_id = a.id AND coalesce(btrim(ct.telefone), '') <> '')),
+         (SELECT count(*) FROM public.alunos a
+            WHERE a.personal_id = p.user_id
+              AND (a.convite_em IS NOT NULL OR EXISTS (SELECT 1 FROM public.vinculos v2 WHERE v2.aluno_id = a.id))),
+         EXISTS (SELECT 1 FROM public.metas_concluidas m WHERE m.user_id = p.user_id AND m.meta = 'app_instalado'),
+         EXISTS (SELECT 1 FROM public.push_inscricoes ps WHERE ps.user_id = p.user_id),
+         public._tem_horario_reposicao(p.user_id)
+  FROM public.personais p LEFT JOIN auth.users u ON u.id = p.user_id
+  ORDER BY p.is_super_admin DESC, p.created_at DESC;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.admin_funil_personais() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_funil_personais() TO authenticated;
+
+-- =====================================================================
+-- 34) E-mail do 3º dia do teste pela data do cadastro (migration email_d3_pelo_cadastro, 2026-12-05) — substitui _emails_teste_pendentes da seção 30
+-- =====================================================================
+-- E-mail do 3º dia do teste grátis contado pela data do cadastro — 2026-12-05
+-- Antes o 3º dia era calculado pelo fim do teste (piloto_ate − 5). Com um teste mais longo (ex.: os 30 dias
+-- dados a mão aos primeiros Personais), o e-mail "você está no 3º dia" sairia no 26º dia. Agora:
+--   teste_d3  = 3º dia desde o cadastro (created_at + 2, horário de Brasília), se ainda faltarem mais de 3 dias
+--   teste_d5 / teste_d7 / teste_fim = continuam pelo fim do teste (faltam 3 dias / falta 1 dia / acabou ontem)
+CREATE OR REPLACE FUNCTION public._emails_teste_pendentes(p_data date)
+RETURNS TABLE(destino uuid, tipo_email text)
+LANGUAGE sql STABLE SET search_path = public AS $$
+  SELECT x.uid, x.tipo_email
+  FROM (
+    SELECT p.user_id AS uid,
+           CASE
+             WHEN (p.created_at AT TIME ZONE 'America/Sao_Paulo')::date + 2 = p_data AND p.piloto_ate - p_data > 3 THEN 'teste_d3'
+             WHEN p.piloto_ate - p_data = 3 THEN 'teste_d5'
+             WHEN p.piloto_ate - p_data = 1 THEN 'teste_d7'
+             WHEN p.piloto_ate - p_data = -1 THEN 'teste_fim'
+           END AS tipo_email
+    FROM public.personais p JOIN auth.users u ON u.id = p.user_id
+    WHERE NOT p.is_super_admin AND p.ativo AND p.piloto_ate IS NOT NULL
+      AND u.email_confirmed_at IS NOT NULL
+      AND (p.assinatura_ate IS NULL OR p.assinatura_ate < p_data)
+  ) x
+  WHERE x.tipo_email IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM public.emails_enviados e WHERE e.user_id = x.uid AND e.tipo = x.tipo_email);
+$$;
+
+-- =====================================================================
+-- 35) Primeiros passos: + perfil do Personal e + vídeos do aluno (migration metas_perfil_e_videos, 2026-12-05) — substitui registrar_meta e admin_funil_personais da seção 33
+-- =====================================================================
+-- Primeiros passos: + perfil do Personal e + vídeos do aluno — 2026-12-05
+-- Personal: novo 1º passo "Completar seu perfil: WhatsApp e chave Pix" (o app lê do próprio perfil; aqui só o
+--           painel do administrador ganha a coluna perfil_completo).
+-- Aluno:    novo 3º passo "Ver os 2 vídeos: avisar falta e remarcar". O app grava cada vídeo assistido até o fim
+--           (80% ou mais) com registrar_meta('video_avisar_falta') / registrar_meta('video_agendar_reposicao').
+
+-- 1) Metas aceitas
+ALTER TABLE public.metas_concluidas DROP CONSTRAINT IF EXISTS metas_concluidas_meta_check;
+ALTER TABLE public.metas_concluidas ADD CONSTRAINT metas_concluidas_meta_check
+  CHECK (meta IN ('app_instalado', 'video_avisar_falta', 'video_agendar_reposicao'));
+
+-- Devolve true quando a meta foi registrada agora (false se já estava registrada)
+CREATE OR REPLACE FUNCTION public.registrar_meta(p_meta text)
+RETURNS boolean
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_uid uuid := auth.uid();
+BEGIN
+  IF v_uid IS NULL THEN
+    RAISE EXCEPTION 'Faça login para continuar.';
+  END IF;
+  IF p_meta IS NULL OR p_meta NOT IN ('app_instalado', 'video_avisar_falta', 'video_agendar_reposicao') THEN
+    RAISE EXCEPTION 'Meta inválida.';
+  END IF;
+  INSERT INTO public.metas_concluidas (user_id, meta) VALUES (v_uid, p_meta)
+  ON CONFLICT (user_id, meta) DO NOTHING;
+  RETURN FOUND;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.registrar_meta(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.registrar_meta(text) TO authenticated;
+
+-- 2) Funil do painel 📊 Personais: + perfil completo (WhatsApp e chave Pix preenchidos)
+--    (o tipo de retorno mudou, por isso DROP + CREATE)
+DROP FUNCTION IF EXISTS public.admin_funil_personais();
+CREATE FUNCTION public.admin_funil_personais()
+RETURNS TABLE(user_id uuid, nome_profissional text, whatsapp text, created_at timestamptz, email_confirmado boolean,
+              total_alunos bigint, total_aulas bigint, alunos_no_app bigint,
+              piloto_ate date, assinatura_ate date, plano text, ativo boolean, is_super_admin boolean,
+              alunos_com_whats bigint, alunos_convidados bigint,
+              app_instalado boolean, avisos_ativos boolean, reposicao_liberada boolean,
+              perfil_completo boolean)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.personais pa WHERE pa.user_id = auth.uid() AND pa.is_super_admin = true) THEN
+    RAISE EXCEPTION 'Acesso restrito ao administrador principal.';
+  END IF;
+  RETURN QUERY
+  SELECT p.user_id, p.nome_profissional, p.whatsapp, p.created_at, (u.email_confirmed_at IS NOT NULL),
+         (SELECT count(*) FROM public.alunos a WHERE a.personal_id = p.user_id),
+         (SELECT count(*) FROM public.aulas au WHERE au.personal_id = p.user_id),
+         (SELECT count(DISTINCT v.aluno_id) FROM public.vinculos v WHERE v.personal_id = p.user_id),
+         p.piloto_ate, p.assinatura_ate, p.plano, p.ativo, p.is_super_admin,
+         (SELECT count(*) FROM public.alunos a
+            WHERE a.personal_id = p.user_id
+              AND EXISTS (SELECT 1 FROM public.contatos ct WHERE ct.aluno_id = a.id AND coalesce(btrim(ct.telefone), '') <> '')),
+         (SELECT count(*) FROM public.alunos a
+            WHERE a.personal_id = p.user_id
+              AND (a.convite_em IS NOT NULL OR EXISTS (SELECT 1 FROM public.vinculos v2 WHERE v2.aluno_id = a.id))),
+         EXISTS (SELECT 1 FROM public.metas_concluidas m WHERE m.user_id = p.user_id AND m.meta = 'app_instalado'),
+         EXISTS (SELECT 1 FROM public.push_inscricoes ps WHERE ps.user_id = p.user_id),
+         public._tem_horario_reposicao(p.user_id),
+         (coalesce(btrim(p.whatsapp), '') <> '' AND coalesce(btrim(p.pix_key), '') <> '')
+  FROM public.personais p LEFT JOIN auth.users u ON u.id = p.user_id
+  ORDER BY p.is_super_admin DESC, p.created_at DESC;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.admin_funil_personais() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_funil_personais() TO authenticated;

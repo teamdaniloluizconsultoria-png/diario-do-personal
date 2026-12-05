@@ -2,6 +2,8 @@
 // Chamada por:
 //   - trigger trg_email_boas_vindas (pg_net)  -> { tipo: "boas_vindas", user_id }
 //   - Edge Function kiwify-webhook            -> { tipo: "assinatura", email, plano, ate }
+//   - cron emails-teste-gratis (pg_net)       -> { tipo: "teste_d3" | "teste_d5" | "teste_d7" | "teste_fim", user_id }
+//     (e-mails durante o teste grátis; cada tipo sai uma vez só, controlado pela tabela emails_enviados)
 // Autenticação: header x-webhook-key = secret WEBHOOK_KEY. Deploy com verify_jwt = false.
 //
 // Secrets:
@@ -20,6 +22,11 @@ const VIDEO = {
   reposicao: "04-horarios-de-reposicao", presenca: "05-marcar-presenca", falta: "06-falta-avisada", pago: "07-mensalidade-paga",
 };
 const PRECO_ANUAL = "R$ 197/ano";
+// Checkouts da Kiwify (os mesmos do app: KIWIFY_CHECKOUT_URL e KIWIFY_CHECKOUT_ANUAL_URL)
+const KIWIFY_MENSAL = "https://pay.kiwify.com.br/jerTp8t";
+const KIWIFY_ANUAL = "https://pay.kiwify.com.br/RO6J9vb";
+const TIPOS_TESTE = ["teste_d3", "teste_d5", "teste_d7", "teste_fim"];
+type Progresso = { alunos: number; horarios: number; alunos_no_app: number };
 
 type Personal = {
   user_id: string;
@@ -37,9 +44,14 @@ function esc(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 }
 
+// Primeiro nome sem "Personal", "Prof." etc.: "Personal Carla Dias" → "Carla"; "Carlos Silva / Personal" → "Carlos"
+const TITULOS = new Set(["personal", "trainer", "prof", "professor", "professora", "treinador", "treinadora", "coach"]);
 function primeiroNome(nome: string | null): string {
-  const n = (nome || "").split("/")[0].trim().split(/\s+/)[0];
-  return n && n.toLowerCase() !== "personal" ? n : "Personal";
+  for (const trecho of (nome || "").split(/[\/|]/)) {
+    const partes = trecho.trim().split(/\s+/).filter((w) => w && !TITULOS.has(w.toLowerCase().replace(/[.,:;-]+$/, "")));
+    if (partes.length) return partes[0].charAt(0).toUpperCase() + partes[0].slice(1);
+  }
+  return "Personal";
 }
 
 function dataBR(iso: string | null): string {
@@ -189,6 +201,149 @@ ${semConta
   return { subject: "Assinatura confirmada: Diário do Personal", html: layout("Assinatura confirmada", "Sua assinatura do Diário do Personal está ativa.", corpo), text };
 }
 
+// ---------- e-mails 3 a 6: durante o teste grátis ----------
+//   teste_d3  (3º dia, faltam 5): dica conforme o que o Personal já fez
+//   teste_d5  (5º dia, faltam 3): o que já organizou + como continuar
+//   teste_d7  (último dia antes do fim): o teste termina amanhã
+//   teste_fim (dia seguinte ao fim): os dados continuam salvos
+function botaoSecundario(texto: string, href: string): string {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 22px;"><tr><td style="border:2px solid #111318;border-radius:999px;">
+<a href="${href}" style="display:inline-block;padding:12px 24px;font-weight:800;font-size:15px;color:#111318;text-decoration:none;">${esc(texto)}</a>
+</td></tr></table>`;
+}
+
+function plural(n: number, um: string, varios: string): string {
+  return `${n} ${n === 1 ? um : varios}`;
+}
+
+function resumoProgresso(pr: Progresso): string {
+  const item = (ic: string, txt: string) =>
+    `<td align="center" valign="top" style="padding:12px 4px;"><div style="font-size:22px;line-height:1.2;">${ic}</div><div style="font-weight:800;font-size:15px;margin-top:4px;">${txt}</div></td>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2F2F7;border-radius:16px;margin:6px 0 18px;"><tr>
+${item("👥", plural(pr.alunos, "aluno", "alunos"))}${item("🗓", plural(pr.horarios, "horário", "horários"))}${item("📲", `${pr.alunos_no_app} no app`)}
+</tr></table>`;
+}
+
+function emailTeste(tipo: string, p: Personal, pr: Progresso): { subject: string; html: string; text: string } {
+  const nome = primeiroNome(p.nome_profissional);
+  const ate = dataBR(p.piloto_ate);
+  const h1 = (t: string) => `<h1 style="font-size:24px;line-height:1.25;margin:0 0 12px;">${t}</h1>`;
+  const par = (t: string) => `<p style="margin:0 0 12px;">${t}</p>`;
+  const assinar = `${botao(`Assinar mensal · ${PRECO}`, KIWIFY_MENSAL)}${botaoSecundario(`Assinar anual · ${PRECO_ANUAL}`, KIWIFY_ANUAL)}` +
+    `<p style="margin:-10px 0 16px;color:#3A3A3C;font-size:15px;">No anual, você ganha 2 meses grátis: sai por R$ 16,42 por mês.</p>`;
+  const avisoEmail = `<p style="margin:0 0 12px;color:#3A3A3C;font-size:15px;">Importante: no pagamento, use o mesmo e-mail desta conta (<b>${esc(p.email)}</b>). A liberação é automática.</p>`;
+  const resumoTxt = `${plural(pr.alunos, "aluno", "alunos")} · ${plural(pr.horarios, "horário", "horários")} · ${pr.alunos_no_app} no app`;
+  let subject = "", pre = "", corpo = "";
+  let text: string[] = [];
+
+  if (tipo === "teste_d3" && (pr.alunos === 0 || pr.horarios === 0)) {
+    subject = `${nome}, sua semana pronta em 3 minutos`;
+    pre = "O app pergunta horário por horário e você digita só o nome do aluno.";
+    corpo = h1(`${esc(nome)}, que tal deixar sua semana pronta hoje? 📅`) +
+      par(`Você está no 3º dia do teste grátis${ate ? ` (vai até <b>${ate}</b>)` : ""}. O jeito mais rápido de começar é o <b>Monte sua semana</b>:`) +
+      passo(1, "Abra o menu", "No app, toque no <b>☰ Menu</b> (canto superior direito) e em <b>Monte sua semana</b>.") +
+      passo(2, "Escolha os dias e o horário", "Marque os dias em que você atende e o primeiro e o último horário do dia.") +
+      passo(3, "Digite só os nomes", "O app pergunta <b>“Segunda, 6h — quem você atende?”</b> e você digita o nome do aluno. Horário vazio fica livre. Telefone e mensalidade você completa depois.") +
+      par("Em uns 3 minutos a sua semana inteira fica pronta, e as aulas passam a aparecer sozinhas na Agenda, todo dia.") +
+      botao("Montar minha semana", APP_URL);
+    text = [
+      `${nome}, que tal deixar sua semana pronta hoje?`,
+      `Você está no 3º dia do teste grátis${ate ? ` (vai até ${ate})` : ""}. O jeito mais rápido de começar é o Monte sua semana:`,
+      "1) No app, toque no Menu (canto superior direito) e em Monte sua semana.",
+      "2) Marque os dias em que você atende e o primeiro e o último horário do dia.",
+      "3) O app pergunta \"Segunda, 6h — quem você atende?\" e você digita só o nome do aluno.",
+      "Em uns 3 minutos a sua semana inteira fica pronta.",
+      `Abrir o app: ${APP_URL}`,
+    ];
+  } else if (tipo === "teste_d3" && pr.alunos_no_app === 0) {
+    subject = `${nome}, falta só convidar seus alunos`;
+    pre = "Com os alunos no app, eles mesmos avisam a falta e remarcam a reposição.";
+    corpo = h1(`Sua agenda já está montada, ${esc(nome)}! 👏`) +
+      resumoProgresso(pr) +
+      par("Agora vem o passo que mais economiza tempo: <b>convidar seus alunos</b>. Com eles no app, cada aluno avisa a falta com antecedência e remarca a reposição sozinho, nos horários que você liberou. Você para de responder mensagem por mensagem.") +
+      passo(1, "Mande o convite pronto", "No <b>☰ Menu</b> → <b>Mensagens rápidas</b> → <b>Convite para o app</b>, escolha o aluno e toque em <b>WhatsApp</b>. A mensagem já vai com o link e o código dele.<br>" + linkVideo(VIDEO.convite)) +
+      passo(2, "Libere os horários de reposição", "Na aba <b>Agenda</b>, em <b>Horários disponíveis para reposição</b>, marque os horários em que você tem espaço. Só eles aparecem para o aluno remarcar.<br>" + linkVideo(VIDEO.reposicao)) +
+      botao("Convidar meus alunos", APP_URL);
+    text = [
+      `Sua agenda já está montada, ${nome}! (${resumoTxt})`,
+      "Agora convide seus alunos: com eles no app, cada um avisa a falta e remarca a reposição sozinho.",
+      `1) Menu > Mensagens rápidas > Convite para o app > escolha o aluno > WhatsApp. Vídeo: ${VIDEOS_URL}${VIDEO.convite}.mp4`,
+      `2) Agenda > Horários disponíveis para reposição: marque os horários com espaço. Vídeo: ${VIDEOS_URL}${VIDEO.reposicao}.mp4`,
+      `Abrir o app: ${APP_URL}`,
+    ];
+  } else if (tipo === "teste_d3") {
+    subject = `${nome}, seus alunos já estão no app 💪`;
+    pre = "Três dicas para aproveitar o resto do seu teste.";
+    corpo = h1(`Seus alunos já estão no app, ${esc(nome)}! 💪`) +
+      resumoProgresso(pr) +
+      par("Três dicas para aproveitar o resto do teste:") +
+      passo(1, "Saiba na hora quando alguém avisar falta", "No <b>☰ Menu</b> → <b>Notificações</b>, toque em <b>Ativar avisos no celular</b>. No iPhone, adicione antes o app à Tela de Início.") +
+      passo(2, "Peça para os alunos ativarem os lembretes", "No app deles, o botão <b>Ativar lembretes</b> faz o celular avisar o treino na véspera e a reposição perto de vencer. Menos falta esquecida, menos remarcação.") +
+      passo(3, "Cobre em 1 toque", "Na aba <b>Pagamentos</b>, o card <b>💰 Cobrar hoje</b> mostra quem vence no dia, com a mensagem pronta para o WhatsApp.<br>" + linkVideo(VIDEO.pago)) +
+      botao("Abrir o Diário do Personal", APP_URL);
+    text = [
+      `Seus alunos já estão no app, ${nome}! (${resumoTxt})`,
+      "1) Menu > Notificações > Ativar avisos no celular: saiba na hora quando alguém avisar falta.",
+      "2) Peça para os alunos tocarem em Ativar lembretes: o celular avisa o treino na véspera e a reposição perto de vencer.",
+      "3) Pagamentos > Cobrar hoje: quem vence no dia, com a mensagem pronta para o WhatsApp.",
+      `Abrir o app: ${APP_URL}`,
+    ];
+  } else if (tipo === "teste_d5") {
+    const vazio = pr.alunos === 0 && pr.horarios === 0;
+    subject = "Faltam 3 dias do seu teste grátis";
+    pre = `Seu teste vai até ${ate}. Veja como continuar.`;
+    corpo = h1(`${esc(nome)}, faltam 3 dias do seu teste ⏳`) +
+      par(`Seu teste grátis vai até <b>${ate}</b>. ${vazio ? "Ainda dá tempo de ver o app funcionando com a sua rotina:" : "Até agora você organizou:"}`) +
+      (vazio
+        ? passo(1, "Monte sua semana em 3 minutos", "No <b>☰ Menu</b> → <b>Monte sua semana</b>, o app pergunta horário por horário e você digita só o nome do aluno.")
+        : resumoProgresso(pr)) +
+      par(`Para continuar depois do teste, é só assinar direto no app: <b>${PRECO}</b> ou <b>${PRECO_ANUAL}</b> (2 meses grátis), sem fidelidade. Seus alunos, horários e histórico continuam salvos.`) +
+      botao("Abrir o Diário do Personal", APP_URL);
+    text = [
+      `${nome}, faltam 3 dias do seu teste grátis (vai até ${ate}).`,
+      vazio ? "Ainda dá tempo: Menu > Monte sua semana, horário por horário, só o nome do aluno." : `Até agora você organizou: ${resumoTxt}.`,
+      `Para continuar: ${PRECO} ou ${PRECO_ANUAL} (2 meses grátis), direto no app, sem fidelidade.`,
+      `Abrir o app: ${APP_URL}`,
+    ];
+  } else if (tipo === "teste_d7") {
+    subject = "Seu teste grátis termina amanhã";
+    pre = `Seu teste vai até amanhã, ${ate}. Assine para continuar sem interrupção.`;
+    corpo = h1(`Seu teste termina amanhã, ${esc(nome)}`) +
+      par(`Seu teste grátis vai até amanhã, <b>${ate}</b>. Para continuar com a agenda, as reposições e os pagamentos organizados, sem interrupção, assine agora:`) +
+      assinar + avisoEmail +
+      par("Seus alunos e todo o histórico continuam salvos.");
+    text = [
+      `Seu teste grátis termina amanhã (${ate}), ${nome}.`,
+      `Assinar mensal (${PRECO}): ${KIWIFY_MENSAL}`,
+      `Assinar anual (${PRECO_ANUAL}, 2 meses grátis): ${KIWIFY_ANUAL}`,
+      `Importante: no pagamento, use o mesmo e-mail desta conta (${p.email}). A liberação é automática.`,
+    ];
+  } else {
+    subject = "Seu teste terminou, mas seus dados continuam salvos";
+    pre = "Seus alunos, horários e histórico estão guardados. Assine para voltar a usar.";
+    const guardado = pr.alunos > 0 ? `seus <b>${plural(pr.alunos, "aluno", "alunos")}</b>, os horários e todo o histórico` : "tudo o que você cadastrou";
+    corpo = h1(`Seu teste terminou, ${esc(nome)}`) +
+      par(`O teste grátis do Diário do Personal terminou em <b>${ate}</b>. Fique tranquilo(a): ${guardado} continuam salvos${pr.alunos_no_app > 0 ? ", e seus alunos continuam usando o app normalmente" : ""}.`) +
+      par("Para voltar a usar, é só assinar:") +
+      assinar + avisoEmail +
+      par("Ficou alguma dúvida, ou algo não funcionou como você esperava? <b>Responda este e-mail</b>: queremos ouvir você.");
+    text = [
+      `Seu teste terminou em ${ate}, ${nome}, mas seus dados continuam salvos.`,
+      `Assinar mensal (${PRECO}): ${KIWIFY_MENSAL}`,
+      `Assinar anual (${PRECO_ANUAL}, 2 meses grátis): ${KIWIFY_ANUAL}`,
+      `Importante: no pagamento, use o mesmo e-mail desta conta (${p.email}). A liberação é automática.`,
+      "Ficou alguma dúvida? Responda este e-mail.",
+    ];
+  }
+  const motivo = tipo === "teste_fim"
+    ? "Você recebe este e-mail porque testou o Diário do Personal."
+    : "Você recebe este e-mail porque está testando o Diário do Personal.";
+  corpo += `<p style="margin:12px 0 0;">Bons treinos!<br><b>Equipe Diário do Personal</b></p>` +
+    `<p style="margin:22px 0 0;color:#8E8E93;font-size:12.5px;">${motivo}</p>`;
+  text.push("", "Equipe Diário do Personal", motivo);
+  return { subject, html: layout(subject, pre, corpo), text: text.join("\n") };
+}
+
 // ---------- envio ----------
 async function enviar(to: string, msg: { subject: string; html: string; text: string }): Promise<string> {
   const key = Deno.env.get("RESEND_API_KEY") || "";
@@ -237,6 +392,24 @@ Deno.serve(async (req) => {
         assinatura_ate: iso(new Date(hoje.getTime() + 33 * 86400000)), is_super_admin: false,
         email_boas_vindas_em: null, email_assinatura_em: null,
       };
+      // {"modelos":"teste_gratis"}: os e-mails do teste grátis (3 versões do 3º dia + 5º dia + último dia + fim)
+      if (body.modelos === "teste_gratis") {
+        const fimTeste = { ...exemplo, piloto_ate: iso(new Date(hoje.getTime() + 86400000)) };
+        const lista: [string, Personal, Progresso][] = [
+          ["teste_d3", exemplo, { alunos: 0, horarios: 0, alunos_no_app: 0 }],
+          ["teste_d3", exemplo, { alunos: 8, horarios: 14, alunos_no_app: 0 }],
+          ["teste_d3", exemplo, { alunos: 8, horarios: 14, alunos_no_app: 5 }],
+          ["teste_d5", exemplo, { alunos: 8, horarios: 14, alunos_no_app: 5 }],
+          ["teste_d7", fimTeste, { alunos: 8, horarios: 14, alunos_no_app: 5 }],
+          ["teste_fim", { ...exemplo, piloto_ate: iso(new Date(hoje.getTime() - 86400000)) }, { alunos: 8, horarios: 14, alunos_no_app: 5 }],
+        ];
+        const resultado: string[] = [];
+        for (const [t, pe, pr] of lista) {
+          const m = emailTeste(t, pe, pr);
+          resultado.push(t + ": " + await enviar(to, { ...m, subject: "[TESTE] " + m.subject }));
+        }
+        return Response.json({ ok: true, resultado });
+      }
       const m1 = emailBoasVindas(exemplo);
       const m2 = emailAssinatura(exemplo, "mensal", exemplo.assinatura_ate);
       const r1 = await enviar(to, { ...m1, subject: "[TESTE] " + m1.subject });
@@ -268,6 +441,36 @@ Deno.serve(async (req) => {
       if (p?.email_assinatura_em) return Response.json({ ok: true, resultado: "ja_enviado" });
       const res = await enviar(email, msg);
       if (res === "enviado" && p) await sb.from("personais").update({ email_assinatura_em: new Date().toISOString() }).eq("user_id", p.user_id);
+      return Response.json({ ok: true, resultado: res });
+    }
+
+    if (TIPOS_TESTE.includes(tipo)) {
+      const { data, error } = await sb.rpc("personal_para_email", { p_user_id: body.user_id ?? null, p_email: null });
+      if (error) throw error;
+      const p = (data as Personal[] | null)?.[0];
+      if (!p) return Response.json({ ok: true, resultado: "personal_nao_encontrado" });
+      const { data: prog, error: errProg } = await sb.rpc("progresso_personal", { p_user_id: p.user_id });
+      if (errProg) throw errProg;
+      const linha = (prog as Progresso[] | null)?.[0];
+      const pr: Progresso = { alunos: Number(linha?.alunos || 0), horarios: Number(linha?.horarios || 0), alunos_no_app: Number(linha?.alunos_no_app || 0) };
+      const msg = emailTeste(tipo, p, pr);
+      if (preview) return new Response(msg.html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+      // quem já assinou (ou é o administrador) não recebe
+      const hojeSP = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+      if (p.is_super_admin || (p.assinatura_ate && p.assinatura_ate >= hojeSP)) return Response.json({ ok: true, resultado: "assinante_ou_admin" });
+      // marca antes de enviar: duas chamadas ao mesmo tempo não mandam o e-mail duas vezes
+      const { data: marcado, error: errMarca } = await sb.from("emails_enviados")
+        .upsert({ user_id: p.user_id, tipo }, { onConflict: "user_id,tipo", ignoreDuplicates: true }).select("user_id");
+      if (errMarca) throw errMarca;
+      if (!marcado || !marcado.length) return Response.json({ ok: true, resultado: "ja_enviado" });
+      let res = "";
+      try {
+        res = await enviar(p.email, msg);
+      } catch (e) {
+        await sb.from("emails_enviados").delete().eq("user_id", p.user_id).eq("tipo", tipo);
+        throw e;
+      }
+      if (res !== "enviado") await sb.from("emails_enviados").delete().eq("user_id", p.user_id).eq("tipo", tipo);
       return Response.json({ ok: true, resultado: res });
     }
 

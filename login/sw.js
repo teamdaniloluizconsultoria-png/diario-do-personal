@@ -18,13 +18,19 @@ self.addEventListener('push', function(e){
   e.waitUntil(self.registration.showNotification(title, opts));
 });
 
+/* Ao tocar: abre o app (ou traz para a frente o que já está aberto) na aba da notificação,
+   por exemplo /login/?aba=aulas no lembrete do treino. */
 self.addEventListener('notificationclick', function(e){
   e.notification.close();
   var url = (e.notification.data && e.notification.data.url) || '/login/';
+  if (!/^\/login\/(\?aba=[a-z]{2,12})?$/.test(url)) url = '/login/';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function(list){
     for (var i = 0; i < list.length; i++) {
       var c = list[i];
-      if (c.url.indexOf('/login') !== -1 && 'focus' in c) return c.focus();
+      if (c.url.indexOf('/login') !== -1 && 'focus' in c) {
+        try { c.postMessage({ tipo: 'abrir', url: url }); } catch (err) {}
+        return c.focus();
+      }
     }
     if (self.clients.openWindow) return self.clients.openWindow(url);
   }));
