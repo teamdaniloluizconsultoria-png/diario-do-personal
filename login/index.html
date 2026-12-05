@@ -3501,10 +3501,12 @@ function aulasView(a){
   h+='</div></div>';
 
   var prox='';
+  var agora=new Date(),agoraHM=pad(agora.getHours())+':'+pad(agora.getMinutes());
   for(var i=0;i<14;i++){
     var b=new Date();b.setDate(b.getDate()+i);
     var dStr=iso(b);
-    dayItems(dStr,a.id).forEach(function(it){prox+=itemCard(it,dStr,true)});
+    /* Hoje: só as aulas que ainda não começaram (o aviso de falta vale só antes do horário) */
+    dayItems(dStr,a.id).forEach(function(it){if(i===0&&String(it.h).slice(0,5)<=agoraHM)return;prox+=itemCard(it,dStr,true)});
   }
   if(prox){
     h+='<h2 class="h">Próximas aulas (avisar falta)</h2>'+prox;
