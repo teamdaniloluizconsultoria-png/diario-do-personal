@@ -489,6 +489,10 @@ input:focus,select:focus{
   font-weight:600;
   font-size:14px;
 }
+.alert-teste .btns{margin-top:10px}
+.alert-teste .b:not(.p){background:rgba(255,255,255,.55);color:inherit;border-color:rgba(217,119,6,.3)}
+:root[data-theme="dark"] .alert-teste .b:not(.p){background:rgba(0,0,0,.18)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .alert-teste .b:not(.p){background:rgba(0,0,0,.18)}}
 .chip{
   display:inline-flex;align-items:center;gap:6px;
   background:var(--sf-fill);
@@ -498,13 +502,14 @@ input:focus,select:focus{
   margin:4px 4px 0 0;
   font-size:13.5px;font-weight:500;
 }
-.chip button{border:0;background:none;color:var(--mut);font-size:17px;line-height:1;padding:2px 6px;cursor:pointer;border-radius:50%}
+.chip button{border:0;background:none;color:var(--mut);font-size:18px;line-height:1;padding:6px 9px;margin:-4px -4px -4px -2px;min-width:32px;min-height:32px;cursor:pointer;border-radius:50%}
 
 .date{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
 .date h2{font-size:22px;text-align:center}
 .sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
 .sum .card{margin:0}
-.sum b{font:700 24px var(--font-disp);font-variant-numeric:tabular-nums;display:block;margin-top:2px}
+.sum b{font:700 24px var(--font-disp);font-variant-numeric:tabular-nums;display:block;margin-top:2px;white-space:nowrap;letter-spacing:-.02em}
+@media(max-width:389px){.sum b{font-size:20px}}
 .empty{text-align:center;color:var(--mut);padding:28px 12px}
 
 .cal-wrap{max-width:340px;margin:0 auto}
@@ -719,6 +724,11 @@ nav.many button.tab-btn{font-size:10.5px;padding:7px 2px}
 nav button.tab-btn:active{transform:scale(.95)}
 nav button.tab-btn .i{font-size:20px;line-height:1}
 nav button.tab-btn .t{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:389px){
+  nav{gap:2px}
+  nav button.tab-btn{font-size:11.5px;letter-spacing:-.02em;padding:7px 1px}
+  nav.many button.tab-btn{font-size:10px;letter-spacing:-.03em;padding:7px 0}
+}
 nav button.tab-btn.on{
   background:var(--sf-solid);
   color:var(--ink);
@@ -886,7 +896,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.fab:focus-visible
 .mw-res>div{margin-top:4px}
 .mw-pill{display:inline-block;border:1px solid var(--ln);background:var(--sf-fill);color:var(--ink);border-radius:999px;padding:4px 10px;margin:4px 4px 0 0;font-size:13.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
 .mw-pill.novo{background:var(--ac-soft);color:var(--ac-ink);border-color:transparent;font-weight:600}
-.mw-pill.btn{cursor:pointer;font:500 13.5px var(--font-sans)}
+.mw-pill.btn{cursor:pointer;font:500 13.5px var(--font-sans);min-height:32px;padding:6px 12px}
 .mw-convite{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--ac)}
 .mw-convite>div:last-child{min-width:0}
 .mw-erro{background:var(--bad-bg);color:var(--bad-ink);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px;line-height:1.45}
@@ -913,10 +923,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,.fab:focus-visible
 .adm-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .adm-chips span{font-size:12.5px;border:1px solid var(--ln);border-radius:999px;padding:2px 9px;color:var(--mut)}
 .adm-chips span.ok{background:var(--ac-soft);color:var(--ac-ink);border-color:transparent}
+/* Link de convite (cadastro de Personal e painel 📊 Personais) */
+.cad-info{margin:10px 0 0;font-size:12.5px;line-height:1.45}
+.cad-info.convite-ok{font-size:14px;background:var(--ac-soft);color:var(--ac-ink);border-radius:12px;padding:10px 12px}
+.convite-item{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)}
+.convite-link{margin:8px 0 6px;padding:9px 11px;border-radius:10px;background:var(--sf-fill);font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;user-select:all;-webkit-user-select:all}
 /* Primeiros passos (metas do Personal e do aluno) */
 .metas{border:1px solid var(--ac)}
 .metas-hd{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:0;margin:0;color:var(--ink);font:inherit;text-align:left}
-button.metas-hd{cursor:pointer}
+button.metas-hd{cursor:pointer;padding:10px 0;margin:-10px 0}
 .metas-hd b{flex:1 1 auto;min-width:0;font-size:16px}
 .metas-hd .n{flex:0 0 auto;font:700 13.5px var(--font-disp);font-variant-numeric:tabular-nums;color:var(--ac-ink);background:var(--ac-soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .metas-hd .chev{flex:0 0 auto;font-size:13px;color:var(--mut);transition:transform .2s ease}
@@ -1159,13 +1174,29 @@ function toggleTheme(){
   applyTheme(isDarkTheme()?'light':'dark');
 }
 
-var S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],repDismissed:{},lemb:'',vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{},metas:{},pushConta:false};
+var S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],adminConvites:[],repDismissed:{},lemb:'',vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{},metas:{},pushConta:false};
 var ui={role:'p',tab:'agenda',date:'',repDow:null,aluno:null,editAlunoId:null,editPerfil:false,mon:null,day:'',sel:null,scope:null,maxDate:null,maxMonth:null,login:'',authErr:'',authMode:'login',authRole:'aluno',pixAt:0,notifOpen:false,feed:[],unread:0,aulasMes:'cur',pushOn:false,mw:null,pausaAlunoId:null,admPer:'30',inst:{}};
-/* Link direto da página de vendas: /login/?cadastro=personal abre o cadastro de Personal */
+/* Link direto da página de vendas: /login/?cadastro=personal abre o cadastro de Personal.
+   Link de convite: /login/?convite=<CÓDIGO> abre o cadastro de Personal com o teste do convite (ex.: 30 dias).
+   O servidor confere o código (convite_personal_dias) e aplica os dias no cadastro; o app só mostra.
+   O código fica guardado 7 dias neste aparelho (diario_convite), para quem volta depois sem o link. */
+var CONVITE_RE=/^[A-Z0-9][A-Z0-9-]{5,39}$/;
+var CONVITE='';
 (function(){
   try{
     var q=new URLSearchParams(window.location.search);
     if(q.get('cadastro')==='personal'){ui.authMode='signup';ui.authRole='personal'}
+    var c=String(q.get('convite')||'').trim().toUpperCase();
+    if(CONVITE_RE.test(c)){
+      CONVITE=c;ui.authMode='signup';ui.authRole='personal';
+      try{localStorage.setItem('diario_convite',JSON.stringify({c:c,ate:Date.now()+7*86400000}))}catch(e){}
+    }else{
+      try{
+        var g=JSON.parse(localStorage.getItem('diario_convite')||'null');
+        if(g&&typeof g.c==='string'&&CONVITE_RE.test(g.c)&&Number(g.ate)>Date.now())CONVITE=g.c;
+        else localStorage.removeItem('diario_convite');
+      }catch(e){}
+    }
   }catch(e){}
 })();
 /* Toque numa notificação: /login/?aba=aulas (ou ?aba=rep) abre direto a aba certa */
@@ -1200,13 +1231,17 @@ function werr(msg){showMsg(msg||'Não foi possível salvar agora. Verifique a co
 
 /* ---------- utilidades ---------- */
 function pad(n){return(n<10?'0':'')+n}
+function diasTxt(n){n=Number(n)||0;return n+(Math.abs(n)===1?' dia':' dias')}
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function hoje(){return iso(new Date())}
 function pd(s){return new Date(s+'T00:00')}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fd(s){var d=pd(s);return DOW[d.getDay()].slice(0,3)+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)}
 function dmy(s){return String(s).split('-').reverse().join('/')}
-function brl(v){return 'R$ '+Number(v||0).toFixed(2).replace('.',',')}
+function brl(v){
+  var n=Number(v)||0,p=Math.abs(n).toFixed(2).split('.');
+  return (n<0?'-':'')+'R$ '+p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+p[1];
+}
 function val(id){var e=document.getElementById(id);return e?e.value:''}
 function al(id){for(var i=0;i<S.alunos.length;i++)if(S.alunos[i].id===id)return S.alunos[i];return null}
 function isPres(a){return !!a&&(a.tipo||'presencial')!=='online'}
@@ -1269,7 +1304,16 @@ function restoreDismissedRep(){
   snap();
 }
 
-function telOf(a){return S.tel[a.id]||''}
+/* Telefone do Brasil só com DDD + número: tira o +55 (preenchimento automático do celular) e o 0 da frente */
+function telBR(t){
+  var d=String(t||'').replace(/\D/g,'');
+  if((d.length===12||d.length===13)&&d.slice(0,2)==='55')d=d.slice(2);
+  else if((d.length===11||d.length===12)&&d.charAt(0)==='0')d=d.slice(1);
+  return d;
+}
+function telValido(t){var d=telBR(t);return d.length===10||d.length===11}
+/* Número incompleto conta como "falta WhatsApp" (o botão abriria uma conversa com número errado) */
+function telOf(a){var t=telBR(S.tel[a.id]);return telValido(t)?t:''}
 function codeOf(a){return S.codigos[a.id]||''}
 function firstName(a){return String(a&&a.nome?a.nome:'').split(' ')[0]}
 /* Primeiro nome do Personal sem "Personal", "Prof." etc. ("Personal Carla Dias" → "Carla") */
@@ -1282,7 +1326,7 @@ function nomeProf(nome){
   }
   return '';
 }
-function waLink(tel,text){return 'https://wa.me/55'+tel+'?text='+encodeURIComponent(text)}
+function waLink(tel,text){return 'https://wa.me/55'+telBR(tel)+'?text='+encodeURIComponent(text)}
 function byNome(x,y){return String(x.nome||'').localeCompare(String(y.nome||''),'pt-BR')}
 function sortAula(x,y){return x.dow-y.dow||(x.h<y.h?-1:x.h>y.h?1:0)}
 function linkedIds(){var o={};Object.keys(S.vinc).forEach(function(u){o[S.vinc[u]]=1});return o}
@@ -1292,7 +1336,7 @@ function normTime(t){if(!t)return '';var p=String(t).split(':');return pad(parse
 function isSuperAdmin(){return !!(OWNER&&S.perfil&&S.perfil.is_super_admin)}
 function activeBrand(){return (S.perfil&&S.perfil.nome_profissional)?S.perfil.nome_profissional:'Diário do Personal'}
 function activePix(){return (S.perfil&&S.perfil.pix_key)?S.perfil.pix_key:''}
-function activeWhatsApp(){return (S.perfil&&S.perfil.whatsapp)?String(S.perfil.whatsapp).replace(/\D/g,''):''}
+function activeWhatsApp(){var t=(S.perfil&&S.perfil.whatsapp)?telBR(S.perfil.whatsapp):'';return telValido(t)?t:''}
 function pilotInfo(){
   if(!S.perfil)return null;
   var P=S.perfil,t=hoje();
@@ -1414,12 +1458,12 @@ function pushCard(){
     (est==='ativo'?'<span class="tag ok">Ativado neste aparelho</span>':(est==='bloqueado'?'<span class="tag bad">Bloqueado</span>':''))+'</div>';
   if(est==='ativo'){
     h+='<div class="mut" style="margin-top:4px">'+(aluno
-        ?'Você recebe no celular o aviso do treino na véspera, de reposição perto de vencer e da mensalidade.'
+        ?(lembTxtAluno()?'Você recebe no celular o aviso '+lembTxtAluno()+'.':'Seu Personal desligou os lembretes por enquanto. Você pode desativar neste aparelho.')
         :'Você recebe na hora quando um aluno avisa falta, desfaz o aviso ou agenda/desmarca reposição.')+'</div>'+
       '<div class="btns"><button class="b sm" onclick="testarPush()">Enviar teste</button><button class="b sm" onclick="desativarPush()">Desativar</button></div>';
   }else{
     h+='<div class="mut" style="margin-top:4px">'+(aluno
-        ?'Receba no celular o aviso do treino na véspera, de reposição perto de vencer e da mensalidade, mesmo com o app fechado.'
+        ?'Receba no celular o aviso '+(lembTxtAluno()||'do seu Personal')+', mesmo com o app fechado.'
         :'Receba uma notificação na hora quando um aluno avisar falta ou mexer em reposição, mesmo com o app fechado.')+'</div>'+
       (est==='ios-instalar'?'<div class="mut" style="margin-top:6px;font-size:13px">No iPhone: Safari → Compartilhar → <b>Adicionar à Tela de Início</b> e abra pelo ícone.</div>':'')+
       (est==='bloqueado'?'<div class="mut" style="margin-top:6px;font-size:13px">As notificações estão bloqueadas para este app. Libere nos ajustes do celular (Notificações) e toque de novo.</div>':'')+
@@ -1436,6 +1480,20 @@ var LEMB_TIPOS=[
   ['credito','Reposição perto de vencer','3 dias antes de acabar o prazo para repor.'],
   ['mensalidade','Mensalidade','Um dia antes do vencimento. No app, o aluno copia a sua chave Pix.']
 ];
+function lembLigados(){var c=S.lembAlunos||{};return LEMB_TIPOS.map(function(t){return t[0]}).filter(function(k){return c[k]!==false})}
+/* "do treino na véspera, de reposição perto de vencer e da mensalidade" (só os que o Personal deixou ligados) */
+function lembTxtAluno(){
+  var nomes={aula:'do treino na véspera',credito:'de reposição perto de vencer',mensalidade:'da mensalidade'};
+  var l=lembLigados().map(function(k){return nomes[k]});
+  if(!l.length)return '';
+  return l.length===1?l[0]:l.slice(0,-1).join(', ')+' e '+l[l.length-1];
+}
+/* Dica do convite pelo WhatsApp: só fala em "Ativar lembretes" se o Personal deixou algum lembrete ligado */
+function dicaConvite(){
+  var l=lembLigados();
+  if(!l.length)return 'Dica: adicione à Tela de Início do celular para abrir como um app.';
+  return 'Dica: adicione à Tela de Início do celular para abrir como um app e toque em *Ativar lembretes* para receber '+(l.indexOf('aula')>=0?'o aviso dos treinos na véspera':'os avisos pelo celular')+'.';
+}
 function lembretesAlunosCard(){
   var pres=S.alunos.filter(isPres);
   var ativos=pres.filter(function(a){return S.lembAtivos&&S.lembAtivos[a.id]}).length;
@@ -1448,7 +1506,9 @@ function lembretesAlunosCard(){
   h+='<div class="mut" style="margin-top:10px;font-size:13.5px">'+(ativos
       ?'<b>'+ativos+' de '+pres.length+'</b> aluno'+(pres.length===1?'':'s')+' já '+(ativos===1?'ativou':'ativaram')+' os lembretes no celular (🔔 na aba Alunos).'
       :'Nenhum aluno ativou os lembretes ainda.')+
-    ' Para receber, o aluno abre o app e toca em <b>Ativar lembretes</b> (no Início ou no ☰ Menu).</div>';
+    (lembLigados().length
+      ?' Para receber, o aluno abre o app e toca em <b>Ativar lembretes</b> (no Início ou no ☰ Menu).'
+      :' Com os três desligados, o app não pede para os alunos ativarem os lembretes.')+'</div>';
   return h+'</div>';
 }
 async function toggleLembAluno(k){
@@ -1572,7 +1632,7 @@ function drawerAluno(){
   if(a&&S.perfil&&S.perfil.nome_profissional)h+='<div class="mut" style="margin-top:2px;font-size:13.5px">Personal: '+esc(S.perfil.nome_profissional)+'</div>';
   if(a)h+='<div class="btns"><button class="b sm" onclick="closeDrawer();openChangePassModal()">Trocar senha</button></div>';
   h+='</div>';
-  if(a&&isPres(a))h+='<div class="drawer-sec">Lembretes</div>'+pushCard();
+  if(a&&isPres(a)&&(lembLigados().length||avisosLigados()))h+='<div class="drawer-sec">Lembretes</div>'+pushCard();
   h+=tutoriaisMenu();
   h+='<div class="drawer-sec" id="sec-instalar">Instalar o app</div>'+installCard();
   h+='<div class="btns" style="margin-top:22px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();signOutApp()">Sair da conta</button></div>';
@@ -1607,7 +1667,7 @@ var QM={
         '3) Crie seu e-mail e senha e confirme no e-mail que vai chegar (veja também o spam)\n'+
         '4) Digite o seu código: *'+(codeOf(a)||'------')+'*\n\n'+
         '▶ Vídeo de 40 segundos mostrando o passo a passo:\nwww.diariodopersonal.com.br/login/videos/aluno-03-primeiro-acesso.mp4\n\n'+
-        'Dica: adicione à Tela de Início do celular para abrir como um app e toque em *Ativar lembretes* para receber o aviso dos treinos na véspera. Qualquer dúvida, é só me chamar! 💪';
+        dicaConvite()+' Qualquer dúvida, é só me chamar! 💪';
     }
   },
   atraso:{
@@ -1777,9 +1837,10 @@ function payTxt(a){
   if(p.s==='pago')return '<span class="tag ok">Pago</span>';
   if(p.s==='sem')return '<span class="tag">Valor a definir</span>';
   if(p.s==='pausado')return '<span class="tag pausa">⏸️ Pausado</span>';
-  if(p.s==='atrasado')return '<span class="tag bad">Atrasado há '+(-p.d)+' dia(s)</span>';
+  if(p.s==='atrasado')return '<span class="tag bad">Atrasado há '+diasTxt(-p.d)+'</span>';
   if(p.d===0)return '<span class="tag warn">Vence hoje</span>';
-  if(p.d<=3)return '<span class="tag warn">Vence em '+p.d+' dia(s)</span>';
+  if(p.d===1)return '<span class="tag warn">Vence amanhã</span>';
+  if(p.d<=3)return '<span class="tag warn">Vence em '+diasTxt(p.d)+'</span>';
   return '<span class="tag ok">Em dia</span>';
 }
 
@@ -2034,7 +2095,8 @@ async function addAluno(){
   if(!n){showMsg('Digite o nome do aluno.');return}
   var v=parseFloat(val('f-valor').replace(',','.'))||0;
   var d=Math.min(28,Math.max(1,parseInt(val('f-venc'),10)||10));
-  var tel=val('f-tel').replace(/\D/g,'');
+  var tel=telBR(val('f-tel'));
+  if(tel&&!telValido(tel)){showMsg('Confira o WhatsApp do aluno: DDD + número, ex.: 11 91234-5678.');return}
   var ins=await sb.from('alunos').insert({personal_id:UID,nome:n,valor:v,venc:d,tipo:'presencial'}).select('id').single();
   if(ins.error||!ins.data){werr(ins.error&&ins.error.message);return}
   var id=ins.data.id;
@@ -2057,7 +2119,8 @@ async function saveEditAluno(id){
   if(!n){showMsg('Digite o nome do aluno.');return}
   var v=parseFloat(val('e-valor-'+id).replace(',','.'))||0;
   var d=Math.min(28,Math.max(1,parseInt(val('e-venc-'+id),10)||10));
-  var tel=val('e-tel-'+id).replace(/\D/g,'');
+  var tel=telBR(val('e-tel-'+id));
+  if(tel&&!telValido(tel)){showMsg('Confira o WhatsApp do aluno: DDD + número, ex.: 11 91234-5678.');return}
   var up=await sb.from('alunos').update({nome:n,valor:v,venc:d}).eq('id',id).eq('personal_id',UID);
   if(up.error){werr(up.error.message);return}
   if(tel){
@@ -2074,10 +2137,10 @@ async function saveEditAluno(id){
 async function savePerfilPersonal(){
   if(!OWNER||!UID)return;
   var nome=val('p-nome').trim();
-  var whats=val('p-whats').replace(/\D/g,'');
+  var whats=telBR(val('p-whats'));
   var pix=val('p-pix').trim();
   if(!nome){showMsg('Informe seu Nome Profissional.');return}
-  if(whats&&whats.length<10){showMsg('Informe o WhatsApp com DDD (mínimo 10 dígitos).');return}
+  if(whats&&!telValido(whats)){showMsg('Confira o seu WhatsApp: DDD + número, ex.: 11 91234-5678.');return}
   if(!pix){showMsg('Informe sua Chave Pix para exibição aos seus alunos.');return}
   var res=await sb.rpc('atualizar_perfil_personal',{
     p_nome_profissional:nome,
@@ -2523,7 +2586,8 @@ function metasAluno(){
   }
   L.push(m);
   m={k:'lembretes',t:'Ligar os lembretes no celular',ok:avisosLigados()};
-  if(!m.ok){
+  if(!lembLigados().length)m=null;
+  else if(!m.ok){
     if(est==='ios-instalar'){
       m.d='No iPhone, primeiro adicione o app à Tela de Início e abra pelo ícone. Depois é só tocar em Ativar lembretes.';
     }else if(est==='sem-suporte'){
@@ -2532,11 +2596,11 @@ function metasAluno(){
       m.d='As notificações estão bloqueadas para o app. Libere nos ajustes do celular e toque em Ativar lembretes.';
       m.acoes=['<button class="b sm p" onclick="ativarPush()">Ativar lembretes</button>'];
     }else{
-      m.d='Receba o aviso do treino na véspera, de reposição perto de vencer e da mensalidade.';
+      m.d='Receba o aviso '+lembTxtAluno()+'.';
       m.acoes=['<button class="b sm p" onclick="ativarPush()">Ativar lembretes</button>'];
     }
   }
-  L.push(m);
+  if(m)L.push(m);
   var vids=TUTORIAIS_ALUNO.filter(function(v){return v.meta});
   var falta=vids.filter(function(v){return !(S.metas&&S.metas[v.meta])});
   m={k:'videos',t:'Ver os 2 vídeos: avisar falta e remarcar',ok:!falta.length};
@@ -2572,7 +2636,7 @@ function metasCardPersonal(){
   var h='<div class="card metas"><button type="button" class="metas-hd" onclick="toggleMetasMin()" aria-expanded="'+(min?'false':'true')+'">'+
     '<b>🎯 Primeiros passos</b><span class="n">'+feitas+' de '+tot+'</span><span class="chev" aria-hidden="true">▾</span></button>'+
     '<div class="metas-bar"><i style="width:'+Math.round(feitas*100/tot)+'%"></i></div>';
-  if(min)return h+'<div class="mut metas-sub">Próximo passo: <b>'+prox.t+'</b></div></div>';
+  if(min)return h+'<div class="mut metas-sub">Próximo passo: <b>'+prox.t+'</b></div>'+(prox.acoes&&prox.acoes.length?'<div class="btns">'+prox.acoes.join('')+'</div>':'')+'</div>';
   h+='<div class="mut metas-sub">Faça uma vez e o app marca sozinho. Assim seus alunos já usam tudo desde a primeira semana.</div>';
   h+=L.map(metaItem).join('');
   return h+'</div>';
@@ -2594,9 +2658,9 @@ function metasCardAluno(a){
   if(ate&&Date.now()<ate)return '';
   return '<div class="card metas"><div class="metas-hd"><b>🎯 Primeiros passos</b><span class="n">'+feitas+' de '+tot+'</span></div>'+
     '<div class="metas-bar"><i style="width:'+Math.round(feitas*100/tot)+'%"></i></div>'+
-    '<div class="mut metas-sub">Três passos rápidos para aproveitar o app e não perder nenhum treino.</div>'+
+    '<div class="mut metas-sub">'+(tot===3?'Três':'Dois')+' passos rápidos para aproveitar o app e não perder nenhum treino.</div>'+
     L.map(metaItem).join('')+
-    '<div class="btns" style="justify-content:flex-end"><button class="b sm" onclick="metasAgoraNao()">Agora não</button></div></div>';
+    '<div class="btns"><button class="b sm" onclick="metasAgoraNao()">Agora não</button></div></div>';
 }
 function metasAgoraNao(){
   gravarLocal('diario_lemb_convite_'+UID,String(Date.now()+7*864e5));
@@ -2798,11 +2862,17 @@ function temPausaNoDia(a,date){
   return S.aulas.some(function(x){return x.a===a.id&&x.dow===d});
 }
 
-async function rmAula(id){
+function rmAula(id){
   if(!OWNER||!UID)return;
-  var res=await sb.from('aulas').delete().eq('id',id).eq('personal_id',UID);
-  if(res.error){werr(res.error.message);return}
-  await refreshAll();
+  var x=null;
+  for(var i=0;i<S.aulas.length;i++)if(S.aulas[i].id===id){x=S.aulas[i];break}
+  var a=x?al(x.a):null;
+  var txt=x?'Tirar '+DOW[x.dow]+' às '+x.h+' da grade'+(a?' de '+firstName(a):'')+'? As presenças já marcadas continuam salvas.':'Tirar este horário da grade?';
+  showMsg(txt,async function(){
+    var res=await sb.from('aulas').delete().eq('id',id).eq('personal_id',UID);
+    if(res.error){werr(res.error.message);return}
+    await refreshAll();
+  });
 }
 
 function rmAluno(id){
@@ -2930,21 +3000,25 @@ async function schedExtra(){
 }
 
 /* ---------- ações do personal ---------- */
+function pedirWhats(a){showMsg('Falta o WhatsApp de '+firstName(a)+'. Quer cadastrar agora?',function(){irCompletarWhats(a.id)})}
 function cobrar(id){
   var a=al(id),p=pay(a),t=telOf(a);
-  if(!t){showMsg('Cadastre o WhatsApp do aluno em Alunos.');return}
+  if(!a)return;
+  if(!t){pedirWhats(a);return}
   var msg='Oi, '+firstName(a)+'! Lembrete: a mensalidade de '+brl(a.valor)+' '+(p.s==='atrasado'?'venceu':'vence')+' em '+dmy(p.due)+'. Qualquer dúvida, me chama.';
   window.open(waLink(t,msg),'_blank');
 }
 function abrirWhatsAppAluno(id){
   var a=al(id),t=telOf(a);
-  if(!t){showMsg('Cadastre o WhatsApp deste aluno clicando em Editar.');return}
+  if(!a)return;
+  if(!t){pedirWhats(a);return}
   var msg='Oi, '+firstName(a)+'! Tudo bem?';
   window.open(waLink(t,msg),'_blank');
 }
 function enviarCodigo(id){
   var a=al(id),t=telOf(a),cod=codeOf(a);
-  if(!t){showMsg('Cadastre o WhatsApp deste aluno em Alunos.');return}
+  if(!a)return;
+  if(!t){pedirWhats(a);return}
   var msg='Oi, '+firstName(a)+'! Seu código de acesso ao Diário do Personal é '+cod+'. Entre na sua conta no app e digite o código na primeira vez.';
   window.open(waLink(t,msg),'_blank');
   registrarConvite(a);
@@ -2982,7 +3056,7 @@ async function reenviarConfirmacao(){
 
 /* Meta Pixel: carregado só no momento do cadastro de Personal (o app não é rastreado) */
 var META_PIXEL_ID='2326555251465144';
-function metaCadastroConcluido(){
+function metaCadastroConcluido(dias){
   try{
     if(!window.fbq){
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -2990,7 +3064,7 @@ function metaCadastroConcluido(){
       t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init',META_PIXEL_ID);
     }
-    fbq('track','CompleteRegistration',{content_name:'Personal - teste 7 dias'});
+    fbq('track','CompleteRegistration',{content_name:'Personal - teste '+(Number(dias)>0?Number(dias):7)+' dias'});
   }catch(e){}
 }
 
@@ -3003,10 +3077,10 @@ async function signUpEmail(){
 
   if(isPersonal){
     prof=val('auth-prof').trim();
-    whats=val('auth-whats').replace(/\D/g,'');
+    whats=telBR(val('auth-whats'));
     pix=val('auth-pix').trim();
     if(!prof){ui.authErr='Informe seu Nome Profissional (ex: Lucas Silva / Personal).';snap();return}
-    if(whats.length<10){ui.authErr='Informe seu WhatsApp com DDD (mínimo 10 dígitos).';snap();return}
+    if(!telValido(whats)){ui.authErr='Confira o seu WhatsApp: DDD + número, ex.: 11 91234-5678.';snap();return}
     if(!pix){ui.authErr='Informe sua Chave Pix.';snap();return}
   }
   if(!email||pass.length<6){ui.authErr='Informe um e-mail válido e senha com pelo menos 6 caracteres.';snap();return}
@@ -3018,15 +3092,22 @@ async function signUpEmail(){
   }
 
   var signOpts=isPersonal?{data:{role:'personal',nome_profissional:prof,whatsapp:whats,pix_key:pix}}:{data:{role:'aluno'}};
+  /* link de convite: o servidor confere o código e aplica os dias no cadastro (convite inválido = 7 dias) */
+  if(isPersonal&&CONVITE)signOpts.data.convite=CONVITE;
+  var diasConvite=isPersonal?conviteDiasValidos():0;
   signOpts.emailRedirectTo=authRedirectUrl();
   var res=await sb.auth.signUp({email:email,password:pass,options:signOpts});
   if(res.error){ui.authErr=res.error.message||'Não foi possível criar a conta.';snap();return}
-  if(isPersonal)metaCadastroConcluido();
+  if(isPersonal){
+    metaCadastroConcluido(diasConvite||7);
+    try{localStorage.removeItem('diario_convite')}catch(e){}
+  }
 
   if(!res.data.session){
     ui.authMode='login';
     ui.resendEmail=email;
     ui.authErr='Quase lá! Enviamos um link de confirmação para '+email+'. Abra o e-mail, toque em "Confirmar e-mail" e depois entre com a sua senha. Não achou? Confira o spam / lixo eletrônico.'+
+      (isPersonal&&diasConvite?' Seus '+diasConvite+' dias grátis do convite já estão garantidos.':'')+
       (isPersonal?' Assim que confirmar, chega também o e-mail de boas-vindas com o passo a passo.':'');
     snap();
     return;
@@ -3036,7 +3117,9 @@ async function signUpEmail(){
     await sb.rpc('criar_perfil_personal',{p_nome_profissional:prof,p_whatsapp:whats,p_pix_key:pix});
     try{localStorage.removeItem('diario_pending_personal')}catch(e){}
     await refreshAll();
-    showMsg('Bem-vindo(a) ao Diário do Personal! Seus 7 dias grátis começaram. Enviamos para '+email+' um e-mail com o passo a passo para começar. Se não encontrar na caixa de entrada, confira o lixo eletrônico (spam) e marque como "Não é spam".');
+    var piCad=pilotInfo();
+    var diasCad=(piCad&&piCad.plano==='piloto'&&piCad.days>0)?piCad.days:(diasConvite||7);
+    showMsg('Bem-vindo(a) ao Diário do Personal! Seus '+diasCad+' dias grátis começaram. Enviamos para '+email+' um e-mail com o passo a passo para começar. Se não encontrar na caixa de entrada, confira o lixo eletrônico (spam) e marque como "Não é spam".');
   }
 }
 
@@ -3102,7 +3185,7 @@ async function signOutApp(){
   pushChecked=false;ui.pushOn=false;
   await sb.auth.signOut();
   SESSION=null;UID=null;OWNER=false;loaded=false;prevSnap=null;
-  S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],repDismissed:{},lemb:'',vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{},metas:{},pushConta:false};
+  S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],adminConvites:[],repDismissed:{},lemb:'',vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{},metas:{},pushConta:false};
   ui.feed=[];ui.unread=0;ui.notifOpen=false;ui.editPerfil=false;ui.editAlunoId=null;
   ui.aluno=null;ui.sel=null;ui.scope=null;ui.maxDate=null;ui.maxMonth=null;ui.aulasMes='cur';ui.pausaAlunoId=null;ui.mw=null;ui.inst={};
   metasVistas=null;metaInstPedida=false;toastFila='';metasGravadas={};
@@ -3129,18 +3212,7 @@ async function claimCode(){
 function copyPix(){
   var pix=activePix();
   if(!pix){showMsg('Chave Pix ainda não configurada pelo seu personal.');return}
-  var done=function(){ui.pixAt=Date.now();snap();setTimeout(snap,2300)};
-  var fallback=function(){
-    var ta=document.createElement('textarea');
-    ta.value=pix;ta.setAttribute('readonly','');
-    ta.style.position='fixed';ta.style.opacity='0';
-    document.body.appendChild(ta);ta.select();
-    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
-    document.body.removeChild(ta);
-    if(ok)done();else showMsg('Não foi possível copiar. Chave Pix: '+pix);
-  };
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pix).then(done,fallback)}
-  else fallback();
+  copiarTexto(pix,function(){ui.pixAt=Date.now();snap();setTimeout(snap,2300)},'Não foi possível copiar. Chave Pix: '+pix);
 }
 function stCls(st){return st==='p'?'ok':st==='j'?'warn':'bad'}
 function stTxt(st){return st==='p'?'Presente':st==='j'?'Falta avisada':'Faltou'}
@@ -3155,9 +3227,14 @@ function statusHoje(a){
   var emPausa=pausado(a,t);
   var tituloSem=emPausa?'Suas aulas estão pausadas':'Hoje não há treino agendado';
   var subPausa=emPausa?'Pausa combinada com o seu Personal'+(a.pausaFim?' até '+dmy(a.pausaFim).slice(0,5):', sem data de volta definida')+'. ':'';
+  var jaFoi=dayItems(t,a.id);
+  if(jaFoi.length&&!emPausa){
+    var ult=jaFoi[jaFoi.length-1],stU=S.reg[ult.k];
+    tituloSem=stU==='p'?'Treino de hoje feito ✓':(stU==='j'?'Falta avisada hoje':'Seu treino de hoje foi às '+ult.h);
+  }
   for(var i=1;i<=60;i++){
     var b=new Date();b.setDate(b.getDate()+i);
-    var d=iso(b),n=dayItems(d,a.id);
+    var d=iso(b),n=dayItems(d,a.id).filter(function(it){return S.reg[it.k]!=='j'});
     if(n.length)return{title:tituloSem,sub:subPausa+'Próximo treino: '+fd(d)+' às '+n[0].h};
   }
   return{title:tituloSem,sub:emPausa?subPausa+'Fale com o seu Personal para combinar a volta.':'Nenhum horário fixo encontrado. Fale com o seu personal.'};
@@ -3190,7 +3267,11 @@ function finCard(a){
     '</div></div>';
 }
 function regrasCard(){
-  return '<div class="card"><h3>Regras de reposição e faltas</h3><ul class="rules"><li>Faltas avisadas com no mínimo 3 horas de antecedência podem ser repostas.</li><li>Para alunos que treinam das 6h às 9h da manhã, o aviso deve ser feito no dia anterior (salvo exceções, como acordar doente).</li><li>Você tem até <b>15 dias</b> a partir da data da falta para realizar a reposição. Após 15 dias, o crédito expira.</li></ul></div>';
+  return '<div class="card"><h3>Regras de reposição e faltas</h3><ul class="rules">'+
+    '<li>Avise a falta aqui no app <b>antes do horário do treino</b>: a aula vira um crédito para repor. Quanto antes você avisar, melhor para o seu Personal reorganizar a agenda.</li>'+
+    '<li>Falta sem aviso não gera crédito de reposição.</li>'+
+    '<li>Você tem até <b>15 dias</b> a partir da data da falta para fazer a reposição. Depois disso, o crédito expira. Nas aulas extras, vale a validade mostrada no crédito.</li>'+
+    '<li>A reposição é marcada com pelo menos <b>12 horas de antecedência</b>, em um dos horários livres.</li></ul></div>';
 }
 function comoAgendarCard(){
   return '<div class="card"><h3>Como agendar sua reposição</h3>'+
@@ -3227,10 +3308,10 @@ function freqCard(a){
   var pctBar=wkPlan?Math.min(100,Math.round((wkDone/wkPlan)*100)):0;
   var msg=wkPlan===0?(pausado(a,hoje())?'Suas aulas estão pausadas nesta semana (combinado com o seu Personal).':'Seus horários fixos aparecerão aqui assim que a grade estiver ativa.'):
     (wkDone>=wkPlan?'Meta semanal concluída! Excelente constância nos treinos.':
-    (wkDone>0?'Bom ritmo! Faltam '+(wkPlan-wkDone)+' treino(s) para fechar sua meta da semana.':'Sua semana está aberta. Bora cumprir os '+wkPlan+' treino(s) programados!'));
+    (wkDone>0?'Bom ritmo! '+(wkPlan-wkDone===1?'Falta 1 treino':'Faltam '+(wkPlan-wkDone)+' treinos')+' para fechar sua meta da semana.':(wkPlan===1?'Sua semana está aberta. Bora cumprir o treino programado!':'Sua semana está aberta. Bora cumprir os '+wkPlan+' treinos programados!')));
   return '<div class="card">'+
     '<div class="row"><b>Frequência e constância</b><span class="tag ok">'+pctMes+'% no mês</span></div>'+
-    '<div class="big" style="margin-top:6px">'+wkDone+' de '+wkPlan+' treino(s) na semana</div>'+
+    '<div class="big" style="margin-top:6px">'+wkDone+' de '+(wkPlan===1?'1 treino':wkPlan+' treinos')+' na semana</div>'+
     '<div class="prog-track" role="progressbar" aria-valuenow="'+pctBar+'" aria-valuemin="0" aria-valuemax="100"><div class="prog-fill" style="width:'+pctBar+'%"></div></div>'+
     '<div class="mut">'+esc(msg)+'</div>'+
     '</div>';
@@ -3245,7 +3326,7 @@ function homeView(a){
   var h='<div class="greet"><h2>Seja bem-vindo(a), '+esc(a.nome)+'!</h2></div>';
   h+='<div class="card hl"><span class="lbl">Treino de hoje</span><div class="big" style="margin-top:4px">'+esc(st.title)+'</div><div class="mut" style="margin-top:4px">'+esc(st.sub)+'</div>'+
     (st.it?'<div class="hl-falta">'+stBtns(st.it,hoje(),true,st.st)+'</div>':'')+
-    (pend?'<div style="margin-top:8px;color:#34D399"><b>Você tem '+pend+' aula(s) para agendar.</b> Veja o prazo de cada uma na aba Reposições.</div>':'')+'</div>';
+    (pend?'<div style="margin-top:8px;color:#34D399"><b>Você tem '+plural(pend,'aula','aulas')+' para agendar.</b> Veja o prazo '+(pend===1?'dela':'de cada uma')+' na aba Reposições.</div>':'')+'</div>';
   if(isPres(a)){h+=pausaAvisoAluno(a);h+=metasCardAluno(a)}
   h+=freqCard(a);
   h+=finCard(a);
@@ -3430,6 +3511,41 @@ function aulasView(a){
   }
   return h;
 }
+/* Cadastro de Personal: 7 dias normais ou os dias do link de convite (conferidos no servidor) */
+function conviteInfoTxt(){
+  var base=' com acesso completo, sem cartão. Ambiente exclusivo e isolado para gerenciar seus alunos.';
+  if(!CONVITE)return '<b>7 dias grátis</b>'+base;
+  var d=ui.conviteDias;
+  if(d===undefined||d===null)return '🎁 Conferindo o seu convite…';
+  if(d>0)return '🎁 <b>Convite especial: '+d+' dias grátis</b>'+base;
+  if(d<0)return '🎁 <b>Link de convite:</b> os dias grátis do convite são aplicados ao criar a conta, com acesso completo e sem cartão.';
+  return '<b>7 dias grátis</b>'+base+' Este link de convite não está mais ativo.';
+}
+function conviteInfoCls(){return 'cad-info '+(CONVITE&&ui.conviteDias>0?'convite-ok':'mut')}
+function conferirConvite(){
+  if(!CONVITE||ui.conviteDias!==undefined)return;
+  ui.conviteDias=null;
+  /* atualiza só a frase (sem redesenhar a tela: quem já está digitando não perde o campo) */
+  var mostrar=function(){
+    var el=document.getElementById('convite-info');
+    if(el){el.className=conviteInfoCls();el.innerHTML=conviteInfoTxt()}
+  };
+  var tentar=function(n){
+    var falhou=function(){
+      if(n<3){setTimeout(function(){tentar(n+1)},2500);return}
+      ui.conviteDias=-1;mostrar();
+    };
+    try{
+      sb.rpc('convite_personal_dias',{p_codigo:CONVITE}).then(function(r){
+        if(!r||r.error){falhou();return}
+        ui.conviteDias=Number(r.data)>0?Number(r.data):0;
+        mostrar();
+      },falhou);
+    }catch(e){falhou()}
+  };
+  tentar(1);
+}
+function conviteDiasValidos(){return CONVITE&&ui.conviteDias>0?ui.conviteDias:0}
 function authView(){
   var isReg=ui.authMode==='signup';
   var isReset=ui.authMode==='reset';
@@ -3447,6 +3563,7 @@ function authView(){
   }
   if(isReg){
     var isPers=ui.authRole==='personal';
+    if(isPers)conferirConvite();
     return '<div class="login"><div class="card">'+heroLogo+'<h2>Criar conta</h2>'+
       '<p class="mut" style="margin:6px 0 12px">Escolha como você vai usar o Diário do Personal:</p>'+
       '<div class="role-seg">'+
@@ -3455,14 +3572,14 @@ function authView(){
       '</div>'+
       '<div class="f">'+
       (isPers
-        ?'<input class="w" id="auth-prof" placeholder="Seu Nome Profissional (ex: Lucas Silva / Personal)">'+
-         '<input id="auth-whats" inputmode="tel" placeholder="WhatsApp com DDD">'+
-         '<input id="auth-pix" placeholder="Sua Chave Pix">'
+        ?'<input class="w" id="auth-prof" autocomplete="name" placeholder="Seu nome profissional">'+
+         '<input class="w" id="auth-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="Seu WhatsApp com DDD">'+
+         '<input class="w" id="auth-pix" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Sua Chave Pix">'
         :'')+
       '<input class="w" id="auth-email" type="email" autocomplete="email" placeholder="Seu e-mail">'+
       '<input class="w" id="auth-pass" type="password" autocomplete="new-password" placeholder="Crie uma senha (mín. 6 caracteres)" onkeydown="if(event.key===\'Enter\')signUpEmail()">'+
       '</div>'+
-      (isPers?'<p class="mut" style="margin:10px 0 0;font-size:12.5px"><b>7 dias grátis</b> com acesso completo, sem cartão. Ambiente exclusivo e isolado para gerenciar seus alunos.</p>':'<p class="mut" style="margin:10px 0 0;font-size:12.5px">Após criar a conta, digite o código de 6 dígitos enviado pelo seu personal.</p>')+
+      (isPers?'<p id="convite-info" class="'+conviteInfoCls()+'">'+conviteInfoTxt()+'</p>':'<p class="mut" style="margin:10px 0 0;font-size:12.5px">Após criar a conta, digite o código de 6 dígitos enviado pelo seu personal.</p>')+
       '<div class="err" role="alert">'+esc(ui.authErr)+'</div>'+
       '<div class="btns" style="justify-content:center"><button class="b p" onclick="signUpEmail()" style="width:100%">'+(isPers?'Criar conta de Personal':'Cadastrar como Aluno')+'</button></div>'+
       '<div class="btns" style="justify-content:center"><button class="b sm" onclick="ui.authMode=\'login\';ui.authErr=\'\';snap()">Já tenho conta · Entrar</button></div>'+
@@ -3578,7 +3695,7 @@ function repArea(aluno){
     for(var i=0;i<30&&out.length<4;i++){
       var ds=iso(d);
       if(lim&&ds>lim)break;
-      if(ds!==ui.day&&slotsFor(ds,aluno?12:0).length)out.push(ds);
+      if(ds!==ui.day&&!(aluno&&pausado(aluno,ds))&&slotsFor(ds,aluno?12:0).length)out.push(ds);
       d.setDate(d.getDate()+1);
     }
     return out;
@@ -3588,7 +3705,10 @@ function repArea(aluno){
     return '<div class="free-empty"><span class="ic">🗓️</span><div class="tx"><b>'+titulo+'</b><span>'+sub+'</span></div></div>'+
       (nx.length?'<div class="free-next"><div class="lbl">Próximos dias com vaga:</div><div class="chips">'+nx.map(function(ds){return '<button type="button" onclick="pickDayFull(\''+ds+'\')">'+fd(ds)+'</button>'}).join('')+'</div></div>':'');
   };
-  if(outOfDeadline){
+  if(aluno&&pend.length&&pausado(aluno,ui.day)){
+    /* o banco não deixa o aluno marcar reposição dentro da própria pausa */
+    h+=vazio('Você está em pausa neste dia','Pausa combinada com o seu Personal ('+pausaTxt(aluno)+'). Escolha um dia fora da pausa.');
+  }else if(outOfDeadline){
     h+=vazio('Fora do prazo',pickObj.manual?'Este crédito vale até '+dmy(repPrazo(pickObj))+'. Escolha um dia anterior.':'Este dia passa do prazo máximo de 15 dias (até '+dmy(repPrazo(pickObj))+'). Escolha um dia anterior.');
   }else if(slots.length){
     h+='<div class="slots" style="margin-top:12px">'+slots.map(function(s){return '<button '+(pick?'':'disabled ')+'onclick="schedSlot(\''+s+'\')">'+s+'</button>'}).join('')+'</div>';
@@ -3624,10 +3744,10 @@ function repArea(aluno){
     }).join('');
   }
   if(hiddenCount>0){
-    h+='<div style="text-align:center;margin:4px 0 12px"><span class="mut">'+hiddenCount+' oculto(s) da sua tela · </span><button type="button" class="b sm" onclick="restoreDismissedRep()">Mostrar novamente</button></div>';
+    h+='<div style="text-align:center;margin:4px 0 12px"><span class="mut">'+plural(hiddenCount,'oculto','ocultos')+' da sua tela · </span><button type="button" class="b sm" onclick="restoreDismissedRep()">Mostrar novamente</button></div>';
   }
   if(expiredCount>0){
-    h+='<div class="card"><span class="mut">'+expiredCount+' aula(s) para repor passaram do prazo e expiraram.</span></div>';
+    h+='<div class="card"><span class="mut">'+(expiredCount===1?'1 aula para repor passou do prazo e expirou.':expiredCount+' aulas para repor passaram do prazo e expiraram.')+'</span></div>';
   }
   h+='<h2 class="h">Agendadas ('+sch.length+')</h2>'+(sch.length?sch.map(function(r){
     var a=al(r.a);
@@ -3715,14 +3835,14 @@ function perfilCard(){
     ?'<span class="tag ok">Admin Principal</span>'
     :(pi.expired?'<span class="tag bad">Acesso expirado</span>'
       :(pi.plano==='piloto'
-        ?'<span class="tag rep">Teste grátis'+(pi.days!==null?' · '+pi.days+' dia(s)':'')+'</span>'
+        ?'<span class="tag rep">Teste grátis'+(pi.days!==null?' · '+(pi.days===0?'último dia':diasTxt(pi.days)):'')+'</span>'
         :'<span class="tag '+(pi.status==='canceled'||pi.status==='late'?'warn':'ok')+'">'+(pi.status==='canceled'?'Cancelado':'Plano '+(pi.plano==='anual'?'Anual':'Mensal'))+' · até '+dmy(pi.ate)+'</span>'));
   var h='<div class="card"><div class="row"><div><b>'+esc(activeBrand())+'</b><div class="mut" style="margin-top:2px">Pix: '+esc(activePix()||'Não definido')+(activeWhatsApp()?' · WhatsApp '+esc(activeWhatsApp()):'')+'</div></div>'+badge+'</div>';
   if(ui.editPerfil){
     h+='<div class="f" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--ln)">'+
       '<input class="w" id="p-nome" value="'+esc(S.perfil.nome_profissional||'')+'" placeholder="Nome Profissional (exibido aos alunos)">'+
-      '<input id="p-whats" inputmode="tel" value="'+esc(S.perfil.whatsapp||'')+'" placeholder="WhatsApp com DDD">'+
-      '<input id="p-pix" value="'+esc(S.perfil.pix_key||'')+'" placeholder="Chave Pix">'+
+      '<input class="w" id="p-whats" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(S.perfil.whatsapp||'')+'" placeholder="Seu WhatsApp com DDD">'+
+      '<input class="w" id="p-pix" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(S.perfil.pix_key||'')+'" placeholder="Sua Chave Pix">'+
       '</div><div class="btns"><button class="b sm p" onclick="savePerfilPersonal()">Salvar perfil</button><button class="b sm" onclick="ui.editPerfil=false;snap()">Cancelar</button></div>';
   }else{
     h+='<div class="btns"><button class="b sm" onclick="ui.editPerfil=true;snap()">Editar meus dados profissionais</button></div>';
@@ -3742,6 +3862,66 @@ function metasAdm(p){
     !!p.avisos_ativos,
     !!p.reposicao_liberada
   ];
+}
+/* Links de convite com teste grátis maior (ex.: 30 dias). O código fica só no banco; o link é montado aqui. */
+function conviteLink(cod){return window.location.origin+'/login/?convite='+encodeURIComponent(cod)}
+function conviteMsg(cod,dias){
+  return 'Oi! Quero te convidar para testar o Diário do Personal, o app de agenda, reposições automáticas e gestão de alunos para personal trainer. '+
+    'Pelo meu convite você ganha '+dias+' dias grátis, com acesso completo e sem cartão. É só criar sua conta por este link: '+conviteLink(cod);
+}
+function copiarTexto(txt,feito,falhaMsg){
+  var reserva=function(){
+    var ta=document.createElement('textarea');
+    ta.value=txt;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);
+    if(ok)feito();else showMsg(falhaMsg);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(feito,reserva)}
+  else reserva();
+}
+function copiarConvite(cod){
+  var url=conviteLink(cod);
+  copiarTexto(url,function(){toast('🔗 Link do convite copiado')},'Não foi possível copiar. Link do convite: '+url);
+}
+function enviarConvitePersonal(cod,dias){
+  window.open('https://wa.me/?text='+encodeURIComponent(conviteMsg(cod,dias)),'_blank','noopener');
+}
+function alternarConvite(cod,ativo){
+  var fazer=async function(){
+    var r=await sb.rpc('admin_convite_ativo',{p_codigo:cod,p_ativo:!ativo});
+    if(r.error||r.data!==true){werr('Não foi possível '+(ativo?'desativar':'reativar')+' o convite agora. Tente de novo.');return}
+    toast(ativo?'Convite desativado':'Convite reativado');
+    await refreshAll();
+  };
+  if(ativo)showMsg('Desativar este link de convite? Quem criar a conta por ele depois disso ganha os 7 dias grátis normais. Quem já se cadastrou continua com os dias que ganhou.',fazer);
+  else fazer();
+}
+function convitesCard(){
+  var L=S.adminConvites||[];
+  if(!L.length)return '';
+  var t=hoje();
+  var h='<div class="card"><div class="row"><b>🎁 Links de convite</b></div>'+
+    '<p class="mut" style="margin:6px 0 0;font-size:13.5px">Quem cria a conta de Personal pelo link ganha os dias do convite no lugar dos 7 dias normais.</p>';
+  L.forEach(function(c){
+    var n=Number(c.usos||0),na=Number(c.assinantes||0),d=Number(c.dias||0);
+    var venc=!!(c.expira_em&&c.expira_em<t),esg=!!(c.max_usos&&n>=Number(c.max_usos));
+    var st=!c.ativo?['bad','Desativado']:(venc?['warn','Vencido']:(esg?['warn','Esgotado']:['ok','Ativo']));
+    h+='<div class="convite-item">'+
+      '<div class="row"><div style="min-width:0"><b>'+d+' dias grátis</b>'+(c.descricao?'<div class="mut" style="margin-top:2px">'+esc(c.descricao)+'</div>':'')+'</div>'+
+      '<span class="tag '+st[0]+'">'+st[1]+'</span></div>'+
+      '<div class="convite-link">'+esc(conviteLink(c.codigo))+'</div>'+
+      '<div class="mut" style="font-size:13.5px">'+n+' cadastro'+(n===1?'':'s')+' pelo link · '+na+' assinante'+(na===1?'':'s')+
+        (c.expira_em?' · vale até '+dmy(c.expira_em):'')+(c.max_usos?' · limite de '+Number(c.max_usos)+' cadastros':'')+'</div>'+
+      '<div class="btns">'+
+        '<button class="b sm p" data-cod="'+esc(c.codigo)+'" onclick="copiarConvite(this.getAttribute(\'data-cod\'))">Copiar link</button>'+
+        '<button class="b sm wa" data-cod="'+esc(c.codigo)+'" data-dias="'+d+'" onclick="enviarConvitePersonal(this.getAttribute(\'data-cod\'),this.getAttribute(\'data-dias\'))">Enviar no WhatsApp</button>'+
+        '<button class="b sm" data-cod="'+esc(c.codigo)+'" data-ativo="'+(c.ativo?'1':'0')+'" onclick="alternarConvite(this.getAttribute(\'data-cod\'),this.getAttribute(\'data-ativo\')===\'1\')">'+(c.ativo?'Desativar':'Reativar')+'</button>'+
+      '</div></div>';
+  });
+  return h+'</div>';
 }
 function vAdminPersonais(){
   var list=S.adminPersonais||[];
@@ -3786,6 +3966,7 @@ function vAdminPersonais(){
     '<div class="card"><span class="mut">Teste vencido</span><b>'+conta(function(p){return p.ativo!==false&&!assinante(p)&&p.piloto_ate&&p.piloto_ate<t})+'</b></div>'+
     '<div class="card"><span class="mut">Alunos cadastrados</span><b>'+base.reduce(function(acc,p){return acc+Number(p.total_alunos||0)},0)+'</b></div>'+
     '</div>';
+  h+=convitesCard();
   if(!tot)return h+'<div class="empty">'+(per==='tudo'?'Nenhum Personal cadastrado ainda.':'Nenhum Personal cadastrado neste período.')+'</div>';
   base.forEach(function(p){
     var w=String(p.whatsapp||'').replace(/\D/g,'');
@@ -3812,6 +3993,7 @@ function vAdminPersonais(){
         chip(mt[4],'🔔 Avisos')+
         chip(mt[5],'🔁 Reposição')+
         chip(nMt===mt.length,'🎯 '+nMt+' de '+mt.length+' passos')+
+        (p.convite?chip(true,'🎁 Veio pelo convite'):'')+
       '</div>'+
       (w?'<div class="btns"><button class="b sm wa" data-url="'+esc(waLink(w,'Oi'+(np?' '+np:'')+'! Tudo bem? Como está sendo usar o Diário do Personal?'))+'" onclick="window.open(this.getAttribute(\'data-url\'),\'_blank\',\'noopener\')">WhatsApp</button></div>':'')+
       '</div>';
@@ -3836,7 +4018,7 @@ function vAgenda(){
   if(pzDia.length)h+='<div class="mut pausa-dia">⏸️ Em pausa neste dia: '+pzDia.map(function(x){return esc(firstName(x.a))+' ('+x.h+')'}).join(', ')+'</div>';
 
   h+='<div class="card" id="rep-slots" style="margin-top:16px">';
-  h+='<div class="row"><h3>Horários disponíveis para reposição</h3><span class="tag rep">'+manualList.length+' ativo(s)</span></div>';
+  h+='<div class="row"><h3>Horários disponíveis para reposição</h3><span class="tag rep">'+plural(manualList.length,'ativo','ativos')+'</span></div>';
   h+='<p class="mut" style="margin:6px 0 0">Selecione o dia da semana e toque nos horários que deseja liberar na aba Reposições dos alunos.</p>';
   h+='<div class="dow-pills">'+DOW.map(function(d,i){
     return '<button class="'+(activeDow===i?'on':'')+'" onclick="ui.repDow='+i+';snap()">'+d.slice(0,3)+'</button>';
@@ -3854,8 +4036,8 @@ function vAlunos(){
   h+=completarCard();
   h+='<div class="card"><h3>Novo aluno</h3><div class="f" style="margin-top:8px">'+
     '<input class="w" id="f-nome" placeholder="Nome completo">'+
-    '<input id="f-tel" inputmode="tel" placeholder="WhatsApp com DDD">'+
-    '<input id="f-valor" inputmode="decimal" placeholder="Mensalidade (R$)">'+
+    '<input class="w" id="f-tel" type="tel" inputmode="tel" autocomplete="off" placeholder="WhatsApp com DDD">'+
+    '<input class="w" id="f-valor" inputmode="decimal" placeholder="Mensalidade (R$)">'+
     '<input class="w" id="f-venc" inputmode="numeric" placeholder="Dia do vencimento (1 a 28)">'+
     '</div><div class="btns"><button class="b p" onclick="addAluno()">Salvar aluno</button></div></div>';
   if(!S.alunos.length)return h+'<div class="empty">Nenhum aluno cadastrado ainda.</div>';
@@ -3871,8 +4053,8 @@ function vAlunos(){
     if(editing){
       h+='<div class="f" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln)">'+
         '<input class="w" id="e-nome-'+a.id+'" value="'+esc(a.nome)+'" placeholder="Nome completo">'+
-        '<input id="e-tel-'+a.id+'" inputmode="tel" value="'+esc(tel)+'" placeholder="WhatsApp com DDD">'+
-        '<input id="e-valor-'+a.id+'" inputmode="decimal" value="'+esc(a.valor||'')+'" placeholder="Mensalidade (R$)">'+
+        '<input class="w" id="e-tel-'+a.id+'" type="tel" inputmode="tel" autocomplete="off" value="'+esc(tel)+'" placeholder="WhatsApp com DDD">'+
+        '<input class="w" id="e-valor-'+a.id+'" inputmode="decimal" value="'+esc(a.valor||'')+'" placeholder="Mensalidade (R$)">'+
         '<input class="w" id="e-venc-'+a.id+'" inputmode="numeric" value="'+esc(a.venc||10)+'" placeholder="Dia do vencimento (1 a 28)">'+
         '</div><div class="btns"><button class="b sm p" onclick="saveEditAluno(\''+a.id+'\')">Salvar alterações</button><button class="b sm" onclick="startEditAluno(\''+a.id+'\')">Cancelar</button></div>';
     }
@@ -3913,7 +4095,9 @@ function personalView(){
   var h='';
   if(pi&&pi.expired)return vBloqueio(pi);
   if(pi&&pi.plano==='piloto'&&pi.days!==null&&pi.days<=3){
-    h+='<div class="alert">Seu teste grátis termina '+(pi.days===0?'hoje':'em '+pi.days+' dia(s)')+'. <a href="#" onclick="abrirCheckout(\'mensal\');return false" style="color:inherit;text-decoration:underline">Assinar por '+PRECO_MENSAL+'</a>'+(temPlanoAnual()?' ou <a href="#" onclick="abrirCheckout(\'anual\');return false" style="color:inherit;text-decoration:underline">'+PRECO_ANUAL+' (2 meses grátis)</a>':'')+'</div>';
+    h+='<div class="alert alert-teste"><div>Seu teste grátis termina <b>'+(pi.days===0?'hoje':(pi.days===1?'amanhã':'em '+diasTxt(pi.days)))+'</b>. Seus dados ficam salvos ao assinar.</div>'+
+      '<div class="btns"><button type="button" class="b sm p" onclick="abrirCheckout(\'mensal\')">Assinar por '+PRECO_MENSAL+'</button>'+
+      (temPlanoAnual()?'<button type="button" class="b sm" onclick="abrirCheckout(\'anual\')">'+PRECO_ANUAL+' · 2 meses grátis</button>':'')+'</div></div>';
   }
   if(ui.mw)return h+vMonteSemana();
   /* Avisos de pagamento (vence hoje / atrasados) ficam só na aba Pagamentos: Agenda limpa */
@@ -3953,7 +4137,7 @@ function renderBell(){
     var items=ui.feed.length?ui.feed.map(function(ev){
       var cls=ev.read?'notif-item read':'notif-item unread';
       var statusBadge=ev.read?'Visualizado':'Novo';
-      return '<div class="'+cls+'" onclick="markNotifRead(\''+esc(ev.id)+'\')" title="Toque para marcar como visualizado">'+
+      return '<div class="'+cls+'" data-id="'+esc(ev.id)+'" onclick="markNotifRead(this.getAttribute(\'data-id\'))" title="Toque para marcar como visualizado">'+
         '<div class="row"><span class="n-title">'+(ev.read?'':'<span class="n-dot"></span>')+esc(ev.aluno)+'</span><span class="mut" style="font-size:12px">'+esc(ev.hora)+' · '+statusBadge+'</span></div>'+
         '<div class="n-msg" style="margin-top:3px">'+esc(ev.msg)+'</div>'+
       '</div>';
@@ -4111,7 +4295,7 @@ function notify(){
     if(!l.length)return;
     S.lemb=t;
     try{localStorage.setItem('diario_personal_l',t)}catch(e){}
-    new Notification('Diário do Personal',{body:OWNER?l.length+' mensalidade(s) vencendo ou atrasadas.':'Sua mensalidade está próxima do vencimento.'});
+    new Notification('Diário do Personal',{body:OWNER?(l.length===1?'1 mensalidade vencendo ou atrasada.':l.length+' mensalidades vencendo ou atrasadas.'):'Sua mensalidade está próxima do vencimento.'});
   }catch(e){}
 }
 
@@ -4234,7 +4418,7 @@ async function refreshAll(){
     var dIni=new Date();dIni.setDate(1);dIni.setMonth(dIni.getMonth()-3);
     var presDesde=iso(dIni);
 
-    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,occRes=null,pStuRes=null,motRes=null,lembRes=null,metRes=null,pushRes=null;
+    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,admConvRes=null,occRes=null,pStuRes=null,motRes=null,lembRes=null,metRes=null,pushRes=null;
     var myPersonalId;
 
     if(OWNER){
@@ -4254,9 +4438,10 @@ async function refreshAll(){
         sb.from('creditos_motivos').select('reposicao_id,motivo').eq('personal_id',UID),
         sb.rpc('lembretes_alunos_ativos'),
         sb.from('metas_concluidas').select('meta').eq('user_id',UID),
-        sb.from('push_inscricoes').select('user_id').eq('user_id',UID).limit(1)
+        sb.from('push_inscricoes').select('user_id').eq('user_id',UID).limit(1),
+        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_convites'):Promise.resolve(null)
       ]);
-      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];motRes=r2[11];lembRes=r2[12];metRes=r2[13];pushRes=r2[14];
+      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];motRes=r2[11];lembRes=r2[12];metRes=r2[13];pushRes=r2[14];admConvRes=r2[15];
     }else{
       vincRes=vincProprio;
       var vin=(vincProprio.data||[])[0];
@@ -4271,7 +4456,7 @@ async function refreshAll(){
       var aId=vin.aluno_id;
       var r3=await Promise.all([
         sb.from('personais').select('user_id,nome_profissional,whatsapp,pix_key').eq('user_id',myPersonalId).maybeSingle(),
-        sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow','vagas_horario']),
+        sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow','vagas_horario','lembretes_alunos']),
         sb.from('alunos').select('id,nome,tipo,valor,venc,pausa_inicio,pausa_fim').eq('id',aId),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('aluno_id',aId),
         sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade').eq('aluno_id',aId),
@@ -4350,12 +4535,14 @@ async function refreshAll(){
     S.codigos={};
     S.occPersonal=[];
     S.adminPersonais=[];
+    S.adminConvites=[];
     S.lembAtivos={};
     if(OWNER){
       (contRes&&contRes.data||[]).forEach(function(c){if(c.telefone)S.tel[c.aluno_id]=c.telefone});
       ((lembRes&&!lembRes.error&&lembRes.data)||[]).forEach(function(x){if(x&&x.aluno_id)S.lembAtivos[x.aluno_id]=1});
       (codRes&&codRes.data||[]).forEach(function(c){if(c.codigo)S.codigos[c.aluno_id]=c.codigo});
       if(admListRes&&!admListRes.error&&Array.isArray(admListRes.data))S.adminPersonais=admListRes.data;
+      if(admConvRes&&!admConvRes.error&&Array.isArray(admConvRes.data))S.adminConvites=admConvRes.data;
     }else{
       if(occRes&&!occRes.error&&Array.isArray(occRes.data))S.occPersonal=occRes.data;
     }

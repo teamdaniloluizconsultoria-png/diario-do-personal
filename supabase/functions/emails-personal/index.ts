@@ -38,6 +38,7 @@ type Personal = {
   is_super_admin: boolean;
   email_boas_vindas_em: string | null;
   email_assinatura_em: string | null;
+  dias_teste?: number | null; // 7 normais ou os dias do link de convite (ex.: 30)
 };
 
 function esc(s: string): string {
@@ -113,10 +114,11 @@ function caixa(conteudo: string): string {
   return `<div style="background:#F2F2F7;border-radius:14px;padding:14px 16px;margin:8px 0 18px;font-size:15px;color:#111318;">${conteudo}</div>`;
 }
 
-// ---------- e-mail 1: boas-vindas (teste de 7 dias) ----------
+// ---------- e-mail 1: boas-vindas (teste de 7 dias, ou os dias do link de convite) ----------
 function emailBoasVindas(p: Personal): { subject: string; html: string; text: string } {
   const nome = primeiroNome(p.nome_profissional);
   const ate = dataBR(p.piloto_ate);
+  const dias = Number(p.dias_teste) > 0 && Number(p.dias_teste) <= 120 ? Number(p.dias_teste) : 7;
   const msgAluno =
     "Oi! A partir de agora vou organizar nossos treinos pelo Diário do Personal. Por lá você vê seus horários, avisa quando não puder vir e remarca a reposição sozinho(a). " +
     "1) Acesse www.diariodopersonal.com.br/login  2) Toque em \"Primeiro acesso · Criar conta\" e escolha \"Sou Aluno\"  3) Digite o seu código: XXXXXX";
@@ -124,7 +126,7 @@ function emailBoasVindas(p: Personal): { subject: string; html: string; text: st
   const corpo = `
 <h1 style="font-size:24px;line-height:1.25;margin:0 0 12px;">Bem-vindo(a), ${esc(nome)}! 💪</h1>
 <p style="margin:0 0 12px;">Que bom ter você no <b>Diário do Personal</b>. Desejamos uma ótima experiência: a ideia é você gastar menos tempo no WhatsApp e mais tempo treinando seus alunos.</p>
-<p style="margin:0 0 4px;">Seu <b>teste grátis de 7 dias</b> já começou${ate ? ` e vai até <b>${ate}</b>` : ""}, com acesso completo e sem cartão.</p>
+<p style="margin:0 0 4px;">Seu <b>teste grátis de ${dias} dias</b> já começou${ate ? ` e vai até <b>${ate}</b>` : ""}, com acesso completo e sem cartão.</p>
 ${botao("Abrir o Diário do Personal", APP_URL)}
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 4px;background:#F2F2F7;border-radius:16px;"><tr>
@@ -147,12 +149,12 @@ Lá ele vê o treino do dia, <b>avisa falta com antecedência</b> (o que gera um
 ${passo(7, "No dia a dia", "Na <b>Agenda</b>, marque cada aula em 1 toque: <b>Presente</b>, <b>Faltou</b> ou <b>Falta avisada</b>. Em <b>Pagamentos</b>, use <b>Marcar como pago</b> e <b>Cobrar no WhatsApp</b> com a mensagem pronta. O relógio 🕒 mostra tudo o que os alunos fizeram.<br>" +
   linkVideo(VIDEO.presenca, "Vídeo: marcar presença") + " &nbsp; " + linkVideo(VIDEO.falta, "Vídeo: falta avisada") + " &nbsp; " + linkVideo(VIDEO.pago, "Vídeo: mensalidade paga"))}
 
-<p style="margin:22px 0 0;color:#3A3A3C;font-size:15px;">Ao fim dos 7 dias, se quiser continuar, é só assinar direto no app: <b>${PRECO}</b> ou <b>${PRECO_ANUAL}</b> (2 meses grátis), sem fidelidade. Seus alunos e todo o histórico continuam salvos.</p>
+<p style="margin:22px 0 0;color:#3A3A3C;font-size:15px;">Ao fim dos ${dias} dias, se quiser continuar, é só assinar direto no app: <b>${PRECO}</b> ou <b>${PRECO_ANUAL}</b> (2 meses grátis), sem fidelidade. Seus alunos e todo o histórico continuam salvos.</p>
 <p style="margin:12px 0 0;">Bons treinos!<br><b>Equipe Diário do Personal</b></p>`;
 
   const text = [
     `Bem-vindo(a), ${nome}!`,
-    `Seu teste grátis de 7 dias já começou${ate ? ` e vai até ${ate}` : ""}. Acesse: ${APP_URL}`,
+    `Seu teste grátis de ${dias} dias já começou${ate ? ` e vai até ${ate}` : ""}. Acesse: ${APP_URL}`,
     "",
     "Vídeos de 30 s de cada passo: no app, em Menu > Tutoriais em vídeo.",
     "",
@@ -165,11 +167,11 @@ ${passo(7, "No dia a dia", "Na <b>Agenda</b>, marque cada aula em 1 toque: <b>Pr
     "6) Primeiro acesso do aluno: diariodopersonal.com.br/login > Primeiro acesso · Criar conta > Sou Aluno > código. Depois, Adicionar à Tela de Início.",
     "7) Dia a dia: marque Presente / Faltou / Falta avisada na Agenda; Pagamentos > Marcar como pago / Cobrar no WhatsApp.",
     "",
-    `Depois dos 7 dias: ${PRECO} ou ${PRECO_ANUAL} (2 meses grátis), direto no app, sem fidelidade.`,
+    `Depois dos ${dias} dias: ${PRECO} ou ${PRECO_ANUAL} (2 meses grátis), direto no app, sem fidelidade.`,
     "Equipe Diário do Personal",
   ].join("\n");
 
-  return { subject: "Bem-vindo(a) ao Diário do Personal! Seus 7 dias grátis começaram", html: layout("Bem-vindo(a) ao Diário do Personal", "Seu teste grátis de 7 dias começou. Veja o passo a passo para começar.", corpo), text };
+  return { subject: `Bem-vindo(a) ao Diário do Personal! Seus ${dias} dias grátis começaram`, html: layout("Bem-vindo(a) ao Diário do Personal", `Seu teste grátis de ${dias} dias começou. Veja o passo a passo para começar.`, corpo), text };
 }
 
 // ---------- e-mail 2: assinatura confirmada ----------
@@ -386,11 +388,13 @@ Deno.serve(async (req) => {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return Response.json({ ok: false, resultado: "to_invalido" }, { status: 400 });
       const hoje = new Date();
       const iso = (d: Date) => d.toISOString().slice(0, 10);
+      // {"dias":30}: boas-vindas como no link de convite (padrão: 7 dias)
+      const diasEx = Number(body.dias) > 0 && Number(body.dias) <= 90 ? Number(body.dias) : 7;
       const exemplo: Personal = {
         user_id: "teste", email: to, nome_profissional: String(body.nome || "Personal"),
-        piloto_ate: iso(new Date(hoje.getTime() + 7 * 86400000)), plano: "mensal",
+        piloto_ate: iso(new Date(hoje.getTime() + diasEx * 86400000)), plano: "mensal",
         assinatura_ate: iso(new Date(hoje.getTime() + 33 * 86400000)), is_super_admin: false,
-        email_boas_vindas_em: null, email_assinatura_em: null,
+        email_boas_vindas_em: null, email_assinatura_em: null, dias_teste: diasEx,
       };
       // {"modelos":"teste_gratis"}: os e-mails do teste grátis (3 versões do 3º dia + 5º dia + último dia + fim)
       if (body.modelos === "teste_gratis") {
