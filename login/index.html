@@ -3868,8 +3868,19 @@ function metasAdm(p){
 /* Links de convite com teste grátis maior (ex.: 30 dias). O código fica só no banco; o link é montado aqui. */
 function conviteLink(cod){return window.location.origin+'/login/?convite='+encodeURIComponent(cod)}
 function conviteMsg(cod,dias){
-  return 'Oi! Quero te convidar para testar o Diário do Personal, o app de agenda, reposições automáticas e gestão de alunos para personal trainer. '+
-    'Pelo meu convite você ganha '+dias+' dias grátis, com acesso completo e sem cartão. É só criar sua conta por este link: '+conviteLink(cod);
+  var n=Number(dias)||7;
+  return 'Oi, tudo bem? 👋\n\n'+
+    'Criei o Diário do Personal, um app feito para Personal Trainer que atende presencial e tem a agenda cheia.\n\n'+
+    'Com ele você:\n'+
+    '✅ Marca presença e falta em 1 toque\n'+
+    '🔁 Deixa o aluno avisar a falta e agendar a reposição sozinho, só nos horários que você liberar\n'+
+    '💰 Vê quem pagou e quem está atrasado, e cobra pelo WhatsApp com a mensagem pronta e a sua chave Pix\n'+
+    '🔔 Recebe aviso no celular quando o aluno avisa falta ou marca reposição\n\n'+
+    '▶️ Veja em 1 minuto e meio como funciona:\n'+window.location.origin+'/login/videos/convite-personal.mp4\n\n'+
+    'Tenho um convite especial para você: *'+n+' dias grátis* com acesso completo, sem cartão'+(n>7?' (o normal são 7)':'')+'.\n\n'+
+    '👉 '+conviteLink(cod)+'\n\n'+
+    'Leva uns 5 minutos para montar a sua semana. Qualquer dúvida, é só me chamar! 💪\n\n'+
+    '_Quem trabalha por hora, não tem tempo pra perder!_';
 }
 function copiarTexto(txt,feito,falhaMsg){
   var reserva=function(){
