@@ -44,9 +44,14 @@ function esc(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 }
 
+// Primeiro nome sem "Personal", "Prof." etc.: "Personal Carla Dias" → "Carla"; "Carlos Silva / Personal" → "Carlos"
+const TITULOS = new Set(["personal", "trainer", "prof", "professor", "professora", "treinador", "treinadora", "coach"]);
 function primeiroNome(nome: string | null): string {
-  const n = (nome || "").split("/")[0].trim().split(/\s+/)[0];
-  return n && n.toLowerCase() !== "personal" ? n : "Personal";
+  for (const trecho of (nome || "").split(/[\/|]/)) {
+    const partes = trecho.trim().split(/\s+/).filter((w) => w && !TITULOS.has(w.toLowerCase().replace(/[.,:;-]+$/, "")));
+    if (partes.length) return partes[0].charAt(0).toUpperCase() + partes[0].slice(1);
+  }
+  return "Personal";
 }
 
 function dataBR(iso: string | null): string {
