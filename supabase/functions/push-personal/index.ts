@@ -1,6 +1,7 @@
-// Diário do Personal — Envio de notificações push (Web Push / VAPID)
+// Diário do Personal — Envio de notificações push (Web Push / VAPID) para Personal e aluno
 // Chamada por public._disparar_push() via pg_net:
-//   POST { user_id, title, body, tag }  com header x-webhook-key = WEBHOOK_KEY
+//   POST { user_id, title, body, tag, url }  com header x-webhook-key = WEBHOOK_KEY
+//   url (opcional): só "/login/" ou "/login/?aba=<letras>" (abre a aba certa do app ao tocar na notificação)
 // Envia para todos os aparelhos em public.push_inscricoes do usuário e remove inscrições
 // que o navegador já invalidou (HTTP 404/410). Deploy com verify_jwt = false.
 // Chaves VAPID vêm do Vault via RPC vapid_chaves() (só service_role).
@@ -41,11 +42,12 @@ Deno.serve(async (req) => {
   if (error) return new Response("erro: " + error.message, { status: 500 });
   if (!subs || !subs.length) return Response.json({ ok: true, resultado: "sem_aparelhos" });
 
+  const urlPedida = typeof body.url === "string" ? body.url : "";
   const payload = JSON.stringify({
     title: String(body.title || "Diário do Personal").slice(0, 80),
     body: String(body.body || "").slice(0, 240),
     tag: body.tag ? String(body.tag).slice(0, 64) : undefined,
-    url: "/login/",
+    url: /^\/login\/(\?aba=[a-z]{2,12})?$/.test(urlPedida) ? urlPedida : "/login/",
   });
 
   let enviados = 0, removidos = 0, falhas = 0;

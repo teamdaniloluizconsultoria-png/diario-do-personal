@@ -889,6 +889,31 @@ button:focus-visible,input:focus-visible,select:focus-visible,.fab:focus-visible
 .mw-pill.btn{cursor:pointer;font:500 13.5px var(--font-sans)}
 .mw-convite{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--ac)}
 .mw-convite>div:last-child{min-width:0}
+.mw-erro{background:var(--bad-bg);color:var(--bad-ink);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px;line-height:1.45}
+.lemb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--ln);background:transparent;color:var(--ink);padding:11px 2px;margin:0;cursor:pointer;font:inherit}
+.lemb-row:first-of-type{margin-top:8px}
+.lemb-row .tx{display:flex;flex-direction:column;min-width:0}
+.lemb-row .tx b{font-size:15px}
+.lemb-row .tx span{font-size:13px;color:var(--mut);margin-top:1px}
+.sw{flex:0 0 auto;position:relative;width:46px;height:28px;border-radius:999px;background:rgba(120,120,128,.32);transition:background .2s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw.on{background:var(--ac)}
+.sw.on::after{transform:translateX(18px)}
+.vagas-pills button{min-width:44px}
+.tag.pausa{background:var(--sf-fill);color:var(--ink)}
+.pausa-box{margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln)}
+.pausa-box input{width:100%;box-sizing:border-box}
+.pausa-dia{margin:2px 4px 14px;font-size:13.5px}
+.lemb-convite{border:1px solid var(--ac)}
+.funil-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin-top:12px}
+.funil-row .lb{font-size:14px;font-weight:600}
+.funil-row .nm{font:700 15px var(--font-disp);font-variant-numeric:tabular-nums}
+.funil-row .nm span{font-weight:500;color:var(--mut);font-size:13px;margin-left:2px}
+.funil-bar{grid-column:1/-1;height:8px;border-radius:999px;background:var(--sf-fill);overflow:hidden}
+.funil-bar i{display:block;height:100%;border-radius:999px;background:var(--ac)}
+.adm-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.adm-chips span{font-size:12.5px;border:1px solid var(--ln);border-radius:999px;padding:2px 9px;color:var(--mut)}
+.adm-chips span.ok{background:var(--ac-soft);color:var(--ac-ink);border-color:transparent}
 </style>
 </head>
 <body>
@@ -1093,8 +1118,8 @@ function toggleTheme(){
   applyTheme(isDarkTheme()?'light':'dark');
 }
 
-var S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],repDismissed:{},lemb:''};
-var ui={role:'p',tab:'agenda',date:'',repDow:null,aluno:null,editAlunoId:null,editPerfil:false,mon:null,day:'',sel:null,scope:null,maxDate:null,maxMonth:null,login:'',authErr:'',authMode:'login',authRole:'aluno',pixAt:0,notifOpen:false,feed:[],unread:0,aulasMes:'cur',pushOn:false,mw:null};
+var S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],repDismissed:{},lemb:'',vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{}};
+var ui={role:'p',tab:'agenda',date:'',repDow:null,aluno:null,editAlunoId:null,editPerfil:false,mon:null,day:'',sel:null,scope:null,maxDate:null,maxMonth:null,login:'',authErr:'',authMode:'login',authRole:'aluno',pixAt:0,notifOpen:false,feed:[],unread:0,aulasMes:'cur',pushOn:false,mw:null,pausaAlunoId:null,admPer:'30'};
 /* Link direto da página de vendas: /login/?cadastro=personal abre o cadastro de Personal */
 (function(){
   try{
@@ -1102,6 +1127,19 @@ var ui={role:'p',tab:'agenda',date:'',repDow:null,aluno:null,editAlunoId:null,ed
     if(q.get('cadastro')==='personal'){ui.authMode='signup';ui.authRole='personal'}
   }catch(e){}
 })();
+/* Toque numa notificação: /login/?aba=aulas (ou ?aba=rep) abre direto a aba certa */
+var ABA_PEDIDA=(function(){
+  try{var a=new URLSearchParams(window.location.search).get('aba')||'';return /^[a-z]{2,12}$/.test(a)?a:''}catch(e){return ''}
+})();
+function abrirAbaPedida(aba){
+  if(!aba||!UID||!loaded)return false;
+  var T=ui.role==='p'?(isSuperAdmin()?TABS.p.concat([['adm','📊','Personais']]):TABS.p):TABS.a;
+  if(!T.some(function(x){return x[0]===aba}))return false;
+  ui.mw=null;ui.tab=aba;
+  if(ui.drawer)closeDrawer();
+  render();window.scrollTo(0,0);
+  return true;
+}
 var SESSION=null,UID=null,OWNER=false,loaded=false,notified=false,pollTimer=null,prevSnap=null,rtChannel=null,rtFilterKey=null,isRefreshing=false,refreshQueued=false;
 
 /* ---------- caixa de mensagem sem alert/confirm nativo ---------- */
@@ -1132,6 +1170,15 @@ function val(id){var e=document.getElementById(id);return e?e.value:''}
 function al(id){for(var i=0;i<S.alunos.length;i++)if(S.alunos[i].id===id)return S.alunos[i];return null}
 function isPres(a){return !!a&&(a.tipo||'presencial')!=='online'}
 function isOnl(a){return !!a&&a.tipo==='online'}
+/* Pausa combinada com o Personal (férias, viagem, lesão): sem aulas fixas, sem cobrança e sem lembretes no período.
+   pausaFim vazio = sem data de volta. Só o Personal define (a tabela alunos só é gravável pelo dono). */
+function pausado(a,date){return !!(a&&a.pausaIni&&a.pausaIni<=date&&(!a.pausaFim||date<=a.pausaFim))}
+function pausaRelevante(a){return !!(a&&a.pausaIni&&(!a.pausaFim||a.pausaFim>=hoje()))}
+function pausaTxt(a){
+  if(!a||!a.pausaIni)return '';
+  if(a.pausaFim)return 'de '+dmy(a.pausaIni).slice(0,5)+' a '+dmy(a.pausaFim).slice(0,5);
+  return (a.pausaIni>hoje()?'a partir de ':'desde ')+dmy(a.pausaIni).slice(0,5)+', sem data de volta';
+}
 function mes(){return hoje().slice(0,7)}
 function prevMes(){var d=new Date(),p=new Date(d.getFullYear(),d.getMonth()-1,1);return p.getFullYear()+'-'+pad(p.getMonth()+1)}
 
@@ -1237,7 +1284,7 @@ function vBloqueio(pi){
   return h+'</div>';
 }
 
-/* ---------- notificações push no celular do Personal ---------- */
+/* ---------- notificações push no celular (Personal: avisos dos alunos · aluno: lembretes) ---------- */
 var pushChecked=false;
 function pushSuportado(){return ('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window)}
 function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
@@ -1271,14 +1318,15 @@ async function checkPushState(){
     if(sub){await salvarInscricao(sub);ui.pushOn=true;snap()}
   }catch(e){}
 }
+function pushBotaoTxt(){return OWNER?'Ativar avisos no celular':'Ativar lembretes'}
 async function ativarPush(){
-  var est=pushEstado();
-  if(est==='ios-instalar'){showMsg('No iPhone, os avisos só funcionam com o app instalado: no Safari, toque em Compartilhar → "Adicionar à Tela de Início". Depois abra o Diário do Personal pelo ícone e toque de novo em "Ativar avisos no celular".');return}
+  var est=pushEstado(),oque=OWNER?'os avisos':'os lembretes';
+  if(est==='ios-instalar'){showMsg('No iPhone, '+oque+' só funcionam com o app instalado: no Safari, toque em Compartilhar → "Adicionar à Tela de Início". Depois abra o Diário do Personal pelo ícone e toque de novo em "'+pushBotaoTxt()+'".');return}
   if(est==='sem-suporte'){showMsg('Este navegador não aceita notificações. No Android, use o Chrome; no iPhone, adicione o app à Tela de Início.');return}
   if(est==='bloqueado'){showMsg('As notificações estão bloqueadas para o Diário do Personal. Libere nos ajustes do celular (Notificações) ou do navegador e tente de novo.');return}
   try{
     var perm=await Notification.requestPermission();
-    if(perm!=='granted'){showMsg('Sem a permissão de notificações não dá para enviar os avisos. Você pode ativar quando quiser.');return}
+    if(perm!=='granted'){showMsg('Sem a permissão de notificações não dá para enviar '+oque+'. Você pode ativar quando quiser.');return}
     var reg=await pushRegistro();
     await navigator.serviceWorker.ready;
     var sub=await reg.pushManager.getSubscription();
@@ -1286,15 +1334,17 @@ async function ativarPush(){
     await salvarInscricao(sub);
     ui.pushOn=true;snap();
     await sb.rpc('testar_push');
-    showMsg('Avisos ativados neste aparelho! Enviamos uma notificação de teste agora. A partir de hoje você recebe na hora quando um aluno avisar falta ou mexer em reposição.');
+    showMsg(OWNER
+      ?'Avisos ativados neste aparelho! Enviamos uma notificação de teste agora. A partir de hoje você recebe na hora quando um aluno avisar falta ou mexer em reposição.'
+      :'Lembretes ativados neste aparelho! Enviamos uma notificação de teste agora. A partir de hoje você recebe no celular os lembretes das suas aulas, reposições e mensalidade.');
   }catch(e){
-    showMsg('Não foi possível ativar os avisos: '+((e&&e.message)||'erro desconhecido')+'.');
+    showMsg('Não foi possível ativar '+oque+': '+((e&&e.message)||'erro desconhecido')+'.');
   }
 }
 async function testarPush(){
   var r=await sb.rpc('testar_push');
   if(r.error){showMsg(r.error.message||'Não foi possível enviar o teste.');return}
-  showMsg(r.data>0?'Notificação de teste enviada! Deve chegar em alguns segundos.':'Nenhum aparelho ativado. Toque em "Ativar avisos no celular".');
+  showMsg(r.data>0?'Notificação de teste enviada! Deve chegar em alguns segundos.':'Nenhum aparelho ativado. Toque em "'+pushBotaoTxt()+'".');
 }
 async function desativarPush(){
   try{
@@ -1303,21 +1353,106 @@ async function desativarPush(){
     if(sub){await sb.rpc('remover_push',{p_endpoint:sub.endpoint});await sub.unsubscribe()}
   }catch(e){}
   ui.pushOn=false;snap();
-  showMsg('Avisos desativados neste aparelho.');
+  showMsg((OWNER?'Avisos':'Lembretes')+' desativados neste aparelho.');
 }
 function pushCard(){
-  var est=pushEstado();
-  var h='<div class="card"><div class="row"><b>🔔 Avisos no celular</b>'+
+  var est=pushEstado(),aluno=!OWNER;
+  var h='<div class="card"><div class="row"><b>🔔 '+(aluno?'Lembretes no celular':'Avisos no celular')+'</b>'+
     (est==='ativo'?'<span class="tag ok">Ativado neste aparelho</span>':(est==='bloqueado'?'<span class="tag bad">Bloqueado</span>':''))+'</div>';
   if(est==='ativo'){
-    h+='<div class="mut" style="margin-top:4px">Você recebe na hora quando um aluno avisa falta, desfaz o aviso ou agenda/desmarca reposição.</div>'+
+    h+='<div class="mut" style="margin-top:4px">'+(aluno
+        ?'Você recebe no celular o aviso do treino na véspera, de reposição perto de vencer e da mensalidade.'
+        :'Você recebe na hora quando um aluno avisa falta, desfaz o aviso ou agenda/desmarca reposição.')+'</div>'+
       '<div class="btns"><button class="b sm" onclick="testarPush()">Enviar teste</button><button class="b sm" onclick="desativarPush()">Desativar</button></div>';
   }else{
-    h+='<div class="mut" style="margin-top:4px">Receba uma notificação na hora quando um aluno avisar falta ou mexer em reposição, mesmo com o app fechado.</div>'+
+    h+='<div class="mut" style="margin-top:4px">'+(aluno
+        ?'Receba no celular o aviso do treino na véspera, de reposição perto de vencer e da mensalidade, mesmo com o app fechado.'
+        :'Receba uma notificação na hora quando um aluno avisar falta ou mexer em reposição, mesmo com o app fechado.')+'</div>'+
       (est==='ios-instalar'?'<div class="mut" style="margin-top:6px;font-size:13px">No iPhone: Safari → Compartilhar → <b>Adicionar à Tela de Início</b> e abra pelo ícone.</div>':'')+
-      '<div class="btns"><button class="b sm p" onclick="ativarPush()">Ativar avisos no celular</button></div>';
+      (est==='bloqueado'?'<div class="mut" style="margin-top:6px;font-size:13px">As notificações estão bloqueadas para este app. Libere nos ajustes do celular (Notificações) e toque de novo.</div>':'')+
+      '<div class="btns"><button class="b sm p" onclick="ativarPush()">'+pushBotaoTxt()+'</button></div>';
   }
   return h+'</div>';
+}
+
+/* ---------- lembretes automáticos para os alunos (o Personal escolhe quais) ----------
+   Enviados todo dia às 20h (horário de Brasília) por lembretes_alunos_do_dia() no banco, só para alunos
+   que ativaram os lembretes no celular. Configuração em app_config 'lembretes_alunos' (JSON). */
+var LEMB_TIPOS=[
+  ['aula','Treino de amanhã','Na véspera, às 20h, com o horário do treino ou da reposição.'],
+  ['credito','Reposição perto de vencer','3 dias antes de acabar o prazo para repor.'],
+  ['mensalidade','Mensalidade','Um dia antes do vencimento. No app, o aluno copia a sua chave Pix.']
+];
+function lembretesAlunosCard(){
+  var pres=S.alunos.filter(isPres);
+  var ativos=pres.filter(function(a){return S.lembAtivos&&S.lembAtivos[a.id]}).length;
+  var h='<div class="card"><div class="row"><b>📲 Lembretes para os alunos</b></div>'+
+    '<div class="mut" style="margin-top:4px;font-size:14px">O app avisa seus alunos no celular, sem você precisar mandar mensagem:</div>';
+  h+=LEMB_TIPOS.map(function(t){
+    var on=S.lembAlunos[t[0]]!==false;
+    return '<button type="button" class="lemb-row" role="switch" aria-checked="'+(on?'true':'false')+'" onclick="toggleLembAluno(\''+t[0]+'\')"><span class="tx"><b>'+t[1]+'</b><span>'+t[2]+'</span></span><span class="sw'+(on?' on':'')+'" aria-hidden="true"></span></button>';
+  }).join('');
+  h+='<div class="mut" style="margin-top:10px;font-size:13.5px">'+(ativos
+      ?'<b>'+ativos+' de '+pres.length+'</b> aluno'+(pres.length===1?'':'s')+' já '+(ativos===1?'ativou':'ativaram')+' os lembretes no celular (🔔 na aba Alunos).'
+      :'Nenhum aluno ativou os lembretes ainda.')+
+    ' Para receber, o aluno abre o app e toca em <b>Ativar lembretes</b> (no Início ou no ☰ Menu).</div>';
+  return h+'</div>';
+}
+async function toggleLembAluno(k){
+  if(!OWNER||!UID)return;
+  var antes=Object.assign({},S.lembAlunos);
+  S.lembAlunos[k]=S.lembAlunos[k]===false;
+  renderDrawer();
+  var res=await sb.from('app_config').upsert({personal_id:UID,chave:'lembretes_alunos',valor:JSON.stringify(S.lembAlunos)},{onConflict:'personal_id,chave'});
+  if(res.error){S.lembAlunos=antes;renderDrawer();werr(res.error.message)}
+}
+
+/* ---------- aulas em dupla ou grupo (vagas por horário) ----------
+   Padrão: 1 aluno por horário. O Personal pode escolher até 10 (app_config 'vagas_horario').
+   Mesma regra de agendar_reposicao no banco. */
+var VAGAS_OPCOES=[1,2,3,4,5,6,8,10];
+function vagasValidas(v){
+  var s=String(v==null?'':v).trim();
+  var n=/^[0-9]{1,2}$/.test(s)?parseInt(s,10):1;
+  return Math.min(10,Math.max(1,n));
+}
+function vagas(){return vagasValidas(S.vagas)}
+function maiorTurma(){
+  var c={},mx=0,onde='';
+  S.aulas.forEach(function(x){
+    if(!isPres(al(x.a)))return;
+    var k=x.dow+'|'+x.h;
+    c[k]=(c[k]||0)+1;
+    if(c[k]>mx){mx=c[k];onde=DOW[x.dow].slice(0,3)+' '+x.h}
+  });
+  return {n:mx,onde:onde};
+}
+function vagasCard(){
+  var v=vagas();
+  return '<div class="card"><div class="row"><b>👥 Alunos por horário</b><span class="tag '+(v>1?'ok':'')+'">'+(v>1?'Até '+v+' por horário':'Individual')+'</span></div>'+
+    '<div class="mut" style="margin-top:4px;font-size:14px">'+(v>1
+      ?'Você atende em dupla ou grupo: cabem até <b>'+v+' alunos</b> no mesmo horário. A vaga que sobrar numa turma também aparece para a reposição dos seus alunos.'
+      :'Padrão: <b>1 aluno por horário</b>. Se você atende em dupla ou grupo, escolha quantos alunos cabem em cada horário.')+'</div>'+
+    '<div class="dow-pills vagas-pills">'+VAGAS_OPCOES.map(function(n){
+      return '<button class="'+(n===v?'on':'')+'" onclick="definirVagas('+n+')">'+(n===1?'1 · individual':n)+'</button>';
+    }).join('')+'</div></div>';
+}
+async function definirVagas(n){
+  if(!OWNER||!UID)return;
+  n=vagasValidas(n);
+  if(n===vagas())return;
+  var salvar=async function(){
+    var antes=S.vagas;
+    S.vagas=n;snap();
+    var res=await sb.from('app_config').upsert({personal_id:UID,chave:'vagas_horario',valor:String(n)},{onConflict:'personal_id,chave'});
+    if(res.error){S.vagas=antes;snap();werr(res.error.message)}
+  };
+  var mt=maiorTurma();
+  if(mt.n>n){
+    showMsg('Você já tem '+mt.n+' alunos no mesmo horário ('+mt.onde+'). Eles continuam na grade, mas novos horários e reposições vão respeitar o limite de '+n+' por horário. Continuar?',salvar);
+    return;
+  }
+  await salvar();
 }
 
 /* ---------- menu lateral do Personal ---------- */
@@ -1361,6 +1496,7 @@ function drawerContent(){
   if(!OWNER||ui.role!=='p')return h+drawerAluno();
   if(ui.qm)return h+qmView(ui.qm);
   h+='<div class="drawer-sec">Minha semana</div><div class="qm-list"><button type="button" class="qm-btn" onclick="abrirMonteSemana()"><span class="ic">📅</span><span class="tx"><b>Monte sua semana</b><span>Horário por horário, só o nome do aluno</span></span><span class="go">›</span></button></div>';
+  h+='<div class="drawer-sec">Aulas em dupla ou grupo</div>'+vagasCard();
   h+='<div class="drawer-sec">Mensagens rápidas</div><div class="qm-list">'+Object.keys(QM).map(function(k){
     var q=QM[k];
     return '<button type="button" class="qm-btn" onclick="ui.qm=\''+k+'\';renderDrawer();var p=document.querySelector(\'.drawer-panel\');if(p)p.scrollTop=0"><span class="ic">'+q.ic+'</span><span class="tx"><b>'+q.t+'</b><span>'+q.d+'</span></span><span class="go">›</span></button>';
@@ -1368,6 +1504,7 @@ function drawerContent(){
   h+=tutoriaisMenu();
   h+='<div class="drawer-sec">Meu perfil profissional</div>'+perfilCard();
   h+='<div class="drawer-sec">Notificações</div>'+pushCard();
+  h+='<div class="drawer-sec">Lembretes automáticos</div>'+lembretesAlunosCard();
   h+='<div class="drawer-sec">Instalar o app</div>'+installCard();
   h+='<div class="btns" style="margin-top:22px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();openChangePassModal()">Trocar senha</button></div>';
   h+='<div class="btns" style="margin-top:8px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();signOutApp()">Sair da conta</button></div>';
@@ -1382,6 +1519,7 @@ function drawerAluno(){
   if(a&&S.perfil&&S.perfil.nome_profissional)h+='<div class="mut" style="margin-top:2px;font-size:13.5px">Personal: '+esc(S.perfil.nome_profissional)+'</div>';
   if(a)h+='<div class="btns"><button class="b sm" onclick="closeDrawer();openChangePassModal()">Trocar senha</button></div>';
   h+='</div>';
+  if(a&&isPres(a))h+='<div class="drawer-sec">Lembretes</div>'+pushCard();
   h+=tutoriaisMenu();
   h+='<div class="drawer-sec">Instalar o app</div>'+installCard();
   h+='<div class="btns" style="margin-top:22px"><button class="b" style="width:100%;justify-content:center" onclick="closeDrawer();signOutApp()">Sair da conta</button></div>';
@@ -1409,7 +1547,7 @@ var QM={
         '3) Crie seu e-mail e senha e confirme no e-mail que vai chegar (veja também o spam)\n'+
         '4) Digite o seu código: *'+(codeOf(a)||'------')+'*\n\n'+
         '▶ Vídeo de 40 segundos mostrando o passo a passo:\nwww.diariodopersonal.com.br/login/videos/aluno-03-primeiro-acesso.mp4\n\n'+
-        'Dica: adicione à Tela de Início do celular para abrir como um app. Qualquer dúvida, é só me chamar! 💪';
+        'Dica: adicione à Tela de Início do celular para abrir como um app e toque em *Ativar lembretes* para receber o aviso dos treinos na véspera. Qualquer dúvida, é só me chamar! 💪';
     }
   },
   atraso:{
@@ -1535,7 +1673,7 @@ function vencemHoje(){
   return S.alunos.filter(function(a){
     if(!isPres(a))return false;
     var p=pay(a);
-    return p.due===t&&p.s!=='pago'&&p.s!=='sem';
+    return p.due===t&&p.s!=='pago'&&p.s!=='sem'&&p.s!=='pausado';
   }).sort(byNome);
 }
 function cobrarHojeCard(){
@@ -1557,6 +1695,8 @@ function pay(a){
   var d=Math.round((pd(due)-pd(hoje()))/864e5);
   /* Aluno criado pelo "Monte sua semana" ainda sem valor: não cobra nem avisa vencimento */
   if(!(Number(a.valor)>0))return{s:'sem',due:due,d:1e5};
+  /* Pausa combinada que cobre o dia do vencimento: sem cobrança neste mês (igual ao aviso diário do banco) */
+  if(pausado(a,due))return{s:'pausado',due:due,d:1e5+1};
   return{s:d<0?'atrasado':'aberto',due:due,d:d};
 }
 function ord(a){var p=pay(a);return p.s==='pago'?1e6:p.d}
@@ -1564,6 +1704,7 @@ function payTxt(a){
   var p=pay(a);
   if(p.s==='pago')return '<span class="tag ok">Pago</span>';
   if(p.s==='sem')return '<span class="tag">Valor a definir</span>';
+  if(p.s==='pausado')return '<span class="tag pausa">⏸️ Pausado</span>';
   if(p.s==='atrasado')return '<span class="tag bad">Atrasado há '+(-p.d)+' dia(s)</span>';
   if(p.d===0)return '<span class="tag warn">Vence hoje</span>';
   if(p.d<=3)return '<span class="tag warn">Vence em '+p.d+' dia(s)</span>';
@@ -1576,6 +1717,7 @@ function dayItems(date,aid){
   S.aulas.forEach(function(x){
     if(x.dow!==d||!isPres(al(x.a)))return;
     if(aid&&x.a!==aid)return;
+    if(pausado(al(x.a),date))return;
     out.push({a:x.a,h:x.h,k:x.a+'|'+date+'|'+x.h,rep:false});
   });
   S.rep.forEach(function(r){
@@ -1585,39 +1727,56 @@ function dayItems(date,aid){
   });
   return out.sort(function(x,y){return x.h<y.h?-1:x.h>y.h?1:0});
 }
-function occ(date){
-  var d=pd(date).getDay(),o={};
+/* Ocupação do dia. o[hh:mm] e o[hh] = quantas aulas/reposições vão acontecer nesse horário / nessa hora.
+   fixas[hh:mm] = aulas fixas que vão acontecer; livres[hh:mm] = aulas fixas que abriram vaga (falta avisada ou pausa).
+   O aluno não vê nomes: usa agenda_ocupacao_personal() (horários anônimos, com o período de pausa). */
+function ocupacao(date){
+  var d=pd(date).getDay(),o={},fixas={},livres={};
+  var soma=function(hm,n){
+    if(!n)return;
+    o[hm]=(o[hm]||0)+n;
+    var hh=hm.slice(0,2);
+    o[hh]=(o[hh]||0)+n;
+  };
   if(!OWNER){
-    var lib={};
+    var lib={},grupos={};
     (S.occPersonal||[]).forEach(function(row){
-      if(row.kind==='liberada'&&row.data===date)lib[normTime(row.hora)]=1;
+      if(row.kind==='liberada'&&row.data===date){var hm=normTime(row.hora);lib[hm]=(lib[hm]||0)+1}
     });
     (S.occPersonal||[]).forEach(function(row){
-      var hh=normTime(row.hora);
+      var hm=normTime(row.hora);
       if(row.kind==='fixa'&&Number(row.dow)===d){
-        if(lib[hh])return;
-        o[hh]=1;o[hh.slice(0,2)]=1;
+        var g=grupos[hm]=grupos[hm]||{tot:0,pausa:0};
+        g.tot++;
+        if(row.pausa_de&&row.pausa_de<=date&&(!row.pausa_ate||date<=row.pausa_ate))g.pausa++;
       }else if(row.kind==='rep'&&row.data===date){
-        o[hh]=1;o[hh.slice(0,2)]=1;
+        soma(hm,1);
       }
     });
-    return o;
+    Object.keys(grupos).forEach(function(hm){
+      var g=grupos[hm],ativas=g.tot-g.pausa,avisadas=Math.min(lib[hm]||0,ativas);
+      fixas[hm]=ativas-avisadas;
+      livres[hm]=g.pausa+avisadas;
+      soma(hm,fixas[hm]);
+    });
+    return {o:o,fixas:fixas,livres:livres};
   }
   S.aulas.forEach(function(x){
-    if(x.dow!==d||!isPres(al(x.a)))return;
-    var k=x.a+'|'+date+'|'+x.h;
-    if(S.reg[k]==='j')return;
-    o[x.h]=1;
-    o[String(x.h).slice(0,2)]=1;
+    var a=al(x.a);
+    if(x.dow!==d||!isPres(a))return;
+    var hm=normTime(x.h);
+    if(S.reg[x.a+'|'+date+'|'+x.h]==='j'||pausado(a,date)){livres[hm]=(livres[hm]||0)+1;return}
+    fixas[hm]=(fixas[hm]||0)+1;
+    soma(hm,1);
   });
   S.rep.forEach(function(r){
-    if(r.data!==date||!isPres(al(r.a)))return;
+    if(r.data!==date||!r.h||!isPres(al(r.a)))return;
     if(S.reg['R'+r.id]==='j')return;
-    o[r.h]=1;
-    o[String(r.h).slice(0,2)]=1;
+    soma(normTime(r.h),1);
   });
-  return o;
+  return {o:o,fixas:fixas,livres:livres};
 }
+function occ(date){return ocupacao(date).o}
 function repSlotsStorageKey(){return 'diario_personal_rep_slots_'+(S.personalId||'default')}
 function loadLocalRepSlots(){
   try{
@@ -1667,24 +1826,17 @@ async function addCustomRepSlot(dow){
   var inp=document.getElementById('rep-custom-h');
   if(inp)inp.value='';
 }
+/* Horários livres para reposição: os liberados pelo Personal, as vagas abertas por falta avisada ou pausa e,
+   com dupla ou grupo, as turmas que ainda têm lugar. Cada hora comporta vagas() alunos (padrão 1). */
 function slotsFor(date,minHours){
-  var d=pd(date).getDay(),o=occ(date),now=new Date(),leadMs=(minHours||0)*36e5;
+  var d=pd(date).getDay(),oc=ocupacao(date),o=oc.o,now=new Date(),leadMs=(minHours||0)*36e5,cap=vagas();
   var pool={};
   var manual=(S.repSlots&&Array.isArray(S.repSlots[d]))?S.repSlots[d]:[];
   manual.forEach(function(h){pool[normTime(h)]=1});
-  if(!OWNER){
-    (S.occPersonal||[]).forEach(function(row){
-      if(row.kind==='liberada'&&row.data===date)pool[normTime(row.hora)]=1;
-    });
-  }else{
-    S.aulas.forEach(function(x){
-      if(x.dow!==d||!isPres(al(x.a)))return;
-      var k=x.a+'|'+date+'|'+x.h;
-      if(S.reg[k]==='j')pool[normTime(x.h)]=1;
-    });
-  }
+  Object.keys(oc.livres).forEach(function(hm){if(oc.livres[hm]>0)pool[hm]=1});
+  if(cap>1)Object.keys(oc.fixas).forEach(function(hm){if(oc.fixas[hm]>0)pool[hm]=1});
   return Object.keys(pool).sort().filter(function(hm){
-    if(o[hm]||o[hm.slice(0,2)])return false;
+    if((o[hm.slice(0,2)]||0)>=cap)return false;
     var slotDt=new Date(date+'T'+hm+':00');
     if(slotDt.getTime()-now.getTime()<leadMs)return false;
     return true;
@@ -1869,7 +2021,18 @@ async function savePerfilPersonal(){
 async function addAula(aid){
   if(!OWNER||!UID)return;
   var h=normTime(val('sh'+aid)||'07:00');
-  var res=await sb.from('aulas').insert({personal_id:UID,aluno_id:aid,dow:+val('sd'+aid),hora:h+':00'});
+  var dow=+val('sd'+aid);
+  if(S.aulas.some(function(x){return x.a===aid&&x.dow===dow&&x.h===h})){showMsg('Esse horário já está na grade deste aluno.');return}
+  var cap=vagas();
+  var juntos=S.aulas.filter(function(x){return x.dow===dow&&x.h===h&&x.a!==aid&&isPres(al(x.a))});
+  if(isPres(al(aid))&&juntos.length>=cap){
+    var nomes=juntos.map(function(x){var o=al(x.a);return o?firstName(o):''}).filter(Boolean).join(', ');
+    showMsg(cap===1
+      ?DOW[dow]+' às '+h+' já é de '+nomes+'. Hoje o app está com 1 aluno por horário. Se você atende em dupla ou grupo, ative em ☰ Menu → Aulas em dupla ou grupo.'
+      :DOW[dow]+' às '+h+' já tem '+juntos.length+' alunos ('+nomes+'), o limite que você definiu. Para aumentar, vá em ☰ Menu → Aulas em dupla ou grupo.');
+    return;
+  }
+  var res=await sb.from('aulas').insert({personal_id:UID,aluno_id:aid,dow:dow,hora:h+':00'});
   if(res.error){werr(res.error.message);return}
   await refreshAll();
 }
@@ -1953,6 +2116,11 @@ function mwIrGrade(){
 function mwDia(passo){
   var m=ui.mw;
   mwLer();m.copiado='';
+  if(passo>0){
+    var dowAtual=m.dias[m.i];
+    var cfDia=mwConflitos().filter(function(c){return c.dow===dowAtual});
+    if(cfDia.length){showMsg(mwConflitoTxt(cfDia[0]));return}
+  }
   var n=m.i+passo;
   if(n<0){m.step='dias';render();window.scrollTo(0,0);return}
   if(n>=m.dias.length){m.step='resumo';render();window.scrollTo(0,0);return}
@@ -1994,11 +2162,42 @@ function mwPlano(){
   return {novos:ordemNovos.map(function(k){return novos[k]}),novosK:ordemNovos,aulas:aulas,exist:exist};
 }
 function mwContar(){var p=mwPlano();return {novos:p.novos.length,aulas:p.aulas.length}}
+/* Horários que ficariam com mais alunos do que cabem (vagas por horário). Só acusa quando o que foi
+   digitado aumenta a turma: horário que já estava assim na grade não trava o salvamento. */
+function mwConflitos(){
+  var m=ui.mw,cap=vagas(),exist=mwAlunoPorChave(),out=[];
+  m.dias.forEach(function(dow){
+    mwHoras().forEach(function(hr){
+      var ids={},nomes=[],antes=0;
+      S.aulas.forEach(function(x){
+        var a=al(x.a);
+        if(x.dow!==dow||x.h!==hr||!isPres(a)||ids['a'+x.a])return;
+        ids['a'+x.a]=1;nomes.push(a.nome);antes++;
+      });
+      var total=antes;
+      mwNomes(m.mapa[dow+'|'+hr]).forEach(function(nome){
+        var k=mwChave(nome),a=exist[k],chave=a?'a'+a.id:'n'+k;
+        if(ids[chave])return;
+        ids[chave]=1;nomes.push(a?a.nome:nome);total++;
+      });
+      if(total>cap&&total>antes)out.push({dow:dow,h:hr,n:total,nomes:nomes});
+    });
+  });
+  return out;
+}
+function mwConflitoTxt(c){
+  var cap=vagas();
+  return DOW[c.dow]+' às '+c.h.slice(0,2)+'h ficou com '+c.n+' alunos ('+c.nomes.join(', ')+'). '+(cap===1
+    ?'Hoje o app está com 1 aluno por horário. Deixe um nome só ou, se você atende em dupla ou grupo, ative em ☰ Menu → Aulas em dupla ou grupo.'
+    :'O limite que você definiu é de '+cap+' por horário. Tire algum nome ou aumente o limite em ☰ Menu → Aulas em dupla ou grupo.');
+}
 async function mwSalvar(){
   var m=ui.mw;
   if(!OWNER||!UID||!m||m.salvando)return;
   var p=mwPlano();
   if(!p.aulas.length){showMsg('Nenhum horário novo para salvar. Volte e digite os nomes nos horários.');return}
+  var cfSalvar=mwConflitos();
+  if(cfSalvar.length){showMsg(mwConflitoTxt(cfSalvar[0]));return}
   if(p.novos.length>300||p.aulas.length>600){showMsg('São muitos horários de uma vez. Salve uma parte da semana e depois monte o restante.');return}
   m.salvando=true;snap();
   var ids={};
@@ -2063,7 +2262,9 @@ function vMonteSemana(){
       return '<span class="'+(ix===m.i?'on':(ix<m.i?'ok':''))+'">'+DOW[d].slice(0,3)+'</span>';
     }).join('')+'</div>';
     h+='<div class="card"><h3>'+DOW[dow]+' — quem você atende?</h3>'+
-      '<p class="mut" style="margin:6px 0 0">Digite o nome em cada horário. Horário vazio = livre. Duas pessoas juntas: separe com vírgula (Ana, Bruno).</p>';
+      (vagas()>1
+        ?'<p class="mut" style="margin:6px 0 0">Digite o nome em cada horário. Horário vazio = livre. Turma: até '+vagas()+' alunos, separados por vírgula (Ana, Bruno).</p>'
+        :'<p class="mut" style="margin:6px 0 0">Digite o nome do aluno em cada horário. Horário vazio = livre.</p><p class="mut" style="margin:4px 0 0;font-size:13px">Atende em dupla ou grupo? Ative em ☰ Menu → Aulas em dupla ou grupo.</p>');
     h+=mwDatalist();
     mwHoras().forEach(function(hr){
       var id='mw-'+dow+'-'+hr.slice(0,2);
@@ -2094,7 +2295,9 @@ function vMonteSemana(){
       h+='<div class="mw-res"><b>'+DOW[dow]+'</b><div>'+l.map(function(x){return '<span class="mw-pill'+(x.novo?' novo':'')+'">'+x.h.slice(0,2)+'h '+esc(x.nome)+'</span>'}).join('')+'</div></div>';
     });
     if(p.novos.length)h+='<p class="mut" style="margin:10px 0 0;font-size:13.5px">Em verde, alunos que serão cadastrados agora. Os outros já estavam na sua lista.</p>';
-    h+='<div class="btns"><button class="b" onclick="mwDia(-1)"'+(m.salvando?' disabled':'')+'>‹ Voltar</button><button class="b p" style="flex:1" onclick="mwSalvar()"'+(m.salvando?' disabled':'')+'>'+(m.salvando?'Salvando…':'Salvar minha semana')+'</button></div></div>';
+    var cfRes=mwConflitos();
+    if(cfRes.length)h+='<div class="mw-erro">'+cfRes.map(function(c){return esc(mwConflitoTxt(c))}).join('<br><br>')+'</div>';
+    h+='<div class="btns"><button class="b" onclick="mwDia(-1)"'+(m.salvando?' disabled':'')+'>‹ Voltar</button><button class="b p" style="flex:1" onclick="mwSalvar()"'+(m.salvando||cfRes.length?' disabled':'')+'>'+(m.salvando?'Salvando…':'Salvar minha semana')+'</button></div></div>';
     return h;
   }
   /* fim */
@@ -2146,6 +2349,59 @@ function completarAluno(id){
     el.scrollIntoView({block:'center'});
     try{el.focus({preventScroll:true})}catch(e){}
   }
+}
+
+/* ---------- pausar aluno (só o Personal) ---------- */
+function abrirPausa(id){
+  ui.pausaAlunoId=ui.pausaAlunoId===id?null:id;
+  snap();
+}
+function pausaForm(a){
+  var rel=pausaRelevante(a);
+  return '<div class="pausa-box"><b>⏸️ '+(rel?'Editar pausa':'Pausar aulas')+'</b>'+
+    '<div class="mut" style="margin:4px 0 8px;font-size:13.5px">Férias, viagem ou lesão. Na pausa, as aulas fixas somem da agenda e o horário fica livre para reposição. Não há cobrança se a pausa pegar o dia do vencimento, nem lembretes, e o aluno não consegue avisar falta.</div>'+
+    '<div class="f"><label class="mw-lab">De<input type="date" id="pz-ini-'+a.id+'" value="'+esc(rel&&a.pausaIni?a.pausaIni:hoje())+'"></label>'+
+    '<label class="mw-lab">Até (opcional)<input type="date" id="pz-fim-'+a.id+'" value="'+esc(rel&&a.pausaFim?a.pausaFim:'')+'"></label></div>'+
+    '<div class="mut" style="font-size:12.5px;margin-top:6px">Sem data de volta? Deixe "Até" em branco e toque em <b>Encerrar pausa</b> quando o aluno voltar.</div>'+
+    '<div class="btns"><button class="b sm p" onclick="salvarPausa(\''+a.id+'\')">Salvar pausa</button><button class="b sm" onclick="abrirPausa(\''+a.id+'\')">Cancelar</button></div></div>';
+}
+async function salvarPausa(id){
+  if(!OWNER||!UID)return;
+  var ini=val('pz-ini-'+id),fim=val('pz-fim-'+id);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(ini)){showMsg('Escolha a data de início da pausa.');return}
+  if(fim&&!/^\d{4}-\d{2}-\d{2}$/.test(fim)){showMsg('A data de volta não é válida.');return}
+  if(fim&&fim<ini){showMsg('A data final precisa ser igual ou depois do início.');return}
+  var a=al(id);
+  var up=await sb.from('alunos').update({pausa_inicio:ini,pausa_fim:fim||null}).eq('id',id).eq('personal_id',UID);
+  if(up.error){werr(up.error.message);return}
+  ui.pausaAlunoId=null;
+  await refreshAll();
+  showMsg('Pausa salva'+(a?' para '+firstName(a):'')+': '+(fim?'de '+dmy(ini)+' a '+dmy(fim):'a partir de '+dmy(ini)+', sem data de volta')+'. Nesse período, os horários fixos ficam livres para reposição.');
+}
+function encerrarPausa(id){
+  if(!OWNER||!UID)return;
+  var a=al(id);
+  if(!a)return;
+  var t=hoje();
+  showMsg('Encerrar a pausa de '+firstName(a)+'? As aulas fixas voltam para a agenda a partir de hoje.',async function(){
+    var ontem=new Date();ontem.setDate(ontem.getDate()-1);
+    /* pausa que já começou: guarda o período até ontem (o histórico continua certo); pausa futura: apaga */
+    var dados=(a.pausaIni&&a.pausaIni<t)?{pausa_inicio:a.pausaIni,pausa_fim:iso(ontem)}:{pausa_inicio:null,pausa_fim:null};
+    var up=await sb.from('alunos').update(dados).eq('id',id).eq('personal_id',UID);
+    if(up.error){werr(up.error.message);return}
+    ui.pausaAlunoId=null;
+    await refreshAll();
+  });
+}
+function pausadosNoDia(date){
+  var d=pd(date).getDay();
+  return S.aulas.filter(function(x){var a=al(x.a);return x.dow===d&&isPres(a)&&pausado(a,date)})
+    .sort(sortAula).map(function(x){return {a:al(x.a),h:x.h}});
+}
+function temPausaNoDia(a,date){
+  if(!pausado(a,date))return false;
+  var d=pd(date).getDay();
+  return S.aulas.some(function(x){return x.a===a.id&&x.dow===d});
 }
 
 async function rmAula(id){
@@ -2271,8 +2527,9 @@ async function schedExtra(){
     var now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes());
     if(v<=hm){showMsg('Esse horário já passou hoje.');return}
   }
-  if(occ(ui.day)[v.slice(0,2)]){
-    showMsg('Esse horário já tem aula ou reposição. Agendar mesmo assim?',function(){schedSlot(v)});
+  var ocupados=occ(ui.day)[v.slice(0,2)]||0,cap=vagas();
+  if(ocupados>=cap){
+    showMsg(cap>1?'Esse horário já está com a turma cheia ('+ocupados+' de '+cap+'). Agendar mesmo assim?':'Esse horário já tem aula ou reposição. Agendar mesmo assim?',function(){schedSlot(v)});
     return;
   }
   await schedSlot(v);
@@ -2450,9 +2707,9 @@ async function signOutApp(){
   pushChecked=false;ui.pushOn=false;
   await sb.auth.signOut();
   SESSION=null;UID=null;OWNER=false;loaded=false;prevSnap=null;
-  S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],repDismissed:{},lemb:''};
+  S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],repDismissed:{},lemb:'',vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{}};
   ui.feed=[];ui.unread=0;ui.notifOpen=false;ui.editPerfil=false;ui.editAlunoId=null;
-  ui.aluno=null;ui.sel=null;ui.scope=null;ui.maxDate=null;ui.maxMonth=null;ui.aulasMes='cur';
+  ui.aluno=null;ui.sel=null;ui.scope=null;ui.maxDate=null;ui.maxMonth=null;ui.aulasMes='cur';ui.pausaAlunoId=null;ui.mw=null;
   render();
 }
 
@@ -2489,7 +2746,6 @@ function copyPix(){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pix).then(done,fallback)}
   else fallback();
 }
-function askNotif(){try{Notification.requestPermission().then(function(){snap()})}catch(e){}}
 function stCls(st){return st==='p'?'ok':st==='j'?'warn':'bad'}
 function stTxt(st){return st==='p'?'Presente':st==='j'?'Falta avisada':'Faltou'}
 function statusHoje(a){
@@ -2500,12 +2756,15 @@ function statusHoje(a){
     var it=its[0],st=S.reg[it.k];
     return{title:'Hoje você tem treino às '+it.h,sub:(it.rep?'Reposição agendada':'Treino fixo')+(st==='j'?' · falta avisada':''),it:it,st:st};
   }
+  var emPausa=pausado(a,t);
+  var tituloSem=emPausa?'Suas aulas estão pausadas':'Hoje não há treino agendado';
+  var subPausa=emPausa?'Pausa combinada com o seu Personal'+(a.pausaFim?' até '+dmy(a.pausaFim).slice(0,5):', sem data de volta definida')+'. ':'';
   for(var i=1;i<=60;i++){
     var b=new Date();b.setDate(b.getDate()+i);
     var d=iso(b),n=dayItems(d,a.id);
-    if(n.length)return{title:'Hoje não há treino agendado',sub:'Próximo treino: '+fd(d)+' às '+n[0].h};
+    if(n.length)return{title:tituloSem,sub:subPausa+'Próximo treino: '+fd(d)+' às '+n[0].h};
   }
-  return{title:'Hoje não há treino agendado',sub:'Nenhum horário fixo encontrado. Fale com o seu personal.'};
+  return{title:tituloSem,sub:emPausa?subPausa+'Fale com o seu Personal para combinar a volta.':'Nenhum horário fixo encontrado. Fale com o seu personal.'};
 }
 
 /* ---------- cartões ---------- */
@@ -2527,20 +2786,19 @@ function chip(x){return '<span class="chip">'+DOW[x.dow].slice(0,3)+' '+x.h+'<bu
 function finCard(a){
   var pix=activePix();
   var pixTxt=(Date.now()-ui.pixAt<2200)?'Chave Pix copiada!':'Copiar chave Pix';
-  var nb=('Notification' in window)&&Notification.permission==='default'?'<button class="b" style="width:100%;margin-top:10px" onclick="askNotif()">Ativar avisos de vencimento neste aparelho</button>':'';
   return '<div class="card"><div class="row"><b>Mensalidade</b>'+payTxt(a)+'</div>'+
     '<div class="big" style="margin-top:6px">'+brl(a.valor)+'</div>'+
     '<div class="mut">Vencimento todo dia '+a.venc+'</div>'+
     '<div class="pix"><span class="mut">Chave Pix do Personal</span><div class="pixkey">'+(pix?esc(pix):'<span class="mut">Não configurada ainda</span>')+'</div>'+
     (pix?'<button id="pixbtn" class="b p" onclick="copyPix()" style="width:100%;margin-top:8px">'+pixTxt+'</button>':'')+
-    '</div>'+nb+'</div>';
+    '</div></div>';
 }
 function regrasCard(){
   return '<div class="card"><h3>Regras de reposição e faltas</h3><ul class="rules"><li>Faltas avisadas com no mínimo 3 horas de antecedência podem ser repostas.</li><li>Para alunos que treinam das 6h às 9h da manhã, o aviso deve ser feito no dia anterior (salvo exceções, como acordar doente).</li><li>Você tem até <b>15 dias</b> a partir da data da falta para realizar a reposição. Após 15 dias, o crédito expira.</li></ul></div>';
 }
 function comoAgendarCard(){
   return '<div class="card"><h3>Como agendar sua reposição</h3>'+
-    '<ol class="rules"><li>Selecione abaixo a aula pendente em <b>A agendar</b>.</li><li>Escolha no calendário um <b>dia disponível dentro do prazo</b>: 15 dias após a falta ou, nas <b>aulas extras</b>, a validade do crédito (exige no mínimo <b>12 horas de antecedência</b>).</li><li>Toque em um dos <b>horários disponíveis</b> (incluindo vagas liberadas por aviso prévio de outros alunos) para confirmar.</li></ol></div>';
+    '<ol class="rules"><li>Selecione abaixo a aula pendente em <b>A agendar</b>.</li><li>Escolha no calendário um <b>dia disponível dentro do prazo</b>: 15 dias após a falta ou, nas <b>aulas extras</b>, a validade do crédito (exige no mínimo <b>12 horas de antecedência</b>).</li><li>Toque em um dos <b>horários disponíveis</b> (incluindo vagas liberadas por aviso prévio de outros alunos'+(vagas()>1?' e lugares livres nas turmas':'')+') para confirmar.</li></ol></div>';
 }
 function freqCard(a){
   if(isOnl(a)){
@@ -2571,7 +2829,7 @@ function freqCard(a){
   }
   var pctMes=mClosed?Math.round((mDone/mClosed)*100):100;
   var pctBar=wkPlan?Math.min(100,Math.round((wkDone/wkPlan)*100)):0;
-  var msg=wkPlan===0?'Seus horários fixos aparecerão aqui assim que a grade estiver ativa.':
+  var msg=wkPlan===0?(pausado(a,hoje())?'Suas aulas estão pausadas nesta semana (combinado com o seu Personal).':'Seus horários fixos aparecerão aqui assim que a grade estiver ativa.'):
     (wkDone>=wkPlan?'Meta semanal concluída! Excelente constância nos treinos.':
     (wkDone>0?'Bom ritmo! Faltam '+(wkPlan-wkDone)+' treino(s) para fechar sua meta da semana.':'Sua semana está aberta. Bora cumprir os '+wkPlan+' treino(s) programados!'));
   return '<div class="card">'+
@@ -2581,12 +2839,32 @@ function freqCard(a){
     '<div class="mut">'+esc(msg)+'</div>'+
     '</div>';
 }
+/* Pausa marcada para os próximos dias (a pausa em andamento já aparece em "Treino de hoje") */
+function pausaAvisoAluno(a){
+  if(!pausaRelevante(a)||pausado(a,hoje()))return '';
+  return '<div class="card pausa-card"><b>⏸️ Pausa marcada</b><div class="mut" style="margin-top:4px;font-size:14px">Combinado com o seu Personal: '+esc(pausaTxt(a))+'. Nesse período suas aulas fixas ficam pausadas.</div></div>';
+}
+/* Convite no Início para ativar os lembretes (some quando ativado; "Agora não" esconde por 7 dias) */
+function lembretesConvite(){
+  var est=pushEstado();
+  if(est==='ativo'||est==='sem-suporte'||est==='bloqueado')return '';
+  try{var ate=Number(localStorage.getItem('diario_lemb_convite_'+UID)||0);if(ate&&Date.now()<ate)return ''}catch(e){}
+  return '<div class="card lemb-convite"><div class="row"><b>🔔 Lembretes no celular</b></div>'+
+    '<div class="mut" style="margin-top:4px;font-size:14px">Receba o aviso do treino na véspera, de reposição perto de vencer e da mensalidade.</div>'+
+    (est==='ios-instalar'?'<div class="mut" style="margin-top:6px;font-size:13px">No iPhone, primeiro adicione o app à Tela de Início: Safari → Compartilhar → <b>Adicionar à Tela de Início</b>. Depois abra pelo ícone.</div>':'')+
+    '<div class="btns"><button class="b sm p" onclick="ativarPush()">Ativar lembretes</button><button class="b sm" onclick="lembretesAgoraNao()">Agora não</button></div></div>';
+}
+function lembretesAgoraNao(){
+  try{localStorage.setItem('diario_lemb_convite_'+UID,String(Date.now()+7*864e5))}catch(e){}
+  snap();
+}
 function homeView(a){
   var st=statusHoje(a),pend=S.rep.filter(function(r){return r.a===a.id&&isRepValidaAluno(r)}).length;
   var h='<div class="greet"><h2>Seja bem-vindo(a), '+esc(a.nome)+'!</h2></div>';
   h+='<div class="card hl"><span class="lbl">Treino de hoje</span><div class="big" style="margin-top:4px">'+esc(st.title)+'</div><div class="mut" style="margin-top:4px">'+esc(st.sub)+'</div>'+
     (st.it?'<div class="hl-falta">'+stBtns(st.it,hoje(),true,st.st)+'</div>':'')+
     (pend?'<div style="margin-top:8px;color:#34D399"><b>Você tem '+pend+' aula(s) para agendar.</b> Veja o prazo de cada uma na aba Reposições.</div>':'')+'</div>';
+  if(isPres(a)){h+=pausaAvisoAluno(a);h+=lembretesConvite()}
   h+=freqCard(a);
   h+=finCard(a);
   h+=regrasCard();
@@ -2630,7 +2908,7 @@ function aulasView(a){
         var inPrevM=ds.slice(0,7)===prevM;
         var its=dayItems(ds,a.id);
         var cls='wk-day'+(inPrevM?'':' dim');
-        var sub='—';
+        var sub=!its.length&&temPausaNoDia(a,ds)?'Pausa':'—';
         if(its.length){
           var hasP=its.some(function(it){return S.reg[it.k]==='p'});
           var hasJ=its.some(function(it){return S.reg[it.k]==='j'});
@@ -2706,7 +2984,7 @@ function aulasView(a){
       var ds=iso(cur);
       var its=dayItems(ds,a.id);
       var cls='wk-day'+(ds===tIso?' today':'');
-      var sub='—';
+      var sub=!its.length&&temPausaNoDia(a,ds)?'Pausa':'—';
       if(its.length){
         var hasP=its.some(function(it){return S.reg[it.k]==='p'});
         var hasJ=its.some(function(it){return S.reg[it.k]==='j'});
@@ -3070,25 +3348,57 @@ function perfilCard(){
   return h+'</div>';
 }
 
+/* Painel do administrador: funil dos Personais (cadastro → e-mail → aluno → horários → aluno no app → assinatura) */
 function vAdminPersonais(){
   var list=S.adminPersonais||[];
-  var pilots=list.filter(function(p){return !p.is_super_admin});
-  var totalAlunosPiloto=pilots.reduce(function(acc,p){return acc+Number(p.total_alunos||0)},0);
-  var h='<div class="row" style="margin-bottom:10px"><h2 class="h" style="margin:0">Personais cadastrados</h2><button class="b sm" onclick="refreshAll()">Atualizar</button></div>';
+  var t=hoje(),per=ui.admPer||'30',desde='';
+  if(per!=='tudo'){var dd=new Date();dd.setDate(dd.getDate()-Number(per));desde=iso(dd)}
+  var base=list.filter(function(p){return !p.is_super_admin&&(!desde||String(p.created_at||'').slice(0,10)>=desde)});
+  var conta=function(f){return base.filter(f).length};
+  var assinante=function(p){return !!(p.assinatura_ate&&p.assinatura_ate>=t)};
+  var h='<div class="row" style="margin-bottom:10px"><h2 class="h" style="margin:0">Personais</h2><button class="b sm" onclick="refreshAll()">Atualizar</button></div>';
+  h+='<div class="dow-pills" style="margin-top:0">'+[['7','7 dias'],['30','30 dias'],['tudo','Tudo']].map(function(o){
+    return '<button class="'+(per===o[0]?'on':'')+'" onclick="ui.admPer=\''+o[0]+'\';snap()">'+o[1]+'</button>';
+  }).join('')+'</div>';
+  var tot=base.length;
+  var etapas=[
+    ['Cadastrou',tot],
+    ['Confirmou o e-mail',conta(function(p){return !!p.email_confirmado})],
+    ['Cadastrou aluno',conta(function(p){return Number(p.total_alunos)>0})],
+    ['Montou horários',conta(function(p){return Number(p.total_aulas)>0})],
+    ['Aluno entrou no app',conta(function(p){return Number(p.alunos_no_app)>0})],
+    ['Assinou',conta(function(p){return !!p.assinatura_ate})]
+  ];
+  h+='<div class="card"><div class="row"><b>Funil'+(per==='tudo'?' · todos os cadastros':' · cadastros dos últimos '+per+' dias')+'</b></div><div class="funil">'+etapas.map(function(e){
+    var pc=tot?Math.round(e[1]*100/tot):0;
+    return '<div class="funil-row"><span class="lb">'+e[0]+'</span><span class="nm">'+e[1]+' <span>'+pc+'%</span></span><div class="funil-bar"><i style="width:'+pc+'%"></i></div></div>';
+  }).join('')+'</div></div>';
   h+='<div class="sum">'+
-    '<div class="card"><span class="mut">Personais cadastrados</span><b>'+pilots.length+'</b></div>'+
-    '<div class="card"><span class="mut">Alunos cadastrados</span><b>'+totalAlunosPiloto+'</b></div>'+
+    '<div class="card"><span class="mut">Em teste</span><b>'+conta(function(p){return p.ativo!==false&&!assinante(p)&&p.piloto_ate&&p.piloto_ate>=t})+'</b></div>'+
+    '<div class="card"><span class="mut">Assinantes</span><b>'+conta(function(p){return p.ativo!==false&&assinante(p)})+'</b></div>'+
+    '<div class="card"><span class="mut">Teste vencido</span><b>'+conta(function(p){return p.ativo!==false&&!assinante(p)&&p.piloto_ate&&p.piloto_ate<t})+'</b></div>'+
+    '<div class="card"><span class="mut">Alunos cadastrados</span><b>'+base.reduce(function(acc,p){return acc+Number(p.total_alunos||0)},0)+'</b></div>'+
     '</div>';
-  if(!list.length)return h+'<div class="empty">Nenhum personal cadastrado ainda.</div>';
-  list.forEach(function(p){
-    var nAl=Number(p.total_alunos||0);
+  if(!tot)return h+'<div class="empty">'+(per==='tudo'?'Nenhum Personal cadastrado ainda.':'Nenhum Personal cadastrado neste período.')+'</div>';
+  base.forEach(function(p){
     var w=String(p.whatsapp||'').replace(/\D/g,'');
-    var dtCad=p.created_at?dmy(String(p.created_at).slice(0,10)):'';
-    var badgeCls=p.is_super_admin?'ok':(nAl>0?'rep':'');
-    h+='<div class="card"><div class="row"><div><b>'+esc(p.nome_profissional||'Personal')+'</b>'+
-      '<div class="mut" style="margin-top:2px">'+(p.is_super_admin?'Admin Principal':'Cadastro: '+(dtCad||'—'))+(w?' · WhatsApp '+esc(w):'')+'</div>'+
-      '</div><span class="tag '+badgeCls+'">'+nAl+' aluno'+(nAl===1?'':'s')+'</span></div>'+
-      (w&&!p.is_super_admin?'<div class="btns"><button class="b sm wa" data-url="'+esc(waLink(w,'Oi '+firstName({nome:p.nome_profissional})+'! Tudo bem? Como está sendo usar o Diário do Personal?'))+'" onclick="window.open(this.getAttribute(\'data-url\'),\'_blank\',\'noopener\')">WhatsApp</button></div>':'')+
+    var dtCad=p.created_at?dmy(String(p.created_at).slice(0,10)):'—';
+    var nAl=Number(p.total_alunos||0),nAu=Number(p.total_aulas||0),nApp=Number(p.alunos_no_app||0);
+    var st=p.ativo===false?['bad','Suspenso']
+      :(assinante(p)?['ok',(p.plano==='anual'?'Anual':'Assinante')+' até '+dmy(p.assinatura_ate).slice(0,5)]
+      :(p.piloto_ate&&p.piloto_ate>=t?['rep','Teste até '+dmy(p.piloto_ate).slice(0,5)]
+      :(p.piloto_ate?['warn','Teste vencido']:['','Acesso liberado'])));
+    var chip=function(ok,txt){return '<span class="'+(ok?'ok':'')+'">'+txt+'</span>'};
+    h+='<div class="card"><div class="row"><div style="min-width:0"><b>'+esc(p.nome_profissional||'Personal')+'</b>'+
+      '<div class="mut" style="margin-top:2px">Cadastro: '+dtCad+(w?' · WhatsApp '+esc(w):'')+'</div></div>'+
+      '<span class="tag '+st[0]+'">'+esc(st[1])+'</span></div>'+
+      '<div class="adm-chips">'+
+        chip(!!p.email_confirmado,p.email_confirmado?'✉️ E-mail confirmado':'✉️ Não confirmou')+
+        chip(nAl>0,'👥 '+nAl+' aluno'+(nAl===1?'':'s'))+
+        chip(nAu>0,'🗓 '+nAu+' horário'+(nAu===1?'':'s'))+
+        chip(nApp>0,'📲 '+nApp+' no app')+
+      '</div>'+
+      (w?'<div class="btns"><button class="b sm wa" data-url="'+esc(waLink(w,'Oi '+firstName({nome:p.nome_profissional})+'! Tudo bem? Como está sendo usar o Diário do Personal?'))+'" onclick="window.open(this.getAttribute(\'data-url\'),\'_blank\',\'noopener\')">WhatsApp</button></div>':'')+
       '</div>';
   });
   return h;
@@ -3105,6 +3415,8 @@ function vAgenda(){
   if(ui.date!==hoje())h+='<div style="text-align:center;margin-bottom:10px"><button class="b sm" onclick="goHoje()">Voltar para hoje</button></div>';
   if(!S.aulas.length)h+=mwConvite();
   h+=its.length?its.map(function(i){return itemCard(i,ui.date,false)}).join(''):'<div class="empty">Nenhuma aula presencial neste dia.</div>';
+  var pzDia=pausadosNoDia(ui.date);
+  if(pzDia.length)h+='<div class="mut pausa-dia">⏸️ Em pausa neste dia: '+pzDia.map(function(x){return esc(firstName(x.a))+' ('+x.h+')'}).join(', ')+'</div>';
 
   h+='<div class="card" style="margin-top:16px">';
   h+='<div class="row"><h3>Horários disponíveis para reposição</h3><span class="tag rep">'+manualList.length+' ativo(s)</span></div>';
@@ -3134,9 +3446,11 @@ function vAlunos(){
   S.alunos.slice().sort(byNome).forEach(function(a){
     var ln=linked[a.id],cod=codeOf(a),tel=telOf(a),editing=ui.editAlunoId===a.id;
     var grade=S.aulas.filter(function(x){return x.a===a.id}).sort(sortAula);
-    h+='<div class="card"><div class="row"><b>'+esc(a.nome)+'</b><span class="tag '+(ln?'ok':'')+'">'+(ln?'Vinculado':'Aguardando')+'</span></div>'+
+    var lembOn=!!(ln&&S.lembAtivos&&S.lembAtivos[a.id]);
+    h+='<div class="card"><div class="row"><b>'+esc(a.nome)+'</b><span class="tag '+(ln?'ok':'')+'"'+(lembOn?' title="Lembretes ativos no celular"':'')+'>'+(ln?'Vinculado'+(lembOn?' · 🔔':''):'Aguardando')+'</span></div>'+
       (faltaDados(a).length?'<div style="margin-top:6px"><span class="tag warn">Falta '+faltaDados(a).join(' e ')+'</span></div>':'')+
-      '<div class="mut" style="margin-top:4px">'+(isPres(a)&&!(Number(a.valor)>0)?'Mensalidade a definir':brl(a.valor))+' · vence dia '+a.venc+' · Código <b>'+esc(cod)+'</b>'+(tel?' · WhatsApp '+esc(tel):'')+'</div>';
+      '<div class="mut" style="margin-top:4px">'+(isPres(a)&&!(Number(a.valor)>0)?'Mensalidade a definir':brl(a.valor))+' · vence dia '+a.venc+' · Código <b>'+esc(cod)+'</b>'+(tel?' · WhatsApp '+esc(tel):'')+'</div>'+
+      (pausaRelevante(a)?'<div style="margin-top:6px"><span class="tag pausa">⏸️ '+(pausado(a,hoje())?'Pausado ':'Pausa marcada ')+esc(pausaTxt(a))+'</span></div>':'');
     if(editing){
       h+='<div class="f" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln)">'+
         '<input class="w" id="e-nome-'+a.id+'" value="'+esc(a.nome)+'" placeholder="Nome completo">'+
@@ -3145,11 +3459,14 @@ function vAlunos(){
         '<input class="w" id="e-venc-'+a.id+'" inputmode="numeric" value="'+esc(a.venc||10)+'" placeholder="Dia do vencimento (1 a 28)">'+
         '</div><div class="btns"><button class="b sm p" onclick="saveEditAluno(\''+a.id+'\')">Salvar alterações</button><button class="b sm" onclick="startEditAluno(\''+a.id+'\')">Cancelar</button></div>';
     }
+    if(ui.pausaAlunoId===a.id)h+=pausaForm(a);
     h+='<div style="margin-top:8px">'+(grade.map(chip).join('')||'<span class="mut">Sem horários na grade.</span>')+'</div>'+
       '<div class="btns"><select id="sd'+a.id+'" aria-label="Dia da semana">'+DOW.map(function(d,i){return '<option value="'+i+'">'+d+'</option>'}).join('')+'</select><input type="time" id="sh'+a.id+'" value="07:00" aria-label="Horário"><button class="b sm p" onclick="addAula(\''+a.id+'\')">Adicionar horário</button></div>';
     h+='<div class="btns">'+
       '<button class="b sm wa" onclick="abrirWhatsAppAluno(\''+a.id+'\')">WhatsApp</button>'+
       '<button class="b sm" onclick="startEditAluno(\''+a.id+'\')">'+(editing?'Fechar edição':'Editar dados')+'</button>'+
+      '<button class="b sm" onclick="abrirPausa(\''+a.id+'\')">'+(ui.pausaAlunoId===a.id?'Fechar pausa':(pausaRelevante(a)?'Editar pausa':'⏸️ Pausar'))+'</button>'+
+      (pausaRelevante(a)?'<button class="b sm" onclick="encerrarPausa(\''+a.id+'\')">Encerrar pausa</button>':'')+
       '<button class="b sm" onclick="rmAluno(\''+a.id+'\')">Excluir</button>'+
       '</div></div>';
   });
@@ -3158,16 +3475,16 @@ function vAlunos(){
 function listaPagto(lst,online){
   if(!lst.length)return '<div class="empty">'+(online?'Nenhum aluno de consultoria online ainda. Cadastre um aluno como Online na aba Alunos.':'Nenhum aluno presencial cadastrado.')+'</div>';
   var rec=0,ab=0;
-  lst.forEach(function(a){if(pay(a).s==='pago')rec+=a.valor||0;else ab+=a.valor||0});
+  lst.forEach(function(a){var s=pay(a).s;if(s==='pago')rec+=a.valor||0;else if(s!=='pausado')ab+=a.valor||0});
   var linked=linkedIds();
   var h='<div class="sum"><div class="card"><span class="mut">Recebido no mês</span><b>'+brl(rec)+'</b></div><div class="card"><span class="mut">Em aberto</span><b>'+brl(ab)+'</b></div></div>';
   lst.slice().sort(function(x,y){return ord(x)-ord(y)}).forEach(function(a){
     var p=pay(a),pg=p.s==='pago',ln=linked[a.id],cod=codeOf(a);
     h+='<div class="card"><div class="row"><b>'+esc(a.nome)+'</b>'+payTxt(a)+'</div>'+
-      '<div class="mut" style="margin-top:4px">'+brl(a.valor)+' · vencimento '+dmy(p.due)+'</div>'+
+      '<div class="mut" style="margin-top:4px">'+brl(a.valor)+' · vencimento '+dmy(p.due)+(p.s==='pausado'?' · pausa '+esc(pausaTxt(a)):'')+'</div>'+
       (online?'<div class="mut" style="margin-top:4px">Código <b>'+esc(cod)+'</b> · <span class="tag '+(ln?'ok':'')+'">'+(ln?'Acessou':'Aguardando acesso')+'</span></div>':'')+
       '<div class="btns"><button class="b sm '+(pg?'':'p')+'" onclick="togglePay(\''+a.id+'\')">'+(pg?'Desfazer pagamento':'Marcar como pago')+'</button>'+
-      (pg||p.s==='sem'?'':'<button class="b sm" onclick="cobrar(\''+a.id+'\')">Cobrar no WhatsApp</button>')+
+      (pg||p.s==='sem'||p.s==='pausado'?'':'<button class="b sm" onclick="cobrar(\''+a.id+'\')">Cobrar no WhatsApp</button>')+
       (online?'<button class="b sm" onclick="enviarCodigo(\''+a.id+'\')">Enviar código</button>':'')+'</div></div>';
   });
   return h;
@@ -3488,7 +3805,7 @@ async function refreshAll(){
 
     OWNER=!!(perRes.data&&perRes.data.user_id);
     salvarPapel(UID,OWNER?'p':((vincProprio.data&&vincProprio.data.length)?'a':''));
-    if(OWNER&&!pushChecked){pushChecked=true;checkPushState()}
+    if(!pushChecked&&(OWNER||(vincProprio.data&&vincProprio.data.length))){pushChecked=true;checkPushState()}
     ui.role=OWNER?'p':'a';
     S.perfil=perRes.data||null;
     S.repDismissed=OWNER?loadRepDismissed():{};
@@ -3498,26 +3815,27 @@ async function refreshAll(){
     var dIni=new Date();dIni.setDate(1);dIni.setMonth(dIni.getMonth()-3);
     var presDesde=iso(dIni);
 
-    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,occRes=null,pStuRes=null,motRes=null;
+    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,occRes=null,pStuRes=null,motRes=null,lembRes=null;
     var myPersonalId;
 
     if(OWNER){
       myPersonalId=UID;
       var r2=await Promise.all([
         sb.from('vinculos').select('user_id,aluno_id,personal_id').eq('personal_id',UID),
-        sb.from('app_config').select('chave,valor').eq('personal_id',UID).in('chave',['rep_slots_dow']),
-        sb.from('alunos').select('id,nome,tipo,valor,venc').eq('personal_id',UID),
+        sb.from('app_config').select('chave,valor').eq('personal_id',UID).in('chave',['rep_slots_dow','vagas_horario','lembretes_alunos']),
+        sb.from('alunos').select('id,nome,tipo,valor,venc,pausa_inicio,pausa_fim').eq('personal_id',UID),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('personal_id',UID),
         sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade').eq('personal_id',UID),
         sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao').eq('personal_id',UID).gte('data',presDesde),
         sb.from('pagamentos').select('aluno_id,mes').eq('personal_id',UID),
         sb.from('contatos').select('aluno_id,telefone').eq('personal_id',UID),
         sb.from('codigos_acesso').select('aluno_id,codigo').eq('personal_id',UID),
-        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_resumo_personais'):Promise.resolve(null),
+        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_funil_personais'):Promise.resolve(null),
         syncFeedFromCloud(),
-        sb.from('creditos_motivos').select('reposicao_id,motivo').eq('personal_id',UID)
+        sb.from('creditos_motivos').select('reposicao_id,motivo').eq('personal_id',UID),
+        sb.rpc('lembretes_alunos_ativos')
       ]);
-      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];motRes=r2[11];
+      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];motRes=r2[11];lembRes=r2[12];
     }else{
       vincRes=vincProprio;
       var vin=(vincProprio.data||[])[0];
@@ -3532,8 +3850,8 @@ async function refreshAll(){
       var aId=vin.aluno_id;
       var r3=await Promise.all([
         sb.from('personais').select('user_id,nome_profissional,whatsapp,pix_key').eq('user_id',myPersonalId).maybeSingle(),
-        sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow']),
-        sb.from('alunos').select('id,nome,tipo,valor,venc').eq('id',aId),
+        sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow','vagas_horario']),
+        sb.from('alunos').select('id,nome,tipo,valor,venc,pausa_inicio,pausa_fim').eq('id',aId),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('aluno_id',aId),
         sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade').eq('aluno_id',aId),
         sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao').eq('aluno_id',aId).gte('data',presDesde),
@@ -3549,11 +3867,20 @@ async function refreshAll(){
     S.personalId=myPersonalId;
 
     S.repSlots={};
+    S.vagas=1;
+    S.lembAlunos={aula:true,credito:true,mensalidade:true};
     (cfgRes.data||[]).forEach(function(row){
       if(row.chave==='rep_slots_dow'&&row.valor){
         try{
           var parsed=JSON.parse(row.valor);
           if(parsed&&typeof parsed==='object'){S.repSlots=parsed;saveLocalRepSlots()}
+        }catch(e){}
+      }else if(row.chave==='vagas_horario'){
+        S.vagas=vagasValidas(row.valor);
+      }else if(row.chave==='lembretes_alunos'&&row.valor){
+        try{
+          var lc=JSON.parse(row.valor);
+          if(lc&&typeof lc==='object')['aula','credito','mensalidade'].forEach(function(k){if(lc[k]===false||lc[k]==='false')S.lembAlunos[k]=false});
         }catch(e){}
       }
     });
@@ -3563,7 +3890,7 @@ async function refreshAll(){
     }
 
     S.alunos=(alunosRes.data||[]).map(function(x){
-      return {id:x.id,nome:x.nome,tipo:x.tipo,valor:Number(x.valor||0),venc:Number(x.venc||10)};
+      return {id:x.id,nome:x.nome,tipo:x.tipo,valor:Number(x.valor||0),venc:Number(x.venc||10),pausaIni:x.pausa_inicio||null,pausaFim:x.pausa_fim||null};
     });
     S.aulas=(aulasRes.data||[]).map(function(x){
       return {id:x.id,a:x.aluno_id,dow:Number(x.dow),h:normTime(x.hora)};
@@ -3593,8 +3920,10 @@ async function refreshAll(){
     S.codigos={};
     S.occPersonal=[];
     S.adminPersonais=[];
+    S.lembAtivos={};
     if(OWNER){
       (contRes&&contRes.data||[]).forEach(function(c){if(c.telefone)S.tel[c.aluno_id]=c.telefone});
+      ((lembRes&&!lembRes.error&&lembRes.data)||[]).forEach(function(x){if(x&&x.aluno_id)S.lembAtivos[x.aluno_id]=1});
       (codRes&&codRes.data||[]).forEach(function(c){if(c.codigo)S.codigos[c.aluno_id]=c.codigo});
       if(admListRes&&!admListRes.error&&Array.isArray(admListRes.data))S.adminPersonais=admListRes.data;
     }else{
@@ -3624,6 +3953,18 @@ async function refreshAll(){
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible'&&UID)scheduleRefresh();
   });
+  /* Toque numa notificação com o app já aberto: o service worker pede para mostrar a aba certa */
+  try{
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.addEventListener('message',function(ev){
+        var d=ev&&ev.data;
+        if(!d||d.tipo!=='abrir'||typeof d.url!=='string')return;
+        var m=d.url.match(/[?&]aba=([a-z]{2,12})/);
+        if(m)abrirAbaPedida(m[1]);
+        if(UID)scheduleRefresh();
+      });
+    }
+  }catch(e){}
   window.addEventListener('focus',function(){
     if(UID)scheduleRefresh();
   });
@@ -3657,6 +3998,11 @@ async function refreshAll(){
     render();
   }
   esconderSplash();
+  if(ABA_PEDIDA){
+    abrirAbaPedida(ABA_PEDIDA);
+    ABA_PEDIDA='';
+    if(!AUTH_RETORNO){try{history.replaceState(null,'',window.location.pathname)}catch(e){}}
+  }
   if(AUTH_RETORNO){
     try{history.replaceState(null,'',window.location.pathname)}catch(e){}
     if(AUTH_RETORNO.erro){
