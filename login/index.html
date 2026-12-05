@@ -1555,7 +1555,7 @@ function drawerContent(){
     return '<button type="button" class="qm-btn" onclick="ui.qm=\''+k+'\';renderDrawer();var p=document.querySelector(\'.drawer-panel\');if(p)p.scrollTop=0"><span class="ic">'+q.ic+'</span><span class="tx"><b>'+q.t+'</b><span>'+q.d+'</span></span><span class="go">›</span></button>';
   }).join('')+'</div>';
   h+=tutoriaisMenu();
-  h+='<div class="drawer-sec">Meu perfil profissional</div>'+perfilCard();
+  h+='<div class="drawer-sec" id="sec-perfil">Meu perfil profissional</div>'+perfilCard();
   h+='<div class="drawer-sec">Notificações</div>'+pushCard();
   h+='<div class="drawer-sec">Lembretes automáticos</div>'+lembretesAlunosCard();
   h+='<div class="drawer-sec" id="sec-instalar">Instalar o app</div>'+installCard();
@@ -1653,14 +1653,14 @@ var TUTORIAIS=[
   {f:'08-conceder-credito',t:'Como conceder crédito de aula',d:'Aulas antigas, extras pagas e acordos'}
 ];
 var TUTORIAIS_ALUNO=[
-  {f:'aluno-01-avisar-falta',t:'Como avisar que vai faltar',d:'Pela tela inicial ou pela aba Aulas'},
-  {f:'aluno-02-agendar-reposicao',t:'Como agendar uma reposição',d:'Escolha o dia e um horário livre'}
+  {f:'aluno-01-avisar-falta',t:'Como avisar que vai faltar',d:'Pela tela inicial ou pela aba Aulas',meta:'video_avisar_falta'},
+  {f:'aluno-02-agendar-reposicao',t:'Como agendar uma reposição',d:'Escolha o dia e um horário livre',meta:'video_agendar_reposicao'}
   /* aluno-03-primeiro-acesso.mp4 fica fora do menu (o aluno já está logado aqui): vai como link na mensagem "Convite para o app" */
 ];
 function listaTutoriais(){return (OWNER&&ui.role==='p')?TUTORIAIS:TUTORIAIS_ALUNO}
 function tutoriaisMenu(){
   return '<div class="drawer-sec">Tutoriais em vídeo</div><div class="qm-list">'+listaTutoriais().map(function(v,i){
-    return '<button type="button" class="qm-btn" onclick="abrirTutorial('+i+')"><span class="ic">▶️</span><span class="tx"><b>'+esc(v.t)+'</b><span>'+esc(v.d)+'</span></span><span class="go">›</span></button>';
+    return '<button type="button" class="qm-btn" onclick="abrirTutorial('+i+')"><span class="ic">▶️</span><span class="tx"><b>'+esc(v.t)+'</b><span>'+esc(v.d)+(v.meta&&S.metas&&S.metas[v.meta]?' · ✓ Visto':'')+'</span></span><span class="go">›</span></button>';
   }).join('')+'</div>';
 }
 function abrirTutorial(i){
@@ -1673,7 +1673,8 @@ function tutView(i){
   var h='<button type="button" class="qm-back" onclick="ui.tut=null;renderDrawer()">‹ Voltar</button>';
   h+='<div class="card" style="margin-top:6px"><div class="row"><b>🎬 '+esc(v.t)+'</b><span class="tag">'+(i+1)+' de '+L.length+'</span></div>'+
     '<div class="mut" style="margin-top:2px;font-size:13.5px">'+esc(v.d)+'</div>'+
-    '<video class="tut-video" src="videos/'+v.f+'.mp4" poster="videos/'+v.f+'.jpg" controls playsinline preload="metadata"></video>'+
+    '<video class="tut-video" src="videos/'+v.f+'.mp4" poster="videos/'+v.f+'.jpg" controls playsinline preload="metadata"'+
+      (v.meta?' data-meta="'+v.meta+'" ontimeupdate="videoProgresso(this)" onended="videoVisto(this)"':'')+'></video>'+
     '<div class="btns" style="justify-content:space-between">'+
     (i>0?'<button type="button" class="b sm" onclick="abrirTutorial('+(i-1)+')">‹ Anterior</button>':'<span></span>')+
     (i<L.length-1?'<button type="button" class="b sm p" onclick="abrirTutorial('+(i+1)+')">Próximo ›</button>':'')+
@@ -2423,12 +2424,13 @@ function completarAluno(id){
 }
 
 /* ---------- primeiros passos (metas do Personal e do aluno) ----------
-   Personal: alunos e horários · WhatsApp + convite · app na Tela de Início · avisos no celular · horários de reposição.
-   Aluno (presencial): app na Tela de Início · lembretes no celular.
-   Cada meta é marcada sozinha pelos dados: alunos, aulas, contatos, vínculos, alunos.convite_em (gravado ao enviar o
-   convite), push_inscricoes da conta e rep_slots_dow. "App na Tela de Início" fica em metas_concluidas
-   (registrar_meta, na primeira vez que o app abre pelo ícone). Meta cumprida durante o uso mostra um aviso rápido (toast). */
-var metasVistas=null,metaInstPedida=false;
+   Personal: perfil (WhatsApp e Pix) · alunos e horários · WhatsApp + convite · app na Tela de Início · avisos no
+   celular · horários de reposição.
+   Aluno (presencial): app na Tela de Início · lembretes no celular · os 2 vídeos (avisar falta e agendar reposição).
+   Cada meta é marcada sozinha pelos dados: perfil, alunos, aulas, contatos, vínculos, alunos.convite_em (gravado ao
+   enviar o convite), push_inscricoes da conta e rep_slots_dow. "App na Tela de Início" e os vídeos assistidos ficam em
+   metas_concluidas (registrar_meta). Meta cumprida durante o uso mostra um aviso rápido (toast). */
+var metasVistas=null,metaInstPedida=false,metasGravadas={};
 function lerLocal(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
 function gravarLocal(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}}
 function plural(n,s,p){return n+' '+(n===1?s:p)}
@@ -2446,6 +2448,15 @@ function metasPersonal(){
   var semWhats=A.filter(function(a){return !telOf(a)}).sort(byNome);
   var naoConv=A.filter(function(a){return telOf(a)&&!a.convite&&!ln[a.id]}).sort(byNome);
   var nSl=nSlotsReposicao();
+  var semWhatsP=!activeWhatsApp(),semPix=!String(activePix()||'').trim();
+
+  m={k:'perfil',t:'Completar seu perfil: WhatsApp e chave Pix',ok:!semWhatsP&&!semPix};
+  if(m.ok)m.d='Seus alunos copiam a chave Pix no app e falam com você pelo WhatsApp';
+  else{
+    m.d=(semWhatsP&&semPix?'Faltam o seu WhatsApp e a chave Pix':(semPix?'Falta a sua chave Pix':'Falta o seu WhatsApp'))+'. O aluno copia a chave Pix pelo app na hora de pagar e fala com você pelo botão do WhatsApp.';
+    m.acoes=['<button class="b sm p" onclick="abrirPerfil()">Completar perfil</button>'];
+  }
+  L.push(m);
 
   m={k:'alunos',t:'Cadastrar os alunos e os horários',ok:A.length>0&&(S.aulas.length>0||soOnline)};
   if(m.ok)m.d=plural(A.length,'aluno','alunos')+(S.aulas.length?' · '+plural(S.aulas.length,'horário','horários')+' na semana':'');
@@ -2526,6 +2537,17 @@ function metasAluno(){
     }
   }
   L.push(m);
+  var vids=TUTORIAIS_ALUNO.filter(function(v){return v.meta});
+  var falta=vids.filter(function(v){return !(S.metas&&S.metas[v.meta])});
+  m={k:'videos',t:'Ver os 2 vídeos: avisar falta e remarcar',ok:!falta.length};
+  if(m.ok)m.d='Você já sabe avisar a falta e agendar a reposição pelo app';
+  else{
+    m.d=falta.length<vids.length
+      ?'Falta o vídeo <b>'+esc(falta[0].t)+'</b>. São só 40 segundos.'
+      :'Dois vídeos de 40 segundos: como avisar que vai faltar e como remarcar a aula sozinho(a) pelo app.';
+    m.acoes=['<button class="b sm p" onclick="abrirVideoMeta()">Ver vídeo</button>'];
+  }
+  L.push(m);
   return L;
 }
 function metaItem(m,i){
@@ -2572,7 +2594,7 @@ function metasCardAluno(a){
   if(ate&&Date.now()<ate)return '';
   return '<div class="card metas"><div class="metas-hd"><b>🎯 Primeiros passos</b><span class="n">'+feitas+' de '+tot+'</span></div>'+
     '<div class="metas-bar"><i style="width:'+Math.round(feitas*100/tot)+'%"></i></div>'+
-    '<div class="mut metas-sub">Dois passos rápidos para não perder nenhum treino.</div>'+
+    '<div class="mut metas-sub">Três passos rápidos para aproveitar o app e não perder nenhum treino.</div>'+
     L.map(metaItem).join('')+
     '<div class="btns" style="justify-content:flex-end"><button class="b sm" onclick="metasAgoraNao()">Agora não</button></div></div>';
 }
@@ -2607,6 +2629,7 @@ async function registrarMetaInstalado(){
     var r=await sb.rpc('registrar_meta',{p_meta:'app_instalado'});
     if(r.error){metaInstPedida=false;return}
     S.metas.app_instalado=true;
+    metasGravadas.app_instalado=true;
     if(r.data===true){
       var cur=metasAtuais();
       toast(cur&&cur.L.every(function(m){return m.ok})?'🎉 Primeiros passos concluídos!':'📱 App na Tela de Início: meta concluída!');
@@ -2618,6 +2641,49 @@ function abrirConvites(){
   renderDrawer();
   var p=document.querySelector('.drawer-panel');
   if(p)p.scrollTop=0;
+}
+/* Menu aberto em "Meu perfil profissional", já no modo de edição, com o cursor no campo que falta */
+function abrirPerfil(){
+  ui.editPerfil=true;
+  openDrawer();
+  var p=document.querySelector('.drawer-panel'),s=document.getElementById('sec-perfil');
+  if(p&&s)p.scrollTop=Math.max(0,s.offsetTop-8);
+  var c=document.getElementById(activeWhatsApp()?'p-pix':'p-whats');
+  if(c){try{c.focus({preventScroll:true})}catch(e){}}
+}
+/* Abre no menu o primeiro vídeo do aluno que ainda não foi visto */
+function abrirVideoMeta(){
+  var i=0;
+  for(var k=0;k<TUTORIAIS_ALUNO.length;k++){
+    var v=TUTORIAIS_ALUNO[k];
+    if(v.meta&&!(S.metas&&S.metas[v.meta])){i=k;break}
+  }
+  ui.drawer=true;ui.qm=null;ui.tut=i;
+  renderDrawer();
+  var p=document.querySelector('.drawer-panel');
+  if(p)p.scrollTop=0;
+}
+/* Vídeo assistido até o fim (80% ou mais) conta para o passo dos vídeos */
+function videoProgresso(el){
+  if(!el||el.getAttribute('data-visto'))return;
+  var d=el.duration;
+  if(d>0&&isFinite(d)&&el.currentTime>=d*0.8)videoVisto(el);
+}
+function videoVisto(el){
+  if(!el||el.getAttribute('data-visto'))return;
+  el.setAttribute('data-visto','1');
+  registrarMeta(el.getAttribute('data-meta'));
+}
+/* Grava uma meta que só o aparelho sabe (vídeo visto). Sem erro: marca e redesenha (o aviso rápido sai em checarMetas). */
+async function registrarMeta(meta){
+  if(!UID||!meta||(S.metas&&S.metas[meta]))return;
+  try{
+    var r=await sb.rpc('registrar_meta',{p_meta:meta});
+    if(r.error)return;
+    metasGravadas[meta]=true;
+    S.metas[meta]=true;
+    snap();
+  }catch(e){}
 }
 function abrirInstalar(){
   ui.inst={};
@@ -3039,7 +3105,7 @@ async function signOutApp(){
   S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],repDismissed:{},lemb:'',vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{},metas:{},pushConta:false};
   ui.feed=[];ui.unread=0;ui.notifOpen=false;ui.editPerfil=false;ui.editAlunoId=null;
   ui.aluno=null;ui.sel=null;ui.scope=null;ui.maxDate=null;ui.maxMonth=null;ui.aulasMes='cur';ui.pausaAlunoId=null;ui.mw=null;ui.inst={};
-  metasVistas=null;metaInstPedida=false;toastFila='';
+  metasVistas=null;metaInstPedida=false;toastFila='';metasGravadas={};
   render();
 }
 
@@ -3665,10 +3731,11 @@ function perfilCard(){
 }
 
 /* Painel do administrador: funil dos Personais (cadastro → e-mail → aluno → horários → aluno no app → assinatura) */
-/* As 5 metas dos primeiros passos de um Personal, com os números do funil (mesma regra do card da Agenda) */
+/* As metas dos primeiros passos de um Personal, com os números do funil (mesma regra do card da Agenda) */
 function metasAdm(p){
   var n=Number(p.total_alunos||0);
   return [
+    !!p.perfil_completo,
     n>0&&Number(p.total_aulas||0)>0,
     n>0&&Number(p.alunos_com_whats||0)>=n&&Number(p.alunos_convidados||0)>=n,
     !!p.app_instalado,
@@ -3701,14 +3768,16 @@ function vAdminPersonais(){
     return '<div class="funil-row"><span class="lb">'+e[0]+'</span><span class="nm">'+e[1]+' <span>'+pc+'%</span></span><div class="funil-bar"><i style="width:'+pc+'%"></i></div></div>';
   };
   h+='<div class="card"><div class="row"><b>Funil'+(per==='tudo'?' · todos os cadastros':' · cadastros dos últimos '+per+' dias')+'</b></div><div class="funil">'+etapas.map(linhaFunil).join('')+'</div></div>';
-  /* Primeiros passos (as mesmas 5 metas que o Personal vê no topo da Agenda) */
+  /* Primeiros passos (as mesmas metas que o Personal vê no topo da Agenda) */
+  var nPassos=metasAdm({}).length;
   var passos=[
-    ['Alunos e horários',conta(function(p){return metasAdm(p)[0]})],
-    ['WhatsApp e convite para todos',conta(function(p){return metasAdm(p)[1]})],
-    ['App na Tela de Início',conta(function(p){return metasAdm(p)[2]})],
-    ['Avisos no celular',conta(function(p){return metasAdm(p)[3]})],
-    ['Horários de reposição liberados',conta(function(p){return metasAdm(p)[4]})],
-    ['Concluiu os 5 passos',conta(function(p){return metasAdm(p).every(Boolean)})]
+    ['Perfil com WhatsApp e Pix',conta(function(p){return metasAdm(p)[0]})],
+    ['Alunos e horários',conta(function(p){return metasAdm(p)[1]})],
+    ['WhatsApp e convite para todos',conta(function(p){return metasAdm(p)[2]})],
+    ['App na Tela de Início',conta(function(p){return metasAdm(p)[3]})],
+    ['Avisos no celular',conta(function(p){return metasAdm(p)[4]})],
+    ['Horários de reposição liberados',conta(function(p){return metasAdm(p)[5]})],
+    ['Concluiu os '+nPassos+' passos',conta(function(p){return metasAdm(p).every(Boolean)})]
   ];
   h+='<div class="card"><div class="row"><b>Primeiros passos</b></div><div class="funil">'+passos.map(linhaFunil).join('')+'</div></div>';
   h+='<div class="sum">'+
@@ -3737,11 +3806,12 @@ function vAdminPersonais(){
         chip(nAl>0,'👥 '+nAl+' aluno'+(nAl===1?'':'s'))+
         chip(nAu>0,'🗓 '+nAu+' horário'+(nAu===1?'':'s'))+
         chip(nApp>0,'📲 '+nApp+' no app')+
-        chip(mt[1],'💬 '+nConv+' convidado'+(nConv===1?'':'s'))+
-        chip(mt[2],'📱 Tela de Início')+
-        chip(mt[3],'🔔 Avisos')+
-        chip(mt[4],'🔁 Reposição')+
-        chip(nMt===5,'🎯 '+nMt+' de 5 passos')+
+        chip(mt[0],'👤 Perfil')+
+        chip(mt[2],'💬 '+nConv+' convidado'+(nConv===1?'':'s'))+
+        chip(mt[3],'📱 Tela de Início')+
+        chip(mt[4],'🔔 Avisos')+
+        chip(mt[5],'🔁 Reposição')+
+        chip(nMt===mt.length,'🎯 '+nMt+' de '+mt.length+' passos')+
       '</div>'+
       (w?'<div class="btns"><button class="b sm wa" data-url="'+esc(waLink(w,'Oi'+(np?' '+np:'')+'! Tudo bem? Como está sendo usar o Diário do Personal?'))+'" onclick="window.open(this.getAttribute(\'data-url\'),\'_blank\',\'noopener\')">WhatsApp</button></div>':'')+
       '</div>';
@@ -4249,6 +4319,7 @@ async function refreshAll(){
     if(metRes&&!metRes.error){
       S.metas={};
       (metRes.data||[]).forEach(function(m){if(m&&m.meta)S.metas[m.meta]=true});
+      Object.keys(metasGravadas).forEach(function(k){S.metas[k]=true});
     }
     if(pushRes&&!pushRes.error)S.pushConta=!!(pushRes.data&&pushRes.data.length);
     S.aulas=(aulasRes.data||[]).map(function(x){
