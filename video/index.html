@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diário do Personal — Veja como funciona</title>
+<meta name="description" content="Veja em 1 minuto e meio como o Diário do Personal organiza agenda, reposições e mensalidades do personal trainer.">
+<link rel="canonical" href="https://www.diariodopersonal.com.br/video/">
+<meta property="og:type" content="video.other">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Diário do Personal">
+<meta property="og:url" content="https://www.diariodopersonal.com.br/video/">
+<meta property="og:title" content="Diário do Personal — Veja em 1 minuto e meio como funciona">
+<meta property="og:description" content="Agenda em 1 toque, reposição sem troca de mensagem e mensalidade sob controle.">
+<meta property="og:image" content="https://www.diariodopersonal.com.br/video/og-video.jpg">
+<meta property="og:image:secure_url" content="https://www.diariodopersonal.com.br/video/og-video.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Diário do Personal: veja em 1 minuto e meio como funciona">
+<meta property="og:video" content="https://www.diariodopersonal.com.br/login/videos/convite-personal.mp4">
+<meta property="og:video:secure_url" content="https://www.diariodopersonal.com.br/login/videos/convite-personal.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1080">
+<meta property="og:video:height" content="1920">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Diário do Personal — Veja em 1 minuto e meio como funciona">
+<meta name="twitter:description" content="Agenda em 1 toque, reposição sem troca de mensagem e mensalidade sob controle.">
+<meta name="twitter:image" content="https://www.diariodopersonal.com.br/video/og-video.jpg">
+<meta name="theme-color" content="#0B0D11">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#0B0D11;color:#F5F5F7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;overflow-x:clip}
+  body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);background:radial-gradient(circle at 50% 0,#123528 0,#0B0D11 60%)}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  header img{width:40px;height:40px;border-radius:10px}
+  header b{display:block;font-size:18px}
+  header small{display:block;font-size:11px;letter-spacing:.14em;color:#10B981;font-weight:700}
+  .player{width:100%;max-width:400px;aspect-ratio:9/16;max-height:72vh;max-height:72dvh;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+  .cta{margin-top:18px;display:inline-block;padding:15px 26px;border-radius:999px;background:#10B981;color:#051B11;font-weight:800;font-size:17px;text-decoration:none;text-align:center}
+  p{margin-top:12px;color:#98989F;font-size:14px;text-align:center;max-width:400px}
+</style>
+</head>
+<body>
+<header>
+  <img src="/apple-touch-icon.png?v=2" alt="">
+  <div><small>GESTÃO &amp; PERFORMANCE</small><b>Diário do Personal</b></div>
+</header>
+<div class="player">
+  <video id="v" src="/login/videos/convite-personal.mp4" poster="/login/videos/convite-personal.jpg" controls playsinline preload="metadata"></video>
+</div>
+<a class="cta" id="cta" href="/login/?cadastro=personal">Criar minha conta grátis</a>
+<p>Quem trabalha por hora, não tem tempo pra perder!</p>
+<script>
+  /* Se o link trouxer ?convite=CÓDIGO, o botão leva ao cadastro com o convite */
+  (function(){
+    try{
+      var c=new URLSearchParams(location.search).get('convite');
+      if(c&&/^[A-Za-z0-9-]{6,40}$/.test(c))document.getElementById('cta').href='/login/?convite='+encodeURIComponent(c.toUpperCase());
+    }catch(e){}
+  })();
+</script>
+</body>
+</html>

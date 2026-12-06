@@ -24,6 +24,10 @@
 <meta property="og:title" content="Diário do Personal — Entrar">
 <meta property="og:description" content="App de agenda, reposições automáticas e gestão de alunos para personal trainer.">
 <meta property="og:image" content="https://www.diariodopersonal.com.br/og-image.jpg">
+<meta property="og:image:secure_url" content="https://www.diariodopersonal.com.br/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>
 /* Tema salvo aplicado antes da primeira pintura (a tela de abertura já nasce no tema certo) */
@@ -3876,7 +3880,7 @@ function conviteMsg(cod,dias){
     '🔁 Deixa o aluno avisar a falta e agendar a reposição sozinho, só nos horários que você liberar\n'+
     '💰 Vê quem pagou e quem está atrasado, e cobra pelo WhatsApp com a mensagem pronta e a sua chave Pix\n'+
     '🔔 Recebe aviso no celular quando o aluno avisa falta ou marca reposição\n\n'+
-    '▶️ Veja em 1 minuto e meio como funciona:\n'+window.location.origin+'/login/videos/convite-personal.mp4\n\n'+
+    '▶️ Veja em 1 minuto e meio como funciona:\n'+window.location.origin+'/video/?convite='+encodeURIComponent(cod)+'\n\n'+
     'Tenho um convite especial para você: '+n+' dias grátis com acesso completo, sem cartão'+(n>7?' (o normal são 7)':'')+'.\n\n'+
     '👉 '+conviteLink(cod)+'\n\n'+
     'Leva uns 5 minutos para montar a sua semana. Qualquer dúvida, é só me chamar! 💪\n\n'+
