@@ -24,6 +24,15 @@ O Danilo **não revisa antes**: quem revisa é o Claude, quadro a quadro e slide
 - Oferta pública: **7 dias grátis, sem cartão, link na bio** (o convite de 30 dias é só para quem o Danilo escolhe).
 - Assinatura em todo post: *Quem trabalha por hora, não tem tempo pra perder!*
 
+## Visual "cara de fintech" (Danilo, 2026-12-06)
+Vale para todo Reels e carrossel a partir de 07/12 (só Instagram; app e site não mudam sem pedido):
+- **Números grandes como herói:** horas recuperadas, R$ recebido, faltas viradas em reposição — fonte bold, `tabular-nums`, como um saldo de banco ("R$ 1.540" / "+22 h").
+- **Cartões e painéis:** fundo escuro `#0B0D11`, cartões com cantos de 24–32 px, bordas finas claras, sombra suave; verde `#10B981` só para ganho/positivo, vermelho `#DC2626` só para perda.
+- **Gráficos simples:** barra, linha subindo, anel de progresso, extrato com entradas (+) e saídas (−), "notificação de pagamento recebido".
+- **Linguagem de dinheiro e controle:** "extrato do mês", "saldo de horas", "rendimento da sua agenda", "quanto custa cada falta". Sem jargão de banco difícil.
+- **Limpo:** no máximo 1 ideia e 2 cores de destaque por tela; muito espaço vazio; nada de emoji em excesso (no máximo 1 por cena).
+- Continua valendo: dados fictícios, cena real no gancho, app só no fim, nunca prometer treino.
+
 ## Reels (9:16, 1080x1920, 20–40 s)
 1. Roteiro falado: gancho de dor em 1 frase → virada → demonstração com telas reais → oferta → bordão. Escrever números por extenso quando a voz precisar ("sete dias").
 2. `SSL_CERT_FILE=/root/.ccr/ca-bundle.crt python3 narrar.py roteiro.txt SAIDA` (voz `pt-BR-FranciscaNeural`; o host `speech.platform.bing.com` está liberado no ambiente). **Nunca** usar a voz multilíngue (troca de idioma no meio).
