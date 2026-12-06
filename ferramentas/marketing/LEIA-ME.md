@@ -2,7 +2,11 @@
 
 **Meta:** crescer o perfil, cair no Explorar e ganhar seguidores. Público: Personal Trainer presencial com agenda cheia.
 
-**Rotina (pedido do Danilo, 2026-12-06):** todo dia **1 Reels + 1 carrossel**, gerados e publicados pela tarefa agendada das 7h (horário de Brasília).
+**Rotina (pedido do Danilo, 2026-12-06, atualizado no mesmo dia):** todo dia **2 Reels + 1 carrossel**, **só no @diariodopersonal.app** (nunca no @_daniloluizpersonal nem em outra conta):
+- **Manhã:** 1 Reels + 1 carrossel (tarefa agendada às 6h52, horário de Brasília).
+- **Tarde:** 1 Reels (tarefa agendada às 14h52).
+
+**Antes de criar, analisar os números** (alcance, views, pulo em 3 s, tempo médio, compartilhamentos, salvamentos) e ler/atualizar `marketing/APRENDIZADOS.md`. Não ficar engessado: mudar de estilo conforme o que os números mostram.
 O Danilo **não revisa antes**: quem revisa é o Claude, quadro a quadro e slide a slide.
 
 ## Padrão de exigência: elevadíssimo

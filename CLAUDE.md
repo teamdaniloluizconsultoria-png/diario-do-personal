@@ -175,8 +175,8 @@
 ---
 
 ## 6.2 Instagram diário (@diariodopersonal.app)
-- **Pedido do Danilo (2026-12-06):** todo dia **1 Reels + 1 carrossel**, com **padrão de exigência elevadíssimo**, inovando (pesquisa de tendências antes de criar) e **nunca** publicando sem revisar quadro a quadro / slide a slide. O Danilo não revisa antes; ele só é avisado quando estiver no ar.
-- Tarefa agendada diária às 7h (Brasília) gera e publica. Publicação pelo conector **Windsor.ai** (`instagram`, conta `17841466712068683`; host `mcp.windsor.ai` liberado no ambiente).
+- **Pedido do Danilo (2026-12-06):** todo dia **2 Reels + 1 carrossel** (manhã: Reels + carrossel às 6h52; tarde: Reels às 14h52), **só no @diariodopersonal.app**, analisando os números antes (`/marketing/APRENDIZADOS.md`), com **padrão de exigência elevadíssimo**, inovando (pesquisa de tendências antes de criar) e **nunca** publicando sem revisar quadro a quadro / slide a slide. O Danilo não revisa antes; ele só é avisado quando estiver no ar.
+- Tarefas agendadas diárias (6h52 e 14h52, Brasília) geram e publicam. Publicação pelo conector **Windsor.ai** (`instagram`, conta `17841466712068683`; host `mcp.windsor.ai` liberado no ambiente).
 - Passo a passo, padrão de qualidade e comandos: `/ferramentas/marketing/LEIA-ME.md`. Mídia publicada em `/marketing/AAAA-MM-DD/` (link público pelo `raw.githubusercontent.com` com o SHA do commit). Histórico para não repetir tema: `/marketing/HISTORICO.md`.
 - Regras: dados fictícios, oferta pública de 7 dias (não o convite de 30), nunca prometer treino, Reels com `is_ai_generated: true` (voz sintética).
 
