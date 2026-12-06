@@ -2,6 +2,10 @@
 
 **Meta:** crescer o perfil, cair no Explorar e ganhar seguidores. Público: Personal Trainer presencial com agenda cheia.
 
+**Fases (Danilo, 2026-12-06):**
+- **Até 31/12/2026 — testar tudo:** variar formato (POV, humor, cena real, bastidor, conta/número, mensagem pronta, polêmica leve do dia a dia), duração (15–40 s), gancho e horário. Cada post é um teste com hipótese anotada em `marketing/APRENDIZADOS.md`. Toda semana, resumir lá o que ganhou e o que perdeu.
+- **De janeiro em diante — ganhar dinheiro:** repetir os formatos vencedores e puxar para o teste grátis (link na bio, chamada para o app no fim). Janeiro é volta às aulas e às academias: alunos novos e agenda cheia.
+
 **Rotina (pedido do Danilo, 2026-12-06, atualizado no mesmo dia):** todo dia **2 Reels + 1 carrossel**, **só no @diariodopersonal.app** (nunca no @_daniloluizpersonal nem em outra conta):
 - **Manhã:** 1 Reels + 1 carrossel (tarefa agendada às 6h52, horário de Brasília).
 - **Tarde:** 1 Reels (tarefa agendada às 14h52).
