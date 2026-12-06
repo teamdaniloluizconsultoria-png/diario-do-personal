@@ -13,6 +13,13 @@
 **Antes de criar, analisar os números** (alcance, views, pulo em 3 s, tempo médio, compartilhamentos, salvamentos) e ler/atualizar `marketing/APRENDIZADOS.md`. Não ficar engessado: mudar de estilo conforme o que os números mostram.
 O Danilo **não revisa antes**: quem revisa é o Claude, quadro a quadro e slide a slide.
 
+## Reels campeão → patrocínio (Danilo, 2026-12-06)
+Na análise diária, comparar cada Reels com 48 h ou mais de vida com a média do perfil. É **campeão** quando, ao mesmo tempo:
+- alcance **pelo menos 3×** a média dos Reels do perfil;
+- **pulo em 3 s abaixo de 40%** e tempo médio de pelo menos metade da duração;
+- algum **compartilhamento ou salvamento**.
+Quando aparecer um, avisar o Danilo na notificação ("🏆 Reels campeão — vale patrocinar"), com o link, os números e a sugestão de público: Personal Trainer no Brasil, 22–45 anos, interesses em educação física / personal trainer / academia, R$ 10–20 por dia por 5–7 dias. O Danilo é quem patrocina; o Claude não gasta dinheiro.
+
 ## Padrão de exigência: elevadíssimo
 - **Nunca publicar sem revisar.** Se algo não estiver perfeito e não der para corrigir, **não publica** e avisa o motivo.
 - **Não repetir.** Antes de criar, ler `marketing/HISTORICO.md` e escolher tema, gancho e formato diferentes dos últimos 14 dias. Depois de publicar, registrar lá.
