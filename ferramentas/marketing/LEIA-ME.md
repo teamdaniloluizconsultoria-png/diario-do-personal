@@ -1,0 +1,49 @@
+# Instagram diário — @diariodopersonal.app
+
+**Meta:** crescer o perfil, cair no Explorar e ganhar seguidores. Público: Personal Trainer presencial com agenda cheia.
+
+**Rotina (pedido do Danilo, 2026-12-06):** todo dia **1 Reels + 1 carrossel**, gerados e publicados pela tarefa agendada das 7h (horário de Brasília).
+O Danilo **não revisa antes**: quem revisa é o Claude, quadro a quadro e slide a slide.
+
+## Padrão de exigência: elevadíssimo
+- **Nunca publicar sem revisar.** Se algo não estiver perfeito e não der para corrigir, **não publica** e avisa o motivo.
+- **Não repetir.** Antes de criar, ler `marketing/HISTORICO.md` e escolher tema, gancho e formato diferentes dos últimos 14 dias. Depois de publicar, registrar lá.
+- **Pesquisar antes de criar:** tendências de Reels e carrossel da semana (WebSearch), formatos que estão bombando no nicho fitness e de pequenos negócios no Brasil, e adaptar ao Diário do Personal.
+- **O que pesa no algoritmo:** tempo assistido (gancho nos 1–3 primeiros segundos), envios por DM, salvamentos e comentários. Todo post precisa de um motivo claro para **salvar** (lista, mensagem pronta, conta, checklist) ou **mandar para um colega**.
+- **Conteúdo:** dores reais do Personal (falta sem aviso, reposição, aluno atrasado no pagamento, agenda bagunçada, horário vago, WhatsApp lotado, cobrança constrangedora, férias e feriados, preço da hora). O app aparece como solução no fim, nunca como anúncio do começo ao fim.
+- **Nunca prometer treino** (o app não monta treino). Só o que o app faz de verdade (ver CLAUDE.md, seção 5).
+- **Dados fictícios** em tudo (nomes, telefones, Pix de exemplo como `carol@pix.com`). Nunca dados reais de Personais ou alunos.
+- Oferta pública: **7 dias grátis, sem cartão, link na bio** (o convite de 30 dias é só para quem o Danilo escolhe).
+- Assinatura em todo post: *Quem trabalha por hora, não tem tempo pra perder!*
+
+## Reels (9:16, 1080x1920, 20–40 s)
+1. Roteiro falado: gancho de dor em 1 frase → virada → demonstração com telas reais → oferta → bordão. Escrever números por extenso quando a voz precisar ("sete dias").
+2. `SSL_CERT_FILE=/root/.ccr/ca-bundle.crt python3 narrar.py roteiro.txt SAIDA` (voz `pt-BR-FranciscaNeural`; o host `speech.platform.bing.com` está liberado no ambiente). **Nunca** usar a voz multilíngue (troca de idioma no meio).
+3. Telas do app: `node capturas.js PASTA` (app real com dados fictícios do `ferramentas/videos/mock.js`; gera agenda, pagamentos, fluxo de reposição do aluno e `pos.json` com os pontos de toque). Para telas novas, acrescentar passos no script.
+4. Animação: copiar `modelos/reels.html`, trocar cenas, textos e o texto de legenda (`TXT` precisa ter **o mesmo número de palavras** da narração), colocar `palavras.json` no lugar de `__PALAVRAS__` e a duração em `__TOTAL__`. Cada cena e cada toque são presos ao instante da palavra (`T(i)`).
+5. `node quadros.js pagina.html DURACAO QUADROS`, depois:
+   `ffmpeg -framerate 25 -i QUADROS/f%05d.jpg -i voz.mp3 -i trilha-animada.mp3 -filter_complex "[1:a]aresample=48000,volume=1.6,adelay=150|150,apad[v];[2:a]aresample=48000,volume=0.12,afade=t=in:d=0.3,afade=t=out:st=FIM-1.2:d=1.2[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.9[a]" -map 0:v -map "[a]" -t DURACAO -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -r 25 -c:a aac -b:a 160k -ar 48000 -movflags +faststart reels.mp4`
+6. **Revisão obrigatória:**
+   - Folha de quadros a cada 0,4 s (`fps=2.5,tile`): conferir legenda × voz, telas certas no momento certo, nada cortado.
+   - Zona segura: nada importante a menos de 70 px da direita (botões do Instagram) nem nos 20% de baixo.
+   - O primeiro quadro precisa ter o gancho visível.
+   - Volume: `volumedetect` com média entre −16 e −12 dB (já saiu mudo uma vez com `loudnorm`).
+   - Nenhum dia sem horário livre na demonstração.
+
+## Carrossel (4:5, 1080x1350, até 10 slides)
+- Slide 1 = gancho (menos de 8 palavras de título, legível em miniatura, número ou promessa concreta, fundo escuro).
+- Uma ideia por slide, numeração "N/10" e "Arrasta →".
+- Um slide "SALVE ESTE SLIDE" com algo para copiar.
+- Último slide: app + 7 dias grátis + "Salva · Manda para um colega Personal".
+- Modelo: `modelos/carrossel.html` (slides `#c1`…`#c10`). Exportar com `node slides.js carrossel.html PASTA`.
+- **Revisão obrigatória:** ver todos os slides lado a lado; conferir ortografia, quebra de linha (valores como "R$ 1.540" com `white-space:nowrap`), texto encavalado, contraste, coerência das contas e das regras com o app.
+
+## Publicar (Windsor, conector `instagram`, conta `17841466712068683`)
+- O Instagram busca a mídia por link público:
+  1. Salvar em `marketing/AAAA-MM-DD/` (JPG dos slides, `reels.mp4`).
+  2. Commit + push no branch de trabalho.
+  3. Usar `https://raw.githubusercontent.com/teamdaniloluizconsultoria-png/diario-do-personal/<SHA do commit>/marketing/AAAA-MM-DD/<arquivo>`.
+- Reels: `create_video_post` com `share_to_feed: true`, `thumb_offset` (ms) no quadro mais forte e `is_ai_generated: true` (a narração é voz sintética; o Instagram exige o aviso).
+- Carrossel: `create_carousel_post` com `items` (`image_url` + `alt_text` de cada slide).
+- Legenda: gancho na 1ª linha, valor resumido, pedido de comentário (pergunta), "manda para um colega", "salva", oferta, bordão e **5 hashtags** do nicho.
+- Depois: registrar em `marketing/HISTORICO.md` (data, tema, gancho, formato, media id) e avisar o Danilo.

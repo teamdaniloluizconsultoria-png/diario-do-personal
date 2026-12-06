@@ -1,0 +1,155 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#0B0D11;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#F5F5F7}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 18%,#134a36 0,#0B0D11 62%)}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.22),transparent 65%);filter:blur(10px)}
+.sc{position:absolute;inset:0;opacity:0}
+.h{position:absolute;left:30px;right:30px;top:86px;text-align:center;font-weight:900;font-size:38px;line-height:1.1;letter-spacing:-.02em}
+.g{color:#10B981}
+.phone{position:absolute;left:145px;top:196px;width:250px;height:541px;border-radius:34px;border:7px solid #1C1F26;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);background:#F2F2F7}
+.phone img{width:100%;display:block}
+.scr{position:absolute;left:0;top:0;width:100%;opacity:0}
+.tap{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:4px solid #10B981;background:rgba(16,185,129,.3);opacity:0;z-index:5}
+.chip{position:absolute;padding:11px 17px;border-radius:18px;background:rgba(24,27,34,.95);border:1px solid rgba(255,255,255,.14);font-size:20px;font-weight:800;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.chip.v{background:#10B981;color:#051B11;border:0}
+.bal{position:absolute;padding:12px 16px;border-radius:18px 18px 18px 4px;background:#F5F5F7;color:#111318;font-size:21px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.5);white-space:nowrap}
+.bal small{display:block;font-size:13px;color:#10B981;font-weight:800;margin-bottom:2px}
+.notif{position:absolute;left:26px;right:76px;top:250px;padding:15px 17px;border-radius:22px;background:rgba(245,245,247,.97);color:#111318;font-size:18px;line-height:1.3;box-shadow:0 20px 50px rgba(0,0,0,.55);z-index:4}
+.notif b{display:block;font-size:13px;color:#6E6E73;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.wa{position:absolute;left:40px;right:40px;padding:13px 15px;border-radius:18px 18px 4px 18px;background:#DCF8C6;color:#111318;font-size:17px;line-height:1.35;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:4}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900}
+.logo{position:absolute;left:50%;width:150px;height:150px;margin-left:-75px;border-radius:36px}
+#cap{position:absolute;left:60px;right:60px;top:600px;text-align:center;z-index:20;font-weight:900;font-size:34px;line-height:1.18;letter-spacing:-.01em;text-transform:uppercase}
+#cap span{display:inline-block;margin:0 4px;padding:2px 6px;border-radius:8px;color:#fff;text-shadow:0 0 6px #000,0 3px 0 #000,0 -2px 0 #000,2px 0 0 #000,-2px 0 0 #000}
+#cap span.on{background:#10B981;color:#051B11;text-shadow:none}
+#cnt{position:absolute;left:0;right:0;top:200px;text-align:center;font-size:110px;font-weight:900;color:#10B981}
+</style></head><body>
+<div id="bg"></div><div class="glow" id="glow" style="left:10px;top:120px"></div>
+
+<!-- 0: gancho -->
+<div class="sc" id="s0">
+  <div class="h" id="s0h">Quantas mensagens<br>por dia pra<br><span class="g">remarcar aula?</span></div>
+  <div class="bal" id="b1" style="left:40px;top:300px"><small>Aluno · 06:02</small>Prof, hoje não vou 😕</div>
+  <div class="bal" id="b2" style="left:170px;top:380px"><small>Aluno · 07:15</small>Tem horário sexta?</div>
+  <div class="bal" id="b3" style="left:60px;top:460px"><small>Aluno · 09:40</small>Posso repor amanhã?</div>
+  <div class="bal" id="b4" style="left:150px;top:540px"><small>Aluno · 11:08</small>Esqueci de pagar… 😅</div>
+  <div class="chip" id="b5" style="left:180px;top:250px;background:#DC2626;border:0">🔔 27 mensagens</div>
+</div>
+
+<!-- 1: marca -->
+<div class="sc" id="s1">
+  <img class="logo" id="s1a" src="logo.svg" style="top:250px">
+  <div class="big" id="s1b" style="top:430px;font-size:46px">Diário do Personal</div>
+  <div class="big" id="s1c" style="top:495px;font-size:18px;letter-spacing:.3em;color:#10B981;font-weight:800">GESTÃO &amp; PERFORMANCE</div>
+</div>
+
+<!-- 2: reposição -->
+<div class="sc" id="s2">
+  <div class="h">O aluno <span class="g">repõe sozinho</span></div>
+  <div class="phone" id="s2p" style="top:170px"><img class="scr" data-s="r1" src="capturas/r1.png"><img class="scr" data-s="r2" src="capturas/r2.png"><img class="scr" data-s="r3" src="capturas/r3.png"><img class="scr" data-s="r4" src="capturas/r4.png"><img class="scr" data-s="r5" src="capturas/r5.png"><img class="scr" data-s="r7" src="capturas/r7.png"></div>
+  <div class="tap" id="s2t"></div>
+  <div class="chip v" id="s2c" style="left:70px;top:745px">🔒 Só nos horários que você liberou</div>
+</div>
+
+<!-- 3: presença -->
+<div class="sc" id="s3">
+  <div class="h">Presença em <span class="g">1 toque</span></div>
+  <div class="phone" id="s3p" style="top:170px"><img class="scr" data-s="ag1" src="capturas/ag1.png"><img class="scr" data-s="ag2" src="capturas/ag2.png"></div>
+  <div class="tap" id="s3t"></div>
+  <div class="chip v" id="s3c" style="left:155px;top:745px">✓ Presente</div>
+</div>
+
+<!-- 4: mensalidade -->
+<div class="sc" id="s4">
+  <div class="h">Cobrança <span class="g">pronta</span></div>
+  <div class="phone" id="s4p" style="top:170px"><img class="scr" style="opacity:1" src="capturas/pg1.png"></div>
+  <div class="tap" id="s4t"></div>
+  <div class="wa" id="s4w" style="top:420px;left:34px;right:76px">Oi, Ana! 😊 Sua mensalidade de <b>R$ 420,00</b> vence hoje. Chave Pix: <b>carol@pix.com</b> 💪</div>
+</div>
+
+<!-- 5: aviso -->
+<div class="sc" id="s5">
+  <div class="h">Aviso <span class="g">na hora</span></div>
+  <div class="phone" id="s5p" style="top:170px;filter:brightness(.55)"><img class="scr" style="opacity:1" src="capturas/ag2.png"></div>
+  <div class="notif" id="s5n" style="top:230px"><b>🔔 Diário do Personal · agora</b>Camila avisou que vai faltar na quarta, 06:00</div>
+  <div class="notif" id="s5m" style="top:345px"><b>🔔 Diário do Personal · agora</b>Camila agendou a reposição: terça, 10:00</div>
+</div>
+
+<!-- 6: oferta -->
+<div class="sc" id="s6">
+  <div class="big" id="s6a" style="top:110px;font-size:28px;color:#98989F;font-weight:800">TESTE GRÁTIS</div>
+  <div id="cnt">7</div>
+  <div class="big" id="s6b" style="top:340px;font-size:54px">DIAS</div>
+  <div class="chip" id="s6c" style="left:105px;top:430px">💳 Sem cartão de crédito</div>
+  <div class="chip v" id="s6d" style="left:150px;top:505px;font-size:26px">👆 Link na bio</div>
+</div>
+
+<!-- 7: final -->
+<div class="sc" id="s7">
+  <img class="logo" id="s7a" src="logo.svg" style="top:150px">
+  <div class="big" id="s7b" style="top:320px;font-size:44px">Diário do Personal</div>
+  <div class="big" id="s7c" style="top:390px;font-size:26px;line-height:1.3;font-weight:800">Quem trabalha por hora,<br><span class="g">não tem tempo pra perder!</span></div>
+  <div class="big" id="s7d" style="top:500px;font-size:20px;color:#98989F;font-weight:700">diariodopersonal.com.br</div>
+</div>
+
+<div id="cap"></div>
+
+<script>
+var W=__PALAVRAS__;
+/* texto com pontuação, palavra a palavra (mesma ordem da narração) */
+var TXT="Personal, quantas mensagens você responde por dia pra remarcar aula? Posso repor amanhã? Esqueci de pagar... Com o Diário do Personal, o aluno avisa a falta pelo app e agenda a reposição sozinho, só nos horários que você liberou. Presença em um toque. Mensalidade cobrada no WhatsApp, com a sua chave Pix. E você recebe o aviso no celular na hora. Teste grátis por 7 dias, sem cartão. Link na bio! Quem trabalha por hora, não tem tempo pra perder!".split(/\s+/);
+/* grupos de legenda: no máximo 3 palavras, quebra na pontuação */
+var G=[],cur=[];
+for(var i=0;i<W.length;i++){cur.push(i);var tk=TXT[i]||'';var fim=/[,.!?]$/.test(tk);
+  if(fim||cur.length>=3){G.push(cur);cur=[];}}
+if(cur.length)G.push(cur);
+function wt(i){return W[i].t}
+function wend(i){return W[i].t+W[i].d}
+function T(k){return W[k].t}
+var INI=[0,T(16)-0.1,T(21)-0.1,T(39)-0.1,T(43)-0.1,T(52)-0.1,T(61)-0.1,T(71)-0.1],TOTAL=__TOTAL__;
+function cl(x){return x<0?0:x>1?1:x}
+function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}
+function eb(x){x=cl(x);var c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+function $(i){return document.getElementById(i)}
+function pop(id,t,st,d){var p=eb((t-st)/(d||.4));var e=$(id);e.style.opacity=cl((t-st)/.2);e.style.transform='scale('+(0.6+0.4*p)+')';}
+function up(id,t,st,d,dist){var p=eo((t-st)/(d||.45));var e=$(id);e.style.opacity=cl((t-st)/.25);e.style.transform='translateY('+((1-p)*(dist==null?40:dist))+'px)';}
+function slideX(id,t,st,from){var p=eo((t-st)/.45);var e=$(id);e.style.opacity=cl((t-st)/.25);e.style.transform='translateX('+((1-p)*from)+'px)';}
+function phoneIn(id,t,st){var lt=t-st,p=eo(lt/.5);var e=$(id);e.style.transform='translateY('+((1-p)*120)+'px)';e.style.opacity=cl(lt/.3);}
+function telas(id,t,lista){var imgs=$(id).querySelectorAll('.scr');var atual=0;for(var k=0;k<lista.length;k++)if(t>=lista[k][0])atual=k;
+  imgs.forEach(function(im){var k=lista.findIndex(function(x){return x[1]===im.dataset.s});if(k<0){im.style.opacity=0;return}
+    if(k===atual){im.style.opacity=k===0?1:cl((t-lista[k][0])/.2)}else if(k===atual-1){im.style.opacity=1}else im.style.opacity=0;
+    im.style.zIndex=k===atual?2:1;});}
+/* toques em coordenadas do app (390 de largura) */
+function toques(id,t,top,lista){var e=$(id);e.style.opacity=0;var s=236/390;lista.forEach(function(q){var k=(t-q[0])/.5;if(k<0||k>1)return;
+  e.style.left=(145+7+q[1]*s)+'px';e.style.top=(top+7+q[2]*s)+'px';e.style.opacity=1-k;e.style.transform='scale('+(0.5+k*1.3)+')';});}
+function scene(i,t){var a=INI[i],b=(i+1<INI.length?INI[i+1]:TOTAL);var el=$('s'+i);
+  if(t<a-0.2||t>b+0.2){el.style.opacity=0;return false}
+  var o=Math.min(i===0?1:cl((t-(a-0.2))/.2),i===INI.length-1?1:cl((b+0.2-t)/.2));el.style.opacity=o;return true;}
+function legenda(t){var c=$('cap');var gi=-1;
+  for(var k=0;k<G.length;k++){var a=wt(G[k][0])-0.05;var b=(k+1<G.length?wt(G[k+1][0])-0.05:wend(G[k][G[k].length-1])+0.6);if(t>=a&&t<b){gi=k;break}}
+  if(gi<0||t>=INI[7]-0.05){c.innerHTML='';return}
+  var h='';G[gi].forEach(function(i){var on=t>=wt(i)-0.03&&(i+1>=W.length||t<wt(i+1)-0.03);h+='<span class="'+(on?'on':'')+'">'+TXT[i].replace(/[<>&]/g,'')+'</span>'});
+  if(c.dataset.g!=String(gi)){c.dataset.g=gi;c.dataset.t0=wt(G[gi][0]);}
+  c.innerHTML=h;var p=eb((t-Number(c.dataset.t0))/.25);c.style.transform='scale('+(0.85+0.15*p)+')';
+  /* posição: abaixo do título/celular conforme a cena, sempre longe da faixa de baixo do Reels */
+  c.style.top=(t<INI[1]?640:(t<INI[2]?600:(t<INI[6]?640:(t<INI[7]?600:610))))+'px';}
+function render(t){
+  $('glow').style.transform='translate('+(Math.sin(t*.5)*60)+'px,'+(Math.cos(t*.4)*80)+'px)';
+  if(scene(0,t)){up('s0h',t,-1,.4,20);slideX('b1',t,0.75,-300);slideX('b2',t,1.75,300);slideX('b3',t,T(10)-0.05,-300);slideX('b4',t,T(13)-0.05,300);pop('b5',t,2.9);
+    var sh=Math.sin(t*30)*3*cl((t-T(13))*3)*cl(T(16)-t);$('s0h').style.transform+=' translateX('+sh+'px)';}
+  if(scene(1,t)){pop('s1a',t,INI[1],.5);$('s1a').style.transform+=' rotate('+((1-eo((t-INI[1])/.6))*-25)+'deg)';up('s1b',t,INI[1]+0.25);up('s1c',t,INI[1]+0.5);}
+  if(scene(2,t)){phoneIn('s2p',t,INI[2]);
+    telas('s2p',t,[[0,'r1'],[T(23)+0.25,'r2'],[T(26)+0.05,'r3'],[T(29)-0.1,'r4'],[T(31)+0.25,'r5'],[T(32)+0.2,'r7']]);
+    toques('s2t',t,170,[[T(23)-0.05,112,464],[T(31)-0.05,77,422],[T(32)-0.1,195,422]]);
+    pop('s2c',t,T(33));}
+  if(scene(3,t)){phoneIn('s3p',t,INI[3]);telas('s3p',t,[[0,'ag1'],[T(42)+0.05,'ag2']]);toques('s3t',t,170,[[T(41)-0.05,74,380]]);pop('s3c',t,T(42)+0.1);}
+  if(scene(4,t)){phoneIn('s4p',t,INI[4]);toques('s4t',t,170,[[T(44)-0.1,255,214]]);up('s4w',t,T(46)-0.1,.45,70);}
+  if(scene(5,t)){phoneIn('s5p',t,INI[5]);var n=$('s5n'),p=eo((t-T(56)+0.1)/.4);n.style.opacity=cl((t-T(56)+0.1)/.25);n.style.transform='translateY('+((1-p)*-110)+'px)';
+    var m=$('s5m'),q=eo((t-T(59))/.4);m.style.opacity=cl((t-T(59))/.25);m.style.transform='translateY('+((1-q)*-110)+'px)';}
+  if(scene(6,t)){up('s6a',t,INI[6]);pop('cnt',t,T(64)-0.1,.5);$('cnt').style.opacity=cl((t-T(64)+0.1)/.2);up('s6b',t,T(65)-0.05);pop('s6c',t,T(66)-0.05);pop('s6d',t,T(68)-0.05);
+    var d6=$('s6d');if(t>T(68)+0.4)d6.style.transform='translateY('+(-Math.abs(Math.sin((t-T(68))*5))*10)+'px)';}
+  if(scene(7,t)){pop('s7a',t,INI[7],.5);up('s7b',t,INI[7]+0.2);up('s7c',t,T(75)-0.1);up('s7d',t,T(79));}
+  legenda(t);
+}
+render(0);
+</script></body></html>
