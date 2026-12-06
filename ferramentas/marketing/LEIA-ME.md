@@ -24,6 +24,14 @@ O Danilo **não revisa antes**: quem revisa é o Claude, quadro a quadro e slide
 - Oferta pública: **7 dias grátis, sem cartão, link na bio** (o convite de 30 dias é só para quem o Danilo escolhe).
 - Assinatura em todo post: *Quem trabalha por hora, não tem tempo pra perder!*
 
+## Cara de empresa de tecnologia fitness bem-sucedida (Danilo, 2026-12-06)
+Objetivo: o Personal olhar o perfil e querer **fazer parte** (comunidade de Personais organizados que crescem), não só "baixar um app".
+- **Visual premium e consistente:** fundo escuro do app (`#0B0D11`), verde `#10B981` como marca, logo no fim de todo vídeo, mesma fonte e mesmo estilo de legenda. Telas reais do app em celular bem acabado. Pouco texto por tela, muito espaço.
+- **Prova de movimento:** "Personais de todo o Brasil já organizam a agenda no Diário do Personal", novidades do app ("chegou: aulas em dupla", "novo: lembrete automático no celular do aluno"), bastidores de produto ("o que mudamos esta semana a pedido dos Personais"). **Sem números inventados**: só citar quantidade de usuários, cidades ou resultados se forem reais e o Danilo autorizar.
+- **Linguagem de time e comunidade:** "Personal que trabalha por hora", "a gente constrói junto", pedir sugestões nos comentários e mostrar quando uma sugestão vira função.
+- **Profissional, não anúncio:** mistura de dor real do dia a dia (POV, cena com horário) + conteúdo de gestão que dá status ao Personal (preço da hora, política de faltas, organização) + novidade do produto. App no fim, nunca prometer treino.
+- Continua valendo: dados fictícios, oferta pública de 7 dias.
+
 ## Reels (9:16, 1080x1920, 20–40 s)
 1. Roteiro falado: gancho de dor em 1 frase → virada → demonstração com telas reais → oferta → bordão. Escrever números por extenso quando a voz precisar ("sete dias").
 2. `SSL_CERT_FILE=/root/.ccr/ca-bundle.crt python3 narrar.py roteiro.txt SAIDA` (voz `pt-BR-FranciscaNeural`; o host `speech.platform.bing.com` está liberado no ambiente). **Nunca** usar a voz multilíngue (troca de idioma no meio).
