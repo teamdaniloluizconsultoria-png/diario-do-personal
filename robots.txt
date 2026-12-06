@@ -3,5 +3,6 @@ User-agent: *
 Allow: /
 Disallow: /ferramentas/
 Disallow: /supabase/
+Disallow: /marketing/
 
 Sitemap: https://www.diariodopersonal.com.br/sitemap.xml
