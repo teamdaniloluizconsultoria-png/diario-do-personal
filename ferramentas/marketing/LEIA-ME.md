@@ -58,6 +58,9 @@ Objetivo: o Personal olhar o perfil e querer **fazer parte** (comunidade de Pers
    - Volume: `volumedetect` com média entre −16 e −12 dB (já saiu mudo uma vez com `loudnorm`).
    - Nenhum dia sem horário livre na demonstração.
 
+## Sem carrossel de conta (Danilo, 2026-12-07)
+**Não fazer carrossel (nem Reels) que peça para o Personal fazer conta** ("hora real", "quanto você perde", fórmulas para preencher). As pessoas evitam conta; elas querem saber **se funciona**. Preferir: antes × depois visual, situação do dia a dia, mostrar o app resolvendo, prova (o que muda na rotina), mensagens prontas para copiar, checklists curtos sem números para calcular.
+
 ## Conta matemática: só publicar se fechar (Danilo, 2026-12-07)
 Em 07/12 saiu um carrossel com contagem dobrada (reposição contada como hora extra de aula **e** o deslocamento dela somado de novo). Antes de publicar qualquer conta:
 - Listar cada parcela e perguntar "isso já está contado em outra linha?".

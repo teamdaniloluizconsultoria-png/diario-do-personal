@@ -33,3 +33,5 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - O campeão segue o "6h48" (144 de alcance, 38% de pulo): fala do aluno + horário no 1º quadro.
 - Carrosséis seguem com 3–11 de alcance e nenhum salvamento. Teste de hoje: carrossel de **conta/valor** ("hora real") com slide para preencher, para provocar salvamento e comentário.
 - Teste de hoje no Reels: tema **cobrança** (novo), digitação e apagar no WhatsApp (identificação), app com zoom na tela para dar para ler.
+
+- **Decisão do Danilo (07/12): nada de conta para o público fazer.** Mostrar que funciona, não fazer calcular.
