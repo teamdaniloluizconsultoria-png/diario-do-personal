@@ -10,6 +10,8 @@
 - **Manhã:** 1 Reels + 1 carrossel (tarefa agendada às 6h52, horário de Brasília).
 - **Tarde:** 1 Reels (tarefa agendada às 14h52).
 
+**Antes de tudo, ler `marketing/PAUTA.md`:** pedido do Danilo para o dia tem prioridade sobre a escolha livre de tema.
+
 **Antes de criar, analisar os números** (alcance, views, pulo em 3 s, tempo médio, compartilhamentos, salvamentos) e ler/atualizar `marketing/APRENDIZADOS.md`. Não ficar engessado: mudar de estilo conforme o que os números mostram.
 O Danilo **não revisa antes**: quem revisa é o Claude, quadro a quadro e slide a slide.
 
