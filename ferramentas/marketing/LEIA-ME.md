@@ -53,6 +53,12 @@ Objetivo: o Personal olhar o perfil e querer **fazer parte** (comunidade de Pers
    - Volume: `volumedetect` com média entre −16 e −12 dB (já saiu mudo uma vez com `loudnorm`).
    - Nenhum dia sem horário livre na demonstração.
 
+## Conta matemática: só publicar se fechar (Danilo, 2026-12-07)
+Em 07/12 saiu um carrossel com contagem dobrada (reposição contada como hora extra de aula **e** o deslocamento dela somado de novo). Antes de publicar qualquer conta:
+- Listar cada parcela e perguntar "isso já está contado em outra linha?".
+- Reposição não é aula a mais: o custo é o **horário fixo que ficou vazio**. Deslocamento conta por aula **dada**.
+- Refazer a conta do zero, em outra ordem, e conferir o total e a divisão. Se depender de suposição, dizer no slide ("uns 30 minutos", "exemplo com valores fictícios").
+
 ## Carrossel (4:5, 1080x1350, até 10 slides)
 - Slide 1 = gancho (menos de 8 palavras de título, legível em miniatura, número ou promessa concreta, fundo escuro).
 - Uma ideia por slide, numeração "N/10" e "Arrasta →".

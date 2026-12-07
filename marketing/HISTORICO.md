@@ -9,4 +9,4 @@ Ler antes de criar (não repetir tema, gancho e formato dos últimos 14 dias). A
 | 2026-12-06 | Reels 25 s (tarde) | POV noite: aluno pede reposição às 21h37 no WhatsApp e nem visualiza → aluno agenda sozinho no app | "POV: sua noite de Personal" + relógio 21:37 | (confirmado pelo Danilo; id a preencher na próxima análise) |
 | 2026-12-06 | (id do Reels POV da tarde: 18293549206291945, DgndskLzYsu) | | | |
 | 2026-12-07 | Reels 24 s (manhã) | Cobrança de mensalidade: trava, digita e apaga no WhatsApp → "Cobrar hoje" + mensagem pronta + Pago | "Dia de cobrar aluno 😬" + calendário 07 DEZ | 17917042479664449 |
-| 2026-12-07 | Carrossel 10 | Hora real do Personal (deslocamento, reposições, WhatsApp) + modelo para preencher | "Você cobra R$ 80 a aula. E ganha R$ 40 por hora." | 17913396483669257 |
+| 2026-12-07 | Carrossel 10 | Hora real do Personal (deslocamento, reposições, WhatsApp) + modelo para preencher | "Você cobra R$ 80 a aula. E ganha R$ 43 por hora." (versão corrigida; a 1ª, com conta errada de R$ 40, era 17913396483669257 e deve ser apagada) | 18105133430455200 |
