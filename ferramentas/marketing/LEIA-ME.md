@@ -59,7 +59,7 @@ Objetivo: o Personal olhar o perfil e querer **fazer parte** (comunidade de Pers
    - Nenhum dia sem horário livre na demonstração.
 
 ## Sem carrossel de conta (Danilo, 2026-12-07)
-**Não fazer carrossel (nem Reels) que peça para o Personal fazer conta** ("hora real", "quanto você perde", fórmulas para preencher). As pessoas evitam conta; elas querem saber **se funciona**. Preferir: antes × depois visual, situação do dia a dia, mostrar o app resolvendo, prova (o que muda na rotina), mensagens prontas para copiar, checklists curtos sem números para calcular.
+**Não fazer carrossel (nem Reels) que peça para o Personal fazer conta** ("hora real", "quanto você perde", fórmulas para preencher). As pessoas evitam conta; elas querem saber **se funciona**. Afirmar o benefício de forma direta e simples ("você para de remarcar aula no WhatsApp", "a cobrança sai pronta"), sem mostrar a conta por trás. Só afirmar o que o app faz de verdade e sem números inventados. Preferir: antes × depois visual, situação do dia a dia, mostrar o app resolvendo, prova (o que muda na rotina), mensagens prontas para copiar, checklists curtos sem números para calcular.
 
 ## Conta matemática: só publicar se fechar (Danilo, 2026-12-07)
 Em 07/12 saiu um carrossel com contagem dobrada (reposição contada como hora extra de aula **e** o deslocamento dela somado de novo). Antes de publicar qualquer conta:
