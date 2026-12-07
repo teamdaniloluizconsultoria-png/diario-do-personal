@@ -27,3 +27,9 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Humor e situações reconhecíveis (WhatsApp de noite, aluno que some, "depois a gente repõe").
 - Vídeos curtos (15–25 s) para aumentar o tempo assistido em %.
 - Comparar postagem de manhã × tarde.
+
+## Análise de 2026-12-07
+- Reels POV da noite (06/12, **tarde**): alcance **25**, pulo 54%, 10,6 s de média em 25 s. Reels da manhã do mesmo dia: alcance 9, pulo 60%. **1º sinal: tarde > manhã** e cena POV > lista de funções. Continuar comparando.
+- O campeão segue o "6h48" (144 de alcance, 38% de pulo): fala do aluno + horário no 1º quadro.
+- Carrosséis seguem com 3–11 de alcance e nenhum salvamento. Teste de hoje: carrossel de **conta/valor** ("hora real") com slide para preencher, para provocar salvamento e comentário.
+- Teste de hoje no Reels: tema **cobrança** (novo), digitação e apagar no WhatsApp (identificação), app com zoom na tela para dar para ler.
