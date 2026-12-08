@@ -357,8 +357,13 @@ async function enviar(to: string, msg: { subject: string; html: string; text: st
     html: msg.html,
     text: msg.text,
   };
-  const replyTo = Deno.env.get("EMAIL_REPLY_TO");
+  // EMAIL_REPLY_TO: usa só o endereço de e-mail que estiver no valor (ignora nome, aspas, espaços);
+  // se não houver um e-mail válido, envia sem ele (em 2026-12-08 um valor fora do formato fez o Resend
+  // recusar o e-mail inteiro com 422).
+  const replyRaw = Deno.env.get("EMAIL_REPLY_TO") || "";
+  const replyTo = replyRaw.match(/[^\s<>"',;:()\[\]]+@[^\s<>"',;:()\[\]@]+\.[A-Za-z]{2,}/)?.[0] || "";
   if (replyTo) body.reply_to = replyTo;
+  else if (replyRaw.trim()) console.warn("EMAIL_REPLY_TO sem um e-mail válido; enviando sem reply_to");
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" },
