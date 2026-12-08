@@ -2,8 +2,37 @@
 
 **Meta:** crescer o perfil, cair no Explorar e ganhar seguidores. Público: Personal Trainer presencial com agenda cheia.
 
-**Rotina (pedido do Danilo, 2026-12-06):** todo dia **1 Reels + 1 carrossel**, gerados e publicados pela tarefa agendada das 7h (horário de Brasília).
+**Fases (Danilo, 2026-12-06):**
+- **Até 31/12/2026 — testar tudo:** variar formato (POV, humor, cena real, bastidor, conta/número, mensagem pronta, polêmica leve do dia a dia), duração (15–40 s), gancho e horário. Cada post é um teste com hipótese anotada em `marketing/APRENDIZADOS.md`. Toda semana, resumir lá o que ganhou e o que perdeu.
+- **De janeiro em diante — ganhar dinheiro:** repetir os formatos vencedores e puxar para o teste grátis (link na bio, chamada para o app no fim). Janeiro é volta às aulas e às academias: alunos novos e agenda cheia.
+
+**Rotina (pedido do Danilo, 2026-12-06, atualizado no mesmo dia):** todo dia **2 Reels + 1 carrossel**, **só no @diariodopersonal.app** (nunca no @_daniloluizpersonal nem em outra conta):
+- **Manhã:** 1 Reels + 1 carrossel (tarefa agendada às 6h52, horário de Brasília).
+- **Tarde:** 1 Reels (tarefa agendada às 14h52).
+
+## Personagens animados (todo dia, pedido do Danilo em 08/12)
+- **Por quê:** o Reels "6h48" (`DgXs4dhPH58`, animação com personagens) é o de mais views orgânicas: 172 views, 144 de alcance, 38% de pulo e 11 s vistos em média. Os vídeos só com telas do app ou com texto ficaram entre 5 e 29 de alcance.
+- **Regra:** todo dia, pelo menos 1 Reels em animação com personagens (de preferência o da manhã). O outro pode usar telas do app.
+- **Qualidade do personagem (excelência, nada de boneco palito ou emoji gigante):**
+  - ilustração vetorial em SVG desenhada à mão no HTML, no estilo flat moderno de app/startup: rosto com sombra suave, cabelo com volume, sobrancelha e boca que mudam a expressão (preocupado, irritado, aliviado, sorrindo), roupa de academia (camiseta/regata com a cor da marca, apito ou prancheta para o Personal, celular na mão do aluno), mãos visíveis;
+  - elenco fixo (reaproveitar de um dia para o outro): Personal mulher e Personal homem, aluna e aluno; tons de pele variados;
+  - movimento sempre vivo: piscar a cada 2–4 s, respirar (escala leve do tronco), cabeça acompanhando a fala, boca mexendo enquanto a narração fala por ele, entrada com "squash & stretch" leve; nunca um personagem parado por mais de 1 s;
+  - cenário simples e bonito (academia com espelho, halteres e janela com luz da manhã; sofá à noite), sem poluir, profundidade com 2–3 camadas;
+  - balão de fala/mensagem de WhatsApp grande e legível, dentro das margens seguras.
+- **Revisão (obrigatória antes de publicar):** prancha de contato + pelo menos 6 quadros grandes olhando só os personagens: proporção, rosto não deformado, mãos no lugar, nada cortado pela borda, expressão combinando com a fala. Se algum quadro parecer amador, refazer antes de publicar.
+- Não usar ElevenLabs. A voz é a do `narrar.py`, e o Reels vai com `is_ai_generated: true`.
+
+**Antes de tudo, ler `marketing/PAUTA.md`:** pedido do Danilo para o dia tem prioridade sobre a escolha livre de tema.
+
+**Antes de criar, analisar os números** (alcance, views, pulo em 3 s, tempo médio, compartilhamentos, salvamentos) e ler/atualizar `marketing/APRENDIZADOS.md`. Não ficar engessado: mudar de estilo conforme o que os números mostram.
 O Danilo **não revisa antes**: quem revisa é o Claude, quadro a quadro e slide a slide.
+
+## Reels campeão → patrocínio (Danilo, 2026-12-06)
+Na análise diária, comparar cada Reels com 48 h ou mais de vida com a média do perfil. É **campeão** quando, ao mesmo tempo:
+- alcance **pelo menos 3×** a média dos Reels do perfil;
+- **pulo em 3 s abaixo de 40%** e tempo médio de pelo menos metade da duração;
+- algum **compartilhamento ou salvamento**.
+Quando aparecer um, avisar o Danilo na notificação ("🏆 Reels campeão — vale patrocinar"), com o link, os números e a sugestão de público: Personal Trainer no Brasil, 22–45 anos, interesses em educação física / personal trainer / academia, R$ 10–20 por dia por 5–7 dias. O Danilo é quem patrocina; o Claude não gasta dinheiro.
 
 ## Padrão de exigência: elevadíssimo
 - **Nunca publicar sem revisar.** Se algo não estiver perfeito e não der para corrigir, **não publica** e avisa o motivo.
@@ -15,6 +44,19 @@ O Danilo **não revisa antes**: quem revisa é o Claude, quadro a quadro e slide
 - **Dados fictícios** em tudo (nomes, telefones, Pix de exemplo como `carol@pix.com`). Nunca dados reais de Personais ou alunos.
 - Oferta pública: **7 dias grátis, sem cartão, link na bio** (o convite de 30 dias é só para quem o Danilo escolhe).
 - Assinatura em todo post: *Quem trabalha por hora, não tem tempo pra perder!*
+
+## Cara de empresa de tecnologia fitness bem-sucedida (Danilo, 2026-12-06)
+Objetivo: o Personal olhar o perfil e querer **fazer parte** (comunidade de Personais organizados que crescem), não só "baixar um app".
+- **Visual premium e consistente:** fundo escuro do app (`#0B0D11`), verde `#10B981` como marca, logo no fim de todo vídeo, mesma fonte e mesmo estilo de legenda. Telas reais do app em celular bem acabado. Pouco texto por tela, muito espaço.
+- **Prova de movimento:** "Personais de todo o Brasil já organizam a agenda no Diário do Personal", novidades do app ("chegou: aulas em dupla", "novo: lembrete automático no celular do aluno"), bastidores de produto ("o que mudamos esta semana a pedido dos Personais"). **Sem números inventados**: só citar quantidade de usuários, cidades ou resultados se forem reais e o Danilo autorizar.
+- **Linguagem de time e comunidade:** "Personal que trabalha por hora", "a gente constrói junto", pedir sugestões nos comentários e mostrar quando uma sugestão vira função.
+- **Profissional, não anúncio:** mistura de dor real do dia a dia (POV, cena com horário) + conteúdo de gestão que dá status ao Personal (preço da hora, política de faltas, organização) + novidade do produto. App no fim, nunca prometer treino.
+- Continua valendo: dados fictícios, oferta pública de 7 dias.
+
+## Regras fixas de vídeo (Danilo, 2026-12-07)
+- **Todo Reels tem narração** (voz + legenda), mesmo no formato "só música" das referências.
+- **Margens de corte:** em celular comprido o Instagram corta as laterais. Na página 540×960: nada importante a menos de **70 px da esquerda e da direita**, nem acima de **84 px** (relógio e barra do topo), nem abaixo de **768 px** (legenda e botões).
+- **Horário:** o Reels da tarde só é publicado pela tarefa das 14h52. Se o Danilo mandar um modelo para a tarde, preparar, mandar o arquivo para ele e deixar para publicar às 14h52.
 
 ## Reels (9:16, 1080x1920, 20–40 s)
 1. Roteiro falado: gancho de dor em 1 frase → virada → demonstração com telas reais → oferta → bordão. Escrever números por extenso quando a voz precisar ("sete dias").
@@ -29,6 +71,15 @@ O Danilo **não revisa antes**: quem revisa é o Claude, quadro a quadro e slide
    - O primeiro quadro precisa ter o gancho visível.
    - Volume: `volumedetect` com média entre −16 e −12 dB (já saiu mudo uma vez com `loudnorm`).
    - Nenhum dia sem horário livre na demonstração.
+
+## Sem carrossel de conta (Danilo, 2026-12-07)
+**Não fazer carrossel (nem Reels) que peça para o Personal fazer conta** ("hora real", "quanto você perde", fórmulas para preencher). As pessoas evitam conta; elas querem saber **se funciona**. Afirmar o benefício de forma direta e simples ("você para de remarcar aula no WhatsApp", "a cobrança sai pronta"), sem mostrar a conta por trás. Só afirmar o que o app faz de verdade e sem números inventados. Preferir: antes × depois visual, situação do dia a dia, mostrar o app resolvendo, prova (o que muda na rotina), mensagens prontas para copiar, checklists curtos sem números para calcular.
+
+## Conta matemática: só publicar se fechar (Danilo, 2026-12-07)
+Em 07/12 saiu um carrossel com contagem dobrada (reposição contada como hora extra de aula **e** o deslocamento dela somado de novo). Antes de publicar qualquer conta:
+- Listar cada parcela e perguntar "isso já está contado em outra linha?".
+- Reposição não é aula a mais: o custo é o **horário fixo que ficou vazio**. Deslocamento conta por aula **dada**.
+- Refazer a conta do zero, em outra ordem, e conferir o total e a divisão. Se depender de suposição, dizer no slide ("uns 30 minutos", "exemplo com valores fictícios").
 
 ## Carrossel (4:5, 1080x1350, até 10 slides)
 - Slide 1 = gancho (menos de 8 palavras de título, legível em miniatura, número ou promessa concreta, fundo escuro).

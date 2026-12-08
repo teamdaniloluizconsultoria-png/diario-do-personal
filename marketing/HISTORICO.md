@@ -6,3 +6,9 @@ Ler antes de criar (não repetir tema, gancho e formato dos últimos 14 dias). A
 |---|---|---|---|---|
 | 2026-12-06 | Reels 28 s | Reposição sozinha + presença + cobrança + aviso + 7 dias | "Quantas mensagens por dia pra remarcar aula?" (balões de WhatsApp) | 18168577957544479 |
 | 2026-12-06 | Carrossel 10 | 5 regras de reposição + mensagem pronta para os alunos | "Reposição sem regra te custa R$ 1.540 por mês" | 18106911302036571 |
+| 2026-12-06 | Reels 25 s (tarde) | POV noite: aluno pede reposição às 21h37 no WhatsApp e nem visualiza → aluno agenda sozinho no app | "POV: sua noite de Personal" + relógio 21:37 | (confirmado pelo Danilo; id a preencher na próxima análise) |
+| 2026-12-06 | (id do Reels POV da tarde: 18293549206291945, DgndskLzYsu) | | | |
+| 2026-12-07 | Reels 24 s (manhã) | Cobrança de mensalidade: trava, digita e apaga no WhatsApp → "Cobrar hoje" + mensagem pronta + Pago | "Dia de cobrar aluno 😬" + calendário 07 DEZ | 17917042479664449 |
+| 2026-12-07 | Carrossel 10 | Hora real do Personal (deslocamento, reposições, WhatsApp) + modelo para preencher | "Você cobra R$ 80 a aula. E ganha R$ 43 por hora." (versão corrigida; a 1ª, com conta errada de R$ 40, era 17913396483669257 e deve ser apagada) | 18105133430455200 |
+| 2026-12-07 | Reels 17 s (versão sem narração, publicada às ~10h40 e APAGADA pelo Danilo) | Tela dividida: caderno escrito à mão × app (presença, falta avisada, reposição remarcada pela aluna), só música | "Caderno ou app? 👀" + "o mesmo dia, de dois jeitos" | (id a preencher) |
+| 2026-12-07 | Reels 24 s (tarde, 14h52) | Caderno × app corrigido: narração, margens seguras, metade narrada em destaque | "Caderno ou app? 👀" | (id a preencher) |
