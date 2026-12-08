@@ -37,3 +37,8 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Decisão do Danilo (07/12): nada de conta para o público fazer.** Mostrar que funciona, não fazer calcular.
 
 - 08/12 (Danilo): o "6h48" (`DgXs4dhPH58`) foi o Reels com mais views orgânicas porque era animação com personagens. A partir de agora, todo dia sai 1 Reels animado com personagens de alta qualidade.
+
+## Análise de 2026-12-08
+- Últimos Reels seguem baixos: cobrança (07/12 manhã) alcance 8, pulo 75%; caderno × app (07/12 tarde) alcance 5, pulo 83%. POV noite (06/12 tarde) 26. Telas do app e tela dividida não seguram o começo.
+- O "6h48" (animação + personagens) segue isolado no topo: 144 de alcance, 38% de pulo. **Teste de hoje:** volta da animação com personagens, agora com elenco fixo desenhado com mais acabamento, e debate (repõe ou não repõe?) para puxar comentários.
+- Carrossel de hoje: mensagens prontas para copiar (motivo para salvar), sem conta, com a personagem Carol na capa.
