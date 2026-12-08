@@ -2,7 +2,7 @@
 
 Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 
-## 2026-12-08 (manhã) — Reels de debate: "Aluno faltou: você repõe ou ele perdeu?"
+## ✅ FEITO 2026-12-08 (manhã) — Reels de debate: "Aluno faltou: você repõe ou ele perdeu?"
 - Origem: conversa do Danilo com um Personal experiente, de agenda cheia: "meus alunos sabem que eu não reponho; se faltar, perdeu. Só reponho a aula que EU falto." Padrão comum em quem tem agenda cheia.
 - Objetivo: **comentários** (debate). Mostrar os dois lados com respeito, sem dizer que um está errado. A mensalidade paga o horário reservado.
 - **Ajuste do Danilo (07/12): Reels SÓ de pergunta.** Não encerrar mostrando "os dois jeitos" nem dizendo como o app lida com reposição (ainda não temos o modo "não repõe"). Nada de fechamento sobre reposição no app.

@@ -20,6 +20,7 @@
   - cenário simples e bonito (academia com espelho, halteres e janela com luz da manhã; sofá à noite), sem poluir, profundidade com 2–3 camadas;
   - balão de fala/mensagem de WhatsApp grande e legível, dentro das margens seguras.
 - **Revisão (obrigatória antes de publicar):** prancha de contato + pelo menos 6 quadros grandes olhando só os personagens: proporção, rosto não deformado, mãos no lugar, nada cortado pela borda, expressão combinando com a fala. Se algum quadro parecer amador, refazer antes de publicar.
+- **Elenco pronto:** `modelos/personagens.js` (Lucas, aluno; Marcos, Personal de braços cruzados; Carol, Personal com prancheta; `personagem(CONFIG,'prefixo')` devolve o SVG) e o Reels modelo `modelos/reels-personagens.html` (`anima()` faz piscar, respirar, inclinar a cabeça, mexer a boca nas palavras com `falando()`, sobrancelha e entrada com squash). Novos personagens (aluna, Personal homem jovem etc.) seguem o mesmo molde e ficam no mesmo arquivo.
 - Não usar ElevenLabs. A voz é a do `narrar.py`, e o Reels vai com `is_ai_generated: true`.
 
 **Antes de tudo, ler `marketing/PAUTA.md`:** pedido do Danilo para o dia tem prioridade sobre a escolha livre de tema.
