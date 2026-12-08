@@ -12,7 +12,7 @@
 
 ## Personagens animados (todo dia, pedido do Danilo em 08/12)
 - **Por quê:** o Reels "6h48" (`DgXs4dhPH58`, animação com personagens) é o de mais views orgânicas: 172 views, 144 de alcance, 38% de pulo e 11 s vistos em média. Os vídeos só com telas do app ou com texto ficaram entre 5 e 29 de alcance.
-- **Regra:** todo dia, pelo menos 1 Reels em animação com personagens (de preferência o da manhã). O outro pode usar telas do app.
+- **Regra (Danilo, 08/12):** o **Reels da manhã é sempre animação com personagens** (é o nosso diferencial: as visualizações subiram bem acima da média). O da tarde pode ser de outro estilo, mas pode ter animação também.
 - **Qualidade do personagem (excelência, nada de boneco palito ou emoji gigante):**
   - ilustração vetorial em SVG desenhada à mão no HTML, no estilo flat moderno de app/startup: rosto com sombra suave, cabelo com volume, sobrancelha e boca que mudam a expressão (preocupado, irritado, aliviado, sorrindo), roupa de academia (camiseta/regata com a cor da marca, apito ou prancheta para o Personal, celular na mão do aluno), mãos visíveis;
   - elenco fixo (reaproveitar de um dia para o outro): Personal mulher e Personal homem, aluna e aluno; tons de pele variados;

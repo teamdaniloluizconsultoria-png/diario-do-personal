@@ -14,3 +14,11 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 
 ## Fixo a partir de 2026-12-08 — todo dia um Reels com animação e personagens
 - Pelo menos 1 dos 2 Reels do dia é animação com personagens (de preferência o da manhã). Ver "Personagens animados" no `ferramentas/marketing/LEIA-ME.md`.
+
+## 2026-12-09 (manhã) — Reels animado: "Será que ele vai me pagar hoje?" 💭
+- Pedido do Danilo (08/12). Animação com personagens (elenco de `ferramentas/marketing/modelos/personagens.js`).
+- **Cena:** academia. O aluno treinando (ex.: rosca com halter, braço subindo e descendo, rosto de esforço) e o Personal ao lado acompanhando, sorrindo e contando as repetições. Em cima do Personal, um **balão de pensamento** (bolinhas até a nuvem): "Será que ele vai me pagar hoje? 😬". Dia do vencimento no canto (ex.: 📅 10).
+- **Tensão:** o Personal ensaia na cabeça como cobrar ("como eu falo sem parecer chato?"), sorriso amarelo, a nuvem cresce.
+- **Solução (só o que o app faz de verdade):** no Diário do Personal, a caixa **Cobrar hoje** mostra quem vence no dia; um toque em **Cobrar** abre o WhatsApp com a mensagem **educada e cordial** já pronta, com o nome do aluno e o valor ("Oi, Lucas! Lembrete: a mensalidade de R$ 350,00 vence em 10/12. Qualquer dúvida, me chama."); pagou → **Pago** em 1 toque. O aluno também vê a sua chave Pix no app dele. Mostrar a mensagem chegando no celular do aluno, ele sorri e paga. O Personal relaxa e volta a acompanhar o treino.
+- Fechamento: "Cobrança sem constrangimento." + 7 dias grátis, sem cartão, link na bio + bordão.
+- Narração, margens seguras, legenda palavra a palavra. Pergunta na legenda: "Qual a sua maior dificuldade na hora de cobrar?"
