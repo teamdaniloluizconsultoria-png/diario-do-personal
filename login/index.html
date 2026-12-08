@@ -1183,7 +1183,8 @@ var ui={role:'p',tab:'agenda',date:'',repDow:null,aluno:null,editAlunoId:null,ed
 /* Link direto da página de vendas: /login/?cadastro=personal abre o cadastro de Personal.
    Link de convite: /login/?convite=<CÓDIGO> abre o cadastro de Personal com o teste do convite (ex.: 30 dias).
    O servidor confere o código (convite_personal_dias) e aplica os dias no cadastro; o app só mostra.
-   O código fica guardado 7 dias neste aparelho (diario_convite), para quem volta depois sem o link. */
+   O código fica guardado 7 dias neste aparelho (diario_convite), para quem volta depois sem o link;
+   quem chega pelos botões do site (?cadastro=personal, sem convite) volta aos 7 dias e o convite guardado é apagado. */
 var CONVITE_RE=/^[A-Z0-9][A-Z0-9-]{5,39}$/;
 var CONVITE='';
 (function(){
@@ -1194,6 +1195,9 @@ var CONVITE='';
     if(CONVITE_RE.test(c)){
       CONVITE=c;ui.authMode='signup';ui.authRole='personal';
       try{localStorage.setItem('diario_convite',JSON.stringify({c:c,ate:Date.now()+7*86400000}))}catch(e){}
+    }else if(q.get('cadastro')==='personal'){
+      /* Veio pelos botões do site (7 dias): esquece um convite guardado neste aparelho */
+      try{localStorage.removeItem('diario_convite')}catch(e){}
     }else{
       try{
         var g=JSON.parse(localStorage.getItem('diario_convite')||'null');
