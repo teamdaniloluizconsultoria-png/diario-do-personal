@@ -35,3 +35,5 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Teste de hoje no Reels: tema **cobrança** (novo), digitação e apagar no WhatsApp (identificação), app com zoom na tela para dar para ler.
 
 - **Decisão do Danilo (07/12): nada de conta para o público fazer.** Mostrar que funciona, não fazer calcular.
+
+- 08/12 (Danilo): o "6h48" (`DgXs4dhPH58`) foi o Reels com mais views orgânicas porque era animação com personagens. A partir de agora, todo dia sai 1 Reels animado com personagens de alta qualidade.
