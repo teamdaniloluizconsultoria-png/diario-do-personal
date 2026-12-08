@@ -42,3 +42,14 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Últimos Reels seguem baixos: cobrança (07/12 manhã) alcance 8, pulo 75%; caderno × app (07/12 tarde) alcance 5, pulo 83%. POV noite (06/12 tarde) 26. Telas do app e tela dividida não seguram o começo.
 - O "6h48" (animação + personagens) segue isolado no topo: 144 de alcance, 38% de pulo. **Teste de hoje:** volta da animação com personagens, agora com elenco fixo desenhado com mais acabamento, e debate (repõe ou não repõe?) para puxar comentários.
 - Carrossel de hoje: mensagens prontas para copiar (motivo para salvar), sem conta, com a personagem Carol na capa.
+
+### Reels animado de 08/12 ("repõe ou não repõe?"), print do Danilo às 08h57 (~1h30 no ar)
+- **135 views, 107 contas** em 1h30 (o Reels típico do perfil fica perto de 10 nas primeiras 6 h). 99% vieram da aba Reels, ou seja, de quem **não** segue.
+- Pulo **40%** ("mais baixo" que o normal do perfil). Tempo médio de **11 s em 22 s** (metade do vídeo).
+- Retenção: cai de 100% para ~60% nos **2 primeiros segundos**, fica **estável em ~50% até 17 s** (a história segura) e despenca no final ("E você?" + bordão).
+- 0 comentários, compartilhamentos e salvamentos, apesar do pedido de comentário.
+- **Conclusões para os próximos animados:**
+  1. **Movimento já no quadro 0:** personagem se mexendo, balão entrando ou algo acontecendo. No 1º segundo não pode haver tela parada.
+  2. **Final curto:** depois da virada, no máximo 2–3 s. A pergunta entra **antes** do fim, ainda dentro da história. Bordão e logo rápidos, ou em loop com a primeira cena.
+  3. **Comentário fácil:** pedir uma resposta de 1 toque ("responde com 🔁 ou 🚫") e repetir na tela por mais tempo. Testar uma pergunta mais pessoal ("já levou calote de aluno?").
+- Ainda não é "campeão" (falta compartilhamento ou salvamento). Rever em 48 h.
