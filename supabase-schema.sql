@@ -2754,7 +2754,7 @@ SELECT cron.schedule('lembretes-alunos', '0 23 * * *', $$SELECT public.lembretes
 --   teste_d7  — 7º dia (faltam 1): o teste termina amanhã
 --   teste_fim — dia seguinte ao fim: os dados continuam salvos, como voltar
 -- O texto fica na Edge Function emails-personal; cada tipo sai uma vez só (tabela emails_enviados).
--- O envio diário é ligado à parte, depois da aprovação dos textos (e junto com o app novo no ar):
+-- Envio diário LIGADO em 2026-12-08 (migration 20261208_ligar_emails_teste_gratis):
 --   SELECT cron.schedule('emails-teste-gratis', '0 12 * * *', $$SELECT public.emails_teste_do_dia()$$);
 --   (12:00 UTC = 09:00 em São Paulo)
 
