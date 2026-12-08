@@ -53,3 +53,9 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
   2. **Final curto:** depois da virada, no máximo 2–3 s. A pergunta entra **antes** do fim, ainda dentro da história. Bordão e logo rápidos, ou em loop com a primeira cena.
   3. **Comentário fácil:** pedir uma resposta de 1 toque ("responde com 🔁 ou 🚫") e repetir na tela por mais tempo. Testar uma pergunta mais pessoal ("já levou calote de aluno?").
 - Ainda não é "campeão" (falta compartilhamento ou salvamento). Rever em 48 h.
+
+## Análise de 2026-12-08 (tarde)
+- Reels animado da manhã ("repõe ou não repõe?") às ~15h: **116 de alcance, 152 views, pulo 40%, 12 s de média em 22 s**; 0 compartilhamentos, salvamentos e comentários.
+- **Manhã × tarde até agora:** os Reels da tarde ficaram em 6 (caderno × app, 07/12) e 26 (POV noite, 06/12). Os da manhã: 8–9 com telas do app e 116–144 com animação. O que muda o jogo é o **formato** (animação com personagens), não o horário.
+- Carrossel de hoje (mensagens prontas): alcance 3, sem salvamentos até agora. Carrossel segue sem trazer alcance.
+- **Teste de hoje à tarde:** animação também à tarde (Carol), tema sazonal (dezembro, aluno viajando) e uma função real (pausar aluno). Movimento no quadro 0 ("digitando…"), pergunta SIM/NÃO no meio da história e final de ~3 s. Comparar com a manhã em 24–48 h.
