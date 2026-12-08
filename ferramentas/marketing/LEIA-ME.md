@@ -23,6 +23,8 @@
 - **Elenco pronto:** `modelos/personagens.js` (Lucas, aluno; Marcos, Personal de braços cruzados; Carol, Personal com prancheta; `personagem(CONFIG,'prefixo')` devolve o SVG) e o Reels modelo `modelos/reels-personagens.html` (`anima()` faz piscar, respirar, inclinar a cabeça, mexer a boca nas palavras com `falando()`, sobrancelha e entrada com squash). Novos personagens (aluna, Personal homem jovem etc.) seguem o mesmo molde e ficam no mesmo arquivo.
 - Não usar ElevenLabs. A voz é a do `narrar.py`, e o Reels vai com `is_ai_generated: true`.
 
+**Estudo do algoritmo:** ler `marketing/ESTUDO-EXPLORAR.md` (envios por alcance, retenção, série com personagens, palavras-chave) e aplicar o plano de ação em todo post. Atualizar o estudo toda semana.
+
 **Antes de tudo, ler `marketing/PAUTA.md`:** pedido do Danilo para o dia tem prioridade sobre a escolha livre de tema.
 
 **Antes de criar, analisar os números** (alcance, views, pulo em 3 s, tempo médio, compartilhamentos, salvamentos) e ler/atualizar `marketing/APRENDIZADOS.md`. Não ficar engessado: mudar de estilo conforme o que os números mostram.
