@@ -59,3 +59,10 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Manhã × tarde até agora:** os Reels da tarde ficaram em 6 (caderno × app, 07/12) e 26 (POV noite, 06/12). Os da manhã: 8–9 com telas do app e 116–144 com animação. O que muda o jogo é o **formato** (animação com personagens), não o horário.
 - Carrossel de hoje (mensagens prontas): alcance 3, sem salvamentos até agora. Carrossel segue sem trazer alcance.
 - **Teste de hoje à tarde:** animação também à tarde (Carol), tema sazonal (dezembro, aluno viajando) e uma função real (pausar aluno). Movimento no quadro 0 ("digitando…"), pergunta SIM/NÃO no meio da história e final de ~3 s. Comparar com a manhã em 24–48 h.
+
+## Análise de 2026-12-09 (manhã)
+- Reels animado de 08/12 manhã ("repõe ou não repõe?"): **119 de alcance, 166 views, pulo 42,9%, 11,7 s de média**; 0 compartilhamentos/salvamentos. O "6h48" segue com 144 de alcance e 37,7% de pulo.
+- Reels animado de 08/12 tarde (Carol, "Dezembro"): **alcance 5, pulo 80%** (dados ainda do 1º dia). **Animação sozinha não garante alcance:** nos que deram certo, o quadro 0 já tinha a dor em texto grande (a mensagem do aluno ou a pergunta) e um horário/relógio. No da tarde, o começo era a personagem digitando, sem a frase da dor legível.
+- Carrosséis seguem com 4–11 de alcance e 0 salvamentos.
+- **Hoje (Reels):** a frase do gancho ("Será que ele vai me pagar hoje? 😬") já aparece em texto grande no quadro 0, com o aluno em movimento (rosca), contador de repetições e "📅 VENCE HOJE". Pergunta para comentar com 3 opções de 1 palavra (vergonha / esqueço / aluno enrola), **antes** da solução. Final encurtado: o bordão ficou só em texto no último cartão (~3 s depois de "Pago, em um toque"), 23,4 s no total.
+- **Hoje (carrossel):** checklist sazonal (antes das festas), com 1 mensagem pronta para copiar (slide 8) e pedido de "salve e mande para um colega". Teste: tema de calendário/época funciona melhor para salvar do que regra?
