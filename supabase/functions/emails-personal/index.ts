@@ -4,6 +4,8 @@
 //   - Edge Function kiwify-webhook            -> { tipo: "assinatura", email, plano, ate }
 //   - cron emails-teste-gratis (pg_net)       -> { tipo: "teste_d3" | "teste_d5" | "teste_d7" | "teste_fim", user_id }
 //     (e-mails durante o teste grátis; cada tipo sai uma vez só, controlado pela tabela emails_enviados)
+//   - cron avisos-personais-inativos (pg_net) -> { tipo: "inativo", user_id }
+//     (7+ dias sem abrir o app; um por período parado, controlado por personais.aviso_inativo_em)
 // Autenticação: header x-webhook-key = secret WEBHOOK_KEY. Deploy com verify_jwt = false.
 //
 // Secrets:
@@ -346,6 +348,33 @@ function emailTeste(tipo: string, p: Personal, pr: Progresso): { subject: string
   return { subject, html: layout(subject, pre, corpo), text: text.join("\n") };
 }
 
+// ---------- e-mail: 7+ dias sem abrir o app ----------
+function emailInativo(p: Personal, pr: Progresso): { subject: string; html: string; text: string } {
+  const nome = primeiroNome(p.nome_profissional);
+  const subject = `${nome}, não abandone a sua agenda`;
+  const pre = "A gestão dos seus alunos na palma da mão: volte a usar o Diário do Personal.";
+  const seus = pr.alunos > 0
+    ? `Seus <b>${plural(pr.alunos, "aluno", "alunos")}</b>${pr.horarios > 0 ? ` e os <b>${plural(pr.horarios, "horário", "horários")}</b> da semana` : ""} continuam lá, do jeito que você deixou.`
+    : "Tudo o que você começou continua salvo, do jeito que você deixou.";
+  const corpo =
+    `<h1 style="margin:0 0 14px;font-size:24px;line-height:1.25;">Ei, ${esc(nome)}, não abandone a sua agenda!</h1>` +
+    `<p style="margin:0 0 14px;">Faz mais de uma semana que você não abre o Diário do Personal. ${seus}</p>` +
+    `<p style="margin:0 0 14px;">Tenha a gestão dos seus alunos <b>na palma da mão</b>: presença em 1 toque, reposições que o aluno agenda sozinho e a cobrança do mês pronta no WhatsApp.</p>` +
+    botao("Abrir minha agenda", APP_URL + "/") +
+    `<p style="margin:0 0 14px;">Travou em alguma parte ou algo não funcionou como você esperava? <b>Responda este e-mail</b> que a gente ajuda.</p>` +
+    `<p style="margin:12px 0 0;">Bons treinos!<br><b>Equipe Diário do Personal</b></p>` +
+    `<p style="margin:22px 0 0;color:#8E8E93;font-size:12.5px;">Você recebe este e-mail porque tem uma conta no Diário do Personal e está há mais de 7 dias sem abrir o app.</p>`;
+  const text = [
+    `Ei, ${nome}, não abandone a sua agenda!`,
+    "Faz mais de uma semana que você não abre o Diário do Personal. Tudo continua salvo, do jeito que você deixou.",
+    "Tenha a gestão dos seus alunos na palma da mão: presença em 1 toque, reposições que o aluno agenda sozinho e a cobrança do mês pronta no WhatsApp.",
+    `Abrir minha agenda: ${APP_URL}/`,
+    "Travou em alguma parte? Responda este e-mail que a gente ajuda.",
+    "", "Equipe Diário do Personal",
+  ];
+  return { subject, html: layout(subject, pre, corpo), text: text.join("\n") };
+}
+
 // ---------- envio ----------
 async function enviar(to: string, msg: { subject: string; html: string; text: string }): Promise<string> {
   const key = Deno.env.get("RESEND_API_KEY") || "";
@@ -419,6 +448,11 @@ Deno.serve(async (req) => {
         }
         return Response.json({ ok: true, resultado });
       }
+      // {"modelos":"inativo"}: o aviso de 7+ dias sem abrir o app
+      if (body.modelos === "inativo") {
+        const m = emailInativo(exemplo, { alunos: 8, horarios: 14, alunos_no_app: 5 });
+        return Response.json({ ok: true, resultado: { inativo: await enviar(to, { ...m, subject: "[TESTE] " + m.subject }) } });
+      }
       const m1 = emailBoasVindas(exemplo);
       const m2 = emailAssinatura(exemplo, "mensal", exemplo.assinatura_ate);
       const r1 = await enviar(to, { ...m1, subject: "[TESTE] " + m1.subject });
@@ -481,6 +515,21 @@ Deno.serve(async (req) => {
       }
       if (res !== "enviado") await sb.from("emails_enviados").delete().eq("user_id", p.user_id).eq("tipo", tipo);
       return Response.json({ ok: true, resultado: res });
+    }
+
+    if (tipo === "inativo") {
+      const { data, error } = await sb.rpc("personal_para_email", { p_user_id: body.user_id ?? null, p_email: null });
+      if (error) throw error;
+      const p = (data as Personal[] | null)?.[0];
+      if (!p) return Response.json({ ok: true, resultado: "personal_nao_encontrado" });
+      const { data: prog, error: errProg } = await sb.rpc("progresso_personal", { p_user_id: p.user_id });
+      if (errProg) throw errProg;
+      const linha = (prog as Progresso[] | null)?.[0];
+      const pr: Progresso = { alunos: Number(linha?.alunos || 0), horarios: Number(linha?.horarios || 0), alunos_no_app: Number(linha?.alunos_no_app || 0) };
+      const msg = emailInativo(p, pr);
+      if (preview) return new Response(msg.html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+      if (p.is_super_admin) return Response.json({ ok: true, resultado: "admin" });
+      return Response.json({ ok: true, resultado: await enviar(p.email, msg) });
     }
 
     return Response.json({ ok: false, resultado: "tipo_desconhecido" }, { status: 400 });
