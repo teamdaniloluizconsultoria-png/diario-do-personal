@@ -1576,6 +1576,50 @@ async function definirVagas(n){
   await salvar();
 }
 
+/* ---------- prazo do aviso de falta ----------
+   O Personal escolhe a antecedência mínima (app_config 'falta_antecedencia_horas'; 0 = sem prazo, o padrão).
+   Aviso do aluno em cima da hora continua valendo (o horário fica livre), mas sem crédito (presencas.sem_credito).
+   Mesma regra de registrar_presenca / _falta_antecedencia no banco: ao mudar uma, mudar a outra. */
+var FALTA_H_OPCOES=[0,1,2,3,6,12,24];
+function faltaHValida(v){
+  var n=parseInt(String(v==null?'':v).trim(),10);
+  return FALTA_H_OPCOES.indexOf(n)>=0?n:0;
+}
+function faltaH(){return faltaHValida(S.faltaH)}
+function horasTxt(h){return h===1?'1 hora':h+' horas'}
+function avisoForaDoPrazo(data,hora){
+  var h=faltaH();if(!h)return false;
+  var p=String(data).split('-'),q=normTime(hora).split(':');
+  var aula=new Date(+p[0],+p[1]-1,+p[2],+q[0],+q[1]);
+  return aula.getTime()-Date.now()<h*3600000;
+}
+function semCredNota(it,st,aluno){
+  if(st!=='j'||it.rep||!S.semCred||!S.semCred[it.k])return '';
+  return '<div class="mut" style="margin-top:8px;font-size:13px">⏱️ '+(aluno
+    ?'Aviso com menos de '+horasTxt(faltaH()||1)+' de antecedência: não gera crédito de reposição.'
+    :'Avisou em cima da hora: sem crédito de reposição. Se quiser repor mesmo assim, use <b>Conceder crédito de aula</b> em Reposições.')+'</div>';
+}
+function faltaPrazoCard(){
+  var h=faltaH();
+  return '<div class="card"><div class="row"><b>⏱️ Prazo para avisar falta</b><span class="tag '+(h?'ok':'')+'">'+(h?'Mínimo '+horasTxt(h):'Sem prazo')+'</span></div>'+
+    '<div class="mut" style="margin-top:4px;font-size:14px">'+(h
+      ?'O aluno que avisar com menos de <b>'+horasTxt(h)+'</b> de antecedência ainda consegue avisar (você fica sabendo e o horário fica livre), mas <b>não ganha crédito de reposição</b>. O app mostra a regra para ele antes de confirmar.'
+      :'Hoje o aviso de falta vale até o horário da aula e sempre gera crédito de reposição. Escolha uma antecedência mínima se quiser que aviso em cima da hora não dê direito a repor.')+'</div>'+
+    '<div class="dow-pills vagas-pills">'+FALTA_H_OPCOES.map(function(n){
+      return '<button class="'+(n===h?'on':'')+'" onclick="definirFaltaH('+n+')">'+(n===0?'Sem prazo':n+' h')+'</button>';
+    }).join('')+'</div></div>';
+}
+async function definirFaltaH(n){
+  if(!OWNER||!UID)return;
+  n=faltaHValida(n);
+  if(n===faltaH())return;
+  var antes=S.faltaH;
+  S.faltaH=n;snap();
+  var res=await sb.from('app_config').upsert({personal_id:UID,chave:'falta_antecedencia_horas',valor:String(n)},{onConflict:'personal_id,chave'});
+  if(res.error){S.faltaH=antes;snap();werr(res.error.message);return}
+  toast(n?'✅ Aviso de falta: mínimo de '+horasTxt(n)+' para gerar reposição':'✅ Aviso de falta sem prazo mínimo');
+}
+
 /* ---------- menu lateral do Personal ---------- */
 function openDrawer(){
   ui.drawer=true;ui.qm=null;ui.tut=null;
@@ -1618,6 +1662,7 @@ function drawerContent(){
   if(ui.qm)return h+qmView(ui.qm);
   h+='<div class="drawer-sec">Minha semana</div><div class="qm-list"><button type="button" class="qm-btn" onclick="abrirMonteSemana()"><span class="ic">📅</span><span class="tx"><b>Monte sua semana</b><span>Horário por horário, só o nome do aluno</span></span><span class="go">›</span></button></div>';
   h+='<div class="drawer-sec">Aulas em dupla ou grupo</div>'+vagasCard();
+  h+='<div class="drawer-sec">Regra de faltas</div>'+faltaPrazoCard();
   h+='<div class="drawer-sec">Mensagens rápidas</div><div class="qm-list">'+Object.keys(QM).map(function(k){
     var q=QM[k];
     return '<button type="button" class="qm-btn" onclick="ui.qm=\''+k+'\';renderDrawer();var p=document.querySelector(\'.drawer-panel\');if(p)p.scrollTop=0"><span class="ic">'+q.ic+'</span><span class="tx"><b>'+q.t+'</b><span>'+q.d+'</span></span><span class="go">›</span></button>';
@@ -2043,18 +2088,29 @@ async function persistFeedState(){
 }
 
 /* ---------- escrita no banco (Supabase) ---------- */
-async function setReg(k,t,rep,a,date){
+async function setReg(k,t,rep,a,date,confirmado){
   var cur=S.reg[k],nt=cur===t?null:t;
   var parts=k.split('|');
   var aulaDate=rep?(S.rep.find(function(r){return r.id===k.slice(1)})||{}).data||date:date;
   var aulaHora=rep?(S.rep.find(function(r){return r.id===k.slice(1)})||{}).h:(parts[2]||'07:00');
-  if((!OWNER||ui.role==='a')&&aulaDate<hoje()){
+  var ehAluno=!OWNER||ui.role==='a';
+  if(ehAluno&&aulaDate<hoje()){
     showMsg('Não é possível alterar registros de datas passadas.');
     return;
   }
+  /* Prazo do aviso de falta (escolhido pelo Personal): em cima da hora o aviso vale, mas sem crédito */
+  var semCredito=false;
+  if(ehAluno&&!rep&&nt==='j'&&faltaH()>0&&avisoForaDoPrazo(aulaDate,aulaHora)){
+    semCredito=true;
+    if(!confirmado){
+      showMsg('Seu Personal pede o aviso de falta com pelo menos '+horasTxt(faltaH())+' de antecedência. Faltam menos de '+horasTxt(faltaH())+' para esta aula, então o aviso fica registrado, mas não gera crédito de reposição. Avisar mesmo assim?',function(){setReg(k,t,rep,a,date,true)});
+      return;
+    }
+  }
   /* Resposta instantânea: mostra na tela já; salva em seguida e desfaz se o servidor recusar */
-  var antes=S.reg[k];
+  var antes=S.reg[k],antesSem=!!S.semCred[k];
   if(nt)S.reg[k]=nt;else delete S.reg[k];
+  if(semCredito)S.semCred[k]=true;else if(!nt||!ehAluno)delete S.semCred[k];
   snap();
   var res=await sb.rpc('registrar_presenca',{
     p_aluno_id:a,
@@ -2065,13 +2121,14 @@ async function setReg(k,t,rep,a,date){
   });
   if(res.error){
     if(antes)S.reg[k]=antes;else delete S.reg[k];
+    if(antesSem)S.semCred[k]=true;else delete S.semCred[k];
     snap();
     werr(res.error.message);
     return;
   }
-  if(!OWNER||ui.role==='a'){
+  if(ehAluno){
     var dtLabel=fd(aulaDate)+' às '+normTime(aulaHora);
-    if(nt==='j')await pushAlunoNotif(a,'Avisou que vai faltar ('+dtLabel+')');
+    if(nt==='j')await pushAlunoNotif(a,'Avisou que vai faltar ('+dtLabel+')'+(S.semCred[k]?' · aviso com menos de '+horasTxt(faltaH())+', sem reposição':''));
     else if(cur==='j'&&!nt)await pushAlunoNotif(a,'Desfez o aviso de falta ('+dtLabel+')');
   }
   refreshAll();
@@ -3266,11 +3323,11 @@ function itemCard(it,date,aluno){
 function stBtns(it,date,aluno,st){
   var fut=date>=hoje();
   if(aluno){
-    if(!fut||it.rep)return st?'<div style="margin-top:8px"><span class="tag '+stCls(st)+'">'+stTxt(st)+'</span></div>':'';
-    return '<div class="btns"><button class="b sm j '+(st==='j'?'on':'')+'" onclick="setReg(\''+it.k+'\',\'j\',false,\''+it.a+'\',\''+date+'\')">'+(st==='j'?'Falta avisada · desfazer':'Avisar que vou faltar')+'</button></div>';
+    if(!fut||it.rep)return st?'<div style="margin-top:8px"><span class="tag '+stCls(st)+'">'+stTxt(st)+'</span></div>'+semCredNota(it,st,true):'';
+    return '<div class="btns"><button class="b sm j '+(st==='j'?'on':'')+'" onclick="setReg(\''+it.k+'\',\'j\',false,\''+it.a+'\',\''+date+'\')">'+(st==='j'?'Falta avisada · desfazer':'Avisar que vou faltar')+'</button></div>'+semCredNota(it,st,true);
   }
   var bt=function(code,cls,lbl){return '<button class="b sm '+cls+' '+(st===code?'on':'')+'" onclick="setReg(\''+it.k+'\',\''+code+'\','+it.rep+',\''+it.a+'\',\''+date+'\')">'+lbl+'</button>'};
-  return '<div class="btns">'+bt('p','ok','Presente')+bt('f','bad','Faltou')+bt('j','j','Falta avisada')+'</div>';
+  return '<div class="btns">'+bt('p','ok','Presente')+bt('f','bad','Faltou')+bt('j','j','Falta avisada')+'</div>'+semCredNota(it,st,false);
 }
 function chip(x){return '<span class="chip">'+DOW[x.dow].slice(0,3)+' '+x.h+'<button onclick="rmAula(\''+x.id+'\')" aria-label="Remover horário">×</button></span>'}
 function finCard(a){
@@ -3285,7 +3342,9 @@ function finCard(a){
 }
 function regrasCard(){
   return '<div class="card"><h3>Regras de reposição e faltas</h3><ul class="rules">'+
-    '<li>Avise a falta aqui no app <b>antes do horário do treino</b>: a aula vira um crédito para repor. Quanto antes você avisar, melhor para o seu Personal reorganizar a agenda.</li>'+
+    (faltaH()>0
+      ?'<li>Avise a falta aqui no app com pelo menos <b>'+horasTxt(faltaH())+' de antecedência</b>: a aula vira um crédito para repor. Aviso com menos de '+horasTxt(faltaH())+' fica registrado para o seu Personal, mas <b>não gera reposição</b>.</li>'
+      :'<li>Avise a falta aqui no app <b>antes do horário do treino</b>: a aula vira um crédito para repor. Quanto antes você avisar, melhor para o seu Personal reorganizar a agenda.</li>')+
     '<li>Falta sem aviso não gera crédito de reposição.</li>'+
     '<li>Você tem até <b>15 dias</b> a partir da data da falta para fazer a reposição. Depois disso, o crédito expira. Nas aulas extras, vale a validade mostrada no crédito.</li>'+
     '<li>A reposição é marcada com pelo menos <b>12 horas de antecedência</b>, em um dos horários livres.</li></ul></div>';
@@ -4464,11 +4523,11 @@ async function refreshAll(){
       myPersonalId=UID;
       var r2=await Promise.all([
         sb.from('vinculos').select('user_id,aluno_id,personal_id').eq('personal_id',UID),
-        sb.from('app_config').select('chave,valor').eq('personal_id',UID).in('chave',['rep_slots_dow','vagas_horario','lembretes_alunos']),
+        sb.from('app_config').select('chave,valor').eq('personal_id',UID).in('chave',['rep_slots_dow','vagas_horario','lembretes_alunos','falta_antecedencia_horas']),
         sb.from('alunos').select('id,nome,tipo,valor,venc,pausa_inicio,pausa_fim,convite_em').eq('personal_id',UID),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('personal_id',UID),
         sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade').eq('personal_id',UID),
-        sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao').eq('personal_id',UID).gte('data',presDesde),
+        sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao,sem_credito').eq('personal_id',UID).gte('data',presDesde),
         sb.from('pagamentos').select('aluno_id,mes').eq('personal_id',UID),
         sb.from('contatos').select('aluno_id,telefone').eq('personal_id',UID),
         sb.from('codigos_acesso').select('aluno_id,codigo').eq('personal_id',UID),
@@ -4495,11 +4554,11 @@ async function refreshAll(){
       var aId=vin.aluno_id;
       var r3=await Promise.all([
         sb.from('personais').select('user_id,nome_profissional,whatsapp,pix_key').eq('user_id',myPersonalId).maybeSingle(),
-        sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow','vagas_horario','lembretes_alunos']),
+        sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow','vagas_horario','lembretes_alunos','falta_antecedencia_horas']),
         sb.from('alunos').select('id,nome,tipo,valor,venc,pausa_inicio,pausa_fim').eq('id',aId),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('aluno_id',aId),
         sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade').eq('aluno_id',aId),
-        sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao').eq('aluno_id',aId).gte('data',presDesde),
+        sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao,sem_credito').eq('aluno_id',aId).gte('data',presDesde),
         sb.from('pagamentos').select('aluno_id,mes').eq('aluno_id',aId),
         sb.rpc('agenda_ocupacao_personal'),
         sb.from('metas_concluidas').select('meta').eq('user_id',UID),
@@ -4515,6 +4574,7 @@ async function refreshAll(){
 
     S.repSlots={};
     S.vagas=1;
+    S.faltaH=0;
     S.lembAlunos={aula:true,credito:true,mensalidade:true};
     (cfgRes.data||[]).forEach(function(row){
       if(row.chave==='rep_slots_dow'&&row.valor){
@@ -4524,6 +4584,8 @@ async function refreshAll(){
         }catch(e){}
       }else if(row.chave==='vagas_horario'){
         S.vagas=vagasValidas(row.valor);
+      }else if(row.chave==='falta_antecedencia_horas'){
+        S.faltaH=faltaHValida(row.valor);
       }else if(row.chave==='lembretes_alunos'&&row.valor){
         try{
           var lc=JSON.parse(row.valor);
@@ -4556,10 +4618,12 @@ async function refreshAll(){
       return {id:r.id,a:r.aluno_id,orig:r.falta_data||null,origH:r.falta_hora?normTime(r.falta_hora):null,data:r.data||null,h:r.hora?normTime(r.hora):null,manual:r.origem==='manual',validade:r.validade||null,motivo:OWNER?(motivos[r.id]||''):''};
     });
     S.reg={};
+    S.semCred={};
     (presRes.data||[]).forEach(function(p){
       var hh=normTime(p.hora);
       var k=p.aluno_id+'|'+p.data+'|'+hh;
       S.reg[k]=p.status;
+      if(p.sem_credito&&!p.is_reposicao)S.semCred[k]=true;
       if(p.is_reposicao){
         var matched=S.rep.find(function(r){return r.a===p.aluno_id&&r.data===p.data&&r.h===hh});
         if(matched)S.reg['R'+matched.id]=p.status;
