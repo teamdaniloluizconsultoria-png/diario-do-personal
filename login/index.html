@@ -2693,6 +2693,15 @@ function checarMetas(){
   if(cur.L.every(function(m){return m.ok}))toast('🎉 Primeiros passos concluídos!');
   else toast('✅ Meta concluída: '+novas[novas.length-1].t);
 }
+/* Último uso do Personal (só a data, sem a ação): no máximo 1 gravação por hora; com 7+ dias parado, o servidor manda um aviso */
+var usoGravadoEm=0;
+function registrarUso(){
+  if(!OWNER||!UID||document.visibilityState!=='visible')return;
+  var agora=Date.now();
+  if(agora-usoGravadoEm<3600000)return;
+  usoGravadoEm=agora;
+  sb.rpc('registrar_uso').then(function(r){if(r&&r.error)usoGravadoEm=0},function(){usoGravadoEm=0});
+}
 /* Primeira vez que a conta abre o app pelo ícone da Tela de Início */
 async function registrarMetaInstalado(){
   if(metaInstPedida||!UID||!isStandalone()||(S.metas&&S.metas.app_instalado))return;
@@ -3944,6 +3953,14 @@ function convitesCard(){
   });
   return h+'</div>';
 }
+/* Painel: há quantos dias o Personal não abre o app (7+ dias = aviso automático pelo servidor) */
+function usoChip(p){
+  if(!p.ultimo_uso_em)return '';
+  var dias=Math.floor((Date.now()-new Date(p.ultimo_uso_em).getTime())/86400000);
+  if(dias<1)return '<span class="ok">🟢 Usou hoje</span>';
+  if(dias<7)return '<span class="ok">🕒 Último uso há '+diasTxt(dias)+'</span>';
+  return '<span>😴 Sumido há '+diasTxt(dias)+'</span>';
+}
 function vAdminPersonais(){
   var list=S.adminPersonais||[];
   var t=hoje(),per=ui.admPer||'30',desde='';
@@ -4015,6 +4032,7 @@ function vAdminPersonais(){
         chip(mt[5],'🔁 Reposição')+
         chip(nMt===mt.length,'🎯 '+nMt+' de '+mt.length+' passos')+
         (p.convite?chip(true,'🎁 Veio pelo convite'):'')+
+        usoChip(p)+
       '</div>'+
       (w?'<div class="btns"><button class="b sm wa" data-url="'+esc(waLink(w,'Oi'+(np?' '+np:'')+'! Tudo bem? Como está sendo usar o Diário do Personal?'))+'" onclick="window.open(this.getAttribute(\'data-url\'),\'_blank\',\'noopener\')">WhatsApp</button></div>':'')+
       '</div>';
@@ -4574,6 +4592,7 @@ async function refreshAll(){
     if(!notified){notified=true;notify()}
     snap();
     registrarMetaInstalado();
+    registrarUso();
   }finally{
     isRefreshing=false;
     if(refreshQueued){refreshQueued=false;setTimeout(refreshAll,120)}

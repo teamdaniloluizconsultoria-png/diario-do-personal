@@ -12,7 +12,7 @@
 
 ## Personagens animados (todo dia, pedido do Danilo em 08/12)
 - **Por quê:** o Reels "6h48" (`DgXs4dhPH58`, animação com personagens) é o de mais views orgânicas: 172 views, 144 de alcance, 38% de pulo e 11 s vistos em média. Os vídeos só com telas do app ou com texto ficaram entre 5 e 29 de alcance.
-- **Regra:** todo dia, pelo menos 1 Reels em animação com personagens (de preferência o da manhã). O outro pode usar telas do app.
+- **Regra (Danilo, 08/12):** o **Reels da manhã é sempre animação com personagens** (é o nosso diferencial: as visualizações subiram bem acima da média). O da tarde pode ser de outro estilo, mas pode ter animação também.
 - **Qualidade do personagem (excelência, nada de boneco palito ou emoji gigante):**
   - ilustração vetorial em SVG desenhada à mão no HTML, no estilo flat moderno de app/startup: rosto com sombra suave, cabelo com volume, sobrancelha e boca que mudam a expressão (preocupado, irritado, aliviado, sorrindo), roupa de academia (camiseta/regata com a cor da marca, apito ou prancheta para o Personal, celular na mão do aluno), mãos visíveis;
   - elenco fixo (reaproveitar de um dia para o outro): Personal mulher e Personal homem, aluna e aluno; tons de pele variados;
@@ -20,7 +20,10 @@
   - cenário simples e bonito (academia com espelho, halteres e janela com luz da manhã; sofá à noite), sem poluir, profundidade com 2–3 camadas;
   - balão de fala/mensagem de WhatsApp grande e legível, dentro das margens seguras.
 - **Revisão (obrigatória antes de publicar):** prancha de contato + pelo menos 6 quadros grandes olhando só os personagens: proporção, rosto não deformado, mãos no lugar, nada cortado pela borda, expressão combinando com a fala. Se algum quadro parecer amador, refazer antes de publicar.
+- **Elenco pronto:** `modelos/personagens.js` (Lucas, aluno; Marcos, Personal de braços cruzados; Carol, Personal com prancheta; `personagem(CONFIG,'prefixo')` devolve o SVG) e o Reels modelo `modelos/reels-personagens.html` (`anima()` faz piscar, respirar, inclinar a cabeça, mexer a boca nas palavras com `falando()`, sobrancelha e entrada com squash). Novos personagens (aluna, Personal homem jovem etc.) seguem o mesmo molde e ficam no mesmo arquivo.
 - Não usar ElevenLabs. A voz é a do `narrar.py`, e o Reels vai com `is_ai_generated: true`.
+
+**Estudo do algoritmo:** ler `marketing/ESTUDO-EXPLORAR.md` (envios por alcance, retenção, série com personagens, palavras-chave) e aplicar o plano de ação em todo post. Atualizar o estudo toda semana.
 
 **Antes de tudo, ler `marketing/PAUTA.md`:** pedido do Danilo para o dia tem prioridade sobre a escolha livre de tema.
 
