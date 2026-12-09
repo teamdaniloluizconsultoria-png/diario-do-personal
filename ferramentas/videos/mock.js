@@ -81,8 +81,17 @@
         var pr = tbl('presencas'), al = tbl('alunos').find(function(x){ return x.id === a.p_aluno_id; });
         var pid = al ? al.personal_id : 'u1';
         D.presencas = pr.filter(function(r){ return !(r.aluno_id === a.p_aluno_id && r.data === a.p_data && r.hora === hora); });
-        if(a.p_status) D.presencas.push({ personal_id: pid, aluno_id: a.p_aluno_id, data: a.p_data, hora: hora, status: a.p_status, is_reposicao: !!a.p_is_reposicao });
-        if(!a.p_is_reposicao){
+        /* prazo do aviso de falta (igual a registrar_presenca): aluno em cima da hora = sem crédito */
+        var semCred = false;
+        var souAluno = !(window.__SESS && window.__SESS.user && window.__SESS.user.id === pid);
+        if(a.p_status === 'j' && !a.p_is_reposicao && souAluno){
+          var cfgH = tbl('app_config').find(function(c){ return c.personal_id === pid && c.chave === 'falta_antecedencia_horas'; });
+          var hz = cfgH ? (parseInt(cfgH.valor, 10) || 0) : 0;
+          var pd = a.p_data.split('-'), ph = hora.split(':');
+          if(hz > 0 && new Date(+pd[0], +pd[1]-1, +pd[2], +ph[0], +ph[1]).getTime() - Date.now() < hz * 3600000) semCred = true;
+        }
+        if(a.p_status) D.presencas.push({ personal_id: pid, aluno_id: a.p_aluno_id, data: a.p_data, hora: hora, status: a.p_status, is_reposicao: !!a.p_is_reposicao, sem_credito: semCred });
+        if(!a.p_is_reposicao && !semCred){
           var rep = tbl('reposicoes');
           var ex = rep.find(function(r){ return r.aluno_id === a.p_aluno_id && r.falta_data === a.p_data && r.falta_hora === hora; });
           if(a.p_status === 'j' && !ex) rep.push({ id: uid('r'), personal_id: pid, aluno_id: a.p_aluno_id, falta_data: a.p_data, falta_hora: hora, data: null, hora: null });

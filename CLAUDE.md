@@ -33,6 +33,12 @@
   - Sempre atualizar o `<header>` mantendo `top: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 8px);` para não criar faixa esfumaçada na barra de status do iOS PWA.
   - **Tela de abertura** (`#splash` em `/login/index.html`): HTML/CSS puro no topo do `<body>` (logo com o check girando uma vez, "Diário do Personal", "Gestão & Performance" e barrinha de carregamento), aparece na hora ao abrir o app (Personal, aluno e login) e some com `esconderSplash()` no fim do `boot()`, quando a primeira tela está pronta. Fica no mínimo 0,9 s desde a abertura e no máximo 10 s (`setTimeout` de segurança em script próprio, independente do supabase-js); `showMsg` também a esconde. O tema salvo é aplicado por um script no `<head>` antes da primeira pintura.
 
+- **Revisão a cada entrega (pedido do Danilo, 2026-12-09):** toda funcionalidade nova ou mudança de regra só é dada como pronta depois de:
+  1. **Segurança:** advisor de segurança do Supabase sem aviso novo (os esperados estão na seção 7); RPC nova com `REVOKE ... FROM PUBLIC, anon` + `GRANT ... TO authenticated` (função interna sem `GRANT`); regra de negócio também no **banco** (não só na tela), testada como aluno e como Personal dentro de transação desfeita (`DO $$ ... RAISE EXCEPTION 'RESULTADO: %' $$`), incluindo a tentativa de burlar pela API; texto de usuário com `esc()` e `data-*` (nunca `onclick` com texto); nenhum segredo nem dado pessoal real no commit.
+  2. **Usabilidade no celular:** abrir as telas afetadas em **360 px** com o simulador (`ferramentas/videos/mock.js` + dados fictícios de `ferramentas/marketing/capturas.js`; o mock imita as RPCs, inclusive o prazo do aviso de falta), nas duas visões (Personal e aluno) quando couber: sem rolagem horizontal, sem texto cortado ou escondido atrás do menu de baixo, botões de ~32 px, confirmação antes de apagar, mensagens em português simples e a regra explicada para quem é afetado por ela.
+  3. **Documentação:** `CLAUDE.md` e `supabase-schema.sql` atualizados, e o relatório ao Danilo diz o que foi testado e o que não foi.
+  - Além disso, **revisão geral mensal** (tarefa agendada no dia 1º): segurança completa (advisors, RLS, grants, Edge Functions, busca de segredos no repositório) e usabilidade de todas as ferramentas no celular, em busca de funções que se atrapalham.
+
 ---
 
 ## 3. Identidade Visual & Design System ("iOS Precision & Performance")
