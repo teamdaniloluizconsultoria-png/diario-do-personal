@@ -66,3 +66,10 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Carrosséis seguem com 4–11 de alcance e 0 salvamentos.
 - **Hoje (Reels):** a frase do gancho ("Será que ele vai me pagar hoje? 😬") já aparece em texto grande no quadro 0, com o aluno em movimento (rosca), contador de repetições e "📅 VENCE HOJE". Pergunta para comentar com 3 opções de 1 palavra (vergonha / esqueço / aluno enrola), **antes** da solução. Final encurtado: o bordão ficou só em texto no último cartão (~3 s depois de "Pago, em um toque"), 23,4 s no total.
 - **Hoje (carrossel):** checklist sazonal (antes das festas), com 1 mensagem pronta para copiar (slide 8) e pedido de "salve e mande para um colega". Teste: tema de calendário/época funciona melhor para salvar do que regra?
+
+## Análise de 2026-12-09 (tarde)
+- Reels animado da manhã de hoje ("Será que ele vai me pagar hoje?"), ~7 h no ar: **60 de alcance, 75 views, pulo 39%, 10,8 s de média em 23,4 s** (melhor pulo do perfil, empatado com o "6h48"). 0 compartilhamentos/salvamentos/comentários. Confirma: **frase da dor em texto grande no quadro 0 + personagem em movimento**.
+- "Repõe ou não repõe?" (08/12 manhã) estável: 120 de alcance, 167 views, pulo 42,5%. "Dezembro" (08/12 tarde) parou em 5 de alcance e 80% de pulo.
+- **Manhã × tarde:** os Reels da tarde seguem baixos (26, 7 e 5 de alcance); os animados da manhã, 60–120. Os da tarde que afundaram não tinham a dor legível no quadro 0. Hoje à tarde: mesma receita da manhã (dor no quadro 0) para separar horário de formato.
+- Carrosséis: 4–8 de alcance, 0 salvamentos. Continua sem distribuir.
+- **Teste de hoje à tarde:** cena real com hora exata (relógio 5:52 + notificação do aluno no quadro 0, vibrando), Personal já na academia de madrugada, aluno na cama; pergunta de 1 toque (1 h / 3 h / 24 h) e função **nova** do app (prazo para avisar falta) só no último terço. 26,8 s.
