@@ -73,3 +73,13 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Manhã × tarde:** os Reels da tarde seguem baixos (26, 7 e 5 de alcance); os animados da manhã, 60–120. Os da tarde que afundaram não tinham a dor legível no quadro 0. Hoje à tarde: mesma receita da manhã (dor no quadro 0) para separar horário de formato.
 - Carrosséis: 4–8 de alcance, 0 salvamentos. Continua sem distribuir.
 - **Teste de hoje à tarde:** cena real com hora exata (relógio 5:52 + notificação do aluno no quadro 0, vibrando), Personal já na academia de madrugada, aluno na cama; pergunta de 1 toque (1 h / 3 h / 24 h) e função **nova** do app (prazo para avisar falta) só no último terço. 26,8 s.
+
+## Análise de 2026-12-10 (manhã)
+- O Reels da **tarde** de 09/12 (5:52, animação com a dor no quadro 0) chegou a **103 de alcance** e 118 views, pulo 46%. Os Reels da tarde só afundavam quando o quadro 0 não mostrava a dor: **o horário não é o problema, o começo é**.
+- Reels da manhã de 09/12 ("Será que ele vai me pagar hoje?"): **105 de alcance**, 123 views, pulo 46,5%. Os 3 últimos animados com a dor no quadro 0 ficaram todos entre 100 e 120.
+- **Ponto fraco agora: o tempo assistido.** Caiu para 8,3–8,5 s (31–36% de vídeos de 23–27 s). Os primeiros, de 22 s, seguravam 11–12 s.
+- Ainda **0 compartilhamentos, salvamentos e comentários** em todos os posts.
+- Carrosséis continuam com 4–10 de alcance.
+- **Testes de hoje:**
+  1. **Reels mais curto:** 21,6 s, com 5 cenas, sem cena de "vida difícil" no meio e com a pergunta na 3ª cena. Tema novo: horário vazio, quando a falta avisada libera a vaga e o aluno com reposição agenda sozinho.
+  2. **Carrossel em formato novo: tirinha de humor** ("6 tipos de aluno que todo Personal tem") com os personagens, para puxar compartilhamento ("manda pro colega que tem o nº 2") e comentário de 1 número. Personagem nova: Bia (aluna, moletom rosa), feita a partir da Carol e do Lucas.
