@@ -83,3 +83,10 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Testes de hoje:**
   1. **Reels mais curto:** 21,6 s, com 5 cenas, sem cena de "vida difícil" no meio e com a pergunta na 3ª cena. Tema novo: horário vazio, quando a falta avisada libera a vaga e o aluno com reposição agenda sozinho.
   2. **Carrossel em formato novo: tirinha de humor** ("6 tipos de aluno que todo Personal tem") com os personagens, para puxar compartilhamento ("manda pro colega que tem o nº 2") e comentário de 1 número. Personagem nova: Bia (aluna, moletom rosa), feita a partir da Carol e do Lucas.
+
+## Análise de 2026-12-10 (tarde)
+- Reels da manhã de hoje ("Mais um horário vazio?"), ~8 h no ar: **17 de alcance**, 30 views, pulo 47%, **8,8 s de média em 21,6 s** (41% assistido, melhor proporção dos últimos dias). O alcance ainda está no começo: os animados de 09/12 tinham 60 nas primeiras 7 h. Rever amanhã.
+- **Carrossel-tirinha (6 tipos de aluno): 12 de alcance e 27 views em 8 h, o melhor carrossel do perfil até agora** (os outros ficaram em 4–10). Humor com personagens parece funcionar melhor que lista e checklist. Repetir o formato tirinha e medir compartilhamentos.
+- Ontem: manhã 105 × tarde 104 de alcance. **Empate:** o horário não decide; o começo do vídeo decide.
+- Ainda 0 compartilhamentos, salvamentos e comentários.
+- **Teste de hoje à tarde:** cena de discussão (aluno contesta a contagem de aulas), duas personagens no quadro 0 com o balão da fala e a hora, cena curta "E agora?" sem parada e virada para o app (presença em 1 toque + o aluno vê as aulas do mês). 21,8 s.
