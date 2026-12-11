@@ -23,3 +23,21 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - Fechamento: "Cobrança sem constrangimento." + 7 dias grátis, sem cartão, link na bio + bordão.
 - Narração, margens seguras, legenda palavra a palavra. Pergunta na legenda: "Qual a sua maior dificuldade na hora de cobrar?"
 - **Aplicar os aprendizados de 08/12:** o aluno já está levantando o halter no quadro 0 e o balão "Será que ele vai me pagar hoje?" aparece até 1,5 s; a pergunta para comentar entra junto com a solução e não depois; depois do "Pago" ficam no máximo 3 s de final.
+
+## Avaliação do Danilo (10/12, noite): o Reels "10 aulas × 8 aulas" ficou FRACO
+- O tema não pegou: discutir a contagem de presença tem pouca tensão e pouco dinheiro em jogo. **Não repetir esse tema.**
+- Os que funcionaram (100+ de alcance) tinham **conflito forte** com **dinheiro ou respeito ao tempo do Personal** e uma pergunta que divide opiniões: repõe ou não repõe, "será que ele vai me pagar?", aviso de falta 8 minutos antes.
+
+## 11/12 (manhã), Reels animado: "Faltei 3 aulas… vou pagar a mensalidade cheia?" 💸
+- **Quadro 0:** dia do vencimento, mensagem do aluno vibrando: "Prof, esse mês faltei 3 vezes. Dá pra abater da mensalidade?" + Personal (Carol) com cara de "lá vem".
+- **Tensão:** abate e perde dinheiro, ou cobra cheio e parece injusta?
+- **Pergunta de 1 toque, no meio da história:** "E você: 💸 abate ou 🔒 cobra cheio?"
+- **Virada (só o que o app faz):** a mensalidade é pelo horário reservado, e a falta avisada vira **crédito de reposição por 15 dias**. O aluno não perde a aula e o Personal não perde dinheiro.
+- Fim curto: 7 dias grátis, sem cartão, link na bio. Bordão só no cartão final.
+
+## 11/12 (manhã), carrossel: nova tirinha "Frases que todo Personal já ouviu 😅"
+- A tirinha de 10/12 foi o melhor carrossel do perfil (12 de alcance e 27 views em 8 h, contra 4 a 10 dos outros).
+- Frases: "Depois eu te pago, prof", "Hoje pega leve, tá?", "Faltei, mas comi bem", "Posso levar um amigo? Só hoje", "Semana que vem eu volto, juro", "Tem horário às 5 da manhã?". Lucas e Bia com balão; slide "qual você mais ouve? comenta o número"; último slide com o app (sem prometer treino).
+
+## 11/12 (tarde), Reels: "Aluno novo pediu desconto antes da primeira aula" 🤨
+- Conflito de dinheiro e valor do trabalho. Pergunta: "Você dá desconto pra aluno novo? SIM ou NÃO". Virada: 7 dias grátis do app (o Personal também testa antes de pagar), sem forçar a ligação.
