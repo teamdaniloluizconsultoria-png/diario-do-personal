@@ -66,3 +66,34 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Carrosséis seguem com 4–11 de alcance e 0 salvamentos.
 - **Hoje (Reels):** a frase do gancho ("Será que ele vai me pagar hoje? 😬") já aparece em texto grande no quadro 0, com o aluno em movimento (rosca), contador de repetições e "📅 VENCE HOJE". Pergunta para comentar com 3 opções de 1 palavra (vergonha / esqueço / aluno enrola), **antes** da solução. Final encurtado: o bordão ficou só em texto no último cartão (~3 s depois de "Pago, em um toque"), 23,4 s no total.
 - **Hoje (carrossel):** checklist sazonal (antes das festas), com 1 mensagem pronta para copiar (slide 8) e pedido de "salve e mande para um colega". Teste: tema de calendário/época funciona melhor para salvar do que regra?
+
+## Análise de 2026-12-09 (tarde)
+- Reels animado da manhã de hoje ("Será que ele vai me pagar hoje?"), ~7 h no ar: **60 de alcance, 75 views, pulo 39%, 10,8 s de média em 23,4 s** (melhor pulo do perfil, empatado com o "6h48"). 0 compartilhamentos/salvamentos/comentários. Confirma: **frase da dor em texto grande no quadro 0 + personagem em movimento**.
+- "Repõe ou não repõe?" (08/12 manhã) estável: 120 de alcance, 167 views, pulo 42,5%. "Dezembro" (08/12 tarde) parou em 5 de alcance e 80% de pulo.
+- **Manhã × tarde:** os Reels da tarde seguem baixos (26, 7 e 5 de alcance); os animados da manhã, 60–120. Os da tarde que afundaram não tinham a dor legível no quadro 0. Hoje à tarde: mesma receita da manhã (dor no quadro 0) para separar horário de formato.
+- Carrosséis: 4–8 de alcance, 0 salvamentos. Continua sem distribuir.
+- **Teste de hoje à tarde:** cena real com hora exata (relógio 5:52 + notificação do aluno no quadro 0, vibrando), Personal já na academia de madrugada, aluno na cama; pergunta de 1 toque (1 h / 3 h / 24 h) e função **nova** do app (prazo para avisar falta) só no último terço. 26,8 s.
+
+## Análise de 2026-12-10 (manhã)
+- O Reels da **tarde** de 09/12 (5:52, animação com a dor no quadro 0) chegou a **103 de alcance** e 118 views, pulo 46%. Os Reels da tarde só afundavam quando o quadro 0 não mostrava a dor: **o horário não é o problema, o começo é**.
+- Reels da manhã de 09/12 ("Será que ele vai me pagar hoje?"): **105 de alcance**, 123 views, pulo 46,5%. Os 3 últimos animados com a dor no quadro 0 ficaram todos entre 100 e 120.
+- **Ponto fraco agora: o tempo assistido.** Caiu para 8,3–8,5 s (31–36% de vídeos de 23–27 s). Os primeiros, de 22 s, seguravam 11–12 s.
+- Ainda **0 compartilhamentos, salvamentos e comentários** em todos os posts.
+- Carrosséis continuam com 4–10 de alcance.
+- **Testes de hoje:**
+  1. **Reels mais curto:** 21,6 s, com 5 cenas, sem cena de "vida difícil" no meio e com a pergunta na 3ª cena. Tema novo: horário vazio, quando a falta avisada libera a vaga e o aluno com reposição agenda sozinho.
+  2. **Carrossel em formato novo: tirinha de humor** ("6 tipos de aluno que todo Personal tem") com os personagens, para puxar compartilhamento ("manda pro colega que tem o nº 2") e comentário de 1 número. Personagem nova: Bia (aluna, moletom rosa), feita a partir da Carol e do Lucas.
+
+## Análise de 2026-12-10 (tarde)
+- Reels da manhã de hoje ("Mais um horário vazio?"), ~8 h no ar: **17 de alcance**, 30 views, pulo 47%, **8,8 s de média em 21,6 s** (41% assistido, melhor proporção dos últimos dias). O alcance ainda está no começo: os animados de 09/12 tinham 60 nas primeiras 7 h. Rever amanhã.
+- **Carrossel-tirinha (6 tipos de aluno): 12 de alcance e 27 views em 8 h, o melhor carrossel do perfil até agora** (os outros ficaram em 4–10). Humor com personagens parece funcionar melhor que lista e checklist. Repetir o formato tirinha e medir compartilhamentos.
+- Ontem: manhã 105 × tarde 104 de alcance. **Empate:** o horário não decide; o começo do vídeo decide.
+- Ainda 0 compartilhamentos, salvamentos e comentários.
+- **Teste de hoje à tarde:** cena de discussão (aluno contesta a contagem de aulas), duas personagens no quadro 0 com o balão da fala e a hora, cena curta "E agora?" sem parada e virada para o app (presença em 1 toque + o aluno vê as aulas do mês). 21,8 s.
+
+## Análise de 2026-12-11 (manhã)
+- Reels da manhã de 10/12 ("Mais um horário vazio?"): **70 de alcance** em 24 h (era 17 com 8 h), 88 views, pulo 44,6%, 6,6 s de média. Abaixo dos 100–120 dos animados de 08 e 09/12.
+- Reels da tarde de 10/12 ("10 aulas × 8"): **108 de alcance**, 133 views, pulo 44,6%, mas só **7,0 s de média**. O Danilo achou o tema fraco; o alcance veio do quadro 0, não do assunto. **Não repetir disputa de contagem.**
+- Tirinha de 10/12: 14 de alcance, 32 views, segue o melhor carrossel.
+- Ainda 0 compartilhamentos, salvamentos e comentários em tudo.
+- **Teste de hoje:** dinheiro direto (pedido de desconto por faltas) com pergunta que divide (abate × cobra cheio), legenda mais baixa (sem cobrir o rosto da personagem) e 2ª tirinha seguida, agora com frases reais e "faltou alguma? escreve aí" para puxar comentário.

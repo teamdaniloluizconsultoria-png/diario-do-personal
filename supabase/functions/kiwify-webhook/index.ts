@@ -1,5 +1,5 @@
 // Diário do Personal — Webhook da Kiwify
-// URL: https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/kiwify-webhook?key=<WEBHOOK_KEY>
+// URL: https://rncrapyjszmyokpiuaks.supabase.co/functions/v1/kiwify-webhook?key=<WEBHOOK_KEY>
 // Deploy com verify_jwt = false (a Kiwify não envia JWT do Supabase).
 //
 // Secrets (Supabase → Edge Functions → Secrets):

@@ -1013,7 +1013,7 @@ BEGIN
   SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'webhook_key' LIMIT 1;
   IF v_key IS NULL THEN RETURN NEW; END IF;
   PERFORM net.http_post(
-    url := 'https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/emails-personal',
+    url := 'https://rncrapyjszmyokpiuaks.supabase.co/functions/v1/emails-personal',
     body := jsonb_build_object('tipo', 'boas_vindas', 'user_id', NEW.user_id),
     headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
   );
@@ -1083,7 +1083,7 @@ BEGIN
   SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'webhook_key' LIMIT 1;
   IF v_key IS NULL THEN RETURN; END IF;
   PERFORM net.http_post(
-    url := 'https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/push-personal',
+    url := 'https://rncrapyjszmyokpiuaks.supabase.co/functions/v1/push-personal',
     body := jsonb_build_object('user_id', p_user_id, 'title', p_titulo, 'body', p_corpo, 'tag', p_tag),
     headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
   );
@@ -1187,7 +1187,7 @@ BEGIN
   SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'webhook_key' LIMIT 1;
   IF v_key IS NULL THEN RETURN; END IF;
   PERFORM net.http_post(
-    url := 'https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/emails-personal',
+    url := 'https://rncrapyjszmyokpiuaks.supabase.co/functions/v1/emails-personal',
     body := jsonb_build_object('tipo', 'boas_vindas', 'user_id', p_user_id),
     headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
   );
@@ -2534,7 +2534,7 @@ BEGIN
   SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'webhook_key' LIMIT 1;
   IF v_key IS NULL THEN RETURN; END IF;
   PERFORM net.http_post(
-    url := 'https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/push-personal',
+    url := 'https://rncrapyjszmyokpiuaks.supabase.co/functions/v1/push-personal',
     body := jsonb_build_object('user_id', p_user_id, 'title', p_titulo, 'body', p_corpo, 'tag', p_tag, 'url', p_url),
     headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
   );
@@ -2776,7 +2776,7 @@ BEGIN
   SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'webhook_key' LIMIT 1;
   IF v_key IS NULL THEN RETURN; END IF;
   PERFORM net.http_post(
-    url := 'https://jiudjwiicarrzrcpdknt.supabase.co/functions/v1/emails-personal',
+    url := 'https://rncrapyjszmyokpiuaks.supabase.co/functions/v1/emails-personal',
     body := jsonb_build_object('tipo', p_tipo, 'user_id', p_user_id),
     headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
   );
