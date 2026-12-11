@@ -90,3 +90,10 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Ontem: manhã 105 × tarde 104 de alcance. **Empate:** o horário não decide; o começo do vídeo decide.
 - Ainda 0 compartilhamentos, salvamentos e comentários.
 - **Teste de hoje à tarde:** cena de discussão (aluno contesta a contagem de aulas), duas personagens no quadro 0 com o balão da fala e a hora, cena curta "E agora?" sem parada e virada para o app (presença em 1 toque + o aluno vê as aulas do mês). 21,8 s.
+
+## Análise de 2026-12-11 (manhã)
+- Reels da manhã de 10/12 ("Mais um horário vazio?"): **70 de alcance** em 24 h (era 17 com 8 h), 88 views, pulo 44,6%, 6,6 s de média. Abaixo dos 100–120 dos animados de 08 e 09/12.
+- Reels da tarde de 10/12 ("10 aulas × 8"): **108 de alcance**, 133 views, pulo 44,6%, mas só **7,0 s de média**. O Danilo achou o tema fraco; o alcance veio do quadro 0, não do assunto. **Não repetir disputa de contagem.**
+- Tirinha de 10/12: 14 de alcance, 32 views, segue o melhor carrossel.
+- Ainda 0 compartilhamentos, salvamentos e comentários em tudo.
+- **Teste de hoje:** dinheiro direto (pedido de desconto por faltas) com pergunta que divide (abate × cobra cheio), legenda mais baixa (sem cobrir o rosto da personagem) e 2ª tirinha seguida, agora com frases reais e "faltou alguma? escreve aí" para puxar comentário.
