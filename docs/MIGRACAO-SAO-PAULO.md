@@ -1,4 +1,10 @@
-# Mudança do banco para São Paulo (agendada para o fim de semana de 12/12/2026)
+# Mudança do banco para São Paulo — FEITA em 2026-12-11
+
+**Resultado:** projeto `rncrapyjszmyokpiuaks` (sa-east-1) no ar desde 11/12/2026 ~11h15 (Brasília). Dados conferidos tabela por tabela, teste de ponta a ponta aprovado, e-mail e webhook da Kiwify apontando para o projeto novo, 4 jobs do cron recriados. O projeto antigo `jiudjwiicarrzrcpdknt` ficou congelado (sem escrita do app e sem cron) como cópia de segurança.
+
+---
+
+## Plano original
 
 **Pedido do Danilo (2026-12-08):** deixar o app mais rápido mudando o Supabase de `us-east-1` (EUA) para
 `sa-east-1` (São Paulo). Hoje cada requisição leva ~0,2–0,4 s; em São Paulo, ~0,02–0,05 s
