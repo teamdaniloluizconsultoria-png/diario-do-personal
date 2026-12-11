@@ -56,6 +56,16 @@ Objetivo: o Personal olhar o perfil e querer **fazer parte** (comunidade de Pers
 - **Profissional, não anúncio:** mistura de dor real do dia a dia (POV, cena com horário) + conteúdo de gestão que dá status ao Personal (preço da hora, política de faltas, organização) + novidade do produto. App no fim, nunca prometer treino.
 - Continua valendo: dados fictícios, oferta pública de 7 dias.
 
+## Final do vídeo: nada de "7 dias grátis, sem cartão" seco (Danilo, 2026-12-11)
+O final é um convite, não uma etiqueta. Últimos ~4–5 s, em cena própria:
+1. **Benefício ligado ao tema do vídeo**, em uma frase curta (narrada e escrita). Ex.: cobrança → "A cobrança sai pronta. Você só confere quem pagou."; reposição → "O aluno remarca sozinho. Você só dá a aula."
+2. **O app em tela**: logo + celular com a tela do tema (não a do personagem sozinho).
+3. **Oferta como convite**: título "Teste grátis por 7 dias" e linha menor "Sem cartão · sem compromisso". Pode citar o preço com transparência ("depois, R$ 19,90 por mês"), nunca inventar desconto.
+4. **Chamada clara do que fazer**: "Crie sua conta pelo link na bio 👆".
+5. Bordão (cartão final, como hoje).
+- Narração do final (modelo): "Quer isso com os seus alunos? Teste grátis por sete dias, sem cartão. Crie sua conta pelo link na bio."
+- A legenda do post segue a mesma ideia (benefício + teste grátis + o que fazer), não só "7 dias grátis, sem cartão".
+
 ## Regras fixas de vídeo (Danilo, 2026-12-07)
 - **Todo Reels tem narração** (voz + legenda), mesmo no formato "só música" das referências.
 - **Margens de corte:** em celular comprido o Instagram corta as laterais. Na página 540×960: nada importante a menos de **70 px da esquerda e da direita**, nem acima de **84 px** (relógio e barra do topo), nem abaixo de **768 px** (legenda e botões).
