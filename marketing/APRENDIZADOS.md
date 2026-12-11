@@ -97,3 +97,10 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Tirinha de 10/12: 14 de alcance, 32 views, segue o melhor carrossel.
 - Ainda 0 compartilhamentos, salvamentos e comentários em tudo.
 - **Teste de hoje:** dinheiro direto (pedido de desconto por faltas) com pergunta que divide (abate × cobra cheio), legenda mais baixa (sem cobrir o rosto da personagem) e 2ª tirinha seguida, agora com frases reais e "faltou alguma? escreve aí" para puxar comentário.
+
+## Análise de 2026-12-11 (tarde)
+- Reels da manhã de hoje ("Abater da mensalidade?"), ~10 h no ar: **3 de alcance**, 4 views, pulo 100%. Muito abaixo dos animados anteriores (72–120). Pode ser só atraso na entrega; rever amanhã antes de concluir.
+- Tirinha de hoje: 3 de alcance (a de ontem tinha 12 em 8 h).
+- Estáveis: "10 aulas × 8" 111 de alcance; "Mais um horário vazio?" 72; "5:52" 104; "Pagar hoje?" 105. Ainda 0 compartilhamentos, salvamentos e comentários em tudo.
+- **Regra nova do Danilo (11/12):** o problema do Reels tem que ser um que o app resolve de verdade (o tema "desconto" foi trocado).
+- **Teste de hoje à tarde (1º no horário novo, ~17h50):** personagem homem (Marcos) no lugar da Carol, lista visual no quadro 0 ("8 venceram / só 3 pagaram") em vez de mensagem de aluno, 22,4 s, e função que ainda não tinha aparecido nos Reels: **lembrete no celular do aluno na véspera** (tela de bloqueio) + Cobrar hoje com toque em Cobrar e a mensagem pronta. Comparar o alcance com os Reels das 14h52.

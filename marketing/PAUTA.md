@@ -39,7 +39,7 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - A tirinha de 10/12 foi o melhor carrossel do perfil (12 de alcance e 27 views em 8 h, contra 4 a 10 dos outros).
 - Frases: "Depois eu te pago, prof", "Hoje pega leve, tá?", "Faltei, mas comi bem", "Posso levar um amigo? Só hoje", "Semana que vem eu volto, juro", "Tem horário às 5 da manhã?". Lucas e Bia com balão; slide "qual você mais ouve? comenta o número"; último slide com o app (sem prometer treino).
 
-## 11/12 (fim de tarde, ~17h50), Reels: "Dia 10: 8 alunos venceram, 3 pagaram 😩"
+## 11/12 (fim de tarde, ~17h50), Reels: "Dia 10: 8 alunos venceram, 3 pagaram 😩" ✅ FEITO (17890004361505772)
 - **Trocado a pedido do Danilo (11/12):** o tema "aluno novo pediu desconto" não tinha ligação com o app (o app não resolve desconto). Regra: **o problema do Reels tem que ser um que o app resolve de verdade.**
 - Quadro 0: dia do vencimento, lista "8 venceram · 3 pagaram", Personal com cara de "vou ter que cobrar um por um".
 - Tensão: mandar mensagem um por um, sem jeito, com medo de o aluno se ofender.
