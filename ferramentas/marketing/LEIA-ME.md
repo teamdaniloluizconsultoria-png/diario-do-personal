@@ -8,7 +8,7 @@
 
 **Rotina (pedido do Danilo, 2026-12-06, atualizado no mesmo dia):** todo dia **2 Reels + 1 carrossel**, **só no @diariodopersonal.app** (nunca no @_daniloluizpersonal nem em outra conta):
 - **Manhã:** 1 Reels + 1 carrossel (tarefa agendada às 6h52, horário de Brasília).
-- **Tarde:** 1 Reels (tarefa agendada às 14h52).
+- **Tarde:** 1 Reels (tarefa agendada às 17h50).
 
 ## Personagens animados (todo dia, pedido do Danilo em 08/12)
 - **Por quê:** o Reels "6h48" (`DgXs4dhPH58`, animação com personagens) é o de mais views orgânicas: 172 views, 144 de alcance, 38% de pulo e 11 s vistos em média. Os vídeos só com telas do app ou com texto ficaram entre 5 e 29 de alcance.
@@ -59,7 +59,7 @@ Objetivo: o Personal olhar o perfil e querer **fazer parte** (comunidade de Pers
 ## Regras fixas de vídeo (Danilo, 2026-12-07)
 - **Todo Reels tem narração** (voz + legenda), mesmo no formato "só música" das referências.
 - **Margens de corte:** em celular comprido o Instagram corta as laterais. Na página 540×960: nada importante a menos de **70 px da esquerda e da direita**, nem acima de **84 px** (relógio e barra do topo), nem abaixo de **768 px** (legenda e botões).
-- **Horário:** o Reels da tarde só é publicado pela tarefa das 14h52. Se o Danilo mandar um modelo para a tarde, preparar, mandar o arquivo para ele e deixar para publicar às 14h52.
+- **Horário:** o Reels da tarde só é publicado pela tarefa das 17h50. Se o Danilo mandar um modelo para a tarde, preparar, mandar o arquivo para ele e deixar para publicar às 17h50.
 
 ## Reels (9:16, 1080x1920, 20–40 s)
 1. Roteiro falado: gancho de dor em 1 frase → virada → demonstração com telas reais → oferta → bordão. Escrever números por extenso quando a voz precisar ("sete dias").
