@@ -48,3 +48,5 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - Fim: 7 dias grátis, sem cartão, link na bio. Bordão só no cartão final.
 
 ## ✅ FEITO 12/12 (manhã): Reels "18:15 e o aluno não apareceu 😤" (lembrete do treino na véspera, 18110737199128123) + carrossel "responde × pensa" (18109704757998920)
+
+## ✅ FEITO 12/12 (fim de tarde): Reels "Prof, você me deve 6 aulas! 😳" (crédito com prazo de 15 dias + lembrete de reposição vencendo + aluna agenda sozinha, 17993126171898025)

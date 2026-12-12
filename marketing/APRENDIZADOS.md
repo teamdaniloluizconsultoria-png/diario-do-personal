@@ -112,3 +112,11 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Ainda **0 compartilhamentos, salvamentos e comentários** em todos os posts.
 - **Problema principal agora: tempo assistido em queda** (11,8 s → 8 s → 6,6 s → 4,8 s). O começo segura (pulo ~45%), o meio perde.
 - **Teste de hoje:** dor nova (aluno que esquece a aula / "bolo"), relógio + frase da dor no quadro 0, cenas curtas de 2–3 s até o app, tela do app aparecendo cedo (sem tela vazia) e função ainda não mostrada sozinha num Reels: **lembrete do treino na véspera** + aluno avisa falta em 1 toque. Carrossel em formato novo (responde × pensa) em vez da 3ª tirinha de frases seguida.
+
+## Análise de 2026-12-12 (tarde)
+- **Reels da manhã de hoje ("18:15 e o aluno não apareceu"): 141 de alcance em ~10 h**, 162 views e **pulo de 38,7%, o menor do perfil até agora**. Tempo médio de 7,6 s em 22,9 s (33%). Funcionou: relógio + frase da dor já no quadro 0 e a tela do app sem tela vazia.
+- Reels da tarde de 11/12 (1º às ~17h50, "Dia 10"): subiu para **105 de alcance** (61 com 13 h), pulo 48,6%, mas só 5,6 s de média. **Manhã × fim de tarde:** com 24 h, o das 17h50 ficou no nível dos melhores das 14h52 (104–112). O horário não atrapalha; o tempo assistido continua sendo o ponto fraco nos dois horários.
+- Carrossel de hoje ("responde × pensa"): 2 de alcance em 10 h. Carrosséis seguem fracos (4–14); a tirinha de 10/12 (14) ainda é o melhor.
+- Ainda **0 compartilhamentos, salvamentos e comentários** em todos os posts.
+- **Erro encontrado no Reels da manhã:** o celular mostrava "segunda-feira, 15 de dezembro" e "terça, 16/12", mas em 2026 o dia 15/12 é **terça**. **Regra nova:** conferir o dia da semana de toda data na tela com `date -d AAAA-MM-DD +%A` antes de renderizar.
+- **Teste de hoje à tarde:** dor de reposição acumulada (aluna cobra 6 aulas), quadro 0 com relógio + balão + contador vermelho, caderno que se preenche sozinho (1 → 6) + carimbo "Nenhuma remarcada", pausa de 0,9 s na narração para o toque em "Agendar reposição" aparecer inteiro, e uma função ainda não mostrada nos Reels: **lembrete "Sua reposição vence em 3 dias"** (texto real de `_lembretes_alunos`). Personagem: Marcos, sem gesto de mão (braços cruzados).
