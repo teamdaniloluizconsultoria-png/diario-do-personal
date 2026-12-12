@@ -56,6 +56,14 @@ Objetivo: o Personal olhar o perfil e querer **fazer parte** (comunidade de Pers
 - **Profissional, não anúncio:** mistura de dor real do dia a dia (POV, cena com horário) + conteúdo de gestão que dá status ao Personal (preço da hora, política de faltas, organização) + novidade do produto. App no fim, nunca prometer treino.
 - Continua valendo: dados fictícios, oferta pública de 7 dias.
 
+## Conferência de corpo e gestos (Danilo, 2026-12-12)
+Erros que já passaram e não podem se repetir: mão de 1 "dedo" só (bolinha), dedo esticado no meio da mão (parecia o dedo do meio) e mão espelhada (indicador para o lado de fora da cabeça). Antes de entregar ou publicar qualquer vídeo com personagem:
+1. Ampliar (recorte 4×) **cada mão** em todos os momentos em que ela aparece: parada, no meio do movimento e no fim do gesto.
+2. Conferir a anatomia: 5 dedos legíveis (dobrados ou não), polegar do lado certo, e o indicador colado no polegar.
+3. Conferir o lado: a mão direita da personagem fica à esquerda de quem assiste; ao apontar para cima com a mão levantada ao lado da cabeça, o indicador fica do lado da cabeça e os dedos dobrados do lado de fora.
+4. Perguntar: "algum gesto pode ser lido como ofensivo ou estranho?" (dedo do meio, figa, chifre etc.). Na dúvida, refazer.
+5. Mesma lupa para rosto (olhos, boca), braços saindo do corpo no lugar certo e objetos na mão (celular, prancheta).
+
 ## Final do vídeo: nada de "7 dias grátis, sem cartão" seco (Danilo, 2026-12-11)
 O final é um convite, não uma etiqueta. Últimos ~4–5 s, em cena própria:
 1. **Benefício ligado ao tema do vídeo**, em uma frase curta (narrada e escrita). Ex.: cobrança → "A cobrança sai pronta. Você só confere quem pagou."; reposição → "O aluno remarca sozinho. Você só dá a aula."
