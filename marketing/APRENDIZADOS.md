@@ -104,3 +104,11 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Estáveis: "10 aulas × 8" 111 de alcance; "Mais um horário vazio?" 72; "5:52" 104; "Pagar hoje?" 105. Ainda 0 compartilhamentos, salvamentos e comentários em tudo.
 - **Regra nova do Danilo (11/12):** o problema do Reels tem que ser um que o app resolve de verdade (o tema "desconto" foi trocado).
 - **Teste de hoje à tarde (1º no horário novo, ~17h50):** personagem homem (Marcos) no lugar da Carol, lista visual no quadro 0 ("8 venceram / só 3 pagaram") em vez de mensagem de aluno, 22,4 s, e função que ainda não tinha aparecido nos Reels: **lembrete no celular do aluno na véspera** (tela de bloqueio) + Cobrar hoje com toque em Cobrar e a mensagem pronta. Comparar o alcance com os Reels das 14h52.
+
+## Análise de 2026-12-12 (manhã)
+- Reels da tarde de 11/12 (1º às ~17h50, "Dia 10"): **61 de alcance** em ~13 h, 76 views, pulo 52%, mas só **4,8 s de média em 22,4 s** (o pior tempo assistido até agora). Alcance parecido com os de 14h52 no 1º dia; comparar de novo em 24–48 h.
+- Reels da manhã de 11/12 ("Abater da mensalidade?"): parou em **7 de alcance**, pulo 62%. O tema desconto (trocado pelo Danilo) também não distribuiu.
+- Estáveis: "Repõe?" 120, "10 × 8" 112, "Pagar hoje?" 105, "5:52" 104, "Horário vazio" 72. Tirinha de 10/12: 14 (melhor carrossel); tirinha de 11/12: 4.
+- Ainda **0 compartilhamentos, salvamentos e comentários** em todos os posts.
+- **Problema principal agora: tempo assistido em queda** (11,8 s → 8 s → 6,6 s → 4,8 s). O começo segura (pulo ~45%), o meio perde.
+- **Teste de hoje:** dor nova (aluno que esquece a aula / "bolo"), relógio + frase da dor no quadro 0, cenas curtas de 2–3 s até o app, tela do app aparecendo cedo (sem tela vazia) e função ainda não mostrada sozinha num Reels: **lembrete do treino na véspera** + aluno avisa falta em 1 toque. Carrossel em formato novo (responde × pensa) em vez da 3ª tirinha de frases seguida.

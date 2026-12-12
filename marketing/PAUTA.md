@@ -46,3 +46,5 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - Pergunta de 1 toque: "Você cobra no dia ou espera o aluno lembrar? 💬"
 - Virada (só o que o app faz): caixa **💰 Cobrar hoje** (quem vence hoje; botão Cobrar abre o WhatsApp com mensagem pronta e a chave Pix) + **lembrete no celular do aluno na véspera** ("Sua mensalidade vence amanhã", toque para copiar a chave Pix).
 - Fim: 7 dias grátis, sem cartão, link na bio. Bordão só no cartão final.
+
+## ✅ FEITO 12/12 (manhã): Reels "18:15 e o aluno não apareceu 😤" (lembrete do treino na véspera, 18110737199128123) + carrossel "responde × pensa" (18109704757998920)
