@@ -63,6 +63,7 @@ Erros que já passaram e não podem se repetir: mão de 1 "dedo" só (bolinha), 
 3. Conferir o lado: a mão direita da personagem fica à esquerda de quem assiste; ao apontar para cima com a mão levantada ao lado da cabeça, o indicador fica do lado da cabeça e os dedos dobrados do lado de fora.
 4. Perguntar: "algum gesto pode ser lido como ofensivo ou estranho?" (dedo do meio, figa, chifre etc.). Na dúvida, refazer.
 5. Mesma lupa para rosto (olhos, boca), braços saindo do corpo no lugar certo e objetos na mão (celular, prancheta).
+6. **Datas na tela (12/12):** conferir o dia da semana de cada data com `date -d AAAA-MM-DD +%A` (o Reels da manhã de 12/12 saiu com "segunda, 15/12", que é terça) e as regras do app nas telas (12 h de antecedência, prazo de 15 dias).
 
 ## Final do vídeo: nada de "7 dias grátis, sem cartão" seco (Danilo, 2026-12-11)
 O final é um convite, não uma etiqueta. Últimos ~4–5 s, em cena própria:
