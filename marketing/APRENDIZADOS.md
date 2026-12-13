@@ -120,3 +120,14 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Ainda **0 compartilhamentos, salvamentos e comentários** em todos os posts.
 - **Erro encontrado no Reels da manhã:** o celular mostrava "segunda-feira, 15 de dezembro" e "terça, 16/12", mas em 2026 o dia 15/12 é **terça**. **Regra nova:** conferir o dia da semana de toda data na tela com `date -d AAAA-MM-DD +%A` antes de renderizar.
 - **Teste de hoje à tarde:** dor de reposição acumulada (aluna cobra 6 aulas), quadro 0 com relógio + balão + contador vermelho, caderno que se preenche sozinho (1 → 6) + carimbo "Nenhuma remarcada", pausa de 0,9 s na narração para o toque em "Agendar reposição" aparecer inteiro, e uma função ainda não mostrada nos Reels: **lembrete "Sua reposição vence em 3 dias"** (texto real de `_lembretes_alunos`). Personagem: Marcos, sem gesto de mão (braços cruzados).
+
+## Análise de 2026-12-13 (manhã)
+- **Recorde do perfil:** Reels da manhã de 12/12 ("18:15 e o aluno não apareceu") com **147 de alcance**, 170 views e pulo de 39,6% (o menor até agora). Tempo médio de 7,5 s.
+- Reels da tarde de 12/12 ("Prof, você me deve 6 aulas!"): 94 de alcance em 13 h, mas **pulo de 57%** e só 5,5 s de média. Provável causa: quadro 0 com texto demais (relógio + balão de 2 linhas + selo vermelho) e o tema "reposição acumulada" é menos imediato que o "bolo". **Quadro 0 bom = 1 cena + 1 frase curta.**
+- Carrosséis: o "responde × pensa" (12/12) ficou em 4 de alcance. Carrossel ainda não engatou (4–14); a tirinha de 10/12 segue o melhor.
+- Ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
+- Pesquisa da semana: as fontes repetem "conteúdo de conversa e polêmica leve gera compartilhamento" e "carrossel + Reels juntos"; nada específico de dezembro.
+- **Outro erro de data:** o último slide do carrossel de 12/12 mostrava "Ter, 16/12", mas 16/12/2026 é **quarta**. A regra de conferir o dia da semana (LEIA-ME, item 6) vale para carrossel também.
+- **Testes de hoje:**
+  1. **Reels**, cena de conflito com 3 personagens no quadro 0 (Lucas e Bia chegam para o mesmo horário às 07:00, com Carol no meio), frase curta no relógio ("2 alunos · 1 horário 😬"); a solução é real: o aluno só vê horário livre de verdade e agenda a reposição sozinho.
+  2. **Carrossel em formato novo: teste/quiz** ("Sua agenda está te custando dinheiro?", 6 perguntas de sim ou não, resultado por faixa e "comenta quantos SIM"), pensado para salvar e comentar com um número.
