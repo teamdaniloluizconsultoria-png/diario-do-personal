@@ -8,7 +8,7 @@
 
 **Rotina (pedido do Danilo, 2026-12-06, atualizado no mesmo dia):** todo dia **2 Reels + 1 carrossel**, **só no @diariodopersonal.app** (nunca no @_daniloluizpersonal nem em outra conta):
 - **Manhã:** 1 Reels + 1 carrossel (tarefa agendada às 6h52, horário de Brasília).
-- **Tarde:** 1 Reels (tarefa agendada às 14h52).
+- **Tarde:** 1 Reels (tarefa agendada às 17h50).
 
 ## Personagens animados (todo dia, pedido do Danilo em 08/12)
 - **Por quê:** o Reels "6h48" (`DgXs4dhPH58`, animação com personagens) é o de mais views orgânicas: 172 views, 144 de alcance, 38% de pulo e 11 s vistos em média. Os vídeos só com telas do app ou com texto ficaram entre 5 e 29 de alcance.
@@ -56,10 +56,29 @@ Objetivo: o Personal olhar o perfil e querer **fazer parte** (comunidade de Pers
 - **Profissional, não anúncio:** mistura de dor real do dia a dia (POV, cena com horário) + conteúdo de gestão que dá status ao Personal (preço da hora, política de faltas, organização) + novidade do produto. App no fim, nunca prometer treino.
 - Continua valendo: dados fictícios, oferta pública de 7 dias.
 
+## Conferência de corpo e gestos (Danilo, 2026-12-12)
+Erros que já passaram e não podem se repetir: mão de 1 "dedo" só (bolinha), dedo esticado no meio da mão (parecia o dedo do meio) e mão espelhada (indicador para o lado de fora da cabeça). Antes de entregar ou publicar qualquer vídeo com personagem:
+1. Ampliar (recorte 4×) **cada mão** em todos os momentos em que ela aparece: parada, no meio do movimento e no fim do gesto.
+2. Conferir a anatomia: 5 dedos legíveis (dobrados ou não), polegar do lado certo, e o indicador colado no polegar.
+3. Conferir o lado: a mão direita da personagem fica à esquerda de quem assiste; ao apontar para cima com a mão levantada ao lado da cabeça, o indicador fica do lado da cabeça e os dedos dobrados do lado de fora.
+4. Perguntar: "algum gesto pode ser lido como ofensivo ou estranho?" (dedo do meio, figa, chifre etc.). Na dúvida, refazer.
+5. Mesma lupa para rosto (olhos, boca), braços saindo do corpo no lugar certo e objetos na mão (celular, prancheta).
+6. **Datas na tela (12/12):** conferir o dia da semana de cada data com `date -d AAAA-MM-DD +%A` (o Reels da manhã de 12/12 saiu com "segunda, 15/12", que é terça) e as regras do app nas telas (12 h de antecedência, prazo de 15 dias).
+
+## Final do vídeo: nada de "7 dias grátis, sem cartão" seco (Danilo, 2026-12-11)
+O final é um convite, não uma etiqueta. Últimos ~4–5 s, em cena própria:
+1. **Benefício ligado ao tema do vídeo**, em uma frase curta (narrada e escrita). Ex.: cobrança → "A cobrança sai pronta. Você só confere quem pagou."; reposição → "O aluno remarca sozinho. Você só dá a aula."
+2. **O app em tela**: logo + celular com a tela do tema (não a do personagem sozinho).
+3. **Oferta como convite**: título "Teste grátis por 7 dias" e linha menor "Sem cartão · sem compromisso". Pode citar o preço com transparência ("depois, R$ 19,90 por mês"), nunca inventar desconto.
+4. **Chamada clara do que fazer**: "Crie sua conta pelo link na bio 👆".
+5. Bordão (cartão final, como hoje).
+- Narração do final (modelo): "Quer isso com os seus alunos? Teste grátis por sete dias, sem cartão. Crie sua conta pelo link na bio."
+- A legenda do post segue a mesma ideia (benefício + teste grátis + o que fazer), não só "7 dias grátis, sem cartão".
+
 ## Regras fixas de vídeo (Danilo, 2026-12-07)
 - **Todo Reels tem narração** (voz + legenda), mesmo no formato "só música" das referências.
 - **Margens de corte:** em celular comprido o Instagram corta as laterais. Na página 540×960: nada importante a menos de **70 px da esquerda e da direita**, nem acima de **84 px** (relógio e barra do topo), nem abaixo de **768 px** (legenda e botões).
-- **Horário:** o Reels da tarde só é publicado pela tarefa das 14h52. Se o Danilo mandar um modelo para a tarde, preparar, mandar o arquivo para ele e deixar para publicar às 14h52.
+- **Horário:** o Reels da tarde só é publicado pela tarefa das 17h50. Se o Danilo mandar um modelo para a tarde, preparar, mandar o arquivo para ele e deixar para publicar às 17h50.
 
 ## Reels (9:16, 1080x1920, 20–40 s)
 1. Roteiro falado: gancho de dor em 1 frase → virada → demonstração com telas reais → oferta → bordão. Escrever números por extenso quando a voz precisar ("sete dias").
