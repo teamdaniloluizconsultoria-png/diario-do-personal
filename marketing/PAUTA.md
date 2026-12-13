@@ -51,4 +51,6 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 
 ## ✅ FEITO 13/12 (manhã): Reels "07:00, dois alunos, um horário 😬" (18018592307989736) + carrossel quiz "Sua agenda está te custando dinheiro?" (18184904215452858)
 
+## ✅ FEITO 13/12 (fim de tarde): Reels "Sábado às 7? 😩" (o Personal escolhe os horários de reposição; sábado não liberado nem aparece para o aluno)
+
 ## ✅ FEITO 12/12 (fim de tarde): Reels "Prof, você me deve 6 aulas! 😳" (crédito com prazo de 15 dias + lembrete de reposição vencendo + aluna agenda sozinha, 17993126171898025)

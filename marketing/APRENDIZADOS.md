@@ -131,3 +131,11 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Testes de hoje:**
   1. **Reels**, cena de conflito com 3 personagens no quadro 0 (Lucas e Bia chegam para o mesmo horário às 07:00, com Carol no meio), frase curta no relógio ("2 alunos · 1 horário 😬"); a solução é real: o aluno só vê horário livre de verdade e agenda a reposição sozinho.
   2. **Carrossel em formato novo: teste/quiz** ("Sua agenda está te custando dinheiro?", 6 perguntas de sim ou não, resultado por faixa e "comenta quantos SIM"), pensado para salvar e comentar com um número.
+
+## Análise de 2026-12-13 (tarde)
+- **Novo recorde: Reels da manhã de hoje ("07:00, dois alunos, um horário") com 180 de alcance em ~10 h**, 206 views, pulo de 39,2% e 8,7 s de média (o melhor tempo assistido desde 09/12). Conflito com 3 personagens e as falas dos dois alunos no quadro 0 funcionaram.
+- "18:15 e o aluno não apareceu" (12/12 manhã) estabilizou em 148. "Você me deve 6 aulas" (12/12 tarde) em 95, com pulo de 57,7%: confirma que quadro 0 carregado de texto perde gente.
+- **Manhã × fim de tarde:** os dois últimos da manhã (148 e 180) passaram os dois últimos das 17h50 (106 e 95). Ainda não dá para culpar o horário: os da tarde tiveram começos mais fracos. Comparar o de hoje à tarde (começo enxuto) antes de concluir.
+- Carrossel quiz de hoje: 2 de alcance em 10 h. Carrossel segue sem distribuir em nenhum formato (2–14).
+- Ainda **0 compartilhamentos, salvamentos e comentários** em todos os posts.
+- **Teste de hoje à tarde:** dor de limite e tempo do Personal (aluno pede reposição no sábado às 7, sexta 21:40), quadro 0 com só o relógio + 1 notificação curta + personagem; dilema em 2 cartões (NÃO = má vontade / SIM = adeus sábado); função ainda não mostrada sozinha: **o Personal escolhe os horários de reposição** e o aluno só vê esses (sábado sem horário = "Nenhum horário livre neste dia", com os próximos dias com vaga). 27 s, um pouco mais longo que o ideal por causa do convite falado no final.
