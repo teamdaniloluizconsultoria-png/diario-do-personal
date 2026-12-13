@@ -1045,7 +1045,7 @@ setTimeout(esconderSplash,10000);
 <a id="fab" class="fab" href="#" target="_blank" rel="noopener" aria-label="Falar com seu Personal no WhatsApp" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
-<button id="bell-fab" class="bell-fab" onclick="toggleNotifPop()" aria-label="Últimas atualizações dos alunos" hidden><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/></svg><span id="bell-badge" class="bell-badge" hidden>0</span></button>
+<button id="bell-fab" class="bell-fab" onclick="toggleNotifPop()" aria-label="Últimas atualizações dos alunos" hidden><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M10 2.8h4M12 2.8V6M18.3 6.8l1.5-1.5"/></svg><span id="bell-badge" class="bell-badge" hidden>0</span></button>
 <div id="notif-pop" class="notif-pop" hidden></div>
 <div id="drawer" class="drawer" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -1271,13 +1271,11 @@ var ICONES={
   celular:'<rect x="6.8" y="2.6" width="10.4" height="18.8" rx="2.6"/><path d="M11 18.3h2"/>',
   dinheiro:'<circle cx="12" cy="12" r="8.6"/><path d="M14.8 9.3c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 2.9 5.8 1.5 5.8 4.4 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5M12 6.3v1.6M12 16.6v1.3"/>',
   repor:'<path d="M4.6 11.2A7.5 7.5 0 0 1 17.8 7.1"/><path d="M18.6 3.6v4.2h-4.2"/><path d="M19.4 12.8a7.5 7.5 0 0 1-13.2 4.1"/><path d="M5.4 20.4v-4.2h4.2"/>',
-  relogio:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/>',
-  check:'<circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.3l2.6 2.6 5-5.2"/>',
-  alvo:'<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.9"/><circle cx="12" cy="12" r="1.3"/>',
   mais:'<path d="M12 5.5v13M5.5 12h13"/>',
-  cadeado:'<rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7M12 14.6v2.2"/>',
-  presente:'<rect x="3.8" y="8.5" width="16.4" height="4" rx="1.2"/><path d="M5.4 12.5v6.6a1.6 1.6 0 0 0 1.6 1.6h10a1.6 1.6 0 0 0 1.6-1.6v-6.6M12 8.5v12.2"/><path d="M12 8.5C10.8 5 6.4 4 6.4 6.8c0 1.5 2.4 1.7 5.6 1.7Zm0 0c1.2-3.5 5.6-4.5 5.6-1.7 0 1.5-2.4 1.7-5.6 1.7Z"/>',
-  email:'<rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="M4.3 7.2l7.7 6 7.7-6"/>'
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.1 1.1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.1-1.1"/>',
+  bandeira:'<path d="M5.5 21V4.2M5.5 4.5h11.3l-2.3 4.2 2.3 4.2H5.5"/>',
+  medalha:'<path d="M8.5 3h7l-2.2 6.3h-2.6Z"/><circle cx="12" cy="15" r="5.8"/><path d="M12 12.2l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3Z"/>',
+  fogo:'<path d="M12 21.2c-3.9 0-6.6-2.6-6.6-6.3 0-3.3 2.4-5.3 3.5-8.6.3-.8 1.3-.9 1.8-.2 1.2 1.8 2 2.6 2.7 1.5.4-.6 1.2-.6 1.6 0 1.6 2.4 3.6 4.4 3.6 7.3 0 3.7-2.7 6.3-6.6 6.3Z"/><path d="M12 21.2c-1.6 0-2.7-1.1-2.7-2.6 0-1.6 1.4-2.5 2.7-4.2 1.3 1.7 2.7 2.6 2.7 4.2 0 1.5-1.1 2.6-2.7 2.6Z"/>'
 };
 function ic(n,extra){return '<svg class="svi'+(extra?' '+extra:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONES[n]||'')+'</svg>'}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -2539,7 +2537,7 @@ function vMonteSemana(){
   }
   /* fim */
   var r=m.res||{novos:0,aulas:0};
-  h+='<div class="card" style="text-align:center"><div style="line-height:1">'+ic('check','big')+'</div><h3 style="margin-top:8px">Semana montada!</h3>'+
+  h+='<div class="card" style="text-align:center"><div style="line-height:1">'+ic('medalha','big')+'</div><h3 style="margin-top:8px">Semana montada!</h3>'+
     '<p class="mut" style="margin:6px 0 0">'+r.aulas+' horário'+(r.aulas===1?'':'s')+' na grade'+(r.novos?' e '+r.novos+' aluno'+(r.novos===1?'':'s')+' novo'+(r.novos===1?'':'s'):'')+'.</p>'+
     (r.novos?'<p style="margin:12px 0 0">Quando tiver um tempinho, complete o <b>WhatsApp</b> e a <b>mensalidade</b> de cada aluno na aba Alunos. O app vai lembrando você.</p>':'')+
     '<div class="btns" style="justify-content:center"><button class="b p" onclick="ui.mw=null;tab(\'agenda\')">Ver minha agenda</button><button class="b" onclick="ui.mw=null;tab(\'alunos\')">Completar dados</button></div></div>';
@@ -2736,7 +2734,7 @@ function metasCardPersonal(){
   var min=lerLocal('diario_metas_min_'+UID)==='1';
   var prox=L.filter(function(m){return !m.ok})[0];
   var h='<div class="card metas"><button type="button" class="metas-hd" onclick="toggleMetasMin()" aria-expanded="'+(min?'false':'true')+'">'+
-    '<b>'+ic('alvo')+' Primeiros passos</b><span class="n">'+feitas+' de '+tot+'</span><span class="chev" aria-hidden="true">▾</span></button>'+
+    '<b>'+ic('bandeira')+' Primeiros passos</b><span class="n">'+feitas+' de '+tot+'</span><span class="chev" aria-hidden="true">▾</span></button>'+
     '<div class="metas-bar"><i style="width:'+Math.round(feitas*100/tot)+'%"></i></div>';
   if(min)return h+'<div class="mut metas-sub">Próximo passo: <b>'+prox.t+'</b></div>'+(prox.acoes&&prox.acoes.length?'<div class="btns">'+prox.acoes.join('')+'</div>':'')+'</div>';
   h+='<div class="mut metas-sub">Faça uma vez e o app marca sozinho. Assim seus alunos já usam tudo desde a primeira semana.</div>';
@@ -2758,7 +2756,7 @@ function metasCardAluno(a){
   if(feitas===tot)return '';
   var ate=Number(lerLocal('diario_lemb_convite_'+UID)||0);
   if(ate&&Date.now()<ate)return '';
-  return '<div class="card metas"><div class="metas-hd"><b>'+ic('alvo')+' Primeiros passos</b><span class="n">'+feitas+' de '+tot+'</span></div>'+
+  return '<div class="card metas"><div class="metas-hd"><b>'+ic('bandeira')+' Primeiros passos</b><span class="n">'+feitas+' de '+tot+'</span></div>'+
     '<div class="metas-bar"><i style="width:'+Math.round(feitas*100/tot)+'%"></i></div>'+
     '<div class="mut metas-sub">'+(tot===3?'Três':'Dois')+' passos rápidos para aproveitar o app e não perder nenhum treino.</div>'+
     L.map(metaItem).join('')+
@@ -3027,7 +3025,7 @@ function concederCard(){
       '<select id="cr-val" aria-label="Validade"><option value="15">Vale 15 dias</option><option value="30" selected>Vale 30 dias</option><option value="60">Vale 60 dias</option><option value="90">Vale 90 dias</option></select>'+
       '<input class="w" id="cr-motivo" maxlength="80" placeholder="Motivo (opcional, só você vê)">'+
     '</div>'+
-    '<div class="mut" style="font-size:13px;margin-top:10px">'+ic('cadeado')+' O motivo fica só para você. O aluno vê apenas “Aula extra”.</div>'+
+    '<div class="mut" style="font-size:13px;margin-top:10px">'+ic('usuario')+' O motivo fica só para você. O aluno vê apenas “Aula extra”.</div>'+
     '<div class="btns"><button class="b p" onclick="concederCredito()">Conceder crédito</button></div></div>';
   return h;
 }
@@ -3631,9 +3629,9 @@ function conviteInfoTxt(){
   var base=' com acesso completo, sem cartão. Ambiente exclusivo e isolado para gerenciar seus alunos.';
   if(!CONVITE)return '<b>7 dias grátis</b>'+base;
   var d=ui.conviteDias;
-  if(d===undefined||d===null)return ic('presente')+' Conferindo o seu convite…';
-  if(d>0)return ic('presente')+' <b>Convite especial: '+d+' dias grátis</b>'+base;
-  if(d<0)return ic('presente')+' <b>Link de convite:</b> os dias grátis do convite são aplicados ao criar a conta, com acesso completo e sem cartão.';
+  if(d===undefined||d===null)return ic('link')+' Conferindo o seu convite…';
+  if(d>0)return ic('link')+' <b>Convite especial: '+d+' dias grátis</b>'+base;
+  if(d<0)return ic('link')+' <b>Link de convite:</b> os dias grátis do convite são aplicados ao criar a conta, com acesso completo e sem cartão.';
   return '<b>7 dias grátis</b>'+base+' Este link de convite não está mais ativo.';
 }
 function conviteInfoCls(){return 'cad-info '+(CONVITE&&ui.conviteDias>0?'convite-ok':'mut')}
@@ -3846,7 +3844,7 @@ function repArea(aluno){
       var a=al(r.a),on=pick===r.id,pz=repPrazo(r);
       var meta=r.manual?'Crédito manual · até '+dmy(pz).slice(0,5):(r.orig?'Falta em '+fd(r.orig)+' · até '+dmy(pz).slice(0,5):'Validade de 15 dias');
       var cardInner='<div class="row"><b>'+(aluno?(r.manual?'Aula extra':'Aula perdida'):esc(a?a.nome:''))+'</b><span class="mut">'+meta+'</span></div>'+
-        (!aluno&&r.manual&&r.motivo?'<div class="mut" style="font-size:13px;margin-top:2px">'+ic('cadeado')+' '+esc(r.motivo)+'</div>':'')+
+        (!aluno&&r.manual&&r.motivo?'<div class="mut" style="font-size:13px;margin-top:2px">'+ic('usuario')+' '+esc(r.motivo)+'</div>':'')+
         '<div class="btns"><button class="b sm '+(on?'p':'')+'" onclick="selRep(\''+r.id+'\')">'+(on?'Selecionada':'Selecionar para agendar')+'</button>'+
         (!aluno&&r.manual?'<button class="b sm" onclick="removerCredito(\''+r.id+'\')">Remover crédito</button>':'')+'</div>';
       if(aluno){
@@ -4029,7 +4027,7 @@ function convitesCard(){
   var L=S.adminConvites||[];
   if(!L.length)return '';
   var t=hoje();
-  var h='<div class="card"><div class="row"><b>'+ic('presente')+' Links de convite</b></div>'+
+  var h='<div class="card"><div class="row"><b>'+ic('link')+' Links de convite</b></div>'+
     '<p class="mut" style="margin:6px 0 0;font-size:13.5px">Quem cria a conta de Personal pelo link ganha os dias do convite no lugar dos 7 dias normais.</p>';
   L.forEach(function(c){
     var n=Number(c.usos||0),na=Number(c.assinantes||0),d=Number(c.dias||0);
@@ -4053,8 +4051,8 @@ function convitesCard(){
 function usoChip(p){
   if(!p.ultimo_uso_em)return '';
   var dias=Math.floor((Date.now()-new Date(p.ultimo_uso_em).getTime())/86400000);
-  if(dias<1)return '<span class="ok">'+ic('check')+' Usou hoje</span>';
-  if(dias<7)return '<span class="ok">'+ic('relogio')+' Último uso há '+diasTxt(dias)+'</span>';
+  if(dias<1)return '<span class="ok">'+ic('fogo')+' Usou hoje</span>';
+  if(dias<7)return '<span class="ok">'+ic('cronometro')+' Último uso há '+diasTxt(dias)+'</span>';
   return '<span>'+ic('lua')+' Sumido há '+diasTxt(dias)+'</span>';
 }
 function vAdminPersonais(){
@@ -4117,7 +4115,7 @@ function vAdminPersonais(){
       '<div class="mut" style="margin-top:2px">Cadastro: '+dtCad+(w?' · WhatsApp '+esc(w):'')+'</div></div>'+
       '<span class="tag '+st[0]+'">'+esc(st[1])+'</span></div>'+
       '<div class="adm-chips">'+
-        chip(!!p.email_confirmado,p.email_confirmado?ic('email')+' E-mail confirmado':ic('email')+' Não confirmou')+
+        chip(!!p.email_confirmado,p.email_confirmado?ic('bolha')+' E-mail confirmado':ic('bolha')+' Não confirmou')+
         chip(nAl>0,ic('alunos')+' '+nAl+' aluno'+(nAl===1?'':'s'))+
         chip(nAu>0,ic('calendario')+' '+nAu+' horário'+(nAu===1?'':'s'))+
         chip(nApp>0,ic('celular')+' '+nApp+' no app')+
@@ -4126,8 +4124,8 @@ function vAdminPersonais(){
         chip(mt[3],ic('casa')+' Tela de Início')+
         chip(mt[4],ic('sino')+' Avisos')+
         chip(mt[5],ic('repor')+' Reposição')+
-        chip(nMt===mt.length,ic('alvo')+' '+nMt+' de '+mt.length+' passos')+
-        (p.convite?chip(true,ic('presente')+' Veio pelo convite'):'')+
+        chip(nMt===mt.length,ic('bandeira')+' '+nMt+' de '+mt.length+' passos')+
+        (p.convite?chip(true,ic('link')+' Veio pelo convite'):'')+
         usoChip(p)+
       '</div>'+
       (w?'<div class="btns"><button class="b sm wa" data-url="'+esc(waLink(w,'Oi'+(np?' '+np:'')+'! Tudo bem? Como está sendo usar o Diário do Personal?'))+'" onclick="window.open(this.getAttribute(\'data-url\'),\'_blank\',\'noopener\')">WhatsApp</button></div>':'')+
