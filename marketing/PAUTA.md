@@ -2,7 +2,13 @@
 
 Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 
-## PRÓXIMO (2026-12-14 tarde ou 15/12 manhã) — Reels convidando ALUNOS para a pesquisa "Seu personal repõe a sua aula?"
+## 15/12 MANHÃ — publicar o Reels da pesquisa JÁ PRONTO (Danilo, 14/12: "amanhã pode postar de manhã")
+- **Este é o Reels da manhã de 15/12: NÃO criar outro Reels.** Publicar `marketing/2026-12-14/reels-pesquisa.mp4` (commit 75d92d0, 18 s, já revisado quadro a quadro; voz sintética → `is_ai_generated: true`; thumb_offset ~1000 ms, capa com a pergunta). O carrossel da manhã segue normal.
+- O Danilo disse que coloca na bio o link `https://www.diariodopersonal.com.br/pesquisa/?o=ig`. Se der para conferir a bio pelo Windsor, confira; se o link não estiver lá, publique mesmo assim (ele autorizou) e avise na notificação para ele colocar.
+- Legenda: sem oferta de 7 dias e sem hashtags de venda; 1ª linha "Seu personal repõe a aula que você perdeu? 🤔"; explicar que é uma pesquisa anônima de 1 minuto com alunos de personal; pedir para responder pelo link na bio, marcar um amigo que treina com personal e compartilhar; os resultados viram post depois.
+- Depois de publicar, registrar no HISTORICO e marcar este item como feito.
+
+## (histórico do item) Reels convidando ALUNOS para a pesquisa "Seu personal repõe a sua aula?"
 - Pedido do Danilo (14/12): pesquisa anônima com alunos de personal em `https://www.diariodopersonal.com.br/pesquisa/?o=ig` (6 perguntas de um toque, 1 minuto). Os resultados viram conteúdo depois.
 - **Público deste Reels é o ALUNO** (e o Personal que repassa aos alunos). Animação com personagens: o aluno manda "Prof, hoje não vou conseguir… dá pra repor?" e fica esperando; balão "e aí, ele repôs?". Pergunta forte no começo (até 1,5 s): "Seu personal repõe a aula que você perdeu?".
 - Fechamento: "Responde a pesquisa: anônima, 1 minuto. Link na bio 👆" + logo pequeno. **Sem oferta de 7 dias** (o objetivo é a resposta, não o cadastro) e sem julgar Personal que não repõe.
