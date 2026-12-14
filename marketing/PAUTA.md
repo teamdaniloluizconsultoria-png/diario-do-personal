@@ -2,6 +2,13 @@
 
 Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 
+## PRÓXIMO (2026-12-14 tarde ou 15/12 manhã) — Reels convidando ALUNOS para a pesquisa "Seu personal repõe a sua aula?"
+- Pedido do Danilo (14/12): pesquisa anônima com alunos de personal em `https://www.diariodopersonal.com.br/pesquisa/?o=ig` (6 perguntas de um toque, 1 minuto). Os resultados viram conteúdo depois.
+- **Público deste Reels é o ALUNO** (e o Personal que repassa aos alunos). Animação com personagens: o aluno manda "Prof, hoje não vou conseguir… dá pra repor?" e fica esperando; balão "e aí, ele repôs?". Pergunta forte no começo (até 1,5 s): "Seu personal repõe a aula que você perdeu?".
+- Fechamento: "Responde a pesquisa: anônima, 1 minuto. Link na bio 👆" + logo pequeno. **Sem oferta de 7 dias** (o objetivo é a resposta, não o cadastro) e sem julgar Personal que não repõe.
+- Legenda: 1ª linha com a pergunta; pedir para marcar o personal/aluno e para compartilhar; lembrar que o link está na bio. Antes de publicar, confirmar que o link da pesquisa está na bio (o Danilo coloca).
+- Não fazer carrossel com o mesmo tema no mesmo dia.
+
 ## ✅ FEITO 2026-12-08 (manhã) — Reels de debate: "Aluno faltou: você repõe ou ele perdeu?"
 - Origem: conversa do Danilo com um Personal experiente, de agenda cheia: "meus alunos sabem que eu não reponho; se faltar, perdeu. Só reponho a aula que EU falto." Padrão comum em quem tem agenda cheia.
 - Objetivo: **comentários** (debate). Mostrar os dois lados com respeito, sem dizer que um está errado. A mensalidade paga o horário reservado.
