@@ -1272,6 +1272,7 @@ var ICONES={
   dinheiro:'<circle cx="12" cy="12" r="8.6"/><path d="M14.8 9.3c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 2.9 5.8 1.5 5.8 4.4 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5M12 6.3v1.6M12 16.6v1.3"/>',
   repor:'<path d="M4.6 11.2A7.5 7.5 0 0 1 17.8 7.1"/><path d="M18.6 3.6v4.2h-4.2"/><path d="M19.4 12.8a7.5 7.5 0 0 1-13.2 4.1"/><path d="M5.4 20.4v-4.2h4.2"/>',
   mais:'<path d="M12 5.5v13M5.5 12h13"/>',
+  prancheta:'<path d="M9 5H7.2A2.2 2.2 0 0 0 5 7.2v11.6A2.2 2.2 0 0 0 7.2 21h9.6a2.2 2.2 0 0 0 2.2-2.2V7.2A2.2 2.2 0 0 0 16.8 5H15"/><rect x="9" y="3.2" width="6" height="3.4" rx="1.2"/><path d="M9 11h6M9 15h4"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.1 1.1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.1-1.1"/>',
   bandeira:'<path d="M5.5 21V4.2M5.5 4.5h11.3l-2.3 4.2 2.3 4.2H5.5"/>',
   medalha:'<path d="M8.5 3h7l-2.2 6.3h-2.6Z"/><circle cx="12" cy="15" r="5.8"/><path d="M12 12.2l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3Z"/>',
@@ -4047,6 +4048,55 @@ function convitesCard(){
   });
   return h+'</div>';
 }
+/* Painel: pesquisa anônima com alunos de personal (/pesquisa/, migration pesquisa_alunos) */
+var PESQ_LINK='https://www.diariodopersonal.com.br/pesquisa/';
+var PESQ_PERG=[
+  ['repoe','O personal repõe a aula?',[['sempre','Sempre'],['as_vezes','Às vezes'],['so_ele_falta','Só quando ele falta'],['nunca','Nunca']]],
+  ['quem_lembra','Quem puxa o assunto da reposição?',[['personal','O personal procura'],['eu','O aluno precisa pedir'],['ninguem','Ninguém, fica para lá']]],
+  ['facilidade','Remarcar é (1 = muito fácil · 5 = muito complicado)',[['1','1 · muito fácil'],['2','2'],['3','3'],['4','4'],['5','5 · muito complicado']]],
+  ['perdidas','Aulas pagas perdidas sem repor no último mês',[['0','Nenhuma'],['1','1 aula'],['2','2 aulas'],['3+','3 ou mais']]],
+  ['como','Como combinam a reposição',[['whatsapp','WhatsApp'],['app','App'],['pessoalmente','Pessoalmente'],['outro','Outro jeito']]]
+];
+function pesquisaMsg(){
+  return 'Oi! Tudo bem? Estou fazendo uma pesquisa rapidinha com quem treina com personal: o seu personal repõe a aula quando você falta? '+
+    'É anônima (não pede nome nem telefone) e leva 1 minuto 🙏\n'+PESQ_LINK+'?o=wa\n\nSe puder, manda também para quem treina com personal 💚';
+}
+function copiarPesquisa(){copiarTexto(PESQ_LINK+'?o=wa',function(){toast('🔗 Link da pesquisa copiado')},'Não foi possível copiar. Link da pesquisa: '+PESQ_LINK+'?o=wa')}
+function enviarPesquisa(){window.open('https://wa.me/?text='+encodeURIComponent(pesquisaMsg()),'_blank','noopener')}
+function pesquisaCard(){
+  var P=S.adminPesquisa;if(!P)return '';
+  var tot=Number(P.total||0),cp=Number(P.com_personal||0),hj=Number(P.hoje||0);
+  var h='<div class="card"><div class="row"><b>'+ic('prancheta')+' Pesquisa com alunos</b><span class="tag ok">'+tot+' resposta'+(tot===1?'':'s')+'</span></div>'+
+    '<p class="mut" style="margin:6px 0 0;font-size:13.5px">"Seu personal repõe a sua aula?" · anônima · '+cp+' de quem treina ou já treinou com personal'+(hj?' · '+hj+' hoje':'')+'.</p>'+
+    '<div class="convite-link">'+esc(PESQ_LINK)+'</div>'+
+    '<div class="btns"><button class="b sm p" onclick="copiarPesquisa()">Copiar link</button><button class="b sm wa" onclick="enviarPesquisa()">Enviar no WhatsApp</button></div>';
+  if(cp<50)h+='<p class="mut" style="margin:10px 0 0;font-size:13px">'+(cp?'Com menos de 50 respostas o resultado ainda não vale como dado: use só como sinal.':'Ainda sem respostas de quem treina com personal.')+'</p>';
+  if(cp){
+    PESQ_PERG.forEach(function(q){
+      var m=P[q[0]]||{};var soma=0;q[2].forEach(function(o){soma+=Number(m[o[0]]||0)});
+      h+='<div style="margin-top:14px"><b style="font-size:14px">'+q[1]+'</b><div class="funil">'+q[2].map(function(o){
+        var n=Number(m[o[0]]||0),pc=soma?Math.round(n*100/soma):0;
+        return '<div class="funil-row"><span class="lb">'+o[1]+'</span><span class="nm">'+n+' <span>'+pc+'%</span></span><div class="funil-bar"><i style="width:'+pc+'%"></i></div></div>';
+      }).join('')+'</div></div>';
+    });
+  }
+  var org=P.origem||{},ks=Object.keys(org);
+  if(ks.length){
+    var nomes={wa:'WhatsApp',ig:'Instagram',amigo:'Repassado por amigo',ads:'Anúncio',danilo:'Danilo',direto:'Link sem origem'};
+    h+='<div class="mut" style="margin-top:12px;font-size:13px">De onde vieram: '+ks.sort(function(a,b){return org[b]-org[a]}).map(function(k){return esc(nomes[k]||k)+' '+Number(org[k])}).join(' · ')+'</div>';
+  }
+  var HS=Array.isArray(P.historias)?P.historias:[];
+  if(HS.length){
+    h+='<div style="margin-top:14px"><b style="font-size:14px">Relatos ('+HS.length+')</b>';
+    HS.slice(0,20).forEach(function(x){
+      h+='<div class="convite-item"><div class="mut" style="font-size:12.5px">'+dmy(String(x.criado_em||'').slice(0,10))+' · '+
+        (x.pode_usar?'<span class="tag ok">Pode usar sem o nome</span>':'<span class="tag">Só para leitura</span>')+'</div>'+
+        '<div style="font-size:14.5px;line-height:1.4;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere">'+esc(x.historia)+'</div></div>';
+    });
+    h+='</div>';
+  }
+  return h+'</div>';
+}
 /* Painel: há quantos dias o Personal não abre o app (7+ dias = aviso automático pelo servidor) */
 function usoChip(p){
   if(!p.ultimo_uso_em)return '';
@@ -4098,6 +4148,7 @@ function vAdminPersonais(){
     '<div class="card"><span class="mut">Teste vencido</span><b>'+conta(function(p){return p.ativo!==false&&!assinante(p)&&p.piloto_ate&&p.piloto_ate<t})+'</b></div>'+
     '<div class="card"><span class="mut">Alunos cadastrados</span><b>'+base.reduce(function(acc,p){return acc+Number(p.total_alunos||0)},0)+'</b></div>'+
     '</div>';
+  h+=pesquisaCard();
   h+=convitesCard();
   if(!tot)return h+'<div class="empty">'+(per==='tudo'?'Nenhum Personal cadastrado ainda.':'Nenhum Personal cadastrado neste período.')+'</div>';
   base.forEach(function(p){
@@ -4551,7 +4602,7 @@ async function refreshAll(){
     var dIni=new Date();dIni.setDate(1);dIni.setMonth(dIni.getMonth()-3);
     var presDesde=iso(dIni);
 
-    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,admConvRes=null,occRes=null,pStuRes=null,motRes=null,lembRes=null,metRes=null,pushRes=null;
+    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,admConvRes=null,admPesqRes=null,occRes=null,pStuRes=null,motRes=null,lembRes=null,metRes=null,pushRes=null;
     var myPersonalId;
 
     if(OWNER){
@@ -4572,9 +4623,10 @@ async function refreshAll(){
         sb.rpc('lembretes_alunos_ativos'),
         sb.from('metas_concluidas').select('meta').eq('user_id',UID),
         sb.from('push_inscricoes').select('user_id').eq('user_id',UID).limit(1),
-        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_convites'):Promise.resolve(null)
+        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_convites'):Promise.resolve(null),
+        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_pesquisa_alunos'):Promise.resolve(null)
       ]);
-      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];motRes=r2[11];lembRes=r2[12];metRes=r2[13];pushRes=r2[14];admConvRes=r2[15];
+      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];motRes=r2[11];lembRes=r2[12];metRes=r2[13];pushRes=r2[14];admConvRes=r2[15];admPesqRes=r2[16];
     }else{
       vincRes=vincProprio;
       var vin=(vincProprio.data||[])[0];
@@ -4681,6 +4733,7 @@ async function refreshAll(){
       (codRes&&codRes.data||[]).forEach(function(c){if(c.codigo)S.codigos[c.aluno_id]=c.codigo});
       if(admListRes&&!admListRes.error&&Array.isArray(admListRes.data))S.adminPersonais=admListRes.data;
       if(admConvRes&&!admConvRes.error&&Array.isArray(admConvRes.data))S.adminConvites=admConvRes.data;
+      if(admPesqRes&&!admPesqRes.error&&admPesqRes.data)S.adminPesquisa=admPesqRes.data;
     }else{
       if(occRes&&!occRes.error&&Array.isArray(occRes.data))S.occPersonal=occRes.data;
     }

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://rncrapyjszmyokpiuaks.supabase.co; base-uri 'self'; form-action 'none'">
+<title>Seu personal repõe a sua aula? · Pesquisa</title>
+<meta name="description" content="Pesquisa anônima de 1 minuto com quem treina com personal trainer: como funciona a reposição das aulas que você falta.">
+<link rel="canonical" href="https://www.diariodopersonal.com.br/pesquisa/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Diário do Personal">
+<meta property="og:url" content="https://www.diariodopersonal.com.br/pesquisa/">
+<meta property="og:title" content="Seu personal repõe a sua aula? 🤔">
+<meta property="og:description" content="Pesquisa anônima de 1 minuto para quem treina com personal. Sem nome, sem telefone, sem e-mail.">
+<meta property="og:image" content="https://www.diariodopersonal.com.br/pesquisa/og.jpg">
+<meta property="og:image:secure_url" content="https://www.diariodopersonal.com.br/pesquisa/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pesquisa: seu personal repõe a sua aula?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seu personal repõe a sua aula? 🤔">
+<meta name="twitter:description" content="Pesquisa anônima de 1 minuto para quem treina com personal.">
+<meta name="twitter:image" content="https://www.diariodopersonal.com.br/pesquisa/og.jpg">
+<meta name="theme-color" content="#0B0D11">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<style>
+  :root{--bg:#F2F2F7;--card:#FFFFFF;--tx:#111318;--mut:#6E6E73;--bd:rgba(17,19,24,.1);--op:#F2F2F7;--ac:#10B981;--ac2:#059669;--pri:#111318;--pri-tx:#FFFFFF;--sel:#DCFCE7}
+  @media (prefers-color-scheme:dark){:root{--bg:#0B0D11;--card:#1C1F26;--tx:#F5F5F7;--mut:#98989F;--bd:rgba(255,255,255,.09);--op:#2a2e38;--pri:#10B981;--pri-tx:#051B11;--sel:#0f3b2b}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+  body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 24px)}
+  .wrap{width:100%;max-width:460px}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  header img{width:36px;height:36px;border-radius:9px}
+  header b{display:block;font-size:15px}
+  header span{display:block;font-size:12px;color:var(--mut);font-weight:600}
+  .bar{height:6px;border-radius:999px;background:var(--op);overflow:hidden;margin-bottom:16px}
+  .bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:999px;transition:width .3s}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:22px 18px 18px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+  .passo{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ac2);text-transform:uppercase}
+  h1{font-size:27px;line-height:1.15;letter-spacing:-.02em;margin-top:6px}
+  h2{font-size:22px;line-height:1.2;letter-spacing:-.01em;margin-top:6px}
+  p{font-size:15.5px;line-height:1.45;color:var(--mut);margin-top:10px}
+  .ops{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .op{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 16px;border-radius:16px;border:2px solid transparent;background:var(--op);color:var(--tx);font:inherit;font-size:17px;font-weight:700;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .op .e{font-size:22px;width:28px;text-align:center;flex:none}
+  .op.on{border-color:var(--ac);background:var(--sel)}
+  .esc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+  .esc button{min-height:64px;border-radius:16px;border:2px solid transparent;background:var(--op);color:var(--tx);font:inherit;font-size:26px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .esc button small{font-size:13px;font-weight:800;color:var(--mut)}
+  .esc button.on{border-color:var(--ac);background:var(--sel)}
+  .esc-leg{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mut);margin-top:8px}
+  textarea{width:100%;min-height:120px;margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--op);color:var(--tx);font:inherit;font-size:16px;line-height:1.4;resize:vertical}
+  .cont{font-size:12px;color:var(--mut);text-align:right;margin-top:4px}
+  label.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14.5px;line-height:1.35;color:var(--tx);cursor:pointer}
+  label.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ac)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:16px;padding:12px 16px;border-radius:16px;border:0;background:var(--pri);color:var(--pri-tx);font:inherit;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer}
+  .btn.sec{background:var(--op);color:var(--tx)}
+  .btn.wa{background:#25D366;color:#06301a}
+  .btn[disabled]{opacity:.5}
+  .voltar{display:inline-flex;align-items:center;gap:4px;min-height:36px;margin-top:12px;padding:0 4px;border:0;background:none;color:var(--mut);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .selos span{padding:7px 11px;border-radius:999px;background:var(--op);font-size:13.5px;font-weight:800}
+  .erro{margin-top:12px;padding:10px 12px;border-radius:12px;background:#FEE2E2;color:#7f1d1d;font-size:14.5px;font-weight:700;display:none}
+  .rod{font-size:12.5px;color:var(--mut);line-height:1.45;text-align:center;margin-top:16px}
+  .rod a{color:var(--ac2);font-weight:800}
+  .hid{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="/favicon.svg" alt="" width="36" height="36"><div><b>Pesquisa rápida</b><span>Diário do Personal</span></div></header>
+  <div class="bar" id="bar" aria-hidden="true"><i id="barI"></i></div>
+  <main class="card" id="tela" aria-live="polite"></main>
+  <div class="rod" id="rod">Anônima: não pedimos nome, telefone nem e-mail.<br>Feita pelo <a href="/">Diário do Personal</a>, app para personal trainers.</div>
+</div>
+<script>
+(function(){
+  var SUPABASE_URL='https://rncrapyjszmyokpiuaks.supabase.co';
+  var SUPABASE_KEY='sb_publishable_CUX4gkgTXUAgR7VUN0oh9A_VYtEW6oX';
+  var LINK='https://www.diariodopersonal.com.br/pesquisa/';
+  var K_AP='diario_pesquisa_aparelho',K_OK='diario_pesquisa_feita';
+  var tela=document.getElementById('tela'),barI=document.getElementById('barI');
+  var origem=(new URLSearchParams(location.search).get('o')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40)||null;
+  function ler(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function gravar(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function uuid(){
+    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+    var b=new Uint8Array(16);(window.crypto||{getRandomValues:function(a){for(var i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);return a}}).getRandomValues(b);
+    b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;var h=[];for(var i=0;i<16;i++)h.push((b[i]+256).toString(16).slice(1));
+    return h.slice(0,4).join('')+'-'+h.slice(4,6).join('')+'-'+h.slice(6,8).join('')+'-'+h.slice(8,10).join('')+'-'+h.slice(10).join('');
+  }
+  var aparelho=ler(K_AP);if(!aparelho||!/^[0-9a-f-]{36}$/i.test(aparelho)){aparelho=uuid();gravar(K_AP,aparelho)}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  var R={treina:null,repoe:null,quem_lembra:null,facilidade:null,perdidas:null,como:null,historia:'',pode_usar:false};
+  var PERG=[
+    {k:'treina',t:'Você treina com personal trainer?',ops:[['sim','🏋️','Sim, treino hoje'],['ja','🕒','Já treinei'],['nao','🙅','Nunca treinei']]},
+    {k:'repoe',t:function(){return R.treina==='ja'?'Quando você faltava avisando antes, o seu personal repunha a aula?':'Quando você falta avisando antes, o seu personal repõe a aula?'},
+      ops:[['sempre','✅','Sempre'],['as_vezes','🤷','Às vezes'],['so_ele_falta','🔁','Só quando ele falta'],['nunca','🚫','Nunca']]},
+    {k:'quem_lembra',t:'Quando tem aula para repor, quem puxa o assunto?',
+      ops:[['personal','🙋‍♂️','O personal me procura'],['eu','📲','Eu preciso pedir'],['ninguem','🫥','Ninguém, acaba ficando para lá']]},
+    {k:'facilidade',t:'Remarcar uma aula com o seu personal é:',escala:true},
+    {k:'perdidas',t:function(){return R.treina==='ja'?'No último mês em que treinou, quantas aulas pagas você perdeu sem repor?':'No último mês, quantas aulas pagas você perdeu sem repor?'},
+      ops:[['0','0️⃣','Nenhuma'],['1','1️⃣','1 aula'],['2','2️⃣','2 aulas'],['3+','😩','3 ou mais']]},
+    {k:'como',t:'Como vocês combinam a reposição?',
+      ops:[['whatsapp','💬','Pelo WhatsApp'],['app','📱','Por um app'],['pessoalmente','🗣️','Pessoalmente, na aula'],['outro','✍️','Outro jeito']]}
+  ];
+  var TOT=PERG.length+1; // + relato
+  var passo=-1,enviando=false;
+
+  function barra(){var n=passo<0?0:Math.min(passo,TOT);barI.style.width=(n/TOT*100)+'%'}
+  function inicio(){
+    passo=-1;barra();
+    if(ler(K_OK)){fim(true);return}
+    tela.innerHTML='<div class="passo">Pesquisa · 1 minuto</div><h1>Seu personal repõe a sua aula? 🤔</h1>'+
+      '<p>Queremos saber como funciona a reposição das aulas para quem treina com personal: se acontece, quem lembra e se é fácil.</p>'+
+      '<div class="selos"><span>🔒 Anônima</span><span>⏱️ 1 minuto</span><span>👆 6 perguntas de toque</span></div>'+
+      '<button class="btn" type="button" data-acao="comecar">Começar</button>';
+  }
+  function mostrar(i){
+    passo=i;barra();
+    if(i>=PERG.length){relato();return}
+    var q=PERG[i],tit=typeof q.t==='function'?q.t():q.t,h='<div class="passo">Pergunta '+(i+1)+' de '+PERG.length+'</div><h2>'+esc(tit)+'</h2>';
+    if(q.escala){
+      var em=['😀','🙂','😐','😕','😩'];h+='<div class="esc" role="group" aria-label="De 1 (muito fácil) a 5 (muito complicado)">';
+      for(var n=1;n<=5;n++)h+='<button type="button" data-k="facilidade" data-v="'+n+'" aria-label="'+n+'"'+(R.facilidade===n?' class="on"':'')+'>'+em[n-1]+'<small>'+n+'</small></button>';
+      h+='</div><div class="esc-leg"><span>Muito fácil</span><span>Muito complicado</span></div>';
+    }else{
+      h+='<div class="ops">';q.ops.forEach(function(o){h+='<button type="button" class="op'+(R[q.k]===o[0]?' on':'')+'" data-k="'+q.k+'" data-v="'+o[0]+'"><span class="e">'+o[1]+'</span>'+esc(o[2])+'</button>'});h+='</div>';
+    }
+    if(i>0)h+='<button class="voltar" type="button" data-acao="voltar">‹ Voltar</button>';
+    tela.innerHTML=h;
+  }
+  function relato(){
+    passo=PERG.length;barra();
+    tela.innerHTML='<div class="passo">Última · opcional</div><h2>Quer contar como foi a última vez que você precisou repor uma aula?</h2>'+
+      '<textarea id="hist" maxlength="500" placeholder="Ex.: avisei que ia faltar e ele disse que via depois um horário, mas nunca mais falou nada…">'+esc(R.historia)+'</textarea>'+
+      '<div class="cont"><span id="cont">'+R.historia.length+'</span>/500</div>'+
+      '<label class="chk"><input type="checkbox" id="pode"'+(R.pode_usar?' checked':'')+'><span>Pode usar meu relato, <b>sem o meu nome</b>, nos conteúdos do Diário do Personal.</span></label>'+
+      '<div class="erro" id="erro"></div>'+
+      '<button class="btn" type="button" data-acao="enviar" id="bEnviar">Enviar respostas</button>'+
+      '<button class="voltar" type="button" data-acao="voltar">‹ Voltar</button>';
+    var t=document.getElementById('hist');t.addEventListener('input',function(){R.historia=t.value.slice(0,500);document.getElementById('cont').textContent=R.historia.length});
+    document.getElementById('pode').addEventListener('change',function(e){R.pode_usar=e.target.checked});
+  }
+  function fim(jaRespondeu,naoTreina){
+    passo=TOT;barra();
+    var msg='Responde essa pesquisa rapidinha? É anônima e leva 1 minuto: seu personal repõe a sua aula? 🤔 '+LINK+'?o=amigo';
+    tela.innerHTML='<div class="passo">'+(jaRespondeu?'Você já respondeu':'Pronto!')+'</div><h1>Obrigado! 💚</h1>'+
+      (naoTreina?'<p>Esta pesquisa é para quem treina com personal. Conhece alguém que treina? Mande para essa pessoa, ajuda muito.</p>':
+       '<p>Sua resposta já está com a gente. Vamos publicar o resultado no Instagram <b>@diariodopersonal.app</b>.</p><p>Ajude a pesquisa a chegar mais longe: mande para um amigo que treina com personal.</p>')+
+      '<a class="btn wa" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">💬 Mandar no WhatsApp</a>'+
+      '<button class="btn sec" type="button" data-acao="copiar" id="bCopiar">🔗 Copiar link</button>';
+  }
+  function enviar(){
+    if(enviando)return;enviando=true;
+    var b=document.getElementById('bEnviar'),er=document.getElementById('erro');if(b){b.disabled=true;b.textContent='Enviando…'}if(er)er.style.display='none';
+    var naoTreina=R.treina==='nao';
+    var corpo={p_aparelho:aparelho,p_treina:R.treina,p_repoe:naoTreina?null:R.repoe,p_quem_lembra:naoTreina?null:R.quem_lembra,
+      p_facilidade:naoTreina?null:R.facilidade,p_perdidas:naoTreina?null:R.perdidas,p_como:naoTreina?null:R.como,
+      p_historia:naoTreina?null:(R.historia.trim()||null),p_pode_usar:!naoTreina&&!!R.historia.trim()&&R.pode_usar,p_origem:origem};
+    var tent=0;
+    (function vai(){
+      fetch(SUPABASE_URL+'/rest/v1/rpc/responder_pesquisa',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(corpo)})
+        .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+        .then(function(res){
+          enviando=false;
+          if(res==='ok'||res==='repetida'){gravar(K_OK,'1');fim(res==='repetida',naoTreina);return}
+          falhou(String(res||'Não foi possível enviar agora.'));
+        })
+        .catch(function(){if(++tent<3){setTimeout(vai,800*tent);return}enviando=false;falhou('Sem conexão agora. Confira a internet e toque em Enviar de novo.')});
+    })();
+    function falhou(t){
+      if(naoTreina){mostrar(0);}
+      var e=document.getElementById('erro');var bb=document.getElementById('bEnviar');
+      if(e){e.textContent=t;e.style.display='block'}else{var d=document.createElement('div');d.className='erro';d.style.display='block';d.textContent=t;tela.appendChild(d)}
+      if(bb){bb.disabled=false;bb.textContent='Enviar respostas'}
+    }
+  }
+  tela.addEventListener('click',function(ev){
+    var el=ev.target.closest('button');if(!el)return;
+    var a=el.getAttribute('data-acao');
+    if(a==='comecar'){mostrar(0);return}
+    if(a==='voltar'){if(passo<=0)inicio();else mostrar(passo-1);return}
+    if(a==='enviar'){enviar();return}
+    if(a==='copiar'){var t=LINK+'?o=amigo';var ok=function(){el.textContent='✓ Link copiado'};
+      var manual=function(){if(document.getElementById('lnk'))return;var i=document.createElement('input');i.id='lnk';i.readOnly=true;i.value=t;i.setAttribute('aria-label','Link da pesquisa');
+        i.style.cssText='width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--op);color:var(--tx);font:inherit;font-size:16px';
+        el.insertAdjacentElement('afterend',i);i.focus();i.select();el.textContent='Segure no link abaixo para copiar'};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,manual);else manual();return}
+    var k=el.getAttribute('data-k');if(!k)return;
+    var v=el.getAttribute('data-v');R[k]=k==='facilidade'?Number(v):v;
+    Array.prototype.forEach.call(el.parentNode.querySelectorAll('button'),function(x){x.classList.toggle('on',x===el)});
+    setTimeout(function(){
+      if(k==='treina'&&v==='nao'){enviar();return}
+      mostrar(passo+1);window.scrollTo(0,0);
+    },220);
+  });
+  inicio();
+})();
+</script>
+</body>
+</html>
