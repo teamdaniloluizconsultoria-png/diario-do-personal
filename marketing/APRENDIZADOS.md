@@ -139,3 +139,12 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Carrossel quiz de hoje: 2 de alcance em 10 h. Carrossel segue sem distribuir em nenhum formato (2–14).
 - Ainda **0 compartilhamentos, salvamentos e comentários** em todos os posts.
 - **Teste de hoje à tarde:** dor de limite e tempo do Personal (aluno pede reposição no sábado às 7, sexta 21:40), quadro 0 com só o relógio + 1 notificação curta + personagem; dilema em 2 cartões (NÃO = má vontade / SIM = adeus sábado); função ainda não mostrada sozinha: **o Personal escolhe os horários de reposição** e o aluno só vê esses (sábado sem horário = "Nenhum horário livre neste dia", com os próximos dias com vaga). 27 s, um pouco mais longo que o ideal por causa do convite falado no final.
+
+## Análise de 2026-12-14 (manhã)
+- **Novo recorde: "07:00, dois alunos, um horário" (13/12 manhã) com 186 de alcance**, 211 views, pulo 39,2%, 8,7 s de média. "18:15 e o aluno não apareceu" (12/12 manhã) parou em 148.
+- Reels da tarde de 13/12 ("Sábado às 7?"): 104 de alcance em ~13 h, mas **pulo de 53%** e 6,5 s de média. Os quatro últimos das 17h50 ficaram entre 95 e 112; os da manhã com conflito de personagens, 148–186. O quadro 0 da tarde era uma notificação + personagem no sofá, sem conflito visível entre pessoas.
+- Carrossel quiz (13/12): 3 de alcance. Carrosséis seguem em 3–14 em todos os formatos; ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
+- **Testes de hoje:**
+  1. **Reels:** dor que o Personal ainda não viu no perfil (ele mesmo doente, 6 alunos no dia), quadro 0 com relógio + 1 frase curta ("6 alunos hoje 😰") e a personagem na cama; três alunos respondendo diferente (conflito de várias pessoas, como no recorde); função nunca mostrada num Reels: **conceder crédito de aula**. Pergunta que conversa com o Reels mais comentado em potencial ("repõe ou não repõe"), agora virada para o Personal: "quando VOCÊ falta, você repõe?".
+  2. **Carrossel em formato novo: isso ou aquilo (A/B)**, feito para comentar com letras (baixo esforço) e para mandar para um colega ("vê se vocês combinam"). Todas as opções A e B existem no app de verdade (por isso ficou de fora "faltou, perdeu", que o app ainda não tem).
+- Pesquisa da semana: nada específico de dezembro; as fontes repetem testar ganchos diferentes, "prova primeiro, explicação depois" e legenda com palavras-chave (o Instagram indexa a legenda).
