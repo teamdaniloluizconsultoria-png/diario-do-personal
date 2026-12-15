@@ -2,7 +2,7 @@
 
 Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 
-## 15/12 MANHÃ — publicar o Reels da pesquisa JÁ PRONTO (Danilo, 14/12: "amanhã pode postar de manhã")
+## ✅ FEITO 2026-12-15 (manhã, id 18123206534469769) — publicar o Reels da pesquisa JÁ PRONTO (Danilo, 14/12: "amanhã pode postar de manhã")
 - **Este é o Reels da manhã de 15/12: NÃO criar outro Reels.** Publicar `marketing/2026-12-14/reels-pesquisa.mp4` (commit 75d92d0, 18 s, já revisado quadro a quadro; voz sintética → `is_ai_generated: true`; thumb_offset ~1000 ms, capa com a pergunta). O carrossel da manhã segue normal.
 - **Link na bio CONFIRMADO pelo Danilo em 14/12 à noite** (`https://www.diariodopersonal.com.br/pesquisa/?o=ig`). Pode publicar direto.
 - Legenda: sem oferta de 7 dias e sem hashtags de venda; 1ª linha "Seu personal repõe a aula que você perdeu? 🤔"; explicar que é uma pesquisa anônima de 1 minuto com alunos de personal; pedir para responder pelo link na bio, marcar um amigo que treina com personal e compartilhar; os resultados viram post depois.

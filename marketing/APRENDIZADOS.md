@@ -154,3 +154,9 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Fim de tarde de 13/12 ("Sábado às 7?"): 111 de alcance, pulo 52,6%. **Manhã × fim de tarde:** nos últimos 4 dias, a manhã com conflito entre personagens fez 148–186 e o fim de tarde 95–111. O começo pesa mais que o horário, mas a manhã segue na frente.
 - Ainda 0 compartilhamentos, salvamentos e comentários.
 - **Teste de hoje à tarde:** pergunta repetida do aluno no domingo à noite (a fala do aluno no quadro 0, como nos melhores), cena nova (cozinha), função ainda não mostrada sozinha: **o aluno vê a própria semana no app** (Treino de hoje + Próximas aulas, com a reposição agendada). 25,8 s.
+
+## Análise de 2026-12-15 (manhã)
+- **Queda forte em 14/12:** o Reels da manhã (Personal doente, crédito de aula) ficou em **31 de alcance** em ~24 h, mesmo com o **menor pulo do perfil (32,6%)** e 7 s de média. O da tarde (domingo, "qual o meu horário?") fez **11 de alcance** em ~13 h (o pior fim de tarde). Os dois ficaram muito abaixo dos dias anteriores (95–186). Como o pulo foi bom, a causa não parece ser o começo do vídeo: pode ser distribuição da conta no dia (dois dias seguidos com Reels de Personal sozinho, sem conflito entre alunos) ou atraso dos dados. Rever amanhã.
+- Recorde segue "07:00, dois alunos, um horário" (13/12): 186. "18:15 e o aluno não apareceu": 148.
+- Carrosséis: 2–14 de alcance; ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
+- **Hoje:** o Reels da manhã é o da **pesquisa com alunos** (pedido do Danilo; público diferente, o aluno; sem oferta). Medir também as respostas da pesquisa com origem `ig` no painel 📊 Personais. Carrossel em formato **caso real em slides** (aula em dupla: a aluna avisa falta → A ou B → a vaga vira reposição → 3 regras → app), com a função "Aulas em dupla ou grupo", que ainda não tinha post próprio.
