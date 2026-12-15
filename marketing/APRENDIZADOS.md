@@ -160,3 +160,11 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Recorde segue "07:00, dois alunos, um horário" (13/12): 186. "18:15 e o aluno não apareceu": 148.
 - Carrosséis: 2–14 de alcance; ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
 - **Hoje:** o Reels da manhã é o da **pesquisa com alunos** (pedido do Danilo; público diferente, o aluno; sem oferta). Medir também as respostas da pesquisa com origem `ig` no painel 📊 Personais. Carrossel em formato **caso real em slides** (aula em dupla: a aluna avisa falta → A ou B → a vaga vira reposição → 3 regras → app), com a função "Aulas em dupla ou grupo", que ainda não tinha post próprio.
+
+## Análise de 2026-12-15 (tarde)
+- Reels da pesquisa (manhã, público aluno): **49 de alcance em ~10 h**, mas **pulo de 62%** e 5,8 s de média em 18 s. Distribuiu como um Reels médio, só que o começo (cartão de pergunta + personagem, sem cena de conflito) segurou pouco. Acompanhar as respostas com origem `ig` no painel.
+- Fechamento de 14/12: manhã (Personal doente) 54 de alcance, pulo 43%; tarde (domingo, horário) 13, pulo 57%. **Os dois piores dias desde 11/12.**
+- **Manhã × fim de tarde:** nos últimos 5 dias, os Reels das 17h50 fizeram 95–112 até 13/12 e 13 em 14/12; a manhã segue mais forte (148–186 com conflito entre personagens). Fim de tarde com personagem sozinho e notificação no quadro 0 não engata; o que funciona é conflito visível.
+- O carrossel de hoje ("Aula em dupla") ficou registrado no Instagram às **16h10**, não às 7h: o envio da manhã demorou a responder. 1 de alcance até agora.
+- Ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
+- **Teste de hoje à tarde:** dor nova e de dinheiro (aluno pedindo a chave Pix todo mês), 3 alunos perguntando a mesma coisa (pedidos em sequência), função nunca mostrada: **chave Pix no app do aluno + lembrete da véspera "Mensalidade vence amanhã"** (texto real de `_lembretes_alunos`) + botão "Copiar chave Pix" → "Chave Pix copiada!". Personagem: Carol (Personal), em casa à noite. 25,6 s.
