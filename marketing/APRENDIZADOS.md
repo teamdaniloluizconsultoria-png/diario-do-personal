@@ -168,3 +168,4 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - O carrossel de hoje ("Aula em dupla") ficou registrado no Instagram às **16h10**, não às 7h: o envio da manhã demorou a responder. 1 de alcance até agora.
 - Ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
 - **Teste de hoje à tarde:** dor nova e de dinheiro (aluno pedindo a chave Pix todo mês), 3 alunos perguntando a mesma coisa (pedidos em sequência), função nunca mostrada: **chave Pix no app do aluno + lembrete da véspera "Mensalidade vence amanhã"** (texto real de `_lembretes_alunos`) + botão "Copiar chave Pix" → "Chave Pix copiada!". Personagem: Carol (Personal), em casa à noite. 25,6 s.
+- **Danilo (15/12, noite): o tema do carrossel "Aula em dupla" foi péssimo.** Dor de minoria (o público atende 1 aluno por horário), escolhida para mostrar uma função. Regra nova no LEIA-ME: "Tema tem que ser dor da maioria".

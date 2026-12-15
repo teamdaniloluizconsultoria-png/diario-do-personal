@@ -94,6 +94,12 @@ O final é um convite, não uma etiqueta. Últimos ~4–5 s, em cena própria:
    - Volume: `volumedetect` com média entre −16 e −12 dB (já saiu mudo uma vez com `loudnorm`).
    - Nenhum dia sem horário livre na demonstração.
 
+## Tema tem que ser dor da maioria (Danilo, 2026-12-15)
+O carrossel "Aula em dupla: e quando um falta?" (15/12) foi chamado de **péssimo** pelo Danilo. Por quê: o nosso público é o Personal **presencial de agenda cheia, que atende 1 aluno por horário** (é o padrão do app). Dupla é exceção, e "a vaga do aluno da dupla fica vazia" não dói em quase ninguém. Foi um tema escolhido para **mostrar uma função** ("Aulas em dupla ou grupo" ainda não tinha post), e não por ser uma dor.
+- **Antes de escolher o tema, perguntar:** "a maioria dos Personais de agenda cheia vive isso toda semana?". Se a resposta for "só alguns", não usar.
+- Nunca escolher o tema para mostrar uma função que ainda não apareceu. A ordem é: dor comum primeiro, a função que resolve vem depois.
+- Funções de nicho (dupla/grupo, crédito manual, pausa) só entram como **detalhe** dentro de uma dor comum, nunca como o assunto principal.
+
 ## Sem carrossel de conta (Danilo, 2026-12-07)
 **Não fazer carrossel (nem Reels) que peça para o Personal fazer conta** ("hora real", "quanto você perde", fórmulas para preencher). As pessoas evitam conta; elas querem saber **se funciona**. Afirmar o benefício de forma direta e simples ("você para de remarcar aula no WhatsApp", "a cobrança sai pronta"), sem mostrar a conta por trás. Só afirmar o que o app faz de verdade e sem números inventados. Preferir: antes × depois visual, situação do dia a dia, mostrar o app resolvendo, prova (o que muda na rotina), mensagens prontas para copiar, checklists curtos sem números para calcular.
 
