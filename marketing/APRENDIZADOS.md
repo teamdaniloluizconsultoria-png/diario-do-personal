@@ -178,3 +178,11 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Testes de hoje (regra "dor da maioria"):**
   1. **Reels:** conflito entre 2 personagens no quadro 0 (como o recorde): o aluno faltou sem avisar e quer repor igual. Dor de quase todo Personal; a solução é real e simples (aviso em 1 toque gera crédito, falta sem aviso não gera; regra visível no app do aluno).
   2. **Carrossel em formato novo: linha do tempo** com as 5 mensagens que todo Personal recebe num dia, placar de 0 a 5 para comentar com um número e slide de salvar com o que o aluno resolve no app.
+
+## Análise de 2026-12-16 (tarde)
+- **Reels da manhã de hoje ("Faltou sem avisar e quer repor"): 115 de alcance em ~10 h, pulo de 37,1% (o menor do perfil) e 8,5 s de média** (33% de 26 s). Confirma: 2 personagens em conflito + as falas no quadro 0 + dor da maioria.
+- Reels do Pix (15/12 tarde): parou em **3 de alcance** e 100% de pulo depois de 24 h. Não é atraso: o Instagram quase não distribuiu. Possível causa: quadro 0 com só uma notificação e a personagem sozinha em casa (mesmo padrão dos fracos de 14/12 tarde).
+- Carrosséis seguem em 2 de alcance (o de hoje inclusive). Ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
+- **Manhã × fim de tarde:** os três últimos fins de tarde (13, 14 e 15/12) fizeram 112, 14 e 3; as manhãs com conflito entre personagens, 115–186. Hoje à tarde repito a fórmula da manhã (2 personagens em conflito no quadro 0) para separar o efeito do horário do efeito do começo.
+- **Teste de hoje à tarde:** tela dividida (academia × casa do aluno), fala da Personal e resposta do aluno já no quadro 0; dor comum: o aluno avisou pelo WhatsApp à noite e a mensagem se perdeu. Solução real: aviso no app → notificação no celular do Personal com o texto real ("Avisou que vai faltar (Qui, 17/12 às 06:00)") + "Falta avisada" na agenda.
+- Correção de detalhe: na manhã, a notificação final do Reels saiu sem o dia da semana ("17/12 às 07:00"); o texto real do app é "Qui, 17/12 às 07:00". Corrigido no da tarde.
