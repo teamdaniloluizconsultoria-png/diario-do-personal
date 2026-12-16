@@ -169,3 +169,12 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
 - **Teste de hoje à tarde:** dor nova e de dinheiro (aluno pedindo a chave Pix todo mês), 3 alunos perguntando a mesma coisa (pedidos em sequência), função nunca mostrada: **chave Pix no app do aluno + lembrete da véspera "Mensalidade vence amanhã"** (texto real de `_lembretes_alunos`) + botão "Copiar chave Pix" → "Chave Pix copiada!". Personagem: Carol (Personal), em casa à noite. 25,6 s.
 - **Danilo (15/12, noite): o tema do carrossel "Aula em dupla" foi péssimo.** Dor de minoria (o público atende 1 aluno por horário), escolhida para mostrar uma função. Regra nova no LEIA-ME: "Tema tem que ser dor da maioria".
+
+## Análise de 2026-12-16 (manhã)
+- Reels da pesquisa (15/12 manhã, público aluno): **81 de alcance** em ~24 h, mas **pulo de 66%** e 5,1 s de média (o começo com cartão de pergunta não segura).
+- Reels do Pix (15/12 tarde) e carrossel "Aula em dupla": **2 de alcance** cada no cache do Windsor (provável atraso dos dados; rever à tarde). O carrossel saiu às 16h10 e foi o tema chamado de péssimo.
+- Recorde segue "07:00, dois alunos, um horário" (186). Fim de tarde de 14/12 fechou em 14. Ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
+- Pesquisa da semana: nada específico de dezembro; as fontes falam em "relevância acima de frequência" e no Google indexando Reels (legenda com palavras-chave).
+- **Testes de hoje (regra "dor da maioria"):**
+  1. **Reels:** conflito entre 2 personagens no quadro 0 (como o recorde): o aluno faltou sem avisar e quer repor igual. Dor de quase todo Personal; a solução é real e simples (aviso em 1 toque gera crédito, falta sem aviso não gera; regra visível no app do aluno).
+  2. **Carrossel em formato novo: linha do tempo** com as 5 mensagens que todo Personal recebe num dia, placar de 0 a 5 para comentar com um número e slide de salvar com o que o aluno resolve no app.
