@@ -586,6 +586,14 @@ input:focus,select:focus{
 /* A agendar recolhível */
 .collapse-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:20px 0 10px;padding:12px 14px;border:1px solid var(--ln);border-radius:16px;background:var(--sf);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
 .collapse-hd .ttl{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.al-lista{display:flex;flex-direction:column;gap:8px}
+.al-item{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 14px;border-radius:18px;border:1px solid var(--glass-edge);background:var(--sf);box-shadow:var(--glass-shadow);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.al-item .al-txt{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.al-item .al-nome{font-weight:700;font-size:16px;min-width:0;overflow-wrap:anywhere}
+.al-item .al-tags{display:flex;gap:4px;flex-wrap:wrap}
+.al-item .al-seta{flex:0 0 auto;font-size:22px;color:var(--mut);line-height:1}
+.venc-mes{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:8px;border-top:1px dashed var(--ln)}
+.venc-item{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;font-size:14.5px}
 .collapse-hd .chev{font-size:13px;color:var(--mut);transition:transform .2s ease}
 .collapse-hd.open .chev{transform:rotate(180deg)}
 
@@ -2576,8 +2584,8 @@ function completarCard(){
     (l.length>12?'<span class="mut" style="font-size:13px"> e mais '+(l.length-12)+'</span>':'')+'</div></div>';
 }
 function completarAluno(id){
-  ui.editAlunoId=id;
-  snap();
+  ui.alunoSel=id;ui.editAlunoId=id;
+  render();
   var el=document.getElementById('e-tel-'+id);
   if(el){
     var a=al(id);
@@ -4216,6 +4224,9 @@ function vAgenda(){
   return h;
 }
 function vAlunos(){
+  var sel=ui.alunoSel&&al(ui.alunoSel);
+  if(sel)return vFichaAluno(sel);
+  ui.alunoSel=null;
   var h=S.aulas.length?'<div class="btns" style="margin:0 0 12px"><button class="b" style="width:100%;justify-content:center" onclick="abrirMonteSemana()">'+ic('calendario')+' Monte sua semana · vários alunos de uma vez</button></div>':mwConvite();
   h+=completarCard();
   h+='<div class="card"><h3>Novo aluno</h3><div class="f" style="margin-top:8px">'+
@@ -4226,11 +4237,72 @@ function vAlunos(){
     '</div><div class="btns"><button class="b p" onclick="addAluno()">Salvar aluno</button></div></div>';
   if(!S.alunos.length)return h+'<div class="empty">Nenhum aluno cadastrado ainda.</div>';
   var linked=linkedIds();
+  h+='<h2 class="h" style="margin:18px 0 8px">Seus alunos · '+S.alunos.length+'</h2><div class="al-lista">';
   S.alunos.slice().sort(byNome).forEach(function(a){
-    var ln=linked[a.id],cod=codeOf(a),tel=telOf(a),editing=ui.editAlunoId===a.id;
+    var tags=[];
+    if(pausaRelevante(a))tags.push('<span class="tag pausa">'+(pausado(a,hoje())?'Pausado':'Pausa marcada')+'</span>');
+    if(faltaDados(a).length)tags.push('<span class="tag warn">Falta '+faltaDados(a).join(' e ')+'</span>');
+    var nv=repVencidas(a.id).length;
+    if(nv)tags.push('<span class="tag bad">'+plural(nv,'vencida','vencidas')+'</span>');
+    if(!linked[a.id])tags.push('<span class="tag">Aguardando</span>');
+    h+='<button type="button" class="al-item" data-id="'+esc(a.id)+'" onclick="abrirAluno(this.dataset.id)"><span class="al-txt"><span class="al-nome">'+esc(a.nome)+'</span>'+(tags.length?'<span class="al-tags">'+tags.join('')+'</span>':'')+'</span><span class="al-seta" aria-hidden="true">›</span></button>';
+  });
+  return h+'</div>';
+}
+/* Ficha do aluno (aba Alunos → toque no nome): dados, grade, ações e o histórico de reposições vencidas */
+function abrirAluno(id){
+  ui.alunoSel=id;ui.editAlunoId=null;ui.pausaAlunoId=null;
+  render();window.scrollTo(0,0);
+}
+function fecharAluno(){ui.alunoSel=null;ui.editAlunoId=null;ui.pausaAlunoId=null;render();window.scrollTo(0,0)}
+/* Crédito vencido: não agendado e com o prazo (15 dias da falta ou a validade da aula extra) já passado.
+   A linha continua no banco; só sai da lista "A agendar". Faltas mais antigas que as presenças carregadas
+   (S.presDesde) contam como vencidas, porque desfazer o aviso de falta apaga a linha da reposição. */
+function repVencidas(aid){
+  var t=hoje();
+  return S.rep.filter(function(r){
+    if(r.a!==aid||r.data)return false;
+    if(repPrazo(r)>=t)return false;
+    if(r.manual||!r.orig)return true;
+    if(S.presDesde&&r.orig<S.presDesde)return true;
+    return isPendAtiva(r);
+  }).sort(function(x,y){return repPrazo(y).localeCompare(repPrazo(x))});
+}
+function vencidasCard(a){
+  var l=repVencidas(a.id);
+  var h='<div class="card"><div class="row"><h3>'+ic('repor')+' Aulas vencidas sem repor</h3><span class="tag '+(l.length?'bad':'ok')+'">'+l.length+'</span></div>';
+  if(!l.length)return h+'<div class="mut" style="margin-top:6px">Nenhuma aula venceu sem ser reposta.</div></div>';
+  h+='<div class="mut" style="margin:4px 0 6px;font-size:14px">Faltas avisadas e aulas extras que passaram do prazo sem o aluno agendar a reposição. Ficam guardadas aqui, pelo mês em que venceram.</div>';
+  var grupos={},ordem=[];
+  l.forEach(function(r){var m=repPrazo(r).slice(0,7);if(!grupos[m]){grupos[m]=[];ordem.push(m)}grupos[m].push(r)});
+  ordem.forEach(function(m){
+    h+='<div class="venc-mes"><b>'+MESES[+m.slice(5,7)-1]+' de '+m.slice(0,4)+'</b><span class="mut">'+plural(grupos[m].length,'aula','aulas')+'</span></div>';
+    grupos[m].forEach(function(r){
+      h+='<div class="venc-item"><span>'+(r.manual?'Aula extra'+(r.motivo?' · '+esc(r.motivo):''):'Falta de '+fd(r.orig)+(r.origH?' às '+esc(String(r.origH).slice(0,5)):''))+'</span><span class="mut">venceu em '+dmy(repPrazo(r)).slice(0,5)+'</span></div>';
+    });
+  });
+  return h+'<div class="mut" style="margin-top:8px;font-size:13px">Quer dar mais prazo? Use <b>Conceder crédito de aula</b> na aba Reposições.</div></div>';
+}
+function repResumoAluno(a){
+  var t=hoje();
+  var pend=S.rep.filter(function(r){return r.a===a.id&&isPendAtiva(r)&&repPrazo(r)>=t});
+  var ag=S.rep.filter(function(r){return r.a===a.id&&r.data&&r.data>=t}).sort(function(x,y){return (x.data+x.h).localeCompare(y.data+y.h)});
+  var h='<div class="card"><h3>Reposições</h3><div class="sum" style="margin-top:8px"><div class="card"><span class="mut">A agendar</span><b>'+pend.length+'</b></div><div class="card"><span class="mut">Agendadas</span><b>'+ag.length+'</b></div></div>';
+  pend.sort(function(x,y){return repPrazo(x).localeCompare(repPrazo(y))}).forEach(function(r){
+    h+='<div class="venc-item"><span>'+(r.manual?'Aula extra':'Falta de '+fd(r.orig))+'</span><span class="mut">repor até '+dmy(repPrazo(r)).slice(0,5)+'</span></div>';
+  });
+  ag.forEach(function(r){
+    h+='<div class="venc-item"><span>Reposição '+fd(r.data)+' às '+esc(String(r.h||'').slice(0,5))+'</span><span class="tag ok">Agendada</span></div>';
+  });
+  return h+'</div>';
+}
+function vFichaAluno(a){
+  var linked=linkedIds();
+  var h='<div class="btns" style="margin:0 0 10px"><button type="button" class="b sm" onclick="fecharAluno()">‹ Todos os alunos</button></div>';
+  var ln=linked[a.id],cod=codeOf(a),tel=telOf(a),editing=ui.editAlunoId===a.id;
     var grade=S.aulas.filter(function(x){return x.a===a.id}).sort(sortAula);
     var lembOn=!!(ln&&S.lembAtivos&&S.lembAtivos[a.id]);
-    h+='<div class="card"><div class="row"><b>'+esc(a.nome)+'</b><span class="tag '+(ln?'ok':'')+'"'+(lembOn?' title="Lembretes ativos no celular"':'')+'>'+(ln?'Vinculado'+(lembOn?' · '+ic('sino'):''):'Aguardando')+'</span></div>'+
+    h+='<div class="card"><div class="row"><b style="font-size:19px">'+esc(a.nome)+'</b><span class="tag '+(ln?'ok':'')+'"'+(lembOn?' title="Lembretes ativos no celular"':'')+'>'+(ln?'Vinculado'+(lembOn?' · '+ic('sino'):''):'Aguardando')+'</span></div>'+
       (faltaDados(a).length?'<div style="margin-top:6px"><span class="tag warn">Falta '+faltaDados(a).join(' e ')+'</span></div>':'')+
       '<div class="mut" style="margin-top:4px">'+(isPres(a)&&!(Number(a.valor)>0)?'Mensalidade a definir':brl(a.valor))+' · vence dia '+a.venc+' · Código <b>'+esc(cod)+'</b>'+(tel?' · WhatsApp '+esc(tel):'')+'</div>'+
       (pausaRelevante(a)?'<div style="margin-top:6px"><span class="tag pausa">'+ic('pausa')+' '+(pausado(a,hoje())?'Pausado ':'Pausa marcada ')+esc(pausaTxt(a))+'</span></div>':'');
@@ -4252,7 +4324,7 @@ function vAlunos(){
       (pausaRelevante(a)?'<button class="b sm" onclick="encerrarPausa(\''+a.id+'\')">Encerrar pausa</button>':'')+
       '<button class="b sm" onclick="rmAluno(\''+a.id+'\')">Excluir</button>'+
       '</div></div>';
-  });
+  h+=repResumoAluno(a)+vencidasCard(a);
   return h;
 }
 function listaPagto(lst,online){
@@ -4459,7 +4531,7 @@ function snap(){
   Object.keys(keep).forEach(function(id){var el=document.getElementById(id);if(el)el.value=keep[id]});
   window.scrollTo(0,y);
 }
-function tab(t){ui.tab=t;render();window.scrollTo(0,0)}
+function tab(t){if(t==='alunos'||t!==ui.tab)ui.alunoSel=null;ui.tab=t;render();window.scrollTo(0,0)}
 function role(r){ui.role=r;ui.tab=TABS[r][0][0];ui.login='';render();window.scrollTo(0,0)}
 function go(d){var b=pd(ui.date);b.setDate(b.getDate()+d);ui.date=iso(b);ui.repDow=pd(ui.date).getDay();render();window.scrollTo(0,0)}
 function goHoje(){ui.date=hoje();ui.repDow=pd(ui.date).getDay();render()}
@@ -4601,6 +4673,7 @@ async function refreshAll(){
        Sem esse limite a consulta cresceria para sempre. */
     var dIni=new Date();dIni.setDate(1);dIni.setMonth(dIni.getMonth()-3);
     var presDesde=iso(dIni);
+    S.presDesde=presDesde;
 
     var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,admConvRes=null,admPesqRes=null,occRes=null,pStuRes=null,motRes=null,lembRes=null,metRes=null,pushRes=null;
     var myPersonalId;
