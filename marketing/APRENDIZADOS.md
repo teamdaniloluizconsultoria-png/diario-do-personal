@@ -186,3 +186,10 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Manhã × fim de tarde:** os três últimos fins de tarde (13, 14 e 15/12) fizeram 112, 14 e 3; as manhãs com conflito entre personagens, 115–186. Hoje à tarde repito a fórmula da manhã (2 personagens em conflito no quadro 0) para separar o efeito do horário do efeito do começo.
 - **Teste de hoje à tarde:** tela dividida (academia × casa do aluno), fala da Personal e resposta do aluno já no quadro 0; dor comum: o aluno avisou pelo WhatsApp à noite e a mensagem se perdeu. Solução real: aviso no app → notificação no celular do Personal com o texto real ("Avisou que vai faltar (Qui, 17/12 às 06:00)") + "Falta avisada" na agenda.
 - Correção de detalhe: na manhã, a notificação final do Reels saiu sem o dia da semana ("17/12 às 07:00"); o texto real do app é "Qui, 17/12 às 07:00". Corrigido no da tarde.
+
+## Análise de 2026-12-17 (manhã)
+- **Recorde:** Reels da tarde de 16/12 ("Cadê o aluno? / Mas prof, eu te avisei às 23h", tela dividida) chegou a **275 de alcance**, 330 views, **pulo de 32,5% (menor do perfil)**, 9,9 s de média e **1 salvamento (o primeiro)**. O Danilo também achou o melhor até agora.
+- Por quê: conflito entre 2 personagens em tela dividida já no quadro 0 + dor comum (aviso de falta perdido no WhatsApp). O horário do fim de tarde não era o problema (o do Pix, 15/12, teve 3 de alcance por causa da abertura).
+- Reels da manhã de 16/12: 116 de alcance, 36,8% de pulo, 8,5 s. Reels da manhã de 17/12 (mesma fórmula, reposição em cima da hora): 51 de alcance nas primeiras horas, 37,1% de pulo, 7,2 s.
+- Carrosséis seguem com 2 de alcance: o perfil ainda não distribui carrossel. Manter, mas o esforço maior vai para o Reels.
+- Regra: **abrir todo Reels com 2 personagens em conflito em tela dividida + relógio**, dor do Personal de agenda cheia.
