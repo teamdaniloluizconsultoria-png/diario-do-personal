@@ -193,3 +193,9 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Reels da manhã de 16/12: 116 de alcance, 36,8% de pulo, 8,5 s. Reels da manhã de 17/12 (mesma fórmula, reposição em cima da hora): 51 de alcance nas primeiras horas, 37,1% de pulo, 7,2 s.
 - Carrosséis seguem com 2 de alcance: o perfil ainda não distribui carrossel. Manter, mas o esforço maior vai para o Reels.
 - Regra: **abrir todo Reels com 2 personagens em conflito em tela dividida + relógio**, dor do Personal de agenda cheia.
+
+## Análise de 2026-12-17 (tarde)
+- Reels da tarde de 16/12 ("Cadê o aluno?") subiu para **515 de alcance**, 569 views, 35,6% de pulo, 9,9 s e **2 salvamentos**: segue o recorde, ainda crescendo no 2º dia. O fim de tarde com tela dividida é o melhor horário/formato do perfil.
+- Reels da manhã de 17/12 ("Tô livre agora, dá pra repor hoje?"): 137 de alcance em ~10 h, 36,4% de pulo, 8,2 s. Manhã × tarde: a manhã tende a fechar em 110–140; a tarde com conflito forte passou de 500.
+- Carrossel para patrocinar (17/12, versão "Saiba mais"): 7 de alcance e 19 views, o melhor carrossel até agora, mas ainda baixo.
+- Reels da tarde de 17/12: mesma fórmula (tela dividida + relógio + fala do aluno), tema novo (aulas vencidas, função lançada hoje: ficha do aluno). Comparar amanhã com o de 16/12.
