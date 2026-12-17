@@ -139,3 +139,57 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Carrossel quiz de hoje: 2 de alcance em 10 h. Carrossel segue sem distribuir em nenhum formato (2–14).
 - Ainda **0 compartilhamentos, salvamentos e comentários** em todos os posts.
 - **Teste de hoje à tarde:** dor de limite e tempo do Personal (aluno pede reposição no sábado às 7, sexta 21:40), quadro 0 com só o relógio + 1 notificação curta + personagem; dilema em 2 cartões (NÃO = má vontade / SIM = adeus sábado); função ainda não mostrada sozinha: **o Personal escolhe os horários de reposição** e o aluno só vê esses (sábado sem horário = "Nenhum horário livre neste dia", com os próximos dias com vaga). 27 s, um pouco mais longo que o ideal por causa do convite falado no final.
+
+## Análise de 2026-12-14 (manhã)
+- **Novo recorde: "07:00, dois alunos, um horário" (13/12 manhã) com 186 de alcance**, 211 views, pulo 39,2%, 8,7 s de média. "18:15 e o aluno não apareceu" (12/12 manhã) parou em 148.
+- Reels da tarde de 13/12 ("Sábado às 7?"): 104 de alcance em ~13 h, mas **pulo de 53%** e 6,5 s de média. Os quatro últimos das 17h50 ficaram entre 95 e 112; os da manhã com conflito de personagens, 148–186. O quadro 0 da tarde era uma notificação + personagem no sofá, sem conflito visível entre pessoas.
+- Carrossel quiz (13/12): 3 de alcance. Carrosséis seguem em 3–14 em todos os formatos; ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
+- **Testes de hoje:**
+  1. **Reels:** dor que o Personal ainda não viu no perfil (ele mesmo doente, 6 alunos no dia), quadro 0 com relógio + 1 frase curta ("6 alunos hoje 😰") e a personagem na cama; três alunos respondendo diferente (conflito de várias pessoas, como no recorde); função nunca mostrada num Reels: **conceder crédito de aula**. Pergunta que conversa com o Reels mais comentado em potencial ("repõe ou não repõe"), agora virada para o Personal: "quando VOCÊ falta, você repõe?".
+  2. **Carrossel em formato novo: isso ou aquilo (A/B)**, feito para comentar com letras (baixo esforço) e para mandar para um colega ("vê se vocês combinam"). Todas as opções A e B existem no app de verdade (por isso ficou de fora "faltou, perdeu", que o app ainda não tem).
+- Pesquisa da semana: nada específico de dezembro; as fontes repetem testar ganchos diferentes, "prova primeiro, explicação depois" e legenda com palavras-chave (o Instagram indexa a legenda).
+
+## Análise de 2026-12-14 (tarde)
+- Reels da manhã de hoje (Personal doente, crédito de aula): **5 de alcance em ~10 h**, pulo 60%. Carrossel "Isso ou aquilo?": 1 de alcance. Os dados vieram do cache do Windsor e podem estar atrasados; em 11/12 a manhã também ficou quase parada (3 → 8) enquanto os outros dias chegavam a 60+ em 7 h. Rever amanhã antes de concluir: se ficar baixo, a hipótese é que a cena "Personal na cama" (sem aluno em conflito na tela) não prende como as cenas com 2–3 personagens.
+- Fim de tarde de 13/12 ("Sábado às 7?"): 111 de alcance, pulo 52,6%. **Manhã × fim de tarde:** nos últimos 4 dias, a manhã com conflito entre personagens fez 148–186 e o fim de tarde 95–111. O começo pesa mais que o horário, mas a manhã segue na frente.
+- Ainda 0 compartilhamentos, salvamentos e comentários.
+- **Teste de hoje à tarde:** pergunta repetida do aluno no domingo à noite (a fala do aluno no quadro 0, como nos melhores), cena nova (cozinha), função ainda não mostrada sozinha: **o aluno vê a própria semana no app** (Treino de hoje + Próximas aulas, com a reposição agendada). 25,8 s.
+
+## Análise de 2026-12-15 (manhã)
+- **Queda forte em 14/12:** o Reels da manhã (Personal doente, crédito de aula) ficou em **31 de alcance** em ~24 h, mesmo com o **menor pulo do perfil (32,6%)** e 7 s de média. O da tarde (domingo, "qual o meu horário?") fez **11 de alcance** em ~13 h (o pior fim de tarde). Os dois ficaram muito abaixo dos dias anteriores (95–186). Como o pulo foi bom, a causa não parece ser o começo do vídeo: pode ser distribuição da conta no dia (dois dias seguidos com Reels de Personal sozinho, sem conflito entre alunos) ou atraso dos dados. Rever amanhã.
+- Recorde segue "07:00, dois alunos, um horário" (13/12): 186. "18:15 e o aluno não apareceu": 148.
+- Carrosséis: 2–14 de alcance; ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
+- **Hoje:** o Reels da manhã é o da **pesquisa com alunos** (pedido do Danilo; público diferente, o aluno; sem oferta). Medir também as respostas da pesquisa com origem `ig` no painel 📊 Personais. Carrossel em formato **caso real em slides** (aula em dupla: a aluna avisa falta → A ou B → a vaga vira reposição → 3 regras → app), com a função "Aulas em dupla ou grupo", que ainda não tinha post próprio.
+
+## Análise de 2026-12-15 (tarde)
+- Reels da pesquisa (manhã, público aluno): **49 de alcance em ~10 h**, mas **pulo de 62%** e 5,8 s de média em 18 s. Distribuiu como um Reels médio, só que o começo (cartão de pergunta + personagem, sem cena de conflito) segurou pouco. Acompanhar as respostas com origem `ig` no painel.
+- Fechamento de 14/12: manhã (Personal doente) 54 de alcance, pulo 43%; tarde (domingo, horário) 13, pulo 57%. **Os dois piores dias desde 11/12.**
+- **Manhã × fim de tarde:** nos últimos 5 dias, os Reels das 17h50 fizeram 95–112 até 13/12 e 13 em 14/12; a manhã segue mais forte (148–186 com conflito entre personagens). Fim de tarde com personagem sozinho e notificação no quadro 0 não engata; o que funciona é conflito visível.
+- O carrossel de hoje ("Aula em dupla") ficou registrado no Instagram às **16h10**, não às 7h: o envio da manhã demorou a responder. 1 de alcance até agora.
+- Ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
+- **Teste de hoje à tarde:** dor nova e de dinheiro (aluno pedindo a chave Pix todo mês), 3 alunos perguntando a mesma coisa (pedidos em sequência), função nunca mostrada: **chave Pix no app do aluno + lembrete da véspera "Mensalidade vence amanhã"** (texto real de `_lembretes_alunos`) + botão "Copiar chave Pix" → "Chave Pix copiada!". Personagem: Carol (Personal), em casa à noite. 25,6 s.
+- **Danilo (15/12, noite): o tema do carrossel "Aula em dupla" foi péssimo.** Dor de minoria (o público atende 1 aluno por horário), escolhida para mostrar uma função. Regra nova no LEIA-ME: "Tema tem que ser dor da maioria".
+
+## Análise de 2026-12-16 (manhã)
+- Reels da pesquisa (15/12 manhã, público aluno): **81 de alcance** em ~24 h, mas **pulo de 66%** e 5,1 s de média (o começo com cartão de pergunta não segura).
+- Reels do Pix (15/12 tarde) e carrossel "Aula em dupla": **2 de alcance** cada no cache do Windsor (provável atraso dos dados; rever à tarde). O carrossel saiu às 16h10 e foi o tema chamado de péssimo.
+- Recorde segue "07:00, dois alunos, um horário" (186). Fim de tarde de 14/12 fechou em 14. Ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
+- Pesquisa da semana: nada específico de dezembro; as fontes falam em "relevância acima de frequência" e no Google indexando Reels (legenda com palavras-chave).
+- **Testes de hoje (regra "dor da maioria"):**
+  1. **Reels:** conflito entre 2 personagens no quadro 0 (como o recorde): o aluno faltou sem avisar e quer repor igual. Dor de quase todo Personal; a solução é real e simples (aviso em 1 toque gera crédito, falta sem aviso não gera; regra visível no app do aluno).
+  2. **Carrossel em formato novo: linha do tempo** com as 5 mensagens que todo Personal recebe num dia, placar de 0 a 5 para comentar com um número e slide de salvar com o que o aluno resolve no app.
+
+## Análise de 2026-12-16 (tarde)
+- **Reels da manhã de hoje ("Faltou sem avisar e quer repor"): 115 de alcance em ~10 h, pulo de 37,1% (o menor do perfil) e 8,5 s de média** (33% de 26 s). Confirma: 2 personagens em conflito + as falas no quadro 0 + dor da maioria.
+- Reels do Pix (15/12 tarde): parou em **3 de alcance** e 100% de pulo depois de 24 h. Não é atraso: o Instagram quase não distribuiu. Possível causa: quadro 0 com só uma notificação e a personagem sozinha em casa (mesmo padrão dos fracos de 14/12 tarde).
+- Carrosséis seguem em 2 de alcance (o de hoje inclusive). Ainda **0 compartilhamentos, salvamentos e comentários** em tudo.
+- **Manhã × fim de tarde:** os três últimos fins de tarde (13, 14 e 15/12) fizeram 112, 14 e 3; as manhãs com conflito entre personagens, 115–186. Hoje à tarde repito a fórmula da manhã (2 personagens em conflito no quadro 0) para separar o efeito do horário do efeito do começo.
+- **Teste de hoje à tarde:** tela dividida (academia × casa do aluno), fala da Personal e resposta do aluno já no quadro 0; dor comum: o aluno avisou pelo WhatsApp à noite e a mensagem se perdeu. Solução real: aviso no app → notificação no celular do Personal com o texto real ("Avisou que vai faltar (Qui, 17/12 às 06:00)") + "Falta avisada" na agenda.
+- Correção de detalhe: na manhã, a notificação final do Reels saiu sem o dia da semana ("17/12 às 07:00"); o texto real do app é "Qui, 17/12 às 07:00". Corrigido no da tarde.
+
+## Análise de 2026-12-17 (manhã)
+- **Recorde:** Reels da tarde de 16/12 ("Cadê o aluno? / Mas prof, eu te avisei às 23h", tela dividida) chegou a **275 de alcance**, 330 views, **pulo de 32,5% (menor do perfil)**, 9,9 s de média e **1 salvamento (o primeiro)**. O Danilo também achou o melhor até agora.
+- Por quê: conflito entre 2 personagens em tela dividida já no quadro 0 + dor comum (aviso de falta perdido no WhatsApp). O horário do fim de tarde não era o problema (o do Pix, 15/12, teve 3 de alcance por causa da abertura).
+- Reels da manhã de 16/12: 116 de alcance, 36,8% de pulo, 8,5 s. Reels da manhã de 17/12 (mesma fórmula, reposição em cima da hora): 51 de alcance nas primeiras horas, 37,1% de pulo, 7,2 s.
+- Carrosséis seguem com 2 de alcance: o perfil ainda não distribui carrossel. Manter, mas o esforço maior vai para o Reels.
+- Regra: **abrir todo Reels com 2 personagens em conflito em tela dividida + relógio**, dor do Personal de agenda cheia.
