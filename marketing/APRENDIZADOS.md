@@ -208,3 +208,10 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Testes de hoje:**
   1. **Reels:** tela dividida com conflito de **dinheiro** (o tema que mais dói): a Personal manda o lembrete da mensalidade e o aluno responde "Prof, eu já te paguei! 😤". Dor da maioria (Pix de 20 alunos em datas diferentes, controle de cabeça). Solução real: **Pago** em 1 toque na aba Pagamentos, Recebido × Em aberto do mês, e o aluno vê "Pago" no app dele.
   2. **Carrossel em formato novo: mito ou verdade** (gestão do Personal), comentar com o número do que você achava verdade.
+
+## Análise de 2026-12-18 (tarde)
+- Reels da manhã de hoje ("Prof, eu já te paguei!", tela dividida, dinheiro): **106 de alcance em ~10 h**, pulo de 45,8% (mais alto que os 36–40% dos últimos), mas **9,8 s de média, o maior tempo assistido em um Reels de manhã** (32% de 30,6 s). Quem passa dos 3 s fica; o quadro 0 com o balão verde do WhatsApp + notificação talvez tenha texto demais para ler em 1 s.
+- Reels da tarde de 17/12 (aulas vencidas): 122 de alcance, 39,3% de pulo, 1 salvamento. Recorde de 16/12 parou em 520.
+- Carrossel "Mito ou verdade" (hoje): 3 de alcance. Carrosséis seguem sem distribuição.
+- **Manhã × fim de tarde (última semana):** manhãs 106–140; tardes 3–520 (muito variável). Com tela dividida, a tarde ficou em 119–520; sem conflito, 3–14.
+- **Teste de hoje à tarde:** quadro 0 com **menos texto** (duas falas curtas, uma de cada lado) para baixar o pulo; tema novo e comum: reposição combinada por áudio e o dia confundido ("Cheguei, prof! Cadê você?" × "Sua reposição é segunda!"). Solução real: o aluno agenda no app com dia e hora (aparece em Agendadas para os dois) + lembrete da véspera "Reposição amanhã às 18:00" (texto real de `_lembretes_alunos`).
