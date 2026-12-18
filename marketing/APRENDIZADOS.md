@@ -199,3 +199,12 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Reels da manhã de 17/12 ("Tô livre agora, dá pra repor hoje?"): 137 de alcance em ~10 h, 36,4% de pulo, 8,2 s. Manhã × tarde: a manhã tende a fechar em 110–140; a tarde com conflito forte passou de 500.
 - Carrossel para patrocinar (17/12, versão "Saiba mais"): 7 de alcance e 19 views, o melhor carrossel até agora, mas ainda baixo.
 - Reels da tarde de 17/12: mesma fórmula (tela dividida + relógio + fala do aluno), tema novo (aulas vencidas, função lançada hoje: ficha do aluno). Comparar amanhã com o de 16/12.
+
+## Análise de 2026-12-18 (manhã)
+- Reels da tarde de 17/12 ("Aulas vencidas sem repor", tela dividida): **119 de alcance em ~13 h**, 40,4% de pulo, 7,3 s de média (25% de 28,8 s) e **1 salvamento**. Bom, mas abaixo do recorde de 16/12 (518, que ainda cresce). A abertura repetiu a fórmula; o tema (aulas vencidas) é menos imediato que "acordei cedo à toa".
+- Reels da manhã de 17/12 ("Tô livre agora"): 139 de alcance, 36,6% de pulo, 8,2 s. As manhãs com conflito seguem em 115–186.
+- Carrosséis: o de anúncio (17/12) chegou a 10 de alcance (melhor carrossel orgânico), os outros em 2–4. Ainda 0 compartilhamentos e 0 comentários em tudo; salvamentos só nos Reels com tela dividida (16/12 tarde: 2; 17/12 tarde: 1).
+- Pesquisa da semana: nada novo específico de dezembro; reforço de "prova primeiro, explicação depois" e de testar ganchos diferentes para a mesma fórmula.
+- **Testes de hoje:**
+  1. **Reels:** tela dividida com conflito de **dinheiro** (o tema que mais dói): a Personal manda o lembrete da mensalidade e o aluno responde "Prof, eu já te paguei! 😤". Dor da maioria (Pix de 20 alunos em datas diferentes, controle de cabeça). Solução real: **Pago** em 1 toque na aba Pagamentos, Recebido × Em aberto do mês, e o aluno vê "Pago" no app dele.
+  2. **Carrossel em formato novo: mito ou verdade** (gestão do Personal), comentar com o número do que você achava verdade.
