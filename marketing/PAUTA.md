@@ -61,6 +61,7 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - Fim: 7 dias grátis, sem cartão, link na bio. Bordão só no cartão final.
 
 ## ✅ FEITO 18/12 (manhã): Reels "Prof, eu já te paguei!" (18044011925894197) + carrossel mito ou verdade (18105948173441896)
+## ✅ FEITO 18/12 (tarde): Reels "Cheguei, prof! Cadê você?" — reposição combinada por áudio (18140366761661067)
 
 ## ✅ FEITO 17/12 (tarde): Reels "Aulas vencidas sem repor" (17962968540314722)
 
