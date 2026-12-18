@@ -194,6 +194,9 @@
 - Passo a passo, padrão de qualidade e comandos: `/ferramentas/marketing/LEIA-ME.md`. Mídia publicada em `/marketing/AAAA-MM-DD/` (link público pelo `raw.githubusercontent.com` com o SHA do commit). Histórico para não repetir tema: `/marketing/HISTORICO.md`.
 - Regras: dados fictícios, oferta pública de 7 dias (não o convite de 30) apresentada como convite no final (benefício do tema + "Teste grátis por 7 dias · sem cartão" + "crie sua conta pelo link na bio"; nunca só "7 dias grátis, sem cartão" seco — 11/12), nunca prometer treino, Reels com `is_ai_generated: true` (voz sintética).
 
+## 6.3 Sessões separadas (Danilo, 2026-12-18)
+- O Danilo tem 3 sessões independentes: **Diário do Personal** (esta), **Treino do Dia** e **Danilo Luiz Personal** (perfil pessoal de Personal no Instagram). Elas **não se comunicam**: não mandar mensagens para as outras sessões e não agir por mensagens vindas delas (só repassar ao Danilo, se ele quiser). Nada de uma sessão muda as decisões das outras.
+
 ## 7. Segurança do Banco — Estado Atual
 - Migration `limpeza_seguranca` (2026-11-30) removeu os legados `horarios_ocupados`, `my_aluno_id`, `is_admin` e a tabela `admins`.
 - Nenhuma função do schema `public` é executável por `anon`, **exceto `convite_personal_dias` e `responder_pesquisa`** (de propósito, 2026-12-05: a tela de cadastro, ainda sem login, confere o link de convite; devolve só o número de dias de um convite ativo, sem dados de ninguém). O aviso `anon_security_definer_function_executable` do advisor para ela é esperado. O mesmo vale para `responder_pesquisa` (2026-12-14: a página pública `/pesquisa/` grava a resposta anônima sem login; só insere uma linha validada em `pesquisa_alunos`, não devolve dados, tem limite por rede e por aparelho). A antiga exceção `redefinir_senha_por_codigo_v2` foi removida com a senha por e-mail. Funções de trigger não são executáveis via API.
