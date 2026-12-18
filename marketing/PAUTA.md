@@ -60,6 +60,8 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - Virada (só o que o app faz): caixa **💰 Cobrar hoje** (quem vence hoje; botão Cobrar abre o WhatsApp com mensagem pronta e a chave Pix) + **lembrete no celular do aluno na véspera** ("Sua mensalidade vence amanhã", toque para copiar a chave Pix).
 - Fim: 7 dias grátis, sem cartão, link na bio. Bordão só no cartão final.
 
+## ✅ FEITO 18/12 (manhã): Reels "Prof, eu já te paguei!" (18044011925894197) + carrossel mito ou verdade (18105948173441896)
+
 ## ✅ FEITO 17/12 (tarde): Reels "Aulas vencidas sem repor" (17962968540314722)
 
 ## ✅ FEITO 17/12 (manhã): Reels "Tô livre agora, dá pra repor hoje?" (17971165167227083) + carrossel "5 erros que bagunçam a agenda" (18120319937177452)
