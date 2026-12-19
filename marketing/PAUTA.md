@@ -60,12 +60,7 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - Virada (só o que o app faz): caixa **💰 Cobrar hoje** (quem vence hoje; botão Cobrar abre o WhatsApp com mensagem pronta e a chave Pix) + **lembrete no celular do aluno na véspera** ("Sua mensalidade vence amanhã", toque para copiar a chave Pix).
 - Fim: 7 dias grátis, sem cartão, link na bio. Bordão só no cartão final.
 
-## ⏳ PRONTO, FALTA PUBLICAR (19/12 manhã): o Windsor perdeu o acesso ao @diariodopersonal.app
-- O Danilo precisa reconectar o Instagram em https://onboard.windsor.ai?datasource=instagram (a conta tinha saído da lista do Windsor; só o perfil pessoal continuava conectado).
-- Depois disso, publicar na ordem (já revisados, commit 0b8713b):
-  1. Reels `marketing/2026-12-19/reels-manha.mp4` (31,6 s; férias do aluno → pausar aluno; voz sintética, `is_ai_generated: true`, thumb_offset 1500). A legenda fica na conversa de 19/12 (gancho "Prof, vou viajar! Volto dia 11/01"). Se 19/12 já tiver passado, trocar "Volto dia 11/01" só se o tema não fizer mais sentido.
-  2. Carrossel `marketing/2026-12-19/slide-01..06.jpg` (checklist antes de janeiro). Publicar até 31/12; depois disso o tema perde a validade.
-- Depois de publicar: HISTORICO, marcar aqui como feito.
+## ✅ FEITO 19/12 (manhã, publicado depois de reconectar o Windsor): Reels "Prof, vou viajar!" (férias → pausar aluno) + carrossel checklist antes de janeiro (18121045925043436)
 
 ## ✅ FEITO 18/12 (manhã): Reels "Prof, eu já te paguei!" (18044011925894197) + carrossel mito ou verdade (18105948173441896)
 ## ✅ FEITO 18/12 (tarde): Reels "Cheguei, prof! Cadê você?" — reposição combinada por áudio (18140366761661067)
