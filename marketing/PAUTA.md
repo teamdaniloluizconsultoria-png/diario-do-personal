@@ -60,6 +60,8 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - Virada (só o que o app faz): caixa **💰 Cobrar hoje** (quem vence hoje; botão Cobrar abre o WhatsApp com mensagem pronta e a chave Pix) + **lembrete no celular do aluno na véspera** ("Sua mensalidade vence amanhã", toque para copiar a chave Pix).
 - Fim: 30 dias grátis, sem cartão, link na bio. Bordão só no cartão final.
 
+## ✅ FEITO 19/12 (tarde): Reels "Prof, sexta é Natal! E a minha aula?" (feriados na sexta → conceder crédito de aula)
+
 ## ✅ FEITO 19/12 (manhã, publicado depois de reconectar o Windsor): Reels "Prof, vou viajar!" (férias → pausar aluno) + carrossel checklist antes de janeiro (18121045925043436)
 
 ## ✅ FEITO 18/12 (manhã): Reels "Prof, eu já te paguei!" (18044011925894197) + carrossel mito ou verdade (18105948173441896)

@@ -222,3 +222,12 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Testes de hoje:**
   1. **Reels de época (férias de fim de ano):** tela dividida 07:00 de sábado, Lucas com a mala ("Prof, vou viajar! Volto dia 11/01") × Carol ("E o seu horário das 7h?") + carimbo "3 semanas vazio"; a Bia sem horário para repor. Solução real: **Pausar aluno** com data de volta (texto real do app), "Em pausa neste dia" na agenda, o horário vira vaga de reposição e a Bia agenda sozinha; dia 11/01 o Lucas volta à agenda. Pergunta que divide: "Nas férias do aluno, você cobra ou pausa?".
   2. **Carrossel em formato novo: checklist para salvar** (6 coisas antes de janeiro), comentário com número de 0 a 6.
+
+## Análise de 2026-12-19 (tarde)
+- Windsor voltou (dados do cache, sem atualização na hora no plano atual).
+- Reels da manhã de hoje (férias → pausar aluno, publicado às 10h38 UTC, mais tarde que o normal): **15 de alcance e 71% de pulo** nas primeiras horas, o pior começo desde o Pix (15/12). Possível causa: quadro 0 com 4 elementos para ler (etiquetas das duas cenas, relógio, fala) e a saída atrasada depois da reconexão. Rever amanhã antes de concluir.
+- Fim de tarde de 18/12 ("Cheguei, prof! Cadê você?"): **102 de alcance**, 52% de pulo, 7 s. Manhã de 18/12 ("Eu já te paguei!"): 106, 46%, 9,6 s. Recorde segue 16/12 tarde (520).
+- Carrosséis: 2–13 de alcance; ainda 0 compartilhamentos e comentários em tudo.
+- **Manhã × fim de tarde (última semana):** manhãs 15–148, tardes 3–520. Com tela dividida as duas ficam perto de 100–150; o que separa o recorde é a dor imediata ("acordei cedo à toa").
+- **Teste de hoje à tarde:** tema de época com data concreta (Natal e Ano Novo caem na **sexta**: 25/12 e 01/01), quadro 0 mais enxuto (sem etiquetas de lugar, sem relógio: só o calendário das duas sextas + a fala da aluna), tela dividida aluna × Personal, e a função **Conceder crédito de aula** com motivo privado. Primeiro Reels com a oferta de **30 dias** (mudou hoje).
+
