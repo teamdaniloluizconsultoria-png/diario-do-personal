@@ -33,7 +33,7 @@ Atualizado em 2026-12-08. Ler junto com `APRENDIZADOS.md` antes de criar. Revisa
 ## O que só o Danilo pode fazer (dá muito resultado)
 - **Responder todos os comentários na 1ª hora**, de preferência com pergunta de volta. Conversa nos comentários conta como engajamento inicial.
 - **Fixar no topo do perfil** os 3 melhores posts: o "6h48", o "repõe ou não repõe?" e um carrossel de mensagens prontas. Quem chega pelo Explorar decide seguir pelo que vê no topo.
-- **Bio clara para o nicho:** "App para Personal Trainer: agenda, reposição e cobrança no automático · 7 dias grátis", com o link.
+- **Bio clara para o nicho:** "App para Personal Trainer: agenda, reposição e cobrança no automático · 30 dias grátis", com o link.
 - **Collab (publicação em parceria) com Personais reais:** o post aparece também para os seguidores deles. Começar pelos Personais do piloto, com autorização.
 - **Stories diários** (enquete "repõe ou não repõe?", bastidores) para quem já segue continuar vendo o perfil.
 

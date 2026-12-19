@@ -35,7 +35,7 @@ Na análise diária, comparar cada Reels com 48 h ou mais de vida com a média d
 - alcance **pelo menos 3×** a média dos Reels do perfil;
 - **pulo em 3 s abaixo de 40%** e tempo médio de pelo menos metade da duração;
 - algum **compartilhamento ou salvamento**.
-Quando aparecer um, avisar o Danilo na notificação ("🏆 Reels campeão — vale patrocinar"), com o link, os números e a sugestão de público: Personal Trainer no Brasil, 22–45 anos, interesses em educação física / personal trainer / academia, R$ 10–20 por dia por 5–7 dias. O Danilo é quem patrocina; o Claude não gasta dinheiro.
+Quando aparecer um, avisar o Danilo na notificação ("🏆 Reels campeão — vale patrocinar"), com o link, os números e a sugestão de público: Personal Trainer no Brasil, 22–45 anos, interesses em educação física / personal trainer / academia, R$ 10–20 por dia por 5–30 dias. O Danilo é quem patrocina; o Claude não gasta dinheiro.
 
 ## Padrão de exigência: elevadíssimo
 - **Nunca publicar sem revisar.** Se algo não estiver perfeito e não der para corrigir, **não publica** e avisa o motivo.
@@ -45,7 +45,7 @@ Quando aparecer um, avisar o Danilo na notificação ("🏆 Reels campeão — v
 - **Conteúdo:** dores reais do Personal (falta sem aviso, reposição, aluno atrasado no pagamento, agenda bagunçada, horário vago, WhatsApp lotado, cobrança constrangedora, férias e feriados, preço da hora). O app aparece como solução no fim, nunca como anúncio do começo ao fim.
 - **Nunca prometer treino** (o app não monta treino). Só o que o app faz de verdade (ver CLAUDE.md, seção 5).
 - **Dados fictícios** em tudo (nomes, telefones, Pix de exemplo como `carol@pix.com`). Nunca dados reais de Personais ou alunos.
-- Oferta pública: **7 dias grátis, sem cartão, link na bio** (o convite de 30 dias é só para quem o Danilo escolhe).
+- Oferta pública: **30 dias grátis, sem cartão, link na bio** (desde 2026-12-19 o teste normal é de 30 dias; antes era 7).
 - Assinatura em todo post: *Quem trabalha por hora, não tem tempo pra perder!*
 
 ## Cara de empresa de tecnologia fitness bem-sucedida (Danilo, 2026-12-06)
@@ -54,7 +54,7 @@ Objetivo: o Personal olhar o perfil e querer **fazer parte** (comunidade de Pers
 - **Prova de movimento:** "Personais de todo o Brasil já organizam a agenda no Diário do Personal", novidades do app ("chegou: aulas em dupla", "novo: lembrete automático no celular do aluno"), bastidores de produto ("o que mudamos esta semana a pedido dos Personais"). **Sem números inventados**: só citar quantidade de usuários, cidades ou resultados se forem reais e o Danilo autorizar.
 - **Linguagem de time e comunidade:** "Personal que trabalha por hora", "a gente constrói junto", pedir sugestões nos comentários e mostrar quando uma sugestão vira função.
 - **Profissional, não anúncio:** mistura de dor real do dia a dia (POV, cena com horário) + conteúdo de gestão que dá status ao Personal (preço da hora, política de faltas, organização) + novidade do produto. App no fim, nunca prometer treino.
-- Continua valendo: dados fictícios, oferta pública de 7 dias.
+- Continua valendo: dados fictícios, oferta pública de 30 dias.
 
 ## Conferência de corpo e gestos (Danilo, 2026-12-12)
 Erros que já passaram e não podem se repetir: mão de 1 "dedo" só (bolinha), dedo esticado no meio da mão (parecia o dedo do meio) e mão espelhada (indicador para o lado de fora da cabeça). Antes de entregar ou publicar qualquer vídeo com personagem:
@@ -65,15 +65,15 @@ Erros que já passaram e não podem se repetir: mão de 1 "dedo" só (bolinha), 
 5. Mesma lupa para rosto (olhos, boca), braços saindo do corpo no lugar certo e objetos na mão (celular, prancheta).
 6. **Datas na tela (12/12):** conferir o dia da semana de cada data com `date -d AAAA-MM-DD +%A` (o Reels da manhã de 12/12 saiu com "segunda, 15/12", que é terça) e as regras do app nas telas (12 h de antecedência, prazo de 15 dias).
 
-## Final do vídeo: nada de "7 dias grátis, sem cartão" seco (Danilo, 2026-12-11)
+## Final do vídeo: nada de "30 dias grátis, sem cartão" seco (Danilo, 2026-12-11)
 O final é um convite, não uma etiqueta. Últimos ~4–5 s, em cena própria:
 1. **Benefício ligado ao tema do vídeo**, em uma frase curta (narrada e escrita). Ex.: cobrança → "A cobrança sai pronta. Você só confere quem pagou."; reposição → "O aluno remarca sozinho. Você só dá a aula."
 2. **O app em tela**: logo + celular com a tela do tema (não a do personagem sozinho).
-3. **Oferta como convite**: título "Teste grátis por 7 dias" e linha menor "Sem cartão · sem compromisso". Pode citar o preço com transparência ("depois, R$ 19,90 por mês"), nunca inventar desconto.
+3. **Oferta como convite**: título "Teste grátis por 30 dias" e linha menor "Sem cartão · sem compromisso". Pode citar o preço com transparência ("depois, R$ 19,90 por mês"), nunca inventar desconto.
 4. **Chamada clara do que fazer**: "Crie sua conta pelo link na bio 👆".
 5. Bordão (cartão final, como hoje).
-- Narração do final (modelo): "Quer isso com os seus alunos? Teste grátis por sete dias, sem cartão. Crie sua conta pelo link na bio."
-- A legenda do post segue a mesma ideia (benefício + teste grátis + o que fazer), não só "7 dias grátis, sem cartão".
+- Narração do final (modelo): "Quer isso com os seus alunos? Teste grátis por trinta dias, sem cartão. Crie sua conta pelo link na bio."
+- A legenda do post segue a mesma ideia (benefício + teste grátis + o que fazer), não só "30 dias grátis, sem cartão".
 
 ## Regras fixas de vídeo (Danilo, 2026-12-07)
 - **Todo Reels tem narração** (voz + legenda), mesmo no formato "só música" das referências.
@@ -81,7 +81,7 @@ O final é um convite, não uma etiqueta. Últimos ~4–5 s, em cena própria:
 - **Horário:** o Reels da tarde só é publicado pela tarefa das 17h50. Se o Danilo mandar um modelo para a tarde, preparar, mandar o arquivo para ele e deixar para publicar às 17h50.
 
 ## Reels (9:16, 1080x1920, 20–40 s)
-1. Roteiro falado: gancho de dor em 1 frase → virada → demonstração com telas reais → oferta → bordão. Escrever números por extenso quando a voz precisar ("sete dias").
+1. Roteiro falado: gancho de dor em 1 frase → virada → demonstração com telas reais → oferta → bordão. Escrever números por extenso quando a voz precisar ("trinta dias").
 2. `SSL_CERT_FILE=/root/.ccr/ca-bundle.crt python3 narrar.py roteiro.txt SAIDA` (voz `pt-BR-FranciscaNeural`; o host `speech.platform.bing.com` está liberado no ambiente). **Nunca** usar a voz multilíngue (troca de idioma no meio).
 3. Telas do app: `node capturas.js PASTA` (app real com dados fictícios do `ferramentas/videos/mock.js`; gera agenda, pagamentos, fluxo de reposição do aluno e `pos.json` com os pontos de toque). Para telas novas, acrescentar passos no script.
 4. Animação: copiar `modelos/reels.html`, trocar cenas, textos e o texto de legenda (`TXT` precisa ter **o mesmo número de palavras** da narração), colocar `palavras.json` no lugar de `__PALAVRAS__` e a duração em `__TOTAL__`. Cada cena e cada toque são presos ao instante da palavra (`T(i)`).
@@ -113,7 +113,7 @@ Em 07/12 saiu um carrossel com contagem dobrada (reposição contada como hora e
 - Slide 1 = gancho (menos de 8 palavras de título, legível em miniatura, número ou promessa concreta, fundo escuro).
 - Uma ideia por slide, numeração "N/10" e "Arrasta →".
 - Um slide "SALVE ESTE SLIDE" com algo para copiar.
-- Último slide: app + 7 dias grátis + "Salva · Manda para um colega Personal".
+- Último slide: app + 30 dias grátis + "Salva · Manda para um colega Personal".
 - Modelo: `modelos/carrossel.html` (slides `#c1`…`#c10`). Exportar com `node slides.js carrossel.html PASTA`.
 - **Revisão obrigatória:** ver todos os slides lado a lado; conferir ortografia, quebra de linha (valores como "R$ 1.540" com `white-space:nowrap`), texto encavalado, contraste, coerência das contas e das regras com o app.
 

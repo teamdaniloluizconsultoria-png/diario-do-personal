@@ -5,13 +5,13 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 ## ✅ FEITO 2026-12-15 (manhã, id 18123206534469769) — publicar o Reels da pesquisa JÁ PRONTO (Danilo, 14/12: "amanhã pode postar de manhã")
 - **Este é o Reels da manhã de 15/12: NÃO criar outro Reels.** Publicar `marketing/2026-12-14/reels-pesquisa.mp4` (commit 75d92d0, 18 s, já revisado quadro a quadro; voz sintética → `is_ai_generated: true`; thumb_offset ~1000 ms, capa com a pergunta). O carrossel da manhã segue normal.
 - **Link na bio CONFIRMADO pelo Danilo em 14/12 à noite** (`https://www.diariodopersonal.com.br/pesquisa/?o=ig`). Pode publicar direto.
-- Legenda: sem oferta de 7 dias e sem hashtags de venda; 1ª linha "Seu personal repõe a aula que você perdeu? 🤔"; explicar que é uma pesquisa anônima de 1 minuto com alunos de personal; pedir para responder pelo link na bio, marcar um amigo que treina com personal e compartilhar; os resultados viram post depois.
+- Legenda: sem oferta de 30 dias e sem hashtags de venda; 1ª linha "Seu personal repõe a aula que você perdeu? 🤔"; explicar que é uma pesquisa anônima de 1 minuto com alunos de personal; pedir para responder pelo link na bio, marcar um amigo que treina com personal e compartilhar; os resultados viram post depois.
 - Depois de publicar, registrar no HISTORICO e marcar este item como feito.
 
 ## (histórico do item) Reels convidando ALUNOS para a pesquisa "Seu personal repõe a sua aula?"
 - Pedido do Danilo (14/12): pesquisa anônima com alunos de personal em `https://www.diariodopersonal.com.br/pesquisa/?o=ig` (6 perguntas de um toque, 1 minuto). Os resultados viram conteúdo depois.
 - **Público deste Reels é o ALUNO** (e o Personal que repassa aos alunos). Animação com personagens: o aluno manda "Prof, hoje não vou conseguir… dá pra repor?" e fica esperando; balão "e aí, ele repôs?". Pergunta forte no começo (até 1,5 s): "Seu personal repõe a aula que você perdeu?".
-- Fechamento: "Responde a pesquisa: anônima, 1 minuto. Link na bio 👆" + logo pequeno. **Sem oferta de 7 dias** (o objetivo é a resposta, não o cadastro) e sem julgar Personal que não repõe.
+- Fechamento: "Responde a pesquisa: anônima, 1 minuto. Link na bio 👆" + logo pequeno. **Sem oferta de 30 dias** (o objetivo é a resposta, não o cadastro) e sem julgar Personal que não repõe.
 - Legenda: 1ª linha com a pergunta; pedir para marcar o personal/aluno e para compartilhar; lembrar que o link está na bio. Antes de publicar, confirmar que o link da pesquisa está na bio (o Danilo coloca).
 - Não fazer carrossel com o mesmo tema no mesmo dia.
 
@@ -23,7 +23,7 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - **Fazer em animação com personagens** (pedido do Danilo, 08/12: o "6h48", feito com animação e personagens, é o Reels com mais views orgânicas). Personagens: o aluno (no celular mandando a mensagem) e dois Personais com as duas opiniões, cada um com expressão própria.
 - Último quadro: a pergunta em destaque + logo pequeno do Diário do Personal (só assinatura, sem oferta e sem falar do app).
 - Narração obrigatória, margens seguras, sem conta para o público fazer.
-- Legenda: provocar o debate na 1ª linha; pedir para marcar um colega que "não repõe de jeito nenhum". Sem falar de reposição no app; no máximo o "7 dias grátis, link na bio" no fim, curto.
+- Legenda: provocar o debate na 1ª linha; pedir para marcar um colega que "não repõe de jeito nenhum". Sem falar de reposição no app; no máximo o "30 dias grátis, link na bio" no fim, curto.
 
 ## Fixo a partir de 2026-12-08 — todo dia um Reels com animação e personagens
 - Pelo menos 1 dos 2 Reels do dia é animação com personagens (de preferência o da manhã). Ver "Personagens animados" no `ferramentas/marketing/LEIA-ME.md`.
@@ -33,7 +33,7 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - **Cena:** academia. O aluno treinando (ex.: rosca com halter, braço subindo e descendo, rosto de esforço) e o Personal ao lado acompanhando, sorrindo e contando as repetições. Em cima do Personal, um **balão de pensamento** (bolinhas até a nuvem): "Será que ele vai me pagar hoje? 😬". Dia do vencimento no canto (ex.: 📅 10).
 - **Tensão:** o Personal ensaia na cabeça como cobrar ("como eu falo sem parecer chato?"), sorriso amarelo, a nuvem cresce.
 - **Solução (só o que o app faz de verdade):** no Diário do Personal, a caixa **Cobrar hoje** mostra quem vence no dia; um toque em **Cobrar** abre o WhatsApp com a mensagem **educada e cordial** já pronta, com o nome do aluno e o valor ("Oi, Lucas! Lembrete: a mensalidade de R$ 350,00 vence em 10/12. Qualquer dúvida, me chama."); pagou → **Pago** em 1 toque. O aluno também vê a sua chave Pix no app dele. Mostrar a mensagem chegando no celular do aluno, ele sorri e paga. O Personal relaxa e volta a acompanhar o treino.
-- Fechamento: "Cobrança sem constrangimento." + 7 dias grátis, sem cartão, link na bio + bordão.
+- Fechamento: "Cobrança sem constrangimento." + 30 dias grátis, sem cartão, link na bio + bordão.
 - Narração, margens seguras, legenda palavra a palavra. Pergunta na legenda: "Qual a sua maior dificuldade na hora de cobrar?"
 - **Aplicar os aprendizados de 08/12:** o aluno já está levantando o halter no quadro 0 e o balão "Será que ele vai me pagar hoje?" aparece até 1,5 s; a pergunta para comentar entra junto com a solução e não depois; depois do "Pago" ficam no máximo 3 s de final.
 
@@ -46,7 +46,7 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - **Tensão:** abate e perde dinheiro, ou cobra cheio e parece injusta?
 - **Pergunta de 1 toque, no meio da história:** "E você: 💸 abate ou 🔒 cobra cheio?"
 - **Virada (só o que o app faz):** a mensalidade é pelo horário reservado, e a falta avisada vira **crédito de reposição por 15 dias**. O aluno não perde a aula e o Personal não perde dinheiro.
-- Fim curto: 7 dias grátis, sem cartão, link na bio. Bordão só no cartão final.
+- Fim curto: 30 dias grátis, sem cartão, link na bio. Bordão só no cartão final.
 
 ## ✅ FEITO 11/12 (manhã), carrossel: nova tirinha "Frases que todo Personal já ouviu 😅"
 - A tirinha de 10/12 foi o melhor carrossel do perfil (12 de alcance e 27 views em 8 h, contra 4 a 10 dos outros).
@@ -58,7 +58,7 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - Tensão: mandar mensagem um por um, sem jeito, com medo de o aluno se ofender.
 - Pergunta de 1 toque: "Você cobra no dia ou espera o aluno lembrar? 💬"
 - Virada (só o que o app faz): caixa **💰 Cobrar hoje** (quem vence hoje; botão Cobrar abre o WhatsApp com mensagem pronta e a chave Pix) + **lembrete no celular do aluno na véspera** ("Sua mensalidade vence amanhã", toque para copiar a chave Pix).
-- Fim: 7 dias grátis, sem cartão, link na bio. Bordão só no cartão final.
+- Fim: 30 dias grátis, sem cartão, link na bio. Bordão só no cartão final.
 
 ## ✅ FEITO 19/12 (manhã, publicado depois de reconectar o Windsor): Reels "Prof, vou viajar!" (férias → pausar aluno) + carrossel checklist antes de janeiro (18121045925043436)
 
