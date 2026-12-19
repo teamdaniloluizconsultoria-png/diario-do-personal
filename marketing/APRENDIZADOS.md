@@ -215,3 +215,10 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Carrossel "Mito ou verdade" (hoje): 3 de alcance. Carrosséis seguem sem distribuição.
 - **Manhã × fim de tarde (última semana):** manhãs 106–140; tardes 3–520 (muito variável). Com tela dividida, a tarde ficou em 119–520; sem conflito, 3–14.
 - **Teste de hoje à tarde:** quadro 0 com **menos texto** (duas falas curtas, uma de cada lado) para baixar o pulo; tema novo e comum: reposição combinada por áudio e o dia confundido ("Cheguei, prof! Cadê você?" × "Sua reposição é segunda!"). Solução real: o aluno agenda no app com dia e hora (aparece em Agendadas para os dois) + lembrete da véspera "Reposição amanhã às 18:00" (texto real de `_lembretes_alunos`).
+
+## Análise de 2026-12-19 (manhã)
+- **Sem números novos:** o Windsor perdeu o acesso ao @diariodopersonal.app ("sessão invalidada" pelo Facebook; a conta saiu da lista do Windsor, só o perfil pessoal continua conectado). Base para hoje: a análise de 18/12.
+- Pesquisa da semana: cortar qualquer pausa antes do gancho (a narração já começa em 0,1 s) e gancho específico e honesto; nada específico de dezembro nas fontes.
+- **Testes de hoje:**
+  1. **Reels de época (férias de fim de ano):** tela dividida 07:00 de sábado, Lucas com a mala ("Prof, vou viajar! Volto dia 11/01") × Carol ("E o seu horário das 7h?") + carimbo "3 semanas vazio"; a Bia sem horário para repor. Solução real: **Pausar aluno** com data de volta (texto real do app), "Em pausa neste dia" na agenda, o horário vira vaga de reposição e a Bia agenda sozinha; dia 11/01 o Lucas volta à agenda. Pergunta que divide: "Nas férias do aluno, você cobra ou pausa?".
+  2. **Carrossel em formato novo: checklist para salvar** (6 coisas antes de janeiro), comentário com número de 0 a 6.
