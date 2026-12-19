@@ -193,3 +193,32 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Reels da manhã de 16/12: 116 de alcance, 36,8% de pulo, 8,5 s. Reels da manhã de 17/12 (mesma fórmula, reposição em cima da hora): 51 de alcance nas primeiras horas, 37,1% de pulo, 7,2 s.
 - Carrosséis seguem com 2 de alcance: o perfil ainda não distribui carrossel. Manter, mas o esforço maior vai para o Reels.
 - Regra: **abrir todo Reels com 2 personagens em conflito em tela dividida + relógio**, dor do Personal de agenda cheia.
+
+## Análise de 2026-12-17 (tarde)
+- Reels da tarde de 16/12 ("Cadê o aluno?") subiu para **515 de alcance**, 569 views, 35,6% de pulo, 9,9 s e **2 salvamentos**: segue o recorde, ainda crescendo no 2º dia. O fim de tarde com tela dividida é o melhor horário/formato do perfil.
+- Reels da manhã de 17/12 ("Tô livre agora, dá pra repor hoje?"): 137 de alcance em ~10 h, 36,4% de pulo, 8,2 s. Manhã × tarde: a manhã tende a fechar em 110–140; a tarde com conflito forte passou de 500.
+- Carrossel para patrocinar (17/12, versão "Saiba mais"): 7 de alcance e 19 views, o melhor carrossel até agora, mas ainda baixo.
+- Reels da tarde de 17/12: mesma fórmula (tela dividida + relógio + fala do aluno), tema novo (aulas vencidas, função lançada hoje: ficha do aluno). Comparar amanhã com o de 16/12.
+
+## Análise de 2026-12-18 (manhã)
+- Reels da tarde de 17/12 ("Aulas vencidas sem repor", tela dividida): **119 de alcance em ~13 h**, 40,4% de pulo, 7,3 s de média (25% de 28,8 s) e **1 salvamento**. Bom, mas abaixo do recorde de 16/12 (518, que ainda cresce). A abertura repetiu a fórmula; o tema (aulas vencidas) é menos imediato que "acordei cedo à toa".
+- Reels da manhã de 17/12 ("Tô livre agora"): 139 de alcance, 36,6% de pulo, 8,2 s. As manhãs com conflito seguem em 115–186.
+- Carrosséis: o de anúncio (17/12) chegou a 10 de alcance (melhor carrossel orgânico), os outros em 2–4. Ainda 0 compartilhamentos e 0 comentários em tudo; salvamentos só nos Reels com tela dividida (16/12 tarde: 2; 17/12 tarde: 1).
+- Pesquisa da semana: nada novo específico de dezembro; reforço de "prova primeiro, explicação depois" e de testar ganchos diferentes para a mesma fórmula.
+- **Testes de hoje:**
+  1. **Reels:** tela dividida com conflito de **dinheiro** (o tema que mais dói): a Personal manda o lembrete da mensalidade e o aluno responde "Prof, eu já te paguei! 😤". Dor da maioria (Pix de 20 alunos em datas diferentes, controle de cabeça). Solução real: **Pago** em 1 toque na aba Pagamentos, Recebido × Em aberto do mês, e o aluno vê "Pago" no app dele.
+  2. **Carrossel em formato novo: mito ou verdade** (gestão do Personal), comentar com o número do que você achava verdade.
+
+## Análise de 2026-12-18 (tarde)
+- Reels da manhã de hoje ("Prof, eu já te paguei!", tela dividida, dinheiro): **106 de alcance em ~10 h**, pulo de 45,8% (mais alto que os 36–40% dos últimos), mas **9,8 s de média, o maior tempo assistido em um Reels de manhã** (32% de 30,6 s). Quem passa dos 3 s fica; o quadro 0 com o balão verde do WhatsApp + notificação talvez tenha texto demais para ler em 1 s.
+- Reels da tarde de 17/12 (aulas vencidas): 122 de alcance, 39,3% de pulo, 1 salvamento. Recorde de 16/12 parou em 520.
+- Carrossel "Mito ou verdade" (hoje): 3 de alcance. Carrosséis seguem sem distribuição.
+- **Manhã × fim de tarde (última semana):** manhãs 106–140; tardes 3–520 (muito variável). Com tela dividida, a tarde ficou em 119–520; sem conflito, 3–14.
+- **Teste de hoje à tarde:** quadro 0 com **menos texto** (duas falas curtas, uma de cada lado) para baixar o pulo; tema novo e comum: reposição combinada por áudio e o dia confundido ("Cheguei, prof! Cadê você?" × "Sua reposição é segunda!"). Solução real: o aluno agenda no app com dia e hora (aparece em Agendadas para os dois) + lembrete da véspera "Reposição amanhã às 18:00" (texto real de `_lembretes_alunos`).
+
+## Análise de 2026-12-19 (manhã)
+- **Sem números novos:** o Windsor perdeu o acesso ao @diariodopersonal.app ("sessão invalidada" pelo Facebook; a conta saiu da lista do Windsor, só o perfil pessoal continua conectado). Base para hoje: a análise de 18/12.
+- Pesquisa da semana: cortar qualquer pausa antes do gancho (a narração já começa em 0,1 s) e gancho específico e honesto; nada específico de dezembro nas fontes.
+- **Testes de hoje:**
+  1. **Reels de época (férias de fim de ano):** tela dividida 07:00 de sábado, Lucas com a mala ("Prof, vou viajar! Volto dia 11/01") × Carol ("E o seu horário das 7h?") + carimbo "3 semanas vazio"; a Bia sem horário para repor. Solução real: **Pausar aluno** com data de volta (texto real do app), "Em pausa neste dia" na agenda, o horário vira vaga de reposição e a Bia agenda sozinha; dia 11/01 o Lucas volta à agenda. Pergunta que divide: "Nas férias do aluno, você cobra ou pausa?".
+  2. **Carrossel em formato novo: checklist para salvar** (6 coisas antes de janeiro), comentário com número de 0 a 6.
