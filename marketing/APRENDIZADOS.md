@@ -231,3 +231,9 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Manhã × fim de tarde (última semana):** manhãs 15–148, tardes 3–520. Com tela dividida as duas ficam perto de 100–150; o que separa o recorde é a dor imediata ("acordei cedo à toa").
 - **Teste de hoje à tarde:** tema de época com data concreta (Natal e Ano Novo caem na **sexta**: 25/12 e 01/01), quadro 0 mais enxuto (sem etiquetas de lugar, sem relógio: só o calendário das duas sextas + a fala da aluna), tela dividida aluna × Personal, e a função **Conceder crédito de aula** com motivo privado. Primeiro Reels com a oferta de **30 dias** (mudou hoje).
 
+
+## Análise de 2026-12-20 (manhã)
+- **Feriados na sexta (19/12 tarde): 138 de alcance e 34,6% de pulo**, o menor pulo desde o recorde de 16/12 (36%). O quadro 0 enxuto (calendário + fala, sem etiquetas) funcionou: manter.
+- **Férias → pausar (19/12 manhã): virou 119 de alcance e 14,6 s de tempo médio**, o maior tempo médio já medido (o começo fraco de ontem era só a saída atrasada).
+- Últimos 7 dias, Reels: 3–520 de alcance (média ≈ 130), pulo 35–66%. Carrosséis seguem 2–13 e 0 compartilhamentos: o carrossel ainda não traz alcance; segue como material para salvar.
+- **Teste de hoje (manhã):** tema "combinado de boca" (o aluno diz que nunca ouviu a regra do prazo de falta), quadro 0 com tela dividida Lucas em casa × Carol na academia + relógio 19:05, e a função **Prazo para avisar falta** mostrada nos dois apps (Personal escolhe 3 h → regra no app do aluno → aviso antes de confirmar). Carrossel em **formato novo: perguntas do aluno × resposta pronta** (5 perguntas) com mensagem pronta das regras no slide 5.

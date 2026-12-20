@@ -2,6 +2,8 @@
 
 Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 
+## ✅ FEITO 20/12 (manhã): Reels "Você nunca me falou essa regra! 😤" (prazo para avisar falta no app do aluno, 18107205071550320) + carrossel "5 perguntas de aluno sobre falta" (pergunta × resposta pronta, 18458916310120497)
+
 ## ✅ FEITO 2026-12-15 (manhã, id 18123206534469769) — publicar o Reels da pesquisa JÁ PRONTO (Danilo, 14/12: "amanhã pode postar de manhã")
 - **Este é o Reels da manhã de 15/12: NÃO criar outro Reels.** Publicar `marketing/2026-12-14/reels-pesquisa.mp4` (commit 75d92d0, 18 s, já revisado quadro a quadro; voz sintética → `is_ai_generated: true`; thumb_offset ~1000 ms, capa com a pergunta). O carrossel da manhã segue normal.
 - **Link na bio CONFIRMADO pelo Danilo em 14/12 à noite** (`https://www.diariodopersonal.com.br/pesquisa/?o=ig`). Pode publicar direto.
