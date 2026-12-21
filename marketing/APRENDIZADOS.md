@@ -244,3 +244,10 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Semana (15–20/12): Reels 84–520 de alcance (média ≈ 135); os melhores pulos (36%) são de 16/12 tarde e 19/12 tarde. Carrosséis seguem 2–13 de alcance, 0 compartilhamentos.
 - Pesquisa da semana: nada específico de dezembro; reforço de gancho específico e "prova antes da explicação".
 - **Teste de hoje (manhã):** conflito presencial na hora (dois alunos chegam juntos às 18h), pela primeira vez **3 personagens na mesma cena** em vez de tela dividida, quadro 0 só com relógio + 1 fala. Solução real: Horários livres do aluno sem o horário ocupado + Agenda da Personal. Carrossel em **formato novo: ache o erro** (cena → resposta), comentário com número de 0 a 3.
+
+## Análise de 2026-12-21 (tarde)
+- Reels da manhã de hoje ("2 alunos, 1 horário", 3 personagens na mesma cena): **112 de alcance em ~10 h, 42,9% de pulo, 7,4 s**. No padrão das manhãs (106–158). A cena única com 3 personagens não melhorou nem piorou em relação à tela dividida.
+- Tarde de 20/12 ("Agenda só na cabeça") fechou em 105 / 52% / 4,3 s; tarde de 19/12 (feriados na sexta) subiu para **163 de alcance, 36% de pulo**, o 2º melhor pulo da semana. Recorde segue 16/12 tarde (520).
+- Carrossel "Ache o erro" (hoje): 4 de alcance e 12 views. Carrosséis seguem sem distribuição.
+- **Manhã × fim de tarde (últimos 7 dias):** manhãs 106–158 (estáveis); tardes 102–520. O que sobe a tarde é perda imediata + conflito entre 2 personagens no quadro 0.
+- **Teste de hoje à tarde:** volta à tela dividida (melhor formato da tarde) com conflito de palavra contra palavra sobre uma reposição já dada ("Eu já repus no sábado!" × "Repôs nada, prof!"): risco de dar a mesma aula duas vezes. Solução real: presente em 1 toque na reposição da Agenda + "Reposições realizadas" no Status do mês do app do aluno. Três falas curtas no quadro 0 entrando uma de cada vez.
