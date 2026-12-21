@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.facebook.com; font-src 'self' data:; media-src 'self'; connect-src 'self' https://rncrapyjszmyokpiuaks.supabase.co wss://rncrapyjszmyokpiuaks.supabase.co https://www.facebook.com https://connect.facebook.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<!-- Abre a conexão com o CDN e o Supabase enquanto a página carrega (abertura mais rápida) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://rncrapyjszmyokpiuaks.supabase.co" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" id="meta-theme-color" content="#F2F2F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1195,7 +1198,8 @@ function toggleTheme(){
   applyTheme(isDarkTheme()?'light':'dark');
 }
 
-var S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],adminConvites:[],repDismissed:{},lemb:'',vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{},metas:{},pushConta:false};
+function sVazio(){return {personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],adminConvites:[],repDismissed:{},lemb:'',vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{},metas:{},pushConta:false}}
+var S=sVazio();
 var ui={role:'p',tab:'agenda',date:'',repDow:null,aluno:null,editAlunoId:null,editPerfil:false,mon:null,day:'',sel:null,scope:null,maxDate:null,maxMonth:null,login:'',authErr:'',authMode:'login',authRole:'aluno',pixAt:0,notifOpen:false,feed:[],unread:0,aulasMes:'cur',pushOn:false,mw:null,pausaAlunoId:null,admPer:'30',inst:{}};
 /* Link direto da página de vendas: /login/?cadastro=personal abre o cadastro de Personal.
    Link de convite: /login/?convite=<CÓDIGO> abre o cadastro de Personal com o teste do convite (ex.: 30 dias).
@@ -3301,9 +3305,10 @@ async function signOutApp(){
     }
   }catch(e){}
   pushChecked=false;ui.pushOn=false;
+  removerCache(UID);
   await sb.auth.signOut();
   SESSION=null;UID=null;OWNER=false;loaded=false;prevSnap=null;
-  S={personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],adminConvites:[],repDismissed:{},lemb:'',vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{},metas:{},pushConta:false};
+  S=sVazio();
   ui.feed=[];ui.unread=0;ui.notifOpen=false;ui.editPerfil=false;ui.editAlunoId=null;
   ui.aluno=null;ui.sel=null;ui.scope=null;ui.maxDate=null;ui.maxMonth=null;ui.aulasMes='cur';ui.pausaAlunoId=null;ui.mw=null;ui.inst={};
   metasVistas=null;metaInstPedida=false;toastFila='';metasGravadas={};
@@ -4605,6 +4610,66 @@ function telaSemConexao(){
     +'<button class="b" onclick="refreshAll()">Tentar de novo</button></div>';
 }
 
+/* Abertura rápida (2026-12-21): ao abrir, o app mostra na hora os dados da última carga guardados neste
+   aparelho e atualiza por trás. Antes a tela de abertura esperava renovar o login (~0,5–1 s no celular)
+   e todas as consultas. A cópia é por conta (diario_cache_v1_<uid>), só deste aparelho, e é apagada ao sair. */
+var CACHE_PREF='diario_cache_v1_';
+var CACHE_MAX_DIAS=14;
+function salvarCache(){
+  if(!UID||!loaded)return;
+  if(!OWNER&&!S.personalId)return;
+  try{
+    var txt=JSON.stringify({v:1,t:Date.now(),uid:UID,owner:OWNER,s:S});
+    if(txt.length>1500000){localStorage.removeItem(CACHE_PREF+UID);return}
+    localStorage.setItem(CACHE_PREF+UID,txt);
+  }catch(e){}
+}
+function lerCache(uid){
+  try{
+    var c=JSON.parse(localStorage.getItem(CACHE_PREF+uid)||'null');
+    if(!c||c.v!==1||c.uid!==uid||!c.s)return null;
+    if(!(Date.now()-c.t<CACHE_MAX_DIAS*86400000))return null;
+    return c;
+  }catch(e){return null}
+}
+function removerCache(uid){
+  if(!uid)return;
+  try{localStorage.removeItem(CACHE_PREF+uid)}catch(e){}
+}
+/* Conta guardada pelo supabase-js neste aparelho (sem esperar a renovação do login) */
+function uidGuardado(){
+  try{
+    var ref=SUPABASE_URL.replace(/^https:\/\//,'').split('.')[0];
+    var t=JSON.parse(localStorage.getItem('sb-'+ref+'-auth-token')||'null');
+    var id=t&&t.user&&t.user.id;
+    return typeof id==='string'?id:null;
+  }catch(e){return null}
+}
+function abrirDoCache(){
+  var uid=uidGuardado();
+  var c=uid?lerCache(uid):null;
+  if(!c)return false;
+  try{
+    var lemb=S.lemb;
+    S=Object.assign(sVazio(),c.s);
+    S.lemb=lemb;
+    UID=uid;
+    OWNER=!!c.owner;
+    ui.role=OWNER?'p':'a';
+    if(OWNER){
+      S.repDismissed=loadRepDismissed();
+      ui.feed=loadLocalFeed();
+      ui.unread=ui.feed.filter(function(x){return !x.read}).length;
+    }
+    loaded=true;
+    render();
+    return true;
+  }catch(e){
+    S=sVazio();UID=null;OWNER=false;loaded=false;
+    return false;
+  }
+}
+
 async function refreshAll(){
   if(!UID)return;
   if(isRefreshing){refreshQueued=true;return}
@@ -4707,6 +4772,7 @@ async function refreshAll(){
         S.vinc={};S.personalId=null;S.repSlots={};
         S.alunos=[];S.aulas=[];S.rep=[];S.reg={};S.pagos={};S.tel={};S.codigos={};S.occPersonal=[];S.adminPersonais=[];
         loaded=true;
+        removerCache(UID);
         snap();
         return;
       }
@@ -4816,6 +4882,7 @@ async function refreshAll(){
     subscribeRealtime();
     if(!notified){notified=true;notify()}
     snap();
+    salvarCache();
     registrarMetaInstalado();
     registrarUso();
   }finally{
@@ -4860,8 +4927,13 @@ async function refreshAll(){
     setTimeout(function(){aoMudarSessao(session)},0);
   });
   async function aoMudarSessao(session){
+    var novoUid=session&&session.user?session.user.id:null;
     SESSION=session;
-    UID=session&&session.user?session.user.id:null;
+    /* Mesma conta (abertura do app ou login renovado): os dados já estão carregados ou carregando.
+       Antes cada abertura fazia a carga completa duas vezes. */
+    if(novoUid&&novoUid===UID)return;
+    if(!novoUid&&UID)removerCache(UID);
+    UID=novoUid;
     if(UID){
       await refreshAll();
       if(!pollTimer)pollTimer=setInterval(scheduleRefresh,30000);
@@ -4873,9 +4945,18 @@ async function refreshAll(){
     }
   }
 
+  var doCache=abrirDoCache();
+  if(doCache)esconderSplash();
+  var cacheUid=UID;
   var cur=await sb.auth.getSession();
   SESSION=cur.data&&cur.data.session?cur.data.session:null;
   UID=SESSION&&SESSION.user?SESSION.user.id:null;
+  if(doCache&&UID!==cacheUid){
+    /* o login guardado não vale mais (ou é outra conta): descarta a cópia e segue o caminho normal */
+    removerCache(cacheUid);
+    S=sVazio();S.lemb=(function(){try{return localStorage.getItem('diario_personal_l')||''}catch(e){return ''}})();
+    OWNER=false;loaded=false;prevSnap=null;ui.feed=[];ui.unread=0;
+  }
   if(UID){
     await refreshAll();
     if(!pollTimer)pollTimer=setInterval(scheduleRefresh,30000);
