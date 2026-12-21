@@ -375,6 +375,12 @@ header{
 }
 .hero-lead strong{color:var(--ink);font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-demo{margin:0 auto 28px;max-width:250px}
+@media(min-width:900px){.hero-demo{max-width:290px;margin-bottom:0}}
+.hero-demo + .iphone{display:none}
+.hero-demo video{display:block;width:100%;aspect-ratio:9/16;border-radius:30px;border:6px solid #111318;background:#0B0D11;box-shadow:0 22px 50px rgba(17,19,24,.28);object-fit:cover}
+.hero-demo p{margin:10px 0 0;font-size:13px;line-height:1.35;color:var(--mut);text-align:center}
+.link-sec{font-size:15px;font-weight:600;color:var(--mut);text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
 /* Preço em evidência no topo */
 .hero-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 18px}
 .hero-price .por{font-size:15px;font-weight:600;color:var(--mut)}
@@ -382,6 +388,7 @@ header{
 .hero-price .valor small{font-size:.42em;font-weight:700;letter-spacing:0;color:var(--mut);margin-left:2px}
 .hero-price .gratis{display:inline-block;margin-top:4px;padding:9px 16px;border-radius:999px;background:#10B981;color:#051B11;font-size:14.5px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(16,185,129,.35);transition:transform .15s ease,filter .15s ease}
 .hero-price .gratis:hover{filter:brightness(1.06)}
+@media(max-width:599px){.hero-price .gratis{display:block;width:100%;text-align:center;font-size:16.5px;padding:15px 16px}}
 .hero-price .gratis:active{transform:scale(.97)}
 .micro{font-size:13px;color:var(--mut);margin-top:12px;display:flex;flex-wrap:wrap;gap:14px}
 .micro span{display:inline-flex;align-items:center;gap:6px}
@@ -770,12 +777,10 @@ src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></n
         <div class="hero-price" aria-label="Preço">
           <span class="por">Por apenas</span>
           <span class="valor">R$&nbsp;19,90<small>/mês</small></span>
-          <a href="/login/?cadastro=personal" data-signup-link class="gratis">Comece com 30 dias grátis, sem cartão →</a>
+          <a href="/login/?cadastro=personal" data-signup-link class="gratis">Comece com 30 dias grátis, sem&nbsp;cartão&nbsp;→</a>
         </div>
         <div class="cta-row">
-          <!-- BOTÃO CTA 1 -->
-          <a href="/login/?cadastro=personal" data-signup-link class="btn btn-p">Começar meus 30 dias grátis</a>
-          <a href="#situacoes" class="btn btn-glass">Ver problemas resolvidos ↓</a>
+          <a href="#situacoes" class="link-sec">Ver os problemas que o app resolve ↓</a>
         </div>
         <div class="micro">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Sem fidelidade</span>
@@ -786,6 +791,10 @@ src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></n
 
       <!-- MOCKUP PRINCIPAL HERO: VISÃO DO PERSONAL -->
       <div>
+        <div class="hero-demo">
+          <video src="/login/videos/demo-app.mp4" poster="/login/videos/demo-app.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demonstração do app no celular: agenda, reposições, mensalidades e o app do aluno"></video>
+          <p>O app funcionando: agenda, reposições, mensalidades e o app do aluno.</p>
+        </div>
         <div class="iphone" aria-label="Prévia da agenda diária do Personal no celular">
           <div class="iphone-screen">
             <div class="iphone-island"></div>

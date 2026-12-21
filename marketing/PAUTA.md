@@ -2,6 +2,10 @@
 
 Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 
+## ✅ FEITO 21/12 (manhã): Reels "2 alunos, 1 horário" (Lucas e Bia chegam juntos às 18h → Horários livres do aluno só com vagas, 18226417537351545) + carrossel "Ache o erro" (3 cenas, 18462501751134266)
+
+## ✅ FEITO 20/12 (tarde): Reels "Agenda só na cabeça" (domingo 21h40, "Era às 7 ou às 8?" → Monte sua semana + próximas aulas no app do aluno, 18149497741596687)
+
 ## ✅ FEITO 20/12 (manhã): Reels "Você nunca me falou essa regra! 😤" (prazo para avisar falta no app do aluno, 18107205071550320) + carrossel "5 perguntas de aluno sobre falta" (pergunta × resposta pronta, 18458916310120497)
 
 ## ✅ FEITO 2026-12-15 (manhã, id 18123206534469769) — publicar o Reels da pesquisa JÁ PRONTO (Danilo, 14/12: "amanhã pode postar de manhã")
