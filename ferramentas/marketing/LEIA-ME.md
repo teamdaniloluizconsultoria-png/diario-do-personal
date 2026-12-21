@@ -27,6 +27,8 @@
 
 **Antes de tudo, ler `marketing/PAUTA.md`:** pedido do Danilo para o dia tem prioridade sobre a escolha livre de tema.
 
+**Escolha do tema: `marketing/TEMAS.md` (Danilo, 21/12).** De 07 a 21/12, ~10 de 14 Reels foram variações de falta/reposição e o Danilo apontou que os temas perderam qualidade. Escolher pela categoria (dinheiro, tempo, janeiro, imagem profissional, vida de quem trabalha por hora, falta/reposição no máximo 2×/semana, bastidores), nunca a mesma categoria em 2 posts seguidos, e alternar o formato.
+
 **Antes de criar, analisar os números** (alcance, views, pulo em 3 s, tempo médio, compartilhamentos, salvamentos) e ler/atualizar `marketing/APRENDIZADOS.md`. Não ficar engessado: mudar de estilo conforme o que os números mostram.
 O Danilo **não revisa antes**: quem revisa é o Claude, quadro a quadro e slide a slide.
 

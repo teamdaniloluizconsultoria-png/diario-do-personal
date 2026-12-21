@@ -2,6 +2,11 @@
 
 Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 
+## ⚠️ REGRA FIXA (Danilo, 21/12): os temas estavam repetitivos — escolher o tema em `marketing/TEMAS.md`
+- Nunca a mesma categoria em 2 posts seguidos (manhã e tarde contam). Falta/reposição: no máximo 2 por semana (a última foi 21/12 tarde).
+- Teste do tema: "um Personal de agenda cheia passou por isso nesta semana?" e "ele mandaria para um colega?". Os dois têm que ser SIM.
+- Marcar no TEMAS.md a data do tema usado.
+
 ## ✅ FEITO 21/12 (tarde): Reels "Já repus! / Repôs nada!" (reposição dada e esquecida → presente em 1 toque + Reposições realizadas no app do aluno, 18125172124982341)
 
 ## ✅ FEITO 21/12 (manhã): Reels "2 alunos, 1 horário" (Lucas e Bia chegam juntos às 18h → Horários livres do aluno só com vagas, 18226417537351545) + carrossel "Ache o erro" (3 cenas, 18462501751134266)
