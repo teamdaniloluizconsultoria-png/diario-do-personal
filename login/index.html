@@ -2254,7 +2254,6 @@ async function savePerfilPersonal(){
   var pix=val('p-pix').trim();
   if(!nome){showMsg('Informe seu Nome Profissional.');return}
   if(whats&&!telValido(whats)){showMsg('Confira o seu WhatsApp: DDD + número, ex.: 11 91234-5678.');return}
-  if(!pix){showMsg('Informe sua Chave Pix para exibição aos seus alunos.');return}
   var res=await sb.rpc('atualizar_perfil_personal',{
     p_nome_profissional:nome,
     p_whatsapp:whats,
@@ -3176,6 +3175,42 @@ async function reenviarConfirmacao(){
   showMsg('Enviamos um novo link de confirmação para '+email+'. Abra o e-mail e toque em "Confirmar e-mail". Se não aparecer, confira o spam / lixo eletrônico.');
 }
 
+/* Contagem anônima do caminho até o cadastro (visita → botão → cadastro → conta).
+   Só soma 1 no total do dia: não envia nome, e-mail nem identificador. Cada etapa conta uma vez por dia neste aparelho;
+   aparelho que já usa o app não conta. A mesma função existe em /index.html e /login/index.html: mudar nas duas. */
+function origemFunil(){
+  var o='',novo='';
+  try{o=sessionStorage.getItem('diario_origem')||''}catch(e){}
+  try{
+    var q=new URLSearchParams(location.search),r=document.referrer||'',ua=navigator.userAgent||'';
+    var p=(q.get('o')||'').toLowerCase(),src=(q.get('utm_source')||'').toLowerCase(),med=(q.get('utm_medium')||'').toLowerCase();
+    if(p==='ads'||/paid|cpc|ads/.test(med))novo='ads';
+    else if(q.get('convite'))novo='convite';
+    else if(p==='wa'||/whats/.test(src))novo='wa';
+    else if(!o){
+      if(q.get('fbclid')||/instagram|facebook/.test(src)||/instagram\.com|facebook\.com/.test(r)||/Instagram|FBAN|FBAV/.test(ua))novo='meta';
+      else if(/\/\/(www\.)?google\./.test(r))novo='google';
+      else if(r&&r.indexOf(location.origin)!==0)novo='outro';
+      else novo='direto';
+    }
+    if(novo){o=novo;sessionStorage.setItem('diario_origem',o)}
+  }catch(e){}
+  return o||novo||'direto';
+}
+function contarFunil(etapa){
+  try{
+    if(navigator.webdriver||/bot|crawl|spider|facebookexternalhit/i.test(navigator.userAgent||''))return;
+    for(var i=0;i<localStorage.length;i++)if(/^diario_papel_/.test(localStorage.key(i)||''))return;
+    var d=new Date(),dia=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),g=null;
+    try{g=JSON.parse(localStorage.getItem('diario_funil')||'null')}catch(e){}
+    if(!g||g.d!==dia||!g.e)g={d:dia,e:{}};
+    if(g.e[etapa])return;
+    g.e[etapa]=1;localStorage.setItem('diario_funil',JSON.stringify(g));
+    fetch(SUPABASE_URL+'/rest/v1/rpc/contar_funil',{method:'POST',keepalive:true,headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({p_etapa:etapa,p_origem:origemFunil()})}).catch(function(){});
+  }catch(e){}
+}
+
 /* Meta Pixel: carregado só no momento do cadastro de Personal (o app não é rastreado) */
 var META_PIXEL_ID='2326555251465144';
 function metaCadastroConcluido(dias){
@@ -3195,32 +3230,42 @@ async function signUpEmail(){
   var email=val('auth-email').trim();
   var pass=val('auth-pass');
   var isPersonal=ui.authRole==='personal';
-  var prof='',whats='',pix='';
+  var prof='';
+  var falha=function(txt){if(isPersonal)contarFunil('erro');ui.authErr=txt;snap()};
 
+  /* Cadastro curto (2026-12-22): só nome, e-mail e senha. WhatsApp e chave Pix ficam para os Primeiros passos. */
   if(isPersonal){
+    contarFunil('tentou');
     prof=val('auth-prof').trim();
-    whats=telBR(val('auth-whats'));
-    pix=val('auth-pix').trim();
-    if(!prof){ui.authErr='Informe seu Nome Profissional (ex: Lucas Silva / Personal).';snap();return}
-    if(!telValido(whats)){ui.authErr='Confira o seu WhatsApp: DDD + número, ex.: 11 91234-5678.';snap();return}
-    if(!pix){ui.authErr='Informe sua Chave Pix.';snap();return}
+    if(!prof){falha('Escreva o seu nome.');return}
   }
-  if(!email||pass.length<6){ui.authErr='Informe um e-mail válido e senha com pelo menos 6 caracteres.';snap();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){falha('Confira o seu e-mail, ex.: nome@gmail.com.');return}
+  if(pass.length<6){falha('A senha precisa ter pelo menos 6 caracteres.');return}
 
   if(isPersonal){
-    try{localStorage.setItem('diario_pending_personal',JSON.stringify({nome_profissional:prof,whatsapp:whats,pix_key:pix}))}catch(e){}
+    try{localStorage.setItem('diario_pending_personal',JSON.stringify({nome_profissional:prof}))}catch(e){}
   }else{
     try{localStorage.removeItem('diario_pending_personal')}catch(e){}
   }
 
-  var signOpts=isPersonal?{data:{role:'personal',nome_profissional:prof,whatsapp:whats,pix_key:pix}}:{data:{role:'aluno'}};
+  var signOpts=isPersonal?{data:{role:'personal',nome_profissional:prof}}:{data:{role:'aluno'}};
   /* link de convite: o servidor confere o código e aplica os dias no cadastro (convite inválido = 30 dias normais) */
   if(isPersonal&&CONVITE)signOpts.data.convite=CONVITE;
   var diasConvite=isPersonal?conviteDiasValidos():0;
   signOpts.emailRedirectTo=authRedirectUrl();
   var res=await sb.auth.signUp({email:email,password:pass,options:signOpts});
-  if(res.error){ui.authErr=res.error.message||'Não foi possível criar a conta.';snap();return}
+  if(res.error){
+    var em=res.error.message||'';
+    falha(/already registered|already exists/i.test(em)?'Este e-mail já tem conta. Toque em "Já tenho conta · Entrar".':
+      (/invalid/i.test(em)&&/mail/i.test(em)?'Confira o seu e-mail, ex.: nome@gmail.com.':
+      (/rate|limit|seconds/i.test(em)?'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.':
+      (/fetch|network/i.test(em)?'Sem conexão agora. Confira a internet e tente de novo.':(em||'Não foi possível criar a conta.')))));
+    return;
+  }
   if(isPersonal){
+    /* e-mail que já tinha conta volta sem identities: não é cadastro novo */
+    var idt=res.data&&res.data.user&&res.data.user.identities;
+    if(!(Array.isArray(idt)&&!idt.length))contarFunil('criou');
     metaCadastroConcluido(diasConvite||30);
     try{localStorage.removeItem('diario_convite')}catch(e){}
   }
@@ -3236,7 +3281,7 @@ async function signUpEmail(){
   }
 
   if(isPersonal){
-    await sb.rpc('criar_perfil_personal',{p_nome_profissional:prof,p_whatsapp:whats,p_pix_key:pix});
+    await sb.rpc('criar_perfil_personal',{p_nome_profissional:prof,p_whatsapp:'',p_pix_key:''});
     try{localStorage.removeItem('diario_pending_personal')}catch(e){}
     await refreshAll();
     var piCad=pilotInfo();
@@ -3690,18 +3735,16 @@ function authView(){
   }
   if(isReg){
     var isPers=ui.authRole==='personal';
-    if(isPers)conferirConvite();
+    if(isPers){conferirConvite();contarFunil('cadastro')}
     return '<div class="login"><div class="card">'+heroLogo+'<h2>Criar conta</h2>'+
       '<p class="mut" style="margin:6px 0 12px">Escolha como você vai usar o Diário do Personal:</p>'+
       '<div class="role-seg">'+
       '<button type="button" class="'+(isPers?'':'on')+'" onclick="ui.authRole=\'aluno\';ui.authErr=\'\';snap()">Sou Aluno</button>'+
       '<button type="button" class="'+(isPers?'on':'')+'" onclick="ui.authRole=\'personal\';ui.authErr=\'\';snap()">Sou Personal</button>'+
       '</div>'+
-      '<div class="f">'+
+      '<div class="f"'+(isPers?' oninput="contarFunil(\'digitou\')"':'')+'>'+
       (isPers
-        ?'<input class="w" id="auth-prof" autocomplete="name" placeholder="Seu nome profissional">'+
-         '<input class="w" id="auth-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="Seu WhatsApp com DDD">'+
-         '<input class="w" id="auth-pix" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Sua Chave Pix">'
+        ?'<input class="w" id="auth-prof" autocomplete="name" placeholder="Seu nome">'
         :'')+
       '<input class="w" id="auth-email" type="email" autocomplete="email" placeholder="Seu e-mail">'+
       '<input class="w" id="auth-pass" type="password" autocomplete="new-password" placeholder="Crie uma senha (mín. 6 caracteres)" onkeydown="if(event.key===\'Enter\')signUpEmail()">'+
@@ -4076,6 +4119,31 @@ function pesquisaMsg(){
 }
 function copiarPesquisa(){copiarTexto(PESQ_LINK+'?o=wa',function(){toast('🔗 Link da pesquisa copiado')},'Não foi possível copiar. Link da pesquisa: '+PESQ_LINK+'?o=wa')}
 function enviarPesquisa(){window.open('https://wa.me/?text='+encodeURIComponent(pesquisaMsg()),'_blank','noopener')}
+/* Do anúncio ao cadastro: totais anônimos por dia (RPC admin_funil_site) */
+function funilSiteCard(){
+  var L=S.adminFunilSite;if(!Array.isArray(L))return '';
+  var dias=ui.admPer==='7'?7:30,dd=new Date();dd.setDate(dd.getDate()-dias+1);
+  var desde=iso(dd),t={},org={},n=function(k){return t[k]||0};
+  L.forEach(function(x){
+    if(String(x.dia)<desde)return;
+    t[x.etapa]=(t[x.etapa]||0)+Number(x.total||0);
+    if(x.etapa==='visita')org[x.origem]=(org[x.origem]||0)+Number(x.total||0);
+  });
+  var h='<div class="card"><div class="row"><b>'+ic('grafico')+' Do site ao cadastro</b><span class="mut" style="font-size:13px">'+dias+' dias</span></div>'+
+    '<p class="mut" style="margin:6px 0 0;font-size:13.5px">Contagem anônima desde 22/12/2026. Cada aparelho conta uma vez por dia em cada etapa; quem já usa o app não conta.</p><div class="funil">';
+  var base=Math.max(n('visita'),1);
+  [['visita','Abriu o site'],['ficou','Ficou 10 segundos ou mais'],['clique','Tocou em 30 dias grátis'],['cadastro','Abriu o cadastro'],['digitou','Começou a preencher'],['tentou','Tocou em Criar conta'],['criou','Criou a conta']].forEach(function(e){
+    var pc=n('visita')?Math.round(n(e[0])*100/base):0;
+    h+='<div class="funil-row"><span class="lb">'+e[1]+'</span><span class="nm">'+n(e[0])+' <span>'+(n('visita')?pc+'%':'')+'</span></span><div class="funil-bar"><i style="width:'+Math.min(pc,100)+'%"></i></div></div>';
+  });
+  h+='</div>';
+  if(n('erro'))h+='<p class="mut" style="margin:12px 0 0;font-size:13px">Viram uma mensagem de erro ao criar a conta: '+n('erro')+'.</p>';
+  var nomes={ads:'Anúncio',meta:'Instagram/Facebook',google:'Google',wa:'WhatsApp',convite:'Convite',outro:'Outro site',direto:'Direto'};
+  var ks=Object.keys(org).sort(function(a,b){return org[b]-org[a]});
+  if(ks.length)h+='<div class="mut" style="margin-top:12px;font-size:13px">De onde vieram: '+ks.map(function(k){return esc(nomes[k]||k)+' '+org[k]}).join(' · ')+'</div>';
+  h+='<p class="mut" style="margin:12px 0 0;font-size:13px">No anúncio, use este link para separar quem veio dele:</p><div class="convite-link">https://www.diariodopersonal.com.br/?o=ads</div>';
+  return h+'</div>';
+}
 function pesquisaCard(){
   var P=S.adminPesquisa;if(!P)return '';
   var tot=Number(P.total||0),cp=Number(P.com_personal||0),hj=Number(P.hoje||0);
@@ -4142,6 +4210,7 @@ function vAdminPersonais(){
     var pc=tot?Math.round(e[1]*100/tot):0;
     return '<div class="funil-row"><span class="lb">'+e[0]+'</span><span class="nm">'+e[1]+' <span>'+pc+'%</span></span><div class="funil-bar"><i style="width:'+pc+'%"></i></div></div>';
   };
+  h+=funilSiteCard();
   h+='<div class="card"><div class="row"><b>Funil'+(per==='tudo'?' · todos os cadastros':' · cadastros dos últimos '+per+' dias')+'</b></div><div class="funil">'+etapas.map(linhaFunil).join('')+'</div></div>';
   /* Primeiros passos (as mesmas metas que o Personal vê no topo da Agenda) */
   var nPassos=metasAdm({}).length;
@@ -4740,7 +4809,7 @@ async function refreshAll(){
     var presDesde=iso(dIni);
     S.presDesde=presDesde;
 
-    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,admConvRes=null,admPesqRes=null,occRes=null,pStuRes=null,motRes=null,lembRes=null,metRes=null,pushRes=null;
+    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,admConvRes=null,admPesqRes=null,admSiteRes=null,occRes=null,pStuRes=null,motRes=null,lembRes=null,metRes=null,pushRes=null;
     var myPersonalId;
 
     if(OWNER){
@@ -4762,9 +4831,10 @@ async function refreshAll(){
         sb.from('metas_concluidas').select('meta').eq('user_id',UID),
         sb.from('push_inscricoes').select('user_id').eq('user_id',UID).limit(1),
         (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_convites'):Promise.resolve(null),
-        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_pesquisa_alunos'):Promise.resolve(null)
+        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_pesquisa_alunos'):Promise.resolve(null),
+        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_funil_site'):Promise.resolve(null)
       ]);
-      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];motRes=r2[11];lembRes=r2[12];metRes=r2[13];pushRes=r2[14];admConvRes=r2[15];admPesqRes=r2[16];
+      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];motRes=r2[11];lembRes=r2[12];metRes=r2[13];pushRes=r2[14];admConvRes=r2[15];admPesqRes=r2[16];admSiteRes=r2[17];
     }else{
       vincRes=vincProprio;
       var vin=(vincProprio.data||[])[0];
@@ -4873,6 +4943,7 @@ async function refreshAll(){
       if(admListRes&&!admListRes.error&&Array.isArray(admListRes.data))S.adminPersonais=admListRes.data;
       if(admConvRes&&!admConvRes.error&&Array.isArray(admConvRes.data))S.adminConvites=admConvRes.data;
       if(admPesqRes&&!admPesqRes.error&&admPesqRes.data)S.adminPesquisa=admPesqRes.data;
+      if(admSiteRes&&!admSiteRes.error&&Array.isArray(admSiteRes.data))S.adminFunilSite=admSiteRes.data;
     }else{
       if(occRes&&!occRes.error&&Array.isArray(occRes.data))S.occPersonal=occRes.data;
     }
