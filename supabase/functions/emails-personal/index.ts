@@ -40,7 +40,7 @@ type Personal = {
   is_super_admin: boolean;
   email_boas_vindas_em: string | null;
   email_assinatura_em: string | null;
-  dias_teste?: number | null; // 7 normais ou os dias do link de convite (ex.: 30)
+  dias_teste?: number | null; // 30 normais ou os dias do link de convite
 };
 
 function esc(s: string): string {
@@ -116,11 +116,11 @@ function caixa(conteudo: string): string {
   return `<div style="background:#F2F2F7;border-radius:14px;padding:14px 16px;margin:8px 0 18px;font-size:15px;color:#111318;">${conteudo}</div>`;
 }
 
-// ---------- e-mail 1: boas-vindas (teste de 7 dias, ou os dias do link de convite) ----------
+// ---------- e-mail 1: boas-vindas (teste de 30 dias, ou os dias do link de convite) ----------
 function emailBoasVindas(p: Personal): { subject: string; html: string; text: string } {
   const nome = primeiroNome(p.nome_profissional);
   const ate = dataBR(p.piloto_ate);
-  const dias = Number(p.dias_teste) > 0 && Number(p.dias_teste) <= 120 ? Number(p.dias_teste) : 7;
+  const dias = Number(p.dias_teste) > 0 && Number(p.dias_teste) <= 120 ? Number(p.dias_teste) : 30;
   const msgAluno =
     "Oi! A partir de agora vou organizar nossos treinos pelo Diário do Personal. Por lá você vê seus horários, avisa quando não puder vir e remarca a reposição sozinho(a). " +
     "1) Acesse www.diariodopersonal.com.br/login  2) Toque em \"Primeiro acesso · Criar conta\" e escolha \"Sou Aluno\"  3) Digite o seu código: XXXXXX";
@@ -206,7 +206,7 @@ ${semConta
 }
 
 // ---------- e-mails 3 a 6: durante o teste grátis ----------
-//   teste_d3  (3º dia, faltam 5): dica conforme o que o Personal já fez
+//   teste_d3  (3º dia desde o cadastro): dica conforme o que o Personal já fez
 //   teste_d5  (5º dia, faltam 3): o que já organizou + como continuar
 //   teste_d7  (último dia antes do fim): o teste termina amanhã
 //   teste_fim (dia seguinte ao fim): os dados continuam salvos
@@ -422,8 +422,8 @@ Deno.serve(async (req) => {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return Response.json({ ok: false, resultado: "to_invalido" }, { status: 400 });
       const hoje = new Date();
       const iso = (d: Date) => d.toISOString().slice(0, 10);
-      // {"dias":30}: boas-vindas como no link de convite (padrão: 7 dias)
-      const diasEx = Number(body.dias) > 0 && Number(body.dias) <= 90 ? Number(body.dias) : 7;
+      // {"dias":30}: boas-vindas com outro tamanho de teste (padrão: 30 dias)
+      const diasEx = Number(body.dias) > 0 && Number(body.dias) <= 90 ? Number(body.dias) : 30;
       const exemplo: Personal = {
         user_id: "teste", email: to, nome_profissional: String(body.nome || "Personal"),
         piloto_ate: iso(new Date(hoje.getTime() + diasEx * 86400000)), plano: "mensal",
