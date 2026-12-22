@@ -1315,7 +1315,7 @@ src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></n
     <strong>Diário do Personal · Gestão &amp; Performance</strong>
     <span>Quem trabalha por hora, não tem tempo pra perder!</span>
     <a href="/login" data-login-link style="color:var(--ac-ink);font-weight:600;text-decoration:none;margin-top:4px">Acessar plataforma (/login) →</a>
-    <small style="color:var(--mut);font-size:12px;margin-top:8px;max-width:560px">Privacidade: este site usa o Pixel da Meta só para medir os resultados dos nossos anúncios (visitas e cliques para o teste grátis). Não usamos isso dentro do aplicativo e não compartilhamos dados dos seus alunos.</small>
+    <small style="color:var(--mut);font-size:12px;margin-top:8px;max-width:560px">Privacidade: este site usa o Pixel da Meta só para medir os resultados dos nossos anúncios (visitas e cliques para o teste grátis) e conta, sem identificar ninguém, quantas pessoas passam por cada etapa até o cadastro. Não usamos o Pixel para acompanhar o uso do aplicativo e não compartilhamos dados dos seus alunos.</small>
   </div>
 </footer>
 
@@ -1323,6 +1323,50 @@ src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></n
 // Rotas de destino para quando publicar no domínio www.diariodopersonal.com.br
 var APP_LOGIN_URL = '/login';
 var ASSINATURA_URL = '/login/?cadastro=personal'; /* teste grátis de 30 dias; o checkout da Kiwify fica dentro do app */
+
+/* Contagem anônima do caminho até o cadastro (visita → botão → cadastro → conta).
+   Só soma 1 no total do dia: não envia nome, e-mail nem identificador. Cada etapa conta uma vez por dia neste aparelho;
+   aparelho que já usa o app não conta. A mesma função existe em /index.html e /login/index.html: mudar nas duas. */
+function origemFunil(){
+  var o='',novo='';
+  try{o=sessionStorage.getItem('diario_origem')||''}catch(e){}
+  try{
+    var q=new URLSearchParams(location.search),r=document.referrer||'',ua=navigator.userAgent||'';
+    var p=(q.get('o')||'').toLowerCase(),src=(q.get('utm_source')||'').toLowerCase(),med=(q.get('utm_medium')||'').toLowerCase();
+    if(p==='ads'||/paid|cpc|ads/.test(med))novo='ads';
+    else if(q.get('convite'))novo='convite';
+    else if(p==='wa'||/whats/.test(src))novo='wa';
+    else if(!o){
+      if(q.get('fbclid')||/instagram|facebook/.test(src)||/instagram\.com|facebook\.com/.test(r)||/Instagram|FBAN|FBAV/.test(ua))novo='meta';
+      else if(/\/\/(www\.)?google\./.test(r))novo='google';
+      else if(r&&r.indexOf(location.origin)!==0)novo='outro';
+      else novo='direto';
+    }
+    if(novo){o=novo;sessionStorage.setItem('diario_origem',o)}
+  }catch(e){}
+  return o||novo||'direto';
+}
+function contarFunil(etapa){
+  try{
+    if(navigator.webdriver||/bot|crawl|spider|facebookexternalhit/i.test(navigator.userAgent||''))return;
+    for(var i=0;i<localStorage.length;i++)if(/^diario_papel_/.test(localStorage.key(i)||''))return;
+    var d=new Date(),dia=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),g=null;
+    try{g=JSON.parse(localStorage.getItem('diario_funil')||'null')}catch(e){}
+    if(!g||g.d!==dia||!g.e)g={d:dia,e:{}};
+    if(g.e[etapa])return;
+    g.e[etapa]=1;localStorage.setItem('diario_funil',JSON.stringify(g));
+    fetch('https://rncrapyjszmyokpiuaks.supabase.co'+'/rest/v1/rpc/contar_funil',{method:'POST',keepalive:true,headers:{'apikey':'sb_publishable_CUX4gkgTXUAgR7VUN0oh9A_VYtEW6oX','Content-Type':'application/json'},
+      body:JSON.stringify({p_etapa:etapa,p_origem:origemFunil()})}).catch(function(){});
+  }catch(e){}
+}
+origemFunil();
+contarFunil('visita');
+/* "ficou" = 10 segundos com a página à vista (separa clique sem querer de quem leu) */
+(function(){
+  var seg=0,t=setInterval(function(){
+    if(document.visibilityState==='visible'&&++seg>=10){clearInterval(t);contarFunil('ficou')}
+  },1000);
+})();
 
 (function(){
   document.querySelectorAll('[data-login-link]').forEach(function(el){ el.href = APP_LOGIN_URL; });
@@ -1332,6 +1376,7 @@ var ASSINATURA_URL = '/login/?cadastro=personal'; /* teste grátis de 30 dias; o
   document.querySelectorAll('[data-signup-link]').forEach(function(el){
     el.addEventListener('click', function(ev){
       var destino = el.href;
+      contarFunil('clique');
       try{ if(window.fbq) fbq('track', 'Lead', {content_name: el.textContent.trim().slice(0,60)}); }catch(e){}
       if(window.fbq && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey){
         ev.preventDefault();
