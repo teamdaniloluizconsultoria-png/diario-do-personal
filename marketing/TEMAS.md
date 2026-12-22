@@ -17,7 +17,7 @@
 ### A. Dinheiro do mês (Cobrar hoje, Pago em 1 toque, Recebido × Em aberto, Pix no app do aluno, lembrete da mensalidade, aviso das 8h de quem vence hoje)
 - A1. **"Recebi quanto esse mês, mesmo?"** — dia 30, extrato do banco com 23 Pix de nomes diferentes (a mãe paga pelo filho, o marido paga pela esposa) e a Personal sem saber quem falta. → Pagamentos: Recebido × Em aberto, quem falta em vermelho.
 - A2. **"O aluno que paga dia 10… do mês seguinte."** — sempre o mesmo, sempre "esqueci, prof". → lembrete na véspera no celular dele + Cobrar hoje com mensagem educada.
-- A3. **"Cobrar o aluno que virou amigo."** — ele te chama para o churrasco, mas a mensalidade está 15 dias atrasada. Constrangimento. → mensagem de atraso pronta, respeitosa, com a chave Pix; você não precisa escrever.
+- A3. ✅ (usado 22/12 manhã) **"Cobrar o aluno que virou amigo."** — ele te chama para o churrasco, mas a mensalidade está 15 dias atrasada. Constrangimento. → mensagem de atraso pronta, respeitosa, com a chave Pix; você não precisa escrever.
 - A4. **"8h da manhã, antes do primeiro aluno, você já sabe quem vence hoje."** — POV da rotina boa: notificação "Vencem hoje: Lucas, Bia". (rotina positiva, sem conflito: testar formato "dia perfeito")
 
 ### B. O tempo do Personal (WhatsApp lotado, Mensagens rápidas, Monte sua semana, aluno resolve sozinho no app)
@@ -39,6 +39,7 @@
 ### E. Vida de quem trabalha por hora (identidade, humor; o app só como alívio no fim)
 - E1. **"Calendário do Personal: feriado é dia de prejuízo."** — Natal, Ano Novo, Carnaval: cada feriado, uma hora a menos. → férias e feriados organizados (pausa do aluno, crédito de aula) — só se o fechamento for natural.
 - E2. **"Quando o Personal fica doente."** (usado 14/12; voltar só em fevereiro)
+- E4. ✅ (usado 22/12 manhã, carrossel) **"Retrospectiva 2026 do Personal."** — frases, horários e profissões do ano, com humor. Repetir só em dezembro de 2027.
 - E3. **"O que o aluno acha que o Personal faz × o que ele faz de verdade."** — 1 hora de aula × 40 minutos de mensagem, cobrança, agenda. → o app tira a parte que não é aula.
 
 ### F. Falta e reposição (MÁXIMO 2 por semana; ângulos ainda não usados)
