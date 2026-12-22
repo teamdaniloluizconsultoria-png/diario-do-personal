@@ -3897,7 +3897,7 @@ GRANT EXECUTE ON FUNCTION public.criar_perfil_personal(text, text, text) TO auth
 
 CREATE TABLE IF NOT EXISTS public.funil_site (
   dia date NOT NULL,
-  etapa text NOT NULL CHECK (etapa IN ('visita','ficou','clique','cadastro','digitou','tentou','erro','criou')),
+  etapa text NOT NULL CHECK (etapa IN ('visita','ficou','video','video_meio','video_fim','demo','tour','conta_demo','clique','cadastro','digitou','tentou','erro','criou','criou_demo')),
   origem text NOT NULL CHECK (origem IN ('ads','meta','google','wa','convite','outro','direto')),
   total integer NOT NULL DEFAULT 0,
   PRIMARY KEY (dia, etapa, origem)
@@ -3914,7 +3914,7 @@ DECLARE
   k_ip text := CASE WHEN v_ip IS NULL THEN NULL ELSE 'funil:ip:' || v_ip END;
   v_orig text := CASE WHEN p_origem IN ('ads','meta','google','wa','convite','direto') THEN p_origem ELSE 'outro' END;
 BEGIN
-  IF p_etapa IS NULL OR p_etapa NOT IN ('visita','ficou','clique','cadastro','digitou','tentou','erro','criou') THEN RETURN; END IF;
+  IF p_etapa IS NULL OR p_etapa NOT IN ('visita','ficou','video','video_meio','video_fim','demo','tour','conta_demo','clique','cadastro','digitou','tentou','erro','criou','criou_demo') THEN RETURN; END IF;
   -- no máximo 120 contagens a cada 15 min pela mesma rede (no 4G muita gente sai pelo mesmo IP);
   -- o IP fica só na tabela do limite, sem ligação com a contagem, e é apagado após 1 dia
   IF public._codigo_bloqueado(k_ip, 120) THEN RETURN; END IF;

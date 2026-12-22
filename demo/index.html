@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7">
+<title>Conheça o app por dentro | Diário do Personal</title>
+<meta name="description" content="Conheça o app Diário do Personal sem cadastro: agenda, faltas, reposições e mensalidades, com alunos de exemplo.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.diariodopersonal.com.br/demo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Diário do Personal">
+<meta property="og:url" content="https://www.diariodopersonal.com.br/demo/">
+<meta property="og:title" content="Conheça o app por dentro, sem cadastro">
+<meta property="og:description" content="Um tour de 1 minuto: a aluna avisa a falta, remarca sozinha e a sua agenda se atualiza.">
+<meta property="og:image" content="https://www.diariodopersonal.com.br/og-image.jpg?v=2">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+html,body{margin:0;height:100%;background:#F2F2F7;color:#111318;font:500 16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
+.c{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+.c img{width:76px;height:76px;margin-bottom:16px}
+.c p{margin:0;max-width:300px}
+.c a{display:inline-block;margin-top:16px;padding:14px 22px;border-radius:999px;background:#10B981;color:#051B11;font-weight:800;text-decoration:none}
+@media(prefers-color-scheme:dark){html,body{background:#0B0D11;color:#F5F5F7}}
+</style>
+</head>
+<body>
+<div class="c"><img src="/favicon.svg" alt=""><p id="txt">Abrindo o app de demonstração…</p></div>
+<noscript><div class="c"><a href="/login/?cadastro=personal">Começar meus 30 dias grátis</a></div></noscript>
+<script>
+/* Demonstração: usa o PRÓPRIO app (/login/index.html), sem cópia, trocando só três coisas antes de abrir:
+   1) o servidor (Supabase) vira o servidor de mentira de /demo/demo.js, com alunos inventados;
+   2) o armazenamento do aparelho (localStorage/sessionStorage) vira memória: não toca na conta de quem já usa o app;
+   3) o WhatsApp vira uma prévia da mensagem.
+   Se alguma troca não puder ser feita, NÃO abre (nunca fala com o servidor de verdade). */
+(function(){
+  var V='1';
+  function falhou(){
+    var t=document.getElementById('txt');
+    t.innerHTML='Não foi possível abrir a demonstração agora.<br><a href="/login/?cadastro=personal">Começar meus 30 dias grátis</a>';
+  }
+  fetch('/login/index.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+    var n=0,troca=function(re,por){var antes=h;h=h.replace(re,por);if(h!==antes)n++};
+    troca(/<script src="https:\/\/cdn\.jsdelivr[^>]*><\/script>\s*<script>if\(!window\.supabase\)[\s\S]*?<\/script>/,'');
+    troca(/\blocalStorage\b/g,'__demoLS');
+    troca(/\bwindow\.open\(/g,'demoAbrir(');
+    troca(/<link rel="preconnect"/,'<script src="/demo/demo.js?v='+V+'"><\/script>\n<link rel="preconnect"');
+    troca(/<\/body>/,'<link rel="stylesheet" href="/demo/tour.css?v='+V+'">\n<script src="/demo/tour.js?v='+V+'"><\/script>\n</body>');
+    if(n!==5||/supabase-js@/.test(h)){falhou();return}
+    h=h.replace(/\bsessionStorage\b/g,'__demoSS')
+       .replace(/<link rel="preconnect"[^>]*>\s*/g,'')
+       .replace(/<link rel="canonical"[^>]*>/,'<meta name="robots" content="noindex">')
+       .replace(/<title>[^<]*<\/title>/,'<title>Conheça o app por dentro | Diário do Personal</title>')
+       .replace(/src="videos\//g,'src="/login/videos/').replace(/poster="videos\//g,'poster="/login/videos/')
+       .replace(/href="apple-touch-icon/g,'href="/login/apple-touch-icon');
+    document.open();document.write(h);document.close();
+  }).catch(falhou);
+})();
+</script>
+</body>
+</html>

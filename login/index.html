@@ -392,7 +392,7 @@ main{max-width:640px;width:100%;margin:0 auto;padding:16px 14px 0}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .mut{color:var(--mut);font-size:14px}
 .h{font-size:21px;margin:20px 2px 10px;letter-spacing:-.025em}
-.hora{font:700 22px var(--font-disp);font-variant-numeric:tabular-nums;min-width:60px;letter-spacing:-.02em}
+.hora{font:700 22px var(--font-disp);font-variant-numeric:tabular-nums;min-width:60px;white-space:nowrap;letter-spacing:-.02em}
 .big{font:700 25px/1.15 var(--font-disp);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
 .lbl{font:700 11.5px var(--font-sans);text-transform:uppercase;letter-spacing:.07em;opacity:.85}
 .greet h2{font-size:28px;margin:4px 2px 14px;line-height:1.12;letter-spacing:-.03em}
@@ -3268,7 +3268,7 @@ async function signUpEmail(){
   if(isPersonal){
     /* e-mail que já tinha conta volta sem identities: não é cadastro novo */
     var idt=res.data&&res.data.user&&res.data.user.identities;
-    if(!(Array.isArray(idt)&&!idt.length))contarFunil('criou');
+    if(!(Array.isArray(idt)&&!idt.length)){contarFunil('criou');try{if(sessionStorage.getItem('diario_demo'))contarFunil('criou_demo')}catch(e){}}
     metaCadastroConcluido(diasConvite||30);
     try{localStorage.removeItem('diario_convite')}catch(e){}
   }
@@ -4135,12 +4135,13 @@ function funilSiteCard(){
   var h='<div class="card"><div class="row"><b>'+ic('grafico')+' Do site ao cadastro</b><span class="mut" style="font-size:13px">'+dias+' dias</span></div>'+
     '<p class="mut" style="margin:6px 0 0;font-size:13.5px">Contagem anônima desde 22/12/2026. Cada aparelho conta uma vez por dia em cada etapa; quem já usa o app não conta.</p><div class="funil">';
   var base=Math.max(n('visita'),1);
-  [['visita','Abriu o site'],['ficou','Ficou 10 segundos ou mais'],['clique','Tocou em 30 dias grátis'],['cadastro','Abriu o cadastro'],['digitou','Começou a preencher'],['tentou','Tocou em Criar conta'],['criou','Criou a conta']].forEach(function(e){
+  [['visita','Abriu o site'],['ficou','Ficou 10 segundos ou mais'],['video','Tocou no vídeo'],['video_meio','Viu metade do vídeo'],['video_fim','Viu o vídeo até o fim'],['demo','Abriu o app de demonstração'],['tour','Terminou o tour'],['conta_demo','Tocou em Criar conta na demonstração'],['clique','Tocou em 30 dias grátis no site'],['cadastro','Abriu o cadastro'],['digitou','Começou a preencher'],['tentou','Tocou em Criar conta'],['criou','Criou a conta']].forEach(function(e){
     var pc=n('visita')?Math.round(n(e[0])*100/base):0;
     h+='<div class="funil-row"><span class="lb">'+e[1]+'</span><span class="nm">'+n(e[0])+' <span>'+(n('visita')?pc+'%':'')+'</span></span><div class="funil-bar"><i style="width:'+Math.min(pc,100)+'%"></i></div></div>';
   });
   h+='</div>';
   if(n('erro'))h+='<p class="mut" style="margin:12px 0 0;font-size:13px">Viram uma mensagem de erro ao criar a conta: '+n('erro')+'.</p>';
+  if(n('criou_demo'))h+='<p class="mut" style="margin:12px 0 0;font-size:13px">Criaram a conta depois de ver a demonstração: '+n('criou_demo')+'.</p>';
   var nomes={ads:'Anúncio',meta:'Instagram/Facebook',google:'Google',wa:'WhatsApp',convite:'Convite',outro:'Outro site',direto:'Direto'};
   var ks=Object.keys(org).sort(function(a,b){return org[b]-org[a]});
   if(ks.length)h+='<div class="mut" style="margin-top:12px;font-size:13px">De onde vieram: '+ks.map(function(k){return esc(nomes[k]||k)+' '+org[k]}).join(' · ')+'</div>';
