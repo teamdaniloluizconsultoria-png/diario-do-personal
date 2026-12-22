@@ -128,3 +128,9 @@ Em 07/12 saiu um carrossel com contagem dobrada (reposição contada como hora e
 - Carrossel: `create_carousel_post` com `items` (`image_url` + `alt_text` de cada slide).
 - Legenda: gancho na 1ª linha, valor resumido, pedido de comentário (pergunta), "manda para um colega", "salva", oferta, bordão e **5 hashtags** do nicho.
 - Depois: registrar em `marketing/HISTORICO.md` (data, tema, gancho, formato, media id) e avisar o Danilo.
+
+## Limpeza dos vídeos a cada 20 dias (Danilo, 2026-12-22)
+Toda manhã, **depois de publicar**, rodar `python3 ferramentas/marketing/limpar_videos.py`:
+- "NADA A FAZER": seguir normalmente.
+- "LIMPAR": conferir no `marketing/HISTORICO.md` que os Reels da lista foram publicados (se algum não foi, avisar o Danilo e não apagar nada), rodar de novo com `--apagar`, commit, push, PR e merge na `main` (só assim sai do site), conferir o e-mail noreply do commit e avisar o Danilo quantos vídeos saíram.
+- Só entram os `.mp4` de `marketing/AAAA-MM-DD/`. Vídeos do app e do site (`login/videos/`, `video/`) nunca são apagados.
