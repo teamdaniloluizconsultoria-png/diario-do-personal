@@ -391,20 +391,18 @@ header{
 .vsl-fim button{border:0;background:none;color:rgba(255,255,255,.75);font:600 13.5px var(--font-sans);text-decoration:underline;text-underline-offset:3px;padding:6px 10px;cursor:pointer}
 .btn-topo{margin-top:18px;min-height:58px;font-size:18px;font-weight:800;padding:14px 34px;color:#051B11;background:#10B981}
 .topo-nota{margin:10px 0 0;font-size:14.5px;color:var(--mut)}
+.topo-gratis{margin:16px 0 0}
+.topo-gratis .link-sec{color:var(--ink)}
 .bordao{text-wrap:balance;margin:14px 0 0;font-size:14.5px;font-weight:600;color:var(--ink)}
 @media(max-width:599px){.topo h1{margin-bottom:14px}.vsl-capa{background:linear-gradient(90deg,rgba(5,12,10,.82) 50%,rgba(5,12,10,.62) 72%,rgba(5,12,10,0) 100%)}.vsl{margin:0 -18px;border-radius:0}.btn-topo{display:flex;width:100%}}
 /* no computador o vídeo encolhe pela altura da tela, para o botão aparecer sem rolar */
 @media(min-width:600px){.vsl{width:min(100%,max(480px,calc((100vh - 365px)*16/9)));margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.vsl-play::before{animation:none}}
 .link-sec{font-size:15px;font-weight:600;color:var(--mut);text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
-/* Preço em evidência no topo */
-.hero-price{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 16px;margin:18px 0 0}
-.hero-price .valor{font:800 clamp(40px,7vw,54px)/1 var(--font-disp);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
-.hero-price .link-sec{color:var(--ink)}
-.hero-price .valor small{font-size:.42em;font-weight:700;letter-spacing:0;color:var(--mut);margin-left:2px}
 
 /* Seções */
 section{padding:54px 0}
+#assinar{padding-top:14px}
 @media(min-width:900px){section{padding:76px 0}}
 .sec-hd{text-align:center;max-width:680px;margin:0 auto 38px}
 .sec-hd h2{font-size:clamp(26px,4.2vw,40px);line-height:1.1;margin-top:10px}
@@ -551,10 +549,7 @@ src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></n
       <a href="/demo/" data-demo-link class="btn btn-em btn-topo">Conheça o app →</a>
       <p class="topo-nota">Sem cadastro, com alunos de exemplo.</p>
 
-      <div class="hero-price" aria-label="Preço">
-        <span class="valor">R$&nbsp;19,90<small>/mês</small></span>
-        <a href="/login/?cadastro=personal" data-signup-link class="link-sec">Começar com 30 dias grátis, sem&nbsp;cartão</a>
-      </div>
+      <p class="topo-gratis"><a href="/login/?cadastro=personal" data-signup-link class="link-sec">Começar com 30 dias grátis, sem&nbsp;cartão</a></p>
       <p class="bordao">Quem trabalha por hora, não tem tempo pra perder!</p>
     </div>
   </section>
@@ -563,7 +558,7 @@ src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></n
   <section id="assinar">
     <div class="wrap">
       <div class="offer-box">
-        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>GESTÃO &amp; PERFORMANCE · R$ 19,90/MÊS</span>
+        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>GESTÃO &amp; PERFORMANCE</span>
         <h2>Tranquilidade na gestão dos alunos a partir de hoje.</h2>
         <p class="lead">Aplicativo para personais com agenda cheia. Configure em poucos minutos, cadastre seus alunos e envie os códigos de acesso.</p>
 
