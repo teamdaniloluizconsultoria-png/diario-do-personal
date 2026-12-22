@@ -16,3 +16,7 @@ Copie esta pasta para uma pasta de trabalho e rode nela (Python com numpy, edge-
 8. Capa: `capa.html` fotografada em 1280x720.
 
 Antes de publicar, veja uma folha com 1 quadro a cada segundo: texto cortado, datas com o dia da semana certo e legenda legível em 360 px de largura.
+
+## Anúncio vertical (`anuncio/`)
+
+Mesmo processo em 1080x1920, com o texto importante entre 285 e 1330 px (os botões do Instagram cobrem o resto). A versão do feed é o mesmo vídeo cortado: `-vf crop=1080:1350:0:215`. A imagem é `img.html` em 1080x1350. Usa os arquivos `voz.py`, `mixvoz.py`, `monta.py`, as trilhas e a pasta `cap/` do vídeo do site. Resultados em `/marketing/anuncios/`. Link do anúncio: `https://www.diariodopersonal.com.br/?o=ads`.

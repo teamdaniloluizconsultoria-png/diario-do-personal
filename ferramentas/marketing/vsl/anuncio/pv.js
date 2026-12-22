@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERRO',e.message));p.on('console',m=>console.log(m.text()));
+await p.goto('file://'+__dirname+'/pag.html');await p.waitForTimeout(1200);console.log(await p.title(),await p.evaluate(()=>{const L=document.querySelector('#leg div');let r=[];for(let t=0;t<TT.fim+1.2;t+=.1){render(t);if(L.offsetWidth>9999)r.push(t.toFixed(1)+':'+L.offsetWidth)}fs=SC.map((s,i)=>i+' '+s.a.toFixed(2)+'-'+s.b.toFixed(2));return SC.length+' cenas; legenda larga: '+r.join(' ')}));
+fs.writeFileSync('sx.json',JSON.stringify(await p.evaluate(()=>SX)));fs.mkdirSync('pv',{recursive:true});
+const ts=await p.evaluate(()=>SC.map(s=>[(s.a+Math.min(s.b,TT.fim+1.2))/2,Math.min(s.b,TT.fim+1.2)-.08]));let i=0;for(const [a,c] of ts){for(const t of [a,c]){await p.evaluate(t=>render(t),t);await p.screenshot({path:'pv/'+String(i++).padStart(3,'0')+'.jpg',type:'jpeg',quality:80})}}
+await b.close()})();
