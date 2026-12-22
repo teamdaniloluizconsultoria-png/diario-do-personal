@@ -1,0 +1,54 @@
+/* Demonstração: barra do topo, tour e prévia do WhatsApp (usa as cores do app) */
+#dm-bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;padding:0 12px;background:#111318;color:#fff;font:600 13px/1.1 var(--font-sans)}
+#dm-bar .in{width:100%;max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#dm-bar button,#dm-bar a{font:700 13px/1.1 var(--font-sans);border:0;border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+#dm-bar .tr{background:none;color:#34D399;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+#dm-bar .sg{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:2px}
+#dm-bar .sg button{background:none;color:rgba(255,255,255,.72);min-height:32px;padding:0 12px}
+#dm-bar .sg button.on{background:#fff;color:#111318}
+#dm-bar .cta{background:#10B981;color:#051B11}
+body.dm header{top:52px}
+body.dm.dm-on{overscroll-behavior:none}
+body.dm-on .notif-pop{top:138px;bottom:auto;max-height:calc(100vh - 330px)}
+@media(min-width:700px){body.dm-on .notif-pop{right:calc(50vw - 170px)}}
+/* foco do tour */
+#dm-foco{position:fixed;z-index:40;border-radius:18px;pointer-events:none;box-shadow:0 0 0 3px #10B981,0 0 0 9999px rgba(8,10,14,.66);transition:top .22s ease,left .22s ease,width .22s ease,height .22s ease}
+#dm-foco::after{content:"";position:absolute;inset:-3px;border-radius:21px;border:3px solid #34D399;animation:dmPulso 1.4s ease-out infinite}
+@keyframes dmPulso{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.06)}}
+#dm-card{position:fixed;z-index:42;left:50%;width:min(440px,calc(100vw - 24px));transform:translateX(-50%);background:var(--sf-solid);color:var(--ink);border-radius:22px;padding:16px 16px 14px;box-shadow:0 22px 60px rgba(0,0,0,.4);font:400 16px/1.42 var(--font-sans);animation:dmSobe .26s ease}
+#dm-card.baixo{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#dm-card.cima{top:64px}
+@keyframes dmSobe{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+#dm-card .q{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 var(--font-sans);letter-spacing:.03em;color:var(--ac-ink);background:var(--ac-soft);border-radius:999px;padding:7px 11px;margin-bottom:9px}
+#dm-card p{margin:0}
+#dm-card .pe{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}
+#dm-card .pt{display:flex;gap:5px}
+#dm-card .pt i{width:7px;height:7px;border-radius:9px;background:var(--ln)}
+#dm-card .pt i.on{background:#10B981;width:18px}
+.dm-b{border:0;border-radius:999px;font:700 15px/1.1 var(--font-sans);min-height:42px;padding:0 18px;cursor:pointer;background:#10B981;color:#051B11;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.dm-b.l{background:none;color:var(--mut);padding:0 8px;font-weight:600}
+.dm-b.g{width:100%;min-height:52px;font-size:16.5px;margin-top:10px}
+.dm-b.s{background:var(--sf-fill);color:var(--ink)}
+#dm-card.tremer{animation:dmTreme .3s}
+@keyframes dmTreme{25%{transform:translate(calc(-50% - 6px),0)}75%{transform:translate(calc(-50% + 6px),0)}}
+/* folhas (início, fim, WhatsApp, troca de celular) */
+#dm-folha{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,10,14,.66);padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));animation:dmEntra .2s}
+@keyframes dmEntra{from{opacity:0}to{opacity:1}}
+#dm-folha .cx{width:min(440px,100%);max-height:100%;overflow:auto;background:var(--sf-solid);color:var(--ink);border-radius:26px;padding:22px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.4);box-sizing:border-box}
+#dm-folha h2{font:800 25px/1.12 var(--font-disp);letter-spacing:-.025em;margin:0 0 8px}
+#dm-folha p{margin:0 0 6px;font-size:16px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere}
+#dm-folha ul{list-style:none;margin:12px 0 6px;padding:0;display:grid;gap:9px}
+#dm-folha li{display:flex;gap:10px;font-size:15.5px;line-height:1.35}
+#dm-folha li::before{content:"";flex:0 0 20px;height:20px;border-radius:50%;background:#10B981 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23051B11' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+#dm-folha .nt{font-size:13px;text-align:center;margin:10px 0 0}
+#dm-folha .wa{background:#E7DED4;border-radius:18px;padding:14px;margin:12px 0 4px}
+#dm-folha .wa div{background:#D9FDD3;color:#111B21;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:15px;line-height:1.4;margin-left:18px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:38vh;overflow:auto}
+#dm-troca{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:#0B0D11;color:#fff;animation:dmEntra .18s;transition:opacity .25s}
+#dm-troca.sai{opacity:0}
+#dm-troca .fone{width:64px;height:104px;border:4px solid #34D399;border-radius:16px;position:relative;animation:dmFone .7s cubic-bezier(.22,1,.36,1)}
+#dm-troca .fone::after{content:"";position:absolute;left:50%;bottom:7px;width:18px;height:4px;margin-left:-9px;border-radius:9px;background:#34D399}
+@keyframes dmFone{from{transform:rotateY(180deg) scale(.8)}to{transform:none}}
+#dm-troca b{font:800 24px/1.15 var(--font-disp);letter-spacing:-.02em}
+#dm-troca span{color:rgba(255,255,255,.72);font-size:16px}
+@media(prefers-reduced-motion:reduce){#dm-foco,#dm-foco::after,#dm-card,#dm-folha,#dm-troca,#dm-troca .fone{animation:none;transition:none}}
+@media(max-width:345px){#dm-bar .tr{display:none}#dm-bar .sg button{padding:0 9px}}
