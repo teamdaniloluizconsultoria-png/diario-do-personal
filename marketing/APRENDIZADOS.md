@@ -251,3 +251,12 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Carrossel "Ache o erro" (hoje): 4 de alcance e 12 views. Carrosséis seguem sem distribuição.
 - **Manhã × fim de tarde (últimos 7 dias):** manhãs 106–158 (estáveis); tardes 102–520. O que sobe a tarde é perda imediata + conflito entre 2 personagens no quadro 0.
 - **Teste de hoje à tarde:** volta à tela dividida (melhor formato da tarde) com conflito de palavra contra palavra sobre uma reposição já dada ("Eu já repus no sábado!" × "Repôs nada, prof!"): risco de dar a mesma aula duas vezes. Solução real: presente em 1 toque na reposição da Agenda + "Reposições realizadas" no Status do mês do app do aluno. Três falas curtas no quadro 0 entrando uma de cada vez.
+
+## Análise de 2026-12-22 (manhã)
+- **Tarde de 21/12 ("Já repus! / Repôs nada!"): 102 de alcance, 49% de pulo, 7,0 s**, abaixo da média apesar do conflito forte. Manhã de 21/12 ("2 alunos, 1 horário"): 113, 43%, 7,4 s.
+- **Alcance dos últimos 6 Reels: 102 a 163.** Os 4 últimos foram de agenda, falta ou reposição e ficaram entre 102 e 158. Reforça a troca de assunto do TEMAS.md, mas ainda não prova que o assunto é a causa.
+- Nenhum campeão. Recorde segue 16/12 tarde (520, 36% de pulo, 9,9 s, 2 salvamentos). Carrosséis: 2–14 de alcance, 0 salvamentos e 0 comentários.
+- Pesquisa da semana: formato "retrospectiva do ano" (estilo Wrapped) aparece como tendência de dezembro em mais de uma fonte; capa com até 8 palavras; pedir para arrastar.
+- **Testes de hoje:**
+  1. **Reels fora de falta/reposição:** dinheiro + amizade (tema A3). Quadro 0 com o problema já escrito (12 dias de atraso) e o convite pro churrasco, contraste de alegria e constrangimento. Cena quente e colorida de um lado.
+  2. **Carrossel de época:** retrospectiva com humor, uma cor por slide, feito para mandar ao colega. Comparar com os outros carrosséis: envios, comentários e alcance.

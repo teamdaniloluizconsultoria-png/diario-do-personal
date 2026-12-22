@@ -7,6 +7,8 @@ Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 - Teste do tema: "um Personal de agenda cheia passou por isso nesta semana?" e "ele mandaria para um colega?". Os dois têm que ser SIM.
 - Marcar no TEMAS.md a data do tema usado.
 
+## ✅ FEITO 22/12 (manhã): Reels "Cobrar o aluno que virou amigo" (tema A3, 18408274990203638) + carrossel "Retrospectiva 2026 do Personal" (tema E4, 18105381941417630)
+
 ## ✅ FEITO 21/12 (tarde): Reels "Já repus! / Repôs nada!" (reposição dada e esquecida → presente em 1 toque + Reposições realizadas no app do aluno, 18125172124982341)
 
 ## ✅ FEITO 21/12 (manhã): Reels "2 alunos, 1 horário" (Lucas e Bia chegam juntos às 18h → Horários livres do aluno só com vagas, 18226417537351545) + carrossel "Ache o erro" (3 cenas, 18462501751134266)

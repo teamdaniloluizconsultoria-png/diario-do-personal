@@ -3944,3 +3944,76 @@ END;
 $$;
 REVOKE EXECUTE ON FUNCTION public.admin_funil_site() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.admin_funil_site() TO authenticated;
+
+
+-- =====================================================================
+-- notificar_personal: versão em uso (migration revisao_seguranca_2, 2026-12-02), que faltava neste arquivo:
+-- texto até 200 caracteres e no máximo 30 avisos a cada 15 min por usuário
+-- =====================================================================
+CREATE OR REPLACE FUNCTION public.notificar_personal(p_aluno_id uuid, p_texto text)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_uid uuid := auth.uid(); v_nome text; v_personal_id uuid; v_raw text; v_arr jsonb := '[]'::jsonb; v_ev jsonb; v_hm text;
+  v_texto text := left(regexp_replace(COALESCE(p_texto, ''), '[[:cntrl:]]', ' ', 'g'), 200);
+  v_chave text := 'notif:' || COALESCE(auth.uid()::text, '');
+BEGIN
+  IF v_uid IS NULL THEN RETURN; END IF;
+  SELECT a.nome, a.personal_id INTO v_nome, v_personal_id FROM public.alunos a
+  WHERE a.id = p_aluno_id AND (a.personal_id = v_uid OR EXISTS (SELECT 1 FROM public.vinculos v WHERE v.user_id = v_uid AND v.aluno_id = a.id));
+  IF v_personal_id IS NULL THEN RETURN; END IF;
+  -- limite anti-spam: 30 avisos a cada 15 minutos por usuário (usa a mesma tabela de tentativas)
+  IF public._codigo_bloqueado(v_chave, 30) THEN RETURN; END IF;
+  PERFORM public._registrar_tentativa(ARRAY[v_chave]);
+  SELECT valor INTO v_raw FROM public.app_config WHERE personal_id = v_personal_id AND chave = 'aluno_feed';
+  IF v_raw IS NOT NULL AND v_raw <> '' THEN
+    BEGIN v_arr := v_raw::jsonb; IF jsonb_typeof(v_arr) <> 'array' THEN v_arr := '[]'::jsonb; END IF;
+    EXCEPTION WHEN OTHERS THEN v_arr := '[]'::jsonb; END;
+  END IF;
+  v_hm := to_char(now() AT TIME ZONE 'America/Sao_Paulo', 'DD/MM HH24:MI');
+  v_ev := jsonb_build_object('id', 'n_' || floor(extract(epoch from now()) * 1000)::text || '_' || substr(md5(random()::text), 1, 4), 'aluno', v_nome, 'msg', v_texto, 'hora', v_hm, 'read', false);
+  v_arr := jsonb_build_array(v_ev) || v_arr;
+  SELECT COALESCE(jsonb_agg(elem), '[]'::jsonb) INTO v_arr FROM (SELECT elem FROM jsonb_array_elements(v_arr) WITH ORDINALITY AS t(elem, ord) WHERE ord <= 40) sub;
+  INSERT INTO public.app_config (personal_id, chave, valor) VALUES (v_personal_id, 'aluno_feed', v_arr::text)
+  ON CONFLICT (personal_id, chave) DO UPDATE SET valor = EXCLUDED.valor;
+  IF v_uid <> v_personal_id THEN
+    PERFORM public._disparar_push(v_personal_id, COALESCE(v_nome, 'Aluno'), left(v_texto, 180), 'aluno-' || p_aluno_id::text);
+  END IF;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.notificar_personal(uuid, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.notificar_personal(uuid, text) TO authenticated;
+
+
+-- =====================================================================
+-- Boas-vindas: nova tentativa automática (2026-12-22)
+-- =====================================================================
+-- O e-mail de boas-vindas só era pedido uma vez (no cadastro ou na confirmação do e-mail). Se o envio
+-- falhasse, o Personal nunca recebia: foi o que aconteceu com os 2 cadastros de 5 e 7/12, quando o
+-- EMAIL_REPLY_TO estava fora do formato. Agora a rotina diária das 9h (cron emails-teste-gratis) pede de
+-- novo para quem se cadastrou nos últimos 5 dias, confirmou o e-mail e ainda não recebeu.
+-- A Edge Function marca personais.email_boas_vindas_em quando envia, então não repete.
+CREATE OR REPLACE FUNCTION public.emails_teste_do_dia(p_data date DEFAULT NULL)
+RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_hoje date := COALESCE(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
+  r record;
+  v_n int := 0;
+BEGIN
+  FOR r IN
+    SELECT p.user_id FROM public.personais p JOIN auth.users u ON u.id = p.user_id
+    WHERE NOT p.is_super_admin AND p.ativo AND p.email_boas_vindas_em IS NULL
+      AND u.email_confirmed_at IS NOT NULL
+      AND u.email_confirmed_at < now() - interval '10 minutes'
+      AND p.created_at > now() - interval '5 days'
+  LOOP
+    PERFORM public._pedir_email_boas_vindas(r.user_id);
+    v_n := v_n + 1;
+  END LOOP;
+  FOR r IN SELECT e.destino, e.tipo_email FROM public._emails_teste_pendentes(v_hoje) e LOOP
+    PERFORM public._pedir_email(r.destino, r.tipo_email);
+    v_n := v_n + 1;
+  END LOOP;
+  RETURN v_n;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.emails_teste_do_dia(date) FROM PUBLIC, anon, authenticated;

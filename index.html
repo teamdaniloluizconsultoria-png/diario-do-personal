@@ -323,6 +323,15 @@ header{
 }
 .btn-sm{padding:8px 15px;min-height:38px;font-size:13.5px}
 .hide-xs{display:none}
+/* celular estreito: o nome do produto aparece inteiro (antes ficava "Diário do Perso…") */
+@media(max-width:389px){
+  .hdr-in{padding-left:14px;padding-right:14px;gap:8px}
+  .brand-box{gap:9px}
+  .brand-box svg{width:38px;height:38px;flex-basis:38px}
+  .brand-box .eyebrow{font-size:9px;letter-spacing:.04em;gap:5px;white-space:nowrap}
+  .brand-box .brand-name{font-size:16px}
+}
+@media(max-width:349px){header .theme-btn{display:none}}
 @media(min-width:560px){.hide-xs{display:inline-flex}}
 
 /* Glass Card base */
@@ -1159,7 +1168,7 @@ src="https://www.facebook.com/tr?id=2326555251465144&ev=PageView&noscript=1"></n
           </div>
           <div class="screen-lbl">
             <h3>Seu aluno com experiência VIP</h3>
-            <p>Ele avisa a falta em 1 toque na tela inicial, acessa com o código de 6 dígitos e vê o <b>seu nome</b>, sua <b>chave Pix</b> e seu WhatsApp em um app nativo.</p>
+            <p>Ele avisa a falta em 1 toque na tela inicial, acessa com o código de 6 dígitos e vê o <b>seu nome</b>, sua <b>chave Pix</b> e seu WhatsApp, tudo em um app só.</p>
           </div>
         </div>
       </div>

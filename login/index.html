@@ -405,6 +405,7 @@ main{max-width:640px;width:100%;margin:0 auto;padding:16px 14px 0}
   padding:12px;
   margin-top:12px;
 }
+#app,#drawer{overflow-wrap:break-word}
 .pixkey{font:700 20px var(--font-disp);font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-top:2px;word-break:break-all}
 .rules{margin:8px 0 0;padding-left:20px}
 .rules li{margin:6px 0}
@@ -617,7 +618,7 @@ body.drawer-on{overflow:hidden}
 .drawer-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 6px}
 .drawer-hd h2{margin:0;font-size:21px;letter-spacing:-.025em}
 .drawer-sec{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:20px 4px 8px}
-.qm-list{display:grid;gap:8px}
+.qm-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .qm-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:16px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--glass-shadow)}
 .qm-btn:active{transform:scale(.985)}
 .qm-btn .ic{font-size:22px;flex:0 0 auto;width:28px;text-align:center}
@@ -629,8 +630,9 @@ body.drawer-on{overflow:hidden}
 .qm-back{border:0;background:none;color:var(--ac-ink);font:600 15px var(--font-disp);padding:6px 2px;cursor:pointer}
 .qm-preview{white-space:pre-wrap;font-size:13.5px;line-height:1.45;background:var(--sf-fill);border:1px solid var(--ln);border-radius:14px;padding:11px 13px;margin:6px 0 4px;color:var(--ink);max-height:220px;overflow-y:auto}
 .qm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid var(--ln);background:var(--sf);border-radius:14px}
-.qm-row .who{min-width:0}
-.qm-row .who b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qm-row .who{flex:1 1 auto;min-width:0}
+.qm-row .b{flex:0 0 auto}
+.qm-row .who b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
 .qm-row .who span{display:block;font-size:12.5px;color:var(--mut)}
 details.inst{margin-top:10px;border:1px solid var(--ln);border-radius:14px;background:var(--sf-fill);padding:2px 12px}
 details.inst summary{cursor:pointer;font-weight:700;padding:10px 0;list-style:none}
@@ -752,6 +754,7 @@ nav button.tab-btn .t{max-width:100%;overflow:hidden;text-overflow:ellipsis;whit
   nav{gap:2px}
   nav button.tab-btn{font-size:11.5px;letter-spacing:-.02em;padding:7px 1px}
   nav.many button.tab-btn{font-size:10px;letter-spacing:-.03em;padding:7px 0}
+  nav.many button.tab-btn.on{border-radius:18px}
 }
 nav button.tab-btn.on{
   background:var(--sf-solid);
@@ -3560,7 +3563,7 @@ function aulasView(a){
         '<span><i style="background:var(--ok)"></i>Treinou</span>'+
         '<span><i style="background:var(--warn)"></i>Falta avisada</span>'+
         '<span><i style="background:var(--bad)"></i>Faltou s/ aviso</span>'+
-        '<span><i style="background:#111318"></i>Reposição</span>'+
+        '<span><i style="background:#111318;box-shadow:0 0 0 1px var(--ln)"></i>Reposição</span>'+
       '</div>';
       h+='</div>';
     }
@@ -3591,7 +3594,7 @@ function aulasView(a){
     h+='<div class="row"><h3>Status do mês · '+MESES[prevMIdx]+'</h3>'+(pctPrev!==null?'<span class="tag ok">'+pctPrev+'% de presença</span>':'<span class="tag">Histórico fechado</span>')+'</div>';
     h+='<div class="mstat">';
     h+='<div class="mstat-box"><span class="mut">Presenças</span><b style="color:var(--ok-ink)">'+presPrev+'</b></div>';
-    h+='<div class="mstat-box"><span class="mut">Faltas ('+fAvisoPrev+' avisada · '+fSemPrev+' s/ aviso)</span><b style="color:var(--bad-ink)">'+(fAvisoPrev+fSemPrev)+'</b></div>';
+    h+='<div class="mstat-box"><span class="mut">Faltas ('+plural(fAvisoPrev,'avisada','avisadas')+' · '+fSemPrev+' s/ aviso)</span><b style="color:var(--bad-ink)">'+(fAvisoPrev+fSemPrev)+'</b></div>';
     h+='<div class="mstat-box"><span class="mut">Reposições agendadas</span><b>'+repPrevOther+'</b></div>';
     h+='<div class="mstat-box"><span class="mut">Reposições realizadas</span><b style="color:var(--ok-ink)">'+repPrevOk+'</b></div>';
     h+='</div></div>';
@@ -3636,7 +3639,7 @@ function aulasView(a){
       '<span><i style="background:var(--ok)"></i>Treinou</span>'+
       '<span><i style="background:var(--warn)"></i>Falta avisada (repor)</span>'+
       '<span><i style="background:var(--bad)"></i>Faltou s/ aviso</span>'+
-      '<span><i style="background:#111318"></i>Reposição</span>'+
+      '<span><i style="background:#111318;box-shadow:0 0 0 1px var(--ln)"></i>Reposição</span>'+
     '</div>';
     h+='</div>';
   }
@@ -3665,7 +3668,7 @@ function aulasView(a){
   h+='<div class="row"><h3>Status do mês · '+MESES[mIdx]+'</h3></div>';
   h+='<div class="mstat">';
   h+='<div class="mstat-box"><span class="mut">Presenças</span><b style="color:var(--ok-ink)">'+presCount+'</b></div>';
-  h+='<div class="mstat-box"><span class="mut">Faltas ('+faltasAviso+' avisada · '+faltasSemAviso+' s/ aviso)</span><b style="color:var(--bad-ink)">'+(faltasAviso+faltasSemAviso)+'</b></div>';
+  h+='<div class="mstat-box"><span class="mut">Faltas ('+plural(faltasAviso,'avisada','avisadas')+' · '+faltasSemAviso+' s/ aviso)</span><b style="color:var(--bad-ink)">'+(faltasAviso+faltasSemAviso)+'</b></div>';
   h+='<div class="mstat-box"><span class="mut">Reposições agendadas</span><b>'+repAgendadas+'</b></div>';
   h+='<div class="mstat-box"><span class="mut">Reposições realizadas</span><b style="color:var(--ok-ink)">'+repRealizadas+'</b></div>';
   h+='</div></div>';
@@ -3747,7 +3750,7 @@ function authView(){
         ?'<input class="w" id="auth-prof" autocomplete="name" placeholder="Seu nome">'
         :'')+
       '<input class="w" id="auth-email" type="email" autocomplete="email" placeholder="Seu e-mail">'+
-      '<input class="w" id="auth-pass" type="password" autocomplete="new-password" placeholder="Crie uma senha (mín. 6 caracteres)" onkeydown="if(event.key===\'Enter\')signUpEmail()">'+
+      '<input class="w" id="auth-pass" type="password" autocomplete="new-password" placeholder="Senha (mín. 6 caracteres)" onkeydown="if(event.key===\'Enter\')signUpEmail()">'+
       '</div>'+
       (isPers?'<p id="convite-info" class="'+conviteInfoCls()+'">'+conviteInfoTxt()+'</p>':'<p class="mut" style="margin:10px 0 0;font-size:12.5px">Após criar a conta, digite o código de 6 dígitos enviado pelo seu personal.</p>')+
       '<div class="err" role="alert">'+esc(ui.authErr)+'</div>'+
