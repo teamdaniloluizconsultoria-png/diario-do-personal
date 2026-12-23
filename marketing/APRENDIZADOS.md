@@ -276,3 +276,11 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
   1. **Reels:** fala do dia ("amanhã tem aula?" na antevéspera do Natal), 1 mensagem só no quadro 0 e **pilha de mensagens com contador e som de aviso**, em vez de tela dividida. Telas reais do app (captura), não redesenhadas. Comparar o pulo com 39% e o tempo médio com 9 s.
   2. **Carrossel bingo:** cartela feita para print e Stories. Comparar compartilhamentos e salvamentos com zero.
 
+## Análise de 2026-12-23 (fim de tarde)
+- **"Prof, amanhã tem aula?" (hoje cedo), 10 h depois: 173 de alcance, 35,6% de pulo, 8,4 s, 3 curtidas.** Maior alcance e menor pulo desde 19/12. Bateu a meta de pulo (39%); o tempo médio ficou um pouco abaixo dos 9 s.
+- Os dois melhores da semana (19/12 "sexta é Natal!" e este) têm a mesma receita: **fala do aluno + data da semana + 1 frase só no quadro 0**. Repetir na virada do ano (30 e 31/12).
+- Carrossel Bingo: 2 de alcance em 10 h, sem compartilhamento. O formato novo não mudou a entrega; carrossel nesta conta quase não é distribuído para quem não segue.
+- Versão vertical do anúncio (22/12 à noite): 9 de alcance e 78% de pulo. Versão 4:5: 3 de alcance. Confirmado: vídeo de anúncio não vai para o perfil.
+- **Manhã × tarde (19 a 23/12, Reels normais):** manhã 111 a 173 (mediana 120); tarde 103 a 163 (mediana 105, só 3 posts). Diferença pequena e poucos posts: ainda não dá para dizer que um horário é melhor.
+- **Teste da tarde:** mistério para resolver ("Quem é Sandra?") em visual de detetive, com a resposta só aos 19 s e o sobrenome como pista. Comparar o tempo médio com 8 s e ver se alguém comenta "SANDRA" (1ª chamada de comentário com uma palavra só).
+
