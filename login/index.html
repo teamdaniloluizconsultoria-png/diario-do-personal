@@ -940,6 +940,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,.fab:focus-visible
 .tag.pausa{background:var(--sf-fill);color:var(--ink)}
 .pausa-box{margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln)}
 .pausa-box input{width:100%;box-sizing:border-box}
+.fecha-chips button{min-height:36px}
+.fecha-prev{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--sf-fill);font-size:13.5px;line-height:1.45}
+.fecha-prev div+div{margin-top:4px}
+.fecha-prev.av{border:1px solid var(--warn)}
+.fecha-lin{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--ln);font-size:14px}
+.fecha-lin span{min-width:0;overflow-wrap:anywhere}
+.fecha-lin button{flex:0 0 auto}
+.cal button.fech{text-decoration:line-through;opacity:.55}
 .pausa-dia{margin:2px 4px 14px;font-size:13.5px}
 .funil-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin-top:12px}
 .funil-row .lb{font-size:14px;font-weight:600}
@@ -1201,7 +1209,7 @@ function toggleTheme(){
   applyTheme(isDarkTheme()?'light':'dark');
 }
 
-function sVazio(){return {personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],adminConvites:[],repDismissed:{},lemb:'',vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{},metas:{},pushConta:false}}
+function sVazio(){return {personalId:null,perfil:null,alunos:[],aulas:[],reg:{},rep:[],pagos:{},vinc:{},tel:{},codigos:{},repSlots:{},occPersonal:[],adminPersonais:[],adminConvites:[],repDismissed:{},lemb:'',fechados:{},vagas:1,lembAlunos:{aula:true,credito:true,mensalidade:true},lembAtivos:{},metas:{},pushConta:false}}
 var S=sVazio();
 var ui={role:'p',tab:'agenda',date:'',repDow:null,aluno:null,editAlunoId:null,editPerfil:false,mon:null,day:'',sel:null,scope:null,maxDate:null,maxMonth:null,login:'',authErr:'',authMode:'login',authRole:'aluno',pixAt:0,notifOpen:false,feed:[],unread:0,aulasMes:'cur',pushOn:false,mw:null,pausaAlunoId:null,admPer:'30',inst:{}};
 /* Link direto da página de vendas: /login/?cadastro=personal abre o cadastro de Personal.
@@ -1308,6 +1316,11 @@ function isOnl(a){return !!a&&a.tipo==='online'}
 /* Pausa combinada com o Personal (férias, viagem, lesão): sem aulas fixas, sem cobrança e sem lembretes no período.
    pausaFim vazio = sem data de volta. Só o Personal define (a tabela alunos só é gravável pelo dono). */
 function pausado(a,date){return !!(a&&a.pausaIni&&a.pausaIni<=date&&(!a.pausaFim||date<=a.pausaFim))}
+/* Agenda fechada pelo Personal em um dia (feriado, folga): sem aulas fixas, sem reposição e sem lembrete de treino.
+   Tabela dias_fechados; só as RPCs fechar_agenda / reabrir_agenda gravam. O aluno lê o dia e o motivo. */
+function fechado(date){return (S.fechados&&S.fechados[date])||null}
+function motFech(f){return f&&f.motivo?' · '+f.motivo:''}
+function repNome(r){return r.manual?(r.fech?'Aula de '+fd(r.fech):'Aula extra'):'Aula perdida'}
 function pausaRelevante(a){return !!(a&&a.pausaIni&&(!a.pausaFim||a.pausaFim>=hoje()))}
 function pausaTxt(a){
   if(!a||!a.pausaIni)return '';
@@ -1711,7 +1724,7 @@ function drawerContent(){
   if(ui.tut!==null&&ui.tut!==undefined)return h+tutView(ui.tut);
   if(!OWNER||ui.role!=='p')return h+drawerAluno();
   if(ui.qm)return h+qmView(ui.qm);
-  h+='<div class="drawer-sec">Minha semana</div><div class="qm-list"><button type="button" class="qm-btn" onclick="abrirMonteSemana()"><span class="ic">'+ic('calendario')+'</span><span class="tx"><b>Monte sua semana</b><span>Horário por horário, só o nome do aluno</span></span><span class="go">›</span></button></div>';
+  h+='<div class="drawer-sec">Minha semana</div><div class="qm-list"><button type="button" class="qm-btn" onclick="abrirMonteSemana()"><span class="ic">'+ic('calendario')+'</span><span class="tx"><b>Monte sua semana</b><span>Horário por horário, só o nome do aluno</span></span><span class="go">›</span></button><button type="button" class="qm-btn" onclick="abrirFechar()"><span class="ic">'+ic('calendario')+'</span><span class="tx"><b>Fechar agenda</b><span>Feriado, folga ou viagem</span></span><span class="go">›</span></button></div>';
   h+='<div class="drawer-sec">Aulas em dupla ou grupo</div>'+vagasCard();
   h+='<div class="drawer-sec">Regra de faltas</div>'+faltaPrazoCard();
   h+='<div class="drawer-sec">Mensagens rápidas</div><div class="qm-list">'+Object.keys(QM).map(function(k){
@@ -1797,7 +1810,7 @@ var QM={
     },
     msg:function(a){
       var c=creditosAluno(a),n=c.length;
-      var linhas=c.map(function(r){return r.manual?'• Aula extra: agende até '+dmy(repPrazo(r)).slice(0,5):'• Falta de '+dmy(r.orig).slice(0,5)+': reponha até '+dmy(repPrazo(r)).slice(0,5)}).join('\n');
+      var linhas=c.map(function(r){return r.manual?'• '+repNome(r)+': agende até '+dmy(repPrazo(r)).slice(0,5):'• Falta de '+dmy(r.orig).slice(0,5)+': reponha até '+dmy(repPrazo(r)).slice(0,5)}).join('\n');
       var temFalta=c.some(function(r){return !r.manual});
       return 'Oi, '+firstName(a)+'! 💪\n\n'+
         'Passando para lembrar que você tem *'+n+' aula'+(n>1?'s':'')+' de reposição* disponíve'+(n>1?'is':'l')+':\n'+linhas+'\n\n'+
@@ -1955,6 +1968,8 @@ function dayItems(date,aid){
     if(x.dow!==d||!isPres(al(x.a)))return;
     if(aid&&x.a!==aid)return;
     if(pausado(al(x.a),date))return;
+    /* dia fechado: só fica a aula que já tinha acontecido (agenda fechada no meio do dia) */
+    if(fechado(date)&&!/^[pf]$/.test(S.reg[x.a+'|'+date+'|'+x.h]||''))return;
     out.push({a:x.a,h:x.h,k:x.a+'|'+date+'|'+x.h,rep:false});
   });
   S.rep.forEach(function(r){
@@ -2066,6 +2081,7 @@ async function addCustomRepSlot(dow){
 /* Horários livres para reposição: os liberados pelo Personal, as vagas abertas por falta avisada ou pausa e,
    com dupla ou grupo, as turmas que ainda têm lugar. Cada hora comporta vagas() alunos (padrão 1). */
 function slotsFor(date,minHours){
+  if(fechado(date))return [];
   var d=pd(date).getDay(),oc=ocupacao(date),o=oc.o,now=new Date(),leadMs=(minHours||0)*36e5,cap=vagas();
   var pool={};
   var manual=(S.repSlots&&Array.isArray(S.repSlots[d]))?S.repSlots[d]:[];
@@ -3024,6 +3040,166 @@ async function unsched(id){
   await refreshAll();
 }
 
+/* ---------- fechar a agenda (feriado, folga, viagem): só o Personal ---------- */
+function abrirFechar(){
+  if(ui.fe){ui.fe=null;snap();return}
+  var d=ui.tab==='agenda'&&ui.date>=hoje()?ui.date:hoje();
+  ui.fe={ini:d,fim:d,repor:null,dias:30};
+  ui.tab='agenda';
+  closeDrawer();
+  render();
+  var e=document.getElementById('fecha-card');
+  if(e)e.scrollIntoView({block:'start',behavior:'smooth'});
+}
+function feDias(ini,fim){
+  var out=[],re=/^\d{4}-\d{2}-\d{2}$/;
+  if(!re.test(ini||'')||!re.test(fim||'')||fim<ini)return out;
+  for(var d=pd(ini),i=0;i<31;i++){var ds=iso(d);if(ds>fim)break;out.push(ds);d.setDate(d.getDate()+1)}
+  return out;
+}
+/* Aulas fixas que saem da agenda (as mesmas que viram crédito em fechar_agenda) e reposições já marcadas nos dias */
+function feAulas(dias){
+  var agora=new Date(),out=[];
+  dias.forEach(function(ds){
+    var dw=pd(ds).getDay();
+    S.aulas.forEach(function(x){
+      var a=al(x.a);
+      if(x.dow!==dw||!isPres(a)||pausado(a,ds)||S.reg[x.a+'|'+ds+'|'+x.h])return;
+      if(new Date(ds+'T'+x.h+':00')<=agora)return;
+      out.push({a:a,d:ds,h:x.h});
+    });
+  });
+  return out.sort(function(x,y){return (x.d+x.h)<(y.d+y.h)?-1:1});
+}
+function feReps(dias){
+  var agora=new Date();
+  return S.rep.filter(function(r){return r.data&&dias.indexOf(r.data)>=0&&new Date(r.data+'T'+(r.h||'23:59')+':00')>agora});
+}
+function fePrevia(){
+  var f=ui.fe||{},dias=feDias(f.ini,f.fim);
+  if(!dias.length)return '<div class="fecha-prev">Escolha o primeiro e o último dia.</div>';
+  var reps=feReps(dias);
+  if(reps.length){
+    return '<div class="fecha-prev av"><div><b>Antes, remarque '+(reps.length===1?'esta reposição':'estas reposições')+':</b></div>'+
+      reps.slice(0,6).map(function(r){var a=al(r.a);return '<div>'+esc(a?a.nome:'Aluno')+' · '+fd(r.data)+' às '+esc(r.h||'')+'</div>'}).join('')+
+      (reps.length>6?'<div>e mais '+(reps.length-6)+'</div>':'')+
+      '<div class="btns" style="margin-top:8px"><button type="button" class="b sm" onclick="tab(\'rep\')">Ver reposições</button></div></div>';
+  }
+  var aulas=feAulas(dias);
+  if(!aulas.length)return '<div class="fecha-prev">Nenhuma aula fixa '+(dias.length===1?'nesse dia':'nesses dias')+'. O aluno também não vai conseguir marcar reposição.</div>';
+  var h='<div class="fecha-prev"><div><b>'+plural(aulas.length,'aula sai','aulas saem')+' da agenda:</b></div>',lin=0;
+  dias.forEach(function(ds){
+    var l=aulas.filter(function(x){return x.d===ds});
+    if(!l.length||lin>=6)return;
+    lin++;
+    h+='<div>'+fd(ds)+': '+l.map(function(x){return esc(firstName(x.a))+' ('+x.h+')'}).join(', ')+'</div>';
+  });
+  return h+(dias.length>6&&lin>=6?'<div>e os outros dias do período</div>':'')+'</div>';
+}
+/* As datas atualizam só a prévia: redesenhar a tela fecharia o calendário do iPhone */
+function feData(){
+  if(!ui.fe)return;
+  ui.fe.ini=val('fe-ini');
+  var fim=val('fe-fim');
+  if(ui.fe.ini&&(!fim||fim<ui.fe.ini)){fim=ui.fe.ini;var e=document.getElementById('fe-fim');if(e)e.value=fim}
+  ui.fe.fim=fim;
+  var p=document.getElementById('fe-prev');
+  if(p)p.innerHTML=fePrevia();
+}
+/* Dias fechados daqui para a frente, juntando os dias seguidos com o mesmo motivo */
+function fechadosGrupos(){
+  var g=[],t=hoje();
+  Object.keys(S.fechados||{}).filter(function(d){return d>=t}).sort().forEach(function(d){
+    var f=S.fechados[d],u=g[g.length-1];
+    if(u){
+      var n=pd(u.fim);n.setDate(n.getDate()+1);
+      if(iso(n)===d&&u.motivo===f.motivo&&u.repoe===f.repoe){u.fim=d;return}
+    }
+    g.push({ini:d,fim:d,motivo:f.motivo,repoe:f.repoe});
+  });
+  return g;
+}
+function perTxt(ini,fim){return ini===fim?fd(ini):fd(ini)+' a '+fd(fim)}
+function fecharCard(){
+  var f=ui.fe;
+  if(!f)return '';
+  var op=function(v,l){return '<button type="button" class="'+(f.repor===v?'on':'')+'" aria-pressed="'+(f.repor===v)+'" onclick="ui.fe.repor='+v+';snap()">'+l+'</button>'};
+  var h='<div class="card" id="fecha-card"><h3>'+ic('calendario')+' Fechar agenda</h3>'+
+    '<div class="mut" style="margin:4px 0 10px;font-size:13.5px">Feriado, folga ou viagem. As aulas saem da agenda, ninguém marca reposição e a mensalidade não muda.</div>'+
+    '<div class="f"><label class="mw-lab">Primeiro dia<input type="date" id="fe-ini" min="'+hoje()+'" value="'+esc(f.ini)+'" onchange="feData()"></label>'+
+    '<label class="mw-lab">Último dia<input type="date" id="fe-fim" min="'+hoje()+'" value="'+esc(f.fim)+'" onchange="feData()"></label>'+
+    '<label class="mw-lab w">Motivo (opcional, os alunos veem)<input id="fe-motivo" maxlength="60" autocomplete="off" placeholder="Escreva o motivo. Ex.: Natal"></label></div>'+
+    '<div id="fe-prev">'+fePrevia()+'</div>'+
+    '<div style="margin-top:14px"><b>E as aulas desses dias?</b></div>'+
+    '<div class="dow-pills fecha-chips">'+op(true,'Vou repor')+op(false,'Não vou repor')+'</div>'+
+    (f.repor===true?'<div class="mut" style="font-size:13.5px;margin-bottom:8px">Cada aula vira um crédito. O aluno marca no app dele, nos seus horários livres.</div>'+
+      '<select id="fe-dias" aria-label="Validade do crédito" style="width:100%" onchange="ui.fe.dias=parseInt(this.value,10)">'+[15,30,60,90].map(function(n){return '<option value="'+n+'"'+(f.dias===n?' selected':'')+'>Crédito vale '+n+' dias depois do último dia</option>'}).join('')+'</select>':'')+
+    (f.repor===false?'<div class="mut" style="font-size:13.5px">O aluno não ganha crédito por essas aulas.</div>':'')+
+    '<div class="btns" style="margin-top:14px"><button type="button" class="b p" onclick="fecharAgenda()">Fechar agenda</button><button type="button" class="b" onclick="ui.fe=null;snap()">Cancelar</button></div>';
+  var g=fechadosGrupos();
+  if(g.length)h+='<div style="margin-top:16px"><b>Dias já fechados</b></div>'+g.map(fechLinha).join('');
+  return h+'</div>';
+}
+function fechLinha(x){
+  return '<div class="fecha-lin"><span>'+perTxt(x.ini,x.fim)+esc(motFech(x))+'</span><button type="button" class="b sm" onclick="reabrirAgenda(\''+x.ini+'\',\''+x.fim+'\')">Reabrir</button></div>';
+}
+function fecharAgenda(){
+  if(!OWNER||!UID||!ui.fe)return;
+  feData();
+  var f=ui.fe,motivo=val('fe-motivo').replace(/\s+/g,' ').trim().slice(0,60),dias=feDias(f.ini,f.fim);
+  if(!dias.length){showMsg('Escolha o primeiro e o último dia.');return}
+  if(f.ini<hoje()){showMsg('Não é possível fechar um dia que já passou.');return}
+  if(dias[dias.length-1]!==f.fim){showMsg('Feche no máximo 31 dias de cada vez.');return}
+  var ja=dias.filter(fechado);
+  if(ja.length){showMsg('A agenda já está fechada em '+fd(ja[0])+'. Para mudar, reabra esse dia antes.');return}
+  if(feReps(dias).length){showMsg('Há reposição marcada '+(dias.length===1?'nesse dia':'nesses dias')+'. Remarque ou desmarque na aba Reposições antes de fechar.');return}
+  if(f.repor!==true&&f.repor!==false){showMsg('Escolha o que fazer com as aulas: "Vou repor" ou "Não vou repor".');return}
+  var n=feAulas(dias).length,quando=perTxt(f.ini,f.fim);
+  var vd=pd(f.fim);vd.setDate(vd.getDate()+(f.dias||30));
+  var txt='Fechar a agenda: '+quando+(motivo?' ('+motivo+')':'')+'? '+(n?plural(n,'aula sai','aulas saem')+' da agenda'+(f.repor?' e '+(n===1?'vira crédito':'viram créditos')+' para repor até '+dmy(iso(vd))+'.':', sem reposição.'):'Não há aulas fixas '+(dias.length===1?'nesse dia.':'nesses dias.'));
+  showMsg(txt,async function(){
+    var res=await sb.rpc('fechar_agenda',{p_ini:f.ini,p_fim:f.fim,p_motivo:motivo||null,p_repor:f.repor,p_dias:f.dias||30});
+    if(res.error){werr(res.error.message);return}
+    var m=document.getElementById('fe-motivo');if(m)m.value='';
+    ui.fe=null;ui.date=f.ini;ui.repDow=pd(f.ini).getDay();
+    await refreshAll();
+    window.scrollTo(0,0);
+    showMsg('Agenda fechada: '+quando+'. Quem usa o app já vê o aviso ao abrir. Avise também quem ainda não usa.');
+  });
+}
+function reabrirAgenda(ini,fim){
+  if(!OWNER||!UID)return;
+  var no=function(r){return r.fech&&r.fech>=ini&&r.fech<=fim};
+  var livres=S.rep.filter(function(r){return no(r)&&!r.data}).length,marc=S.rep.filter(function(r){return no(r)&&r.data});
+  var nomes=marc.map(function(r){var a=al(r.a);return a?firstName(a):''}).filter(function(x,i,l){return x&&l.indexOf(x)===i});
+  showMsg('Reabrir a agenda: '+perTxt(ini,fim)+'? As aulas fixas voltam'+(livres?' e '+plural(livres,'crédito ainda não usado sai','créditos ainda não usados saem')+' do app dos alunos':'')+'.'+
+    (marc.length?' Atenção: '+nomes.join(', ')+' já '+(nomes.length===1?'marcou':'marcaram')+' a reposição, que continua na agenda.':''),async function(){
+    var res=await sb.rpc('reabrir_agenda',{p_ini:ini,p_fim:fim});
+    if(res.error){werr(res.error.message);return}
+    await refreshAll();
+  });
+}
+/* Aluno: próximos dias fechados em que ele teria aula */
+function fechadoComAula(a,date){
+  if(!fechado(date)||pausado(a,date))return false;
+  var d=pd(date).getDay();
+  return S.aulas.some(function(x){return x.a===a.id&&x.dow===d});
+}
+function fechadoAvisoAluno(a){
+  var t=hoje(),lim=new Date();lim.setDate(lim.getDate()+30);lim=iso(lim);
+  var g=[];
+  Object.keys(S.fechados||{}).filter(function(d){return d>=t&&d<=lim&&fechadoComAula(a,d)}).sort().forEach(function(d){
+    var f=S.fechados[d],u=g[g.length-1];
+    if(u&&u.motivo===f.motivo){u.dias.push(d);return}
+    g.push({motivo:f.motivo,dias:[d]});
+  });
+  if(!g.length)return '';
+  var pend=S.rep.filter(function(r){return r.a===a.id&&r.fech&&!r.data&&isRepValidaAluno(r)}).length;
+  return '<div class="card pausa-card"><b>'+ic('calendario')+' Sem aula</b>'+
+    g.map(function(x){return '<div style="margin-top:6px;overflow-wrap:anywhere"><b>'+(x.dias.length>4?fd(x.dias[0])+' a '+fd(x.dias[x.dias.length-1]):x.dias.map(fd).join(' · '))+'</b>'+esc(motFech(x))+'</div>'}).join('')+
+    '<div class="mut" style="margin-top:6px;font-size:14px">O seu Personal fechou a agenda.'+(pend?' Você ganhou <b>'+plural(pend,'crédito','créditos')+'</b> para repor: marque na aba Reposições.':'')+'</div></div>';
+}
+
 /* ---------- crédito manual de aula (concedido pelo Personal) ---------- */
 function concederCard(){
   var lista=S.alunos.filter(isPres).slice().sort(byNome);
@@ -3075,6 +3251,7 @@ async function schedSlot(h){
   var id=pickId(ui.scope);
   if(!id){showMsg('Escolha primeiro a reposição que vai agendar.');return}
   var targetRep=S.rep.find(function(r){return r.id===id});
+  if(fechado(ui.day)){showMsg('A agenda está fechada em '+fd(ui.day)+'. Escolha outro dia.');return}
   if(ui.scope){
     var prazo=repPrazo(targetRep);
     if(hoje()>prazo){
@@ -3396,8 +3573,9 @@ function statusHoje(a){
     return{title:'Hoje você tem treino às '+it.h,sub:(it.rep?'Reposição agendada':'Treino fixo')+(st==='j'?' · falta avisada':''),it:it,st:st};
   }
   var emPausa=pausado(a,t);
-  var tituloSem=emPausa?'Suas aulas estão pausadas':'Hoje não há treino agendado';
-  var subPausa=emPausa?'Pausa combinada com o seu Personal'+(a.pausaFim?' até '+dmy(a.pausaFim).slice(0,5):', sem data de volta definida')+'. ':'';
+  var fechHoje=!emPausa&&fechadoComAula(a,t)?fechado(t):null;
+  var tituloSem=emPausa?'Suas aulas estão pausadas':(fechHoje?'Hoje não tem treino':'Hoje não há treino agendado');
+  var subPausa=emPausa?'Pausa combinada com o seu Personal'+(a.pausaFim?' até '+dmy(a.pausaFim).slice(0,5):', sem data de volta definida')+'. ':(fechHoje?'Agenda fechada pelo seu Personal'+motFech(fechHoje)+'. ':'');
   var jaFoi=dayItems(t,a.id);
   if(jaFoi.length&&!emPausa){
     var ult=jaFoi[jaFoi.length-1],stU=S.reg[ult.k];
@@ -3408,6 +3586,7 @@ function statusHoje(a){
     var d=iso(b),n=dayItems(d,a.id).filter(function(it){return S.reg[it.k]!=='j'});
     if(n.length)return{title:tituloSem,sub:subPausa+'Próximo treino: '+fd(d)+' às '+n[0].h};
   }
+  if(fechHoje)return{title:tituloSem,sub:subPausa};
   return{title:tituloSem,sub:emPausa?subPausa+'Fale com o seu Personal para combinar a volta.':'Nenhum horário fixo encontrado. Fale com o seu personal.'};
 }
 
@@ -3456,10 +3635,11 @@ function freqCard(a){
       '<p class="mut" style="margin:6px 0 0">Mantenha a constância nos treinos da semana e envie seu feedback ao personal sempre que concluir o ciclo.</p></div>';
   }
   var now=new Date(),sun0=weekStartSun(now);
-  var wkDone=0,wkPlan=0;
+  var wkDone=0,wkPlan=0,wkFech=false;
   for(var di=0;di<7;di++){
     var cur=new Date(sun0.getFullYear(),sun0.getMonth(),sun0.getDate()+di);
     var ds=iso(cur);
+    if(fechadoComAula(a,ds))wkFech=true;
     dayItems(ds,a.id).forEach(function(it){
       if(!it.rep)wkPlan++;
       if(S.reg[it.k]==='p')wkDone++;
@@ -3479,7 +3659,7 @@ function freqCard(a){
   }
   var pctMes=mClosed?Math.round((mDone/mClosed)*100):100;
   var pctBar=wkPlan?Math.min(100,Math.round((wkDone/wkPlan)*100)):0;
-  var msg=wkPlan===0?(pausado(a,hoje())?'Suas aulas estão pausadas nesta semana (combinado com o seu Personal).':'Seus horários fixos aparecerão aqui assim que a grade estiver ativa.'):
+  var msg=wkPlan===0?(pausado(a,hoje())?'Suas aulas estão pausadas nesta semana (combinado com o seu Personal).':wkFech?'Sem aulas nesta semana: o seu Personal fechou a agenda.':'Seus horários fixos aparecerão aqui assim que a grade estiver ativa.'):
     (wkDone>=wkPlan?'Meta semanal concluída! Excelente constância nos treinos.':
     (wkDone>0?'Bom ritmo! '+(wkPlan-wkDone===1?'Falta 1 treino':'Faltam '+(wkPlan-wkDone)+' treinos')+' para fechar sua meta da semana.':(wkPlan===1?'Sua semana está aberta. Bora cumprir o treino programado!':'Sua semana está aberta. Bora cumprir os '+wkPlan+' treinos programados!')));
   return '<div class="card">'+
@@ -3500,7 +3680,7 @@ function homeView(a){
   h+='<div class="card hl"><span class="lbl">Treino de hoje</span><div class="big" style="margin-top:4px">'+esc(st.title)+'</div><div class="mut" style="margin-top:4px">'+esc(st.sub)+'</div>'+
     (st.it?'<div class="hl-falta">'+stBtns(st.it,hoje(),true,st.st)+'</div>':'')+
     (pend?'<div style="margin-top:8px;color:#34D399"><b>Você tem '+plural(pend,'aula','aulas')+' para agendar.</b> Veja o prazo '+(pend===1?'dela':'de cada uma')+' na aba Reposições.</div>':'')+'</div>';
-  if(isPres(a)){h+=pausaAvisoAluno(a);h+=metasCardAluno(a)}
+  if(isPres(a)){h+=pausaAvisoAluno(a);h+=fechadoAvisoAluno(a);h+=metasCardAluno(a)}
   h+=freqCard(a);
   h+=finCard(a);
   h+=regrasCard();
@@ -3544,7 +3724,7 @@ function aulasView(a){
         var inPrevM=ds.slice(0,7)===prevM;
         var its=dayItems(ds,a.id);
         var cls='wk-day'+(inPrevM?'':' dim');
-        var sub=!its.length&&temPausaNoDia(a,ds)?'Pausa':'—';
+        var sub=its.length?'—':(temPausaNoDia(a,ds)?'Pausa':(fechadoComAula(a,ds)?'Fechado':'—'));
         if(its.length){
           var hasP=its.some(function(it){return S.reg[it.k]==='p'});
           var hasJ=its.some(function(it){return S.reg[it.k]==='j'});
@@ -3620,7 +3800,7 @@ function aulasView(a){
       var ds=iso(cur);
       var its=dayItems(ds,a.id);
       var cls='wk-day'+(ds===tIso?' today':'');
-      var sub=!its.length&&temPausaNoDia(a,ds)?'Pausa':'—';
+      var sub=its.length?'—':(temPausaNoDia(a,ds)?'Pausa':(fechadoComAula(a,ds)?'Fechado':'—'));
       if(its.length){
         var hasP=its.some(function(it){return S.reg[it.k]==='p'});
         var hasJ=its.some(function(it){return S.reg[it.k]==='j'});
@@ -3793,9 +3973,10 @@ function calHTML(list,maxDate){
   for(var i=0;i<off;i++)h+='<span></span>';
   for(var d=1;d<=days;d++){
     var ds=m.y+'-'+pad(m.m+1)+'-'+pad(d);
-    var cls=(ds===t?' today':'')+(ds===ui.day?' sel':'');
+    var fch=ds>=t&&fechado(ds);
+    var cls=(ds===t?' today':'')+(ds===ui.day?' sel':'')+(fch?' fech':'');
     var dis=ds<t||(!!maxDate&&ds>maxDate);
-    h+='<button class="'+cls.trim()+'" '+(dis?'disabled ':'')+'onclick="pickDay(\''+ds+'\')" aria-label="'+d+' de '+MESES[m.m]+'">'+d+(hasRep[ds]?'<span class="dot"></span>':'')+'</button>';
+    h+='<button class="'+cls.trim()+'" '+(dis?'disabled ':'')+'onclick="pickDay(\''+ds+'\')" aria-label="'+d+' de '+MESES[m.m]+(fch?', agenda fechada':'')+'">'+d+(hasRep[ds]?'<span class="dot"></span>':'')+'</button>';
   }
   return h+'</div></div>';
 }
@@ -3859,7 +4040,7 @@ function repArea(aluno){
     h+='<p class="mut free-hint">'+(!aluno&&!ui.pendOpen?'Abra <b>A agendar</b> abaixo e toque em <b>Selecionar</b> na reposição que vai marcar.':'Escolha abaixo a reposição que vai agendar.')+'</p>';
   }else if(pickObj){
     var pa=al(pickObj.a);
-    h+='<div class="free-pick">✓ Agendando: '+(aluno?(pickObj.manual?'aula extra':'aula perdida'):esc(pa?firstName(pa):''))+(pickObj.manual?' · crédito até '+dmy(repPrazo(pickObj)).slice(0,5):(pickObj.orig?' · falta de '+dmy(pickObj.orig).slice(0,5):''))+'</div>';
+    h+='<div class="free-pick">✓ Agendando: '+(aluno?(pickObj.fech?'aula de '+fd(pickObj.fech):pickObj.manual?'aula extra':'aula perdida'):esc(pa?firstName(pa):''))+(pickObj.manual?' · crédito até '+dmy(repPrazo(pickObj)).slice(0,5):(pickObj.orig?' · falta de '+dmy(pickObj.orig).slice(0,5):''))+'</div>';
   }
   var proximosDias=function(){
     if(!pend.length)return [];
@@ -3878,7 +4059,10 @@ function repArea(aluno){
     return '<div class="free-empty"><span class="ic">'+ic('calendario')+'</span><div class="tx"><b>'+titulo+'</b><span>'+sub+'</span></div></div>'+
       (nx.length?'<div class="free-next"><div class="lbl">Próximos dias com vaga:</div><div class="chips">'+nx.map(function(ds){return '<button type="button" onclick="pickDayFull(\''+ds+'\')">'+fd(ds)+'</button>'}).join('')+'</div></div>':'');
   };
-  if(aluno&&pend.length&&pausado(aluno,ui.day)){
+  var fDia=fechado(ui.day);
+  if(fDia){
+    h+=vazio('Agenda fechada neste dia',(fDia.motivo?esc(fDia.motivo)+'. ':'')+(aluno?'Escolha outro dia no calendário.':'Para marcar aqui, reabra o dia na aba Agenda.'));
+  }else if(aluno&&pend.length&&pausado(aluno,ui.day)){
     /* o banco não deixa o aluno marcar reposição dentro da própria pausa */
     h+=vazio('Você está em pausa neste dia','Pausa combinada com o seu Personal ('+pausaTxt(aluno)+'). Escolha um dia fora da pausa.');
   }else if(outOfDeadline){
@@ -3888,7 +4072,7 @@ function repArea(aluno){
   }else{
     h+=vazio('Nenhum horário livre neste dia',(aluno?'Os horários precisam de pelo menos 12 horas de antecedência. ':'')+'Escolha outro dia no calendário.');
   }
-  if(!aluno){
+  if(!aluno&&!fDia){
     h+='<div class="free-extra"><div class="mut" style="font-size:13px">Ou marque em outro horário:</div><div class="free-extra-row"><input id="rep-extra" type="time" aria-label="Horário extra"><button class="b sm '+(pick?'p':'')+'" '+(pick?'':'disabled ')+'onclick="schedExtra()">Agendar</button></div></div>';
   }
   h+='</div>';
@@ -3902,8 +4086,8 @@ function repArea(aluno){
     if(aluno)h+='<div class="row" style="margin:20px 2px 10px"><h2 class="h" style="margin:0">A agendar ('+pend.length+')</h2></div>';
     h+=pend.map(function(r){
       var a=al(r.a),on=pick===r.id,pz=repPrazo(r);
-      var meta=r.manual?'Crédito manual · até '+dmy(pz).slice(0,5):(r.orig?'Falta em '+fd(r.orig)+' · até '+dmy(pz).slice(0,5):'Validade de 15 dias');
-      var cardInner='<div class="row"><b>'+(aluno?(r.manual?'Aula extra':'Aula perdida'):esc(a?a.nome:''))+'</b><span class="mut">'+meta+'</span></div>'+
+      var meta=r.manual?(r.fech?(aluno?'Agenda fechada':'Agenda fechada em '+dmy(r.fech).slice(0,5)):'Crédito manual')+' · até '+dmy(pz).slice(0,5):(r.orig?'Falta em '+fd(r.orig)+' · até '+dmy(pz).slice(0,5):'Validade de 15 dias');
+      var cardInner='<div class="row"><b>'+(aluno?repNome(r):esc(a?a.nome:''))+'</b><span class="mut">'+meta+'</span></div>'+
         (!aluno&&r.manual&&r.motivo?'<div class="mut" style="font-size:13px;margin-top:2px">'+ic('usuario')+' '+esc(r.motivo)+'</div>':'')+
         '<div class="btns"><button class="b sm '+(on?'p':'')+'" onclick="selRep(\''+r.id+'\')">'+(on?'Selecionada':'Selecionar para agendar')+'</button>'+
         (!aluno&&r.manual?'<button class="b sm" onclick="removerCredito(\''+r.id+'\')">Remover crédito</button>':'')+'</div>';
@@ -4283,8 +4467,12 @@ function vAgenda(){
   var h=metas+'<div class="date"><button class="b sm" onclick="go(-1)" aria-label="Dia anterior">‹</button><h2>'+(ui.date===hoje()?'Hoje · ':'')+fd(ui.date)+'</h2><button class="b sm" onclick="go(1)" aria-label="Próximo dia">›</button></div>';
   if(ui.date!==hoje())h+='<div style="text-align:center;margin-bottom:10px"><button class="b sm" onclick="goHoje()">Voltar para hoje</button></div>';
   if(!S.aulas.length&&!metas)h+=mwConvite();
-  h+=its.length?its.map(function(i){return itemCard(i,ui.date,false)}).join(''):'<div class="empty">Nenhuma aula presencial neste dia.</div>';
-  var pzDia=pausadosNoDia(ui.date);
+  var fDia=fechado(ui.date);
+  h+=fecharCard();
+  if(fDia)h+='<div class="card pausa-card"><b>'+ic('calendario')+' Agenda fechada'+esc(motFech(fDia))+'</b><div class="mut" style="margin-top:4px;font-size:14px">'+(fDia.repoe?'As aulas deste dia viraram crédito para repor.':'As aulas deste dia não geram reposição.')+'</div>'+(ui.date>=hoje()?'<div class="btns"><button type="button" class="b sm" onclick="reabrirAgenda(\''+ui.date+'\',\''+ui.date+'\')">Reabrir este dia</button></div>':'')+'</div>';
+  h+=!its.length&&fDia?'':its.length?its.map(function(i){return itemCard(i,ui.date,false)}).join(''):'<div class="empty">Nenhuma aula presencial neste dia.</div>';
+  if(!fDia&&!ui.fe&&ui.date>=hoje())h+='<div style="text-align:center;margin:4px 0 14px"><button type="button" class="b sm" onclick="abrirFechar()">'+ic('calendario')+' Fechar agenda</button></div>';
+  var pzDia=fDia?[]:pausadosNoDia(ui.date);
   if(pzDia.length)h+='<div class="mut pausa-dia">'+ic('pausa')+' Em pausa neste dia: '+pzDia.map(function(x){return esc(firstName(x.a))+' ('+x.h+')'}).join(', ')+'</div>';
 
   h+='<div class="card" id="rep-slots" style="margin-top:16px">';
@@ -4356,7 +4544,7 @@ function vencidasCard(a){
   ordem.forEach(function(m){
     h+='<div class="venc-mes"><b>'+MESES[+m.slice(5,7)-1]+' de '+m.slice(0,4)+'</b><span class="mut">'+plural(grupos[m].length,'aula','aulas')+'</span></div>';
     grupos[m].forEach(function(r){
-      h+='<div class="venc-item"><span>'+(r.manual?'Aula extra'+(r.motivo?' · '+esc(r.motivo):''):'Falta de '+fd(r.orig)+(r.origH?' às '+esc(String(r.origH).slice(0,5)):''))+'</span><span class="mut">venceu em '+dmy(repPrazo(r)).slice(0,5)+'</span></div>';
+      h+='<div class="venc-item"><span>'+(r.manual?repNome(r)+(r.motivo?' · '+esc(r.motivo):''):'Falta de '+fd(r.orig)+(r.origH?' às '+esc(String(r.origH).slice(0,5)):''))+'</span><span class="mut">venceu em '+dmy(repPrazo(r)).slice(0,5)+'</span></div>';
     });
   });
   return h+'<div class="mut" style="margin-top:8px;font-size:13px">Quer dar mais prazo? Use <b>Conceder crédito de aula</b> na aba Reposições.</div></div>';
@@ -4367,7 +4555,7 @@ function repResumoAluno(a){
   var ag=S.rep.filter(function(r){return r.a===a.id&&r.data&&r.data>=t}).sort(function(x,y){return (x.data+x.h).localeCompare(y.data+y.h)});
   var h='<div class="card"><h3>Reposições</h3><div class="sum" style="margin-top:8px"><div class="card"><span class="mut">A agendar</span><b>'+pend.length+'</b></div><div class="card"><span class="mut">Agendadas</span><b>'+ag.length+'</b></div></div>';
   pend.sort(function(x,y){return repPrazo(x).localeCompare(repPrazo(y))}).forEach(function(r){
-    h+='<div class="venc-item"><span>'+(r.manual?'Aula extra':'Falta de '+fd(r.orig))+'</span><span class="mut">repor até '+dmy(repPrazo(r)).slice(0,5)+'</span></div>';
+    h+='<div class="venc-item"><span>'+(r.manual?repNome(r):'Falta de '+fd(r.orig))+'</span><span class="mut">repor até '+dmy(repPrazo(r)).slice(0,5)+'</span></div>';
   });
   ag.forEach(function(r){
     h+='<div class="venc-item"><span>Reposição '+fd(r.data)+' às '+esc(String(r.h||'').slice(0,5))+'</span><span class="tag ok">Agendada</span></div>';
@@ -4662,6 +4850,7 @@ function subscribeRealtime(){
       .on('postgres_changes',{event:'*',schema:'public',table:'alunos',filter:f},scheduleRefresh)
       .on('postgres_changes',{event:'*',schema:'public',table:'app_config',filter:f},scheduleRefresh);
   }
+  if(S.personalId)rtChannel.on('postgres_changes',{event:'*',schema:'public',table:'dias_fechados',filter:'personal_id=eq.'+S.personalId},scheduleRefresh);
   rtChannel.subscribe();
 }
 
@@ -4813,7 +5002,7 @@ async function refreshAll(){
     var presDesde=iso(dIni);
     S.presDesde=presDesde;
 
-    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,admConvRes=null,admPesqRes=null,admSiteRes=null,occRes=null,pStuRes=null,motRes=null,lembRes=null,metRes=null,pushRes=null;
+    var vincRes,cfgRes,alunosRes,aulasRes,repRes,presRes,pagRes,contRes=null,codRes=null,admListRes=null,admConvRes=null,admPesqRes=null,admSiteRes=null,occRes=null,pStuRes=null,motRes=null,lembRes=null,metRes=null,pushRes=null,fechRes=null;
     var myPersonalId;
 
     if(OWNER){
@@ -4823,7 +5012,7 @@ async function refreshAll(){
         sb.from('app_config').select('chave,valor').eq('personal_id',UID).in('chave',['rep_slots_dow','vagas_horario','lembretes_alunos','falta_antecedencia_horas']),
         sb.from('alunos').select('id,nome,tipo,valor,venc,pausa_inicio,pausa_fim,convite_em').eq('personal_id',UID),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('personal_id',UID),
-        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade').eq('personal_id',UID),
+        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade,fechado_data').eq('personal_id',UID),
         sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao,sem_credito').eq('personal_id',UID).gte('data',presDesde),
         sb.from('pagamentos').select('aluno_id,mes').eq('personal_id',UID),
         sb.from('contatos').select('aluno_id,telefone').eq('personal_id',UID),
@@ -4836,9 +5025,10 @@ async function refreshAll(){
         sb.from('push_inscricoes').select('user_id').eq('user_id',UID).limit(1),
         (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_convites'):Promise.resolve(null),
         (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_pesquisa_alunos'):Promise.resolve(null),
-        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_funil_site'):Promise.resolve(null)
+        (S.perfil&&S.perfil.is_super_admin)?sb.rpc('admin_funil_site'):Promise.resolve(null),
+        sb.from('dias_fechados').select('data,motivo,repoe').eq('personal_id',UID).gte('data',presDesde)
       ]);
-      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];motRes=r2[11];lembRes=r2[12];metRes=r2[13];pushRes=r2[14];admConvRes=r2[15];admPesqRes=r2[16];admSiteRes=r2[17];
+      vincRes=r2[0];cfgRes=r2[1];alunosRes=r2[2];aulasRes=r2[3];repRes=r2[4];presRes=r2[5];pagRes=r2[6];contRes=r2[7];codRes=r2[8];admListRes=r2[9];motRes=r2[11];lembRes=r2[12];metRes=r2[13];pushRes=r2[14];admConvRes=r2[15];admPesqRes=r2[16];admSiteRes=r2[17];fechRes=r2[18];
     }else{
       vincRes=vincProprio;
       var vin=(vincProprio.data||[])[0];
@@ -4857,14 +5047,15 @@ async function refreshAll(){
         sb.from('app_config').select('chave,valor').eq('personal_id',myPersonalId).in('chave',['rep_slots_dow','vagas_horario','lembretes_alunos','falta_antecedencia_horas']),
         sb.from('alunos').select('id,nome,tipo,valor,venc,pausa_inicio,pausa_fim').eq('id',aId),
         sb.from('aulas').select('id,aluno_id,dow,hora').eq('aluno_id',aId),
-        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade').eq('aluno_id',aId),
+        sb.from('reposicoes').select('id,aluno_id,falta_data,falta_hora,data,hora,origem,validade,fechado_data').eq('aluno_id',aId),
         sb.from('presencas').select('aluno_id,data,hora,status,is_reposicao,sem_credito').eq('aluno_id',aId).gte('data',presDesde),
         sb.from('pagamentos').select('aluno_id,mes').eq('aluno_id',aId),
         sb.rpc('agenda_ocupacao_personal'),
         sb.from('metas_concluidas').select('meta').eq('user_id',UID),
-        sb.from('push_inscricoes').select('user_id').eq('user_id',UID).limit(1)
+        sb.from('push_inscricoes').select('user_id').eq('user_id',UID).limit(1),
+        sb.from('dias_fechados').select('data,motivo,repoe').eq('personal_id',myPersonalId).gte('data',presDesde)
       ]);
-      pStuRes=r3[0];cfgRes=r3[1];alunosRes=r3[2];aulasRes=r3[3];repRes=r3[4];presRes=r3[5];pagRes=r3[6];occRes=r3[7];metRes=r3[8];pushRes=r3[9];
+      pStuRes=r3[0];cfgRes=r3[1];alunosRes=r3[2];aulasRes=r3[3];repRes=r3[4];presRes=r3[5];pagRes=r3[6];occRes=r3[7];metRes=r3[8];pushRes=r3[9];fechRes=r3[10];
       S.perfil=pStuRes.data||null;
     }
 
@@ -4872,6 +5063,10 @@ async function refreshAll(){
     (vincRes.data||[]).forEach(function(v){S.vinc[v.user_id]=v.aluno_id});
     S.personalId=myPersonalId;
 
+    if(fechRes&&!fechRes.error){
+      S.fechados={};
+      (fechRes.data||[]).forEach(function(f){S.fechados[f.data]={motivo:f.motivo||'',repoe:!!f.repoe}});
+    }
     S.repSlots={};
     S.vagas=1;
     S.faltaH=0;
@@ -4915,7 +5110,7 @@ async function refreshAll(){
     var motivos={};
     ((motRes&&motRes.data)||[]).forEach(function(m){motivos[m.reposicao_id]=m.motivo||''});
     S.rep=(repRes.data||[]).map(function(r){
-      return {id:r.id,a:r.aluno_id,orig:r.falta_data||null,origH:r.falta_hora?normTime(r.falta_hora):null,data:r.data||null,h:r.hora?normTime(r.hora):null,manual:r.origem==='manual',validade:r.validade||null,motivo:OWNER?(motivos[r.id]||''):''};
+      return {id:r.id,a:r.aluno_id,orig:r.falta_data||null,origH:r.falta_hora?normTime(r.falta_hora):null,data:r.data||null,h:r.hora?normTime(r.hora):null,manual:r.origem==='manual',fech:r.fechado_data||null,validade:r.validade||null,motivo:OWNER?(motivos[r.id]||''):''};
     });
     S.reg={};
     S.semCred={};

@@ -260,3 +260,8 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Testes de hoje:**
   1. **Reels fora de falta/reposição:** dinheiro + amizade (tema A3). Quadro 0 com o problema já escrito (12 dias de atraso) e o convite pro churrasco, contraste de alegria e constrangimento. Cena quente e colorida de um lado.
   2. **Carrossel de época:** retrospectiva com humor, uma cor por slide, feito para mandar ao colega. Comparar com os outros carrosséis: envios, comentários e alcance.
+
+## Números lidos em 2026-12-22 (~17h45, Brasília)
+- Reels da manhã de 22/12 (churrasco e mensalidade): 109 de alcance, 46,8% de pulo, 9,4 s no mesmo dia. Segundo maior tempo médio desde 18/12; o pulo segue alto.
+- 21/12 tarde 102 / 49% / 7,0 s · 21/12 manhã 113 / 43% / 7,4 s · 20/12 tarde 105 / 52% / 4,3 s · 20/12 manhã 158 / 39% / 7,6 s · 19/12 tarde 163 / 36% / 7,7 s · 19/12 manhã 120 / 48% / 14,7 s · 18/12 tarde 102 / 52% / 7,1 s.
+- Carrosséis: 1 a 4 de alcance.
