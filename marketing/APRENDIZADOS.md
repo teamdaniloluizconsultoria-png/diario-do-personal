@@ -265,3 +265,14 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Reels da manhã de 22/12 (churrasco e mensalidade): 109 de alcance, 46,8% de pulo, 9,4 s no mesmo dia. Segundo maior tempo médio desde 18/12; o pulo segue alto.
 - 21/12 tarde 102 / 49% / 7,0 s · 21/12 manhã 113 / 43% / 7,4 s · 20/12 tarde 105 / 52% / 4,3 s · 20/12 manhã 158 / 39% / 7,6 s · 19/12 tarde 163 / 36% / 7,7 s · 19/12 manhã 120 / 48% / 14,7 s · 18/12 tarde 102 / 52% / 7,1 s.
 - Carrosséis: 1 a 4 de alcance.
+
+## Análise de 2026-12-23 (manhã)
+- **Churrasco e mensalidade (22/12 manhã, 1º Reels fora de falta/reposição): 111 de alcance, 45,9% de pulo, 9,4 s.** Alcance igual ao da semana (102 a 163); tempo assistido entre os melhores. Trocar só o assunto não aumentou o alcance.
+- **Vídeos do anúncio como post comum: 5 e 2 de alcance, 80% e 100% de pulo** nas primeiras horas (saíram à noite; número pequeno demais para concluir). O vídeo de anúncio não substitui o Reels do dia: usar no tráfego pago.
+- Os 5 Reels de menor pulo desde 16/12 (36 a 40%) têm uma cobrança direta do aluno logo no começo ("te avisei ontem às 23h!", "repõe hoje?", "sexta é Natal!", "como assim não tem reposição?", "e aquelas 5 aulas?"). É hipótese, não regra: "Cheguei, prof! Cadê você?" também começava assim e teve 52%.
+- Tema de época com data certa rendeu bem em 19/12 (163 de alcance, 36% de pulo). Carrosséis seguem de 1 a 14 de alcance e 0 compartilhamentos.
+- Pesquisa da semana: nada específico de dezembro; dados gerais de 2026 dizem que carrossel é o formato mais compartilhado e que vale testar vários ganchos.
+- **Testes de hoje:**
+  1. **Reels:** fala do dia ("amanhã tem aula?" na antevéspera do Natal), 1 mensagem só no quadro 0 e **pilha de mensagens com contador e som de aviso**, em vez de tela dividida. Telas reais do app (captura), não redesenhadas. Comparar o pulo com 39% e o tempo médio com 9 s.
+  2. **Carrossel bingo:** cartela feita para print e Stories. Comparar compartilhamentos e salvamentos com zero.
+

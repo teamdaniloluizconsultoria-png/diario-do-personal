@@ -21,9 +21,9 @@
 - A4. **"8h da manhã, antes do primeiro aluno, você já sabe quem vence hoje."** — POV da rotina boa: notificação "Vencem hoje: Lucas, Bia". (rotina positiva, sem conflito: testar formato "dia perfeito")
 
 ### B. O tempo do Personal (WhatsApp lotado, Mensagens rápidas, Monte sua semana, aluno resolve sozinho no app)
-- B1. **"A mesma mensagem 20 vezes."** — fim de ano: avisar cada aluno, um por um, das datas sem aula. → Mensagens rápidas: escolhe o modelo, escolhe o aluno, o WhatsApp abre com o texto pronto.
+- B1. ✅ (usado 23/12 manhã, com o Fechar agenda) **"A mesma mensagem 20 vezes."** — fim de ano: avisar cada aluno, um por um, das datas sem aula. → Mensagens rápidas: escolhe o modelo, escolhe o aluno, o WhatsApp abre com o texto pronto.
 - B2. **"Quantas mensagens antes das 7h?"** — contador subindo de 0 a 17 enquanto a Personal escova os dentes. Quais delas o aluno podia resolver sozinho (horário, Pix, avisar falta, remarcar)? → o que o aluno resolve no app dele.
-- B3. **"Seu intervalo de almoço é do WhatsApp."** — prato esfriando, 4 conversas abertas. → avisos no celular só do que importa (falta avisada, reposição agendada) em vez de 30 conversas.
+- B3. (o prato esfriando já apareceu em 23/12; esperar 2 semanas) **"Seu intervalo de almoço é do WhatsApp."** — prato esfriando, 4 conversas abertas. → avisos no celular só do que importa (falta avisada, reposição agendada) em vez de 30 conversas.
 - B4. **"Domingo à noite montando a semana no caderno."** (usado 20/12 com outro ângulo; só voltar em janeiro, com alunos novos)
 
 ### C. Janeiro: alunos novos e agenda cheia (época: de 26/12 até o fim de janeiro)
@@ -40,6 +40,7 @@
 - E1. **"Calendário do Personal: feriado é dia de prejuízo."** — Natal, Ano Novo, Carnaval: cada feriado, uma hora a menos. → férias e feriados organizados (pausa do aluno, crédito de aula) — só se o fechamento for natural.
 - E2. **"Quando o Personal fica doente."** (usado 14/12; voltar só em fevereiro)
 - E4. ✅ (usado 22/12 manhã, carrossel) **"Retrospectiva 2026 do Personal."** — frases, horários e profissões do ano, com humor. Repetir só em dezembro de 2027.
+- E5. ✅ (usado 23/12 manhã, carrossel) **"Bingo de Natal do Personal."** — cartela 3×3 de frases. O formato bingo pode voltar em outra época (Carnaval, volta das férias).
 - E3. **"O que o aluno acha que o Personal faz × o que ele faz de verdade."** — 1 hora de aula × 40 minutos de mensagem, cobrança, agenda. → o app tira a parte que não é aula.
 
 ### F. Falta e reposição (MÁXIMO 2 por semana; ângulos ainda não usados)
