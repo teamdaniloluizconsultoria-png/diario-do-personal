@@ -127,6 +127,27 @@
         D.creditos_motivos = tbl('creditos_motivos').filter(function(r){ return r.reposicao_id !== a.p_reposicao_id; });
         return { data: null, error: null };
       }
+      if(name === 'fechar_agenda'){
+        var isoF = function(x){ return x.getFullYear() + '-' + ('0'+(x.getMonth()+1)).slice(-2) + '-' + ('0'+x.getDate()).slice(-2); };
+        var nF = 0, dF = new Date(a.p_ini + 'T12:00:00'), vF = new Date(a.p_fim + 'T12:00:00'); vF.setDate(vF.getDate() + (a.p_dias || 30));
+        for(; isoF(dF) <= a.p_fim; dF.setDate(dF.getDate() + 1)){
+          var dsF = isoF(dF);
+          tbl('dias_fechados').push({ personal_id: 'u1', data: dsF, motivo: a.p_motivo, repoe: !!a.p_repor });
+          if(a.p_repor) tbl('aulas').forEach(function(x){
+            var hF = String(x.hora).slice(0,5) + ':00';
+            if(Number(x.dow) !== dF.getDay() || new Date(dsF + 'T' + hF) <= new Date()) return;
+            if(tbl('presencas').some(function(q){ return q.aluno_id === x.aluno_id && q.data === dsF && String(q.hora).slice(0,5) + ':00' === hF && !q.is_reposicao; })) return;
+            nF++; tbl('reposicoes').push({ id: uid('fc'), personal_id: 'u1', aluno_id: x.aluno_id, falta_data: null, falta_hora: null, data: null, hora: null, origem: 'manual', validade: isoF(vF), fechado_data: dsF });
+          });
+        }
+        return { data: nF, error: null };
+      }
+      if(name === 'reabrir_agenda'){
+        var noF = function(d){ return d >= a.p_ini && d <= a.p_fim; };
+        D.dias_fechados = tbl('dias_fechados').filter(function(r){ return !noF(r.data); });
+        D.reposicoes = tbl('reposicoes').filter(function(r){ return !(r.fechado_data && noF(r.fechado_data) && !r.data); });
+        return { data: 0, error: null };
+      }
       if(name === 'claim_code_v2'){
         var c = tbl('codigos_acesso').find(function(x){ return x.codigo === a.p_codigo; });
         if(!c || !SESS) return { data: { erro: 'Código inválido.' }, error: null };

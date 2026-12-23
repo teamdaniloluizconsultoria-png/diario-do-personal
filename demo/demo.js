@@ -133,6 +133,23 @@
     agendar_reposicao:function(a){T('reposicoes').forEach(function(r){if(r.id===a.p_reposicao_id){r.data=a.p_data;r.hora=String(a.p_hora).slice(0,5)+':00'}})},
     desmarcar_reposicao:function(a){T('reposicoes').forEach(function(r){if(r.id===a.p_reposicao_id){r.data=null;r.hora=null}})},
     conceder_creditos:function(a){for(var i=0;i<a.p_qtd;i++){var id='mn'+(++seq);T('reposicoes').push({id:id,personal_id:'u1',aluno_id:a.p_aluno_id,falta_data:null,falta_hora:null,data:null,hora:null,origem:'manual',validade:a.p_validade});if(a.p_motivo)T('creditos_motivos').push({reposicao_id:id,personal_id:'u1',motivo:a.p_motivo})}return a.p_qtd},
+    fechar_agenda:function(a){
+      var n=0,d=new Date(a.p_ini+'T12:00:00'),v=new Date(a.p_fim+'T12:00:00');v.setDate(v.getDate()+(a.p_dias||30));
+      for(;iso(d)<=a.p_fim;d.setDate(d.getDate()+1)){
+        var ds=iso(d);T('dias_fechados').push({personal_id:'u1',data:ds,motivo:a.p_motivo,repoe:!!a.p_repor});
+        if(a.p_repor)T('aulas').forEach(function(x){
+          if(x.dow!==d.getDay()||new Date(ds+'T'+x.hora)<=new Date()||T('presencas').some(function(q){return q.aluno_id===x.aluno_id&&q.data===ds&&q.hora===x.hora&&!q.is_reposicao}))return;
+          n++;T('reposicoes').push({id:'fc'+(++seq),personal_id:'u1',aluno_id:x.aluno_id,falta_data:null,falta_hora:null,data:null,hora:null,origem:'manual',validade:iso(v),fechado_data:ds});
+        });
+      }
+      return n;
+    },
+    reabrir_agenda:function(a){
+      var no=function(d){return d>=a.p_ini&&d<=a.p_fim};
+      D.dias_fechados=T('dias_fechados').filter(function(r){return !no(r.data)});
+      D.reposicoes=T('reposicoes').filter(function(r){return !(r.fechado_data&&no(r.fechado_data)&&!r.data)});
+      return T('reposicoes').filter(function(r){return r.fechado_data&&no(r.fechado_data)}).length;
+    },
     remover_credito:function(a){D.reposicoes=T('reposicoes').filter(function(r){return r.id!==a.p_reposicao_id})},
     notificar_personal:function(a){
       var c=T('app_config').filter(function(x){return x.chave==='aluno_feed'})[0],al=T('alunos').filter(function(x){return x.id===a.p_aluno_id})[0],n=new Date(),l=JSON.parse(c.valor);
