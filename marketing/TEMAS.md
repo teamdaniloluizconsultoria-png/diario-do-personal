@@ -32,7 +32,7 @@
 - C3. **"Ano novo, Personal novo."** — o que você vai parar de fazer em 2027 (anotar no caderno, cobrar de cabeça, responder horário às 23h). Lista de resoluções do Personal. (bom para carrossel)
 
 ### D. Imagem profissional (o aluno vê o Personal como empresa)
-- D1. **"O aluno contando pro amigo: 'meu personal tem até app'."** — cena na academia, o amigo impressionado, pergunta "quanto ele cobra?". → o app do aluno com o nome do Personal, a agenda, o Pix e as regras.
+- D1. ✅ (usado 24/12 manhã, na ceia de Natal, em duas versões) **"O aluno contando pro amigo: 'meu personal tem até app'."** — cena na academia, o amigo impressionado, pergunta "quanto ele cobra?". → o app do aluno com o nome do Personal, a agenda, o Pix e as regras.
 - D2. **"Personal amador × Personal organizado"** — mesma situação (falta, cobrança, horário) nos dois lados da tela. Sem humilhar ninguém, com humor.
 - D3. **"Indicação."** — o aluno satisfeito indica um amigo; o que fez ele indicar foi a organização, não só o treino. (nunca prometer treino: o app não monta treino)
 

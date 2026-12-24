@@ -284,3 +284,11 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Manhã × tarde (19 a 23/12, Reels normais):** manhã 111 a 173 (mediana 120); tarde 103 a 163 (mediana 105, só 3 posts). Diferença pequena e poucos posts: ainda não dá para dizer que um horário é melhor.
 - **Teste da tarde:** mistério para resolver ("Quem é Sandra?") em visual de detetive, com a resposta só aos 19 s e o sobrenome como pista. Comparar o tempo médio com 8 s e ver se alguém comenta "SANDRA" (1ª chamada de comentário com uma palavra só).
 
+## Análise de 2026-12-24 (manhã)
+- **"Prof, amanhã tem aula?" (23/12 manhã) subiu para 226 de alcance**, 37,3% de pulo, 8,0 s e 4 curtidas em ~24 h: segundo maior alcance desde 10/12 (atrás só dos 520 de 16/12). A receita "fala do aluno + data da semana + 1 frase no quadro 0" segue sendo a melhor aposta.
+- **"Quem é Sandra?" (23/12 tarde): 54 de alcance, 45,6% de pulo, 6,2 s, nenhum comentário** em ~14 h. O mistério não segurou (meta era 8 s) e a chamada de comentar uma palavra não funcionou. O gancho não tinha fala de aluno: começava pela pergunta do Personal.
+- Bingo de Natal: 2 de alcance, 0 compartilhamentos. Carrossel continua sem entrega.
+- Pesquisa da semana: legendas de Natal das grandes marcas foram para memória e tradição e saíram do "compre" (estudo Macfor); em 2026, "mostre primeiro, explique depois".
+- **Testes de hoje:**
+  1. **Reels:** fala do aluno no quadro 0 ("Meu personal? Vive perdido!"), data de hoje (na ceia) e **duas versões da mesma cena com rebobinar**. Comparar o pulo com 37% e o tempo com 8 s. A chamada de comentário agora é "1 ou 2".
+  2. **Carrossel:** 5 cartões de Natal para tirar print e mandar ao aluno. Comparar compartilhamentos e salvamentos com zero.
