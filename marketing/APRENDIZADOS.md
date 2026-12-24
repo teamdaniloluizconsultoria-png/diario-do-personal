@@ -292,3 +292,9 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Testes de hoje:**
   1. **Reels:** fala do aluno no quadro 0 ("Meu personal? Vive perdido!"), data de hoje (na ceia) e **duas versões da mesma cena com rebobinar**. Comparar o pulo com 37% e o tempo com 8 s. A chamada de comentário agora é "1 ou 2".
   2. **Carrossel:** 5 cartões de Natal para tirar print e mandar ao aluno. Comparar compartilhamentos e salvamentos com zero.
+
+## Análise de 2026-12-24 (fim de tarde)
+- O Reels da ceia só entrou no ar às **13h33** (o pedido de aprovação do Windsor ficou esperando): 5 de alcance, 80% de pulo e 4,5 s em 4 h. Pouco para concluir; rever amanhã. O carrossel dos cartões não saiu de manhã pelo mesmo motivo.
+- **"Quem é Sandra?" fechou o 1º dia com 102 de alcance**, 49,5% de pulo, 6,2 s, sem comentário. "Prof, amanhã tem aula?": 226, 37,3%, 8,1 s.
+- **Manhã × tarde (19 a 23/12, sem os vídeos de anúncio):** manhã 112 a 226 (mediana 120); tarde 102 a 163 (mediana 104, 4 posts). A manhã vai um pouco melhor também no pulo, ainda com poucos posts.
+- **Teste da tarde:** a fala do aluno ("Depois do Natal eu acerto, prof!") com a data de hoje no quadro 0, e **troca de cenário e fantasia a cada 2 s** (Natal, Ano Novo, férias, Carnaval, Páscoa). Comparar o pulo com 37% e o tempo com 8 s.
