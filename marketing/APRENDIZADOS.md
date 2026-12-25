@@ -298,3 +298,13 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **"Quem é Sandra?" fechou o 1º dia com 102 de alcance**, 49,5% de pulo, 6,2 s, sem comentário. "Prof, amanhã tem aula?": 226, 37,3%, 8,1 s.
 - **Manhã × tarde (19 a 23/12, sem os vídeos de anúncio):** manhã 112 a 226 (mediana 120); tarde 102 a 163 (mediana 104, 4 posts). A manhã vai um pouco melhor também no pulo, ainda com poucos posts.
 - **Teste da tarde:** a fala do aluno ("Depois do Natal eu acerto, prof!") com a data de hoje no quadro 0, e **troca de cenário e fantasia a cada 2 s** (Natal, Ano Novo, férias, Carnaval, Páscoa). Comparar o pulo com 37% e o tempo com 8 s.
+
+## Análise de 2026-12-25 (manhã)
+- **"Depois do Natal eu acerto, prof!" (24/12 tarde): 109 de alcance em ~13 h**, 45% de pulo, 6,5 s, 1 curtida. A troca de cenário a cada 2 s não segurou mais (meta era 37% e 8 s).
+- **Reels da ceia (24/12, no ar às 13h33): 106 de alcance**, 52,8% de pulo, 4,6 s. Recuperou o alcance depois das 5 pessoas das primeiras horas, mas teve o pior tempo da semana. A cena abria com alguém falando **do** Personal, não **com** ele.
+- **"Prof, amanhã tem aula?" segue o melhor da semana:** 226, 37,3%, 8,1 s, 4 curtidas. "Quem é Sandra?" parou em 104. Cartões de Natal: 1 de alcance em 11 h (saiu às 19h50).
+- Leitura: os posts comuns param em 100 a 120 de alcance. O único acima disso nesta semana era uma **pergunta que o aluno realmente manda naquele dia**, repetida por vários alunos.
+- Pesquisa da semana: em dezembro seguem fortes as retrospectivas em carrossel; gancho específico rende mais que genérico; formatos simples e com cara de gente ganham espaço.
+- **Testes de hoje:**
+  1. **Reels:** a mensagem que o Personal recebe hoje ("Feliz Natal, prof! Aproveitando…") repetida por 4 alunos, com **caixas de presente que abrem e soltam o pedido**. Comparar o pulo com 37% e o tempo com 8 s. Comentário pedido: um número.
+  2. **Carrossel:** carta escrita à mão para o Papai Noel, com resposta dele. Comparar compartilhamentos com zero.
