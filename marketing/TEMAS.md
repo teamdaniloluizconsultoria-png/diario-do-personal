@@ -18,6 +18,7 @@
 - A1. ✅ (usado 23/12 tarde, como "O caso Sandra") **"Recebi quanto esse mês, mesmo?"** — dia 30, extrato do banco com 23 Pix de nomes diferentes (a mãe paga pelo filho, o marido paga pela esposa) e a Personal sem saber quem falta. → Pagamentos: Recebido × Em aberto, quem falta em vermelho.
 - A2. ✅ (usado 24/12 tarde, como "Depois do Natal eu acerto") **"O aluno que paga dia 10… do mês seguinte."** — sempre o mesmo, sempre "esqueci, prof". → lembrete na véspera no celular dele + Cobrar hoje com mensagem educada.
 - A3. ✅ (usado 22/12 manhã) **"Cobrar o aluno que virou amigo."** — ele te chama para o churrasco, mas a mensalidade está 15 dias atrasada. Constrangimento. → mensagem de atraso pronta, respeitosa, com a chave Pix; você não precisa escrever.
+- A5. ✅ (usado 25/12 tarde, no VAR) **"Eu já paguei, prof!"** — o Pix existe, mas é do mês passado. → cada mês tem o seu Pago, e o aluno vê a mesma situação no app dele.
 - A4. **"8h da manhã, antes do primeiro aluno, você já sabe quem vence hoje."** — POV da rotina boa: notificação "Vencem hoje: Lucas, Bia". (rotina positiva, sem conflito: testar formato "dia perfeito")
 
 ### B. O tempo do Personal (WhatsApp lotado, Mensagens rápidas, Monte sua semana, aluno resolve sozinho no app)

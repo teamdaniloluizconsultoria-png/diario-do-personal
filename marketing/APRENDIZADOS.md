@@ -308,3 +308,11 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Testes de hoje:**
   1. **Reels:** a mensagem que o Personal recebe hoje ("Feliz Natal, prof! Aproveitando…") repetida por 4 alunos, com **caixas de presente que abrem e soltam o pedido**. Comparar o pulo com 37% e o tempo com 8 s. Comentário pedido: um número.
   2. **Carrossel:** carta escrita à mão para o Papai Noel, com resposta dele. Comparar compartilhamentos com zero.
+
+## Análise de 2026-12-25 (fim de tarde)
+- **"Feliz Natal, prof! Aproveitando…" (hoje cedo, no ar às 8h57): 103 de alcance em ~8 h, 57,4% de pulo, 5,6 s, sem curtida.** Ficou longe da meta (37% e 8 s). O quadro 0 mostrava só "Feliz Natal, prof!": simpático, mas sem conflito nem pergunta; o pedido só aparecia depois de 2 s.
+- **Lição:** a fala do aluno no quadro 0 precisa já trazer o problema ("Prof, amanhã tem aula?", "Eu já paguei"), não um cumprimento.
+- Reels da ceia: 108 e 53,6% de pulo. "Depois do Natal eu acerto": 110 e 45,5%. "Prof, amanhã tem aula?": 226 e 37,3%.
+- **Manhã × tarde (19 a 25/12, sem os vídeos de anúncio e sem o Reels da ceia, que saiu às 13h33):** manhã mediana 114 (5 posts, 103 a 226), tarde mediana 104 (5 posts, 102 a 163). Diferença pequena: o assunto pesa mais que o horário.
+- O carrossel da carta para o Papai Noel não saiu de manhã (pedido de aprovação sem resposta).
+- **Teste da tarde:** briga já no quadro 0 ("Eu já paguei, prof!") e **linguagem de futebol (VAR, placar)**, com a virada aos 11 s (o Pix era de novembro). Comparar o pulo com 37% e o tempo com 8 s. Comentário pedido: "confiro" ou "confio".
