@@ -316,3 +316,11 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Manhã × tarde (19 a 25/12, sem os vídeos de anúncio e sem o Reels da ceia, que saiu às 13h33):** manhã mediana 114 (5 posts, 103 a 226), tarde mediana 104 (5 posts, 102 a 163). Diferença pequena: o assunto pesa mais que o horário.
 - O carrossel da carta para o Papai Noel não saiu de manhã (pedido de aprovação sem resposta).
 - **Teste da tarde:** briga já no quadro 0 ("Eu já paguei, prof!") e **linguagem de futebol (VAR, placar)**, com a virada aos 11 s (o Pix era de novembro). Comparar o pulo com 37% e o tempo com 8 s. Comentário pedido: "confiro" ou "confio".
+
+## Balanço de 30 dias (25/12/2026), depois do "precisamos melhorar demais nossos posts"
+- **46 Reels: 4.387 de alcance somado, mediana 104, 73 curtidas, 1 comentário, 1 compartilhamento, 3 salvamentos.** 24 carrosséis: 135 de alcance somado, mediana 4.
+- Perfil com 21 seguidores. De 5 a 24/12, nenhum toque nos botões do perfil registrado pelo Instagram.
+- **Leitura:** quase todo Reels para na mesma faixa (100 a 120), com qualquer tema, piada ou formato. Só um passou de 500 ("eu te avisei ontem às 23h!", 16/12). Trocar a piada todo dia não mudou isso, e as pessoas riem mas não veem o produto.
+- **O link da bio leva à pesquisa (`/pesquisa/?o=ig`), não ao cadastro**, enquanto todo post diz "crie sua conta pelo link na bio". Só o Danilo pode trocar.
+- **Decisão do Danilo:** alguns dias sem Reels e foco na funcionalidade. Sabemos que carrossel sozinho chega a poucas pessoas; nesses dias o ganho esperado é um perfil que explica o app, não alcance. Medir de novo em 02/01.
+- O carrossel da carta para o Papai Noel (25/12) não foi publicado: era piada e foge da nova direção.

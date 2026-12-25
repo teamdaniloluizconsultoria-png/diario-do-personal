@@ -3133,7 +3133,7 @@ function fecharCard(){
     '<div style="margin-top:14px"><b>E as aulas desses dias?</b></div>'+
     '<div class="dow-pills fecha-chips">'+op(true,'Vou repor')+op(false,'Não vou repor')+'</div>'+
     (f.repor===true?'<div class="mut" style="font-size:13.5px;margin-bottom:8px">Cada aula vira um crédito. O aluno marca no app dele, nos seus horários livres.</div>'+
-      '<select id="fe-dias" aria-label="Validade do crédito" style="width:100%" onchange="ui.fe.dias=parseInt(this.value,10)">'+[15,30,60,90].map(function(n){return '<option value="'+n+'"'+(f.dias===n?' selected':'')+'>Crédito vale '+n+' dias depois do último dia</option>'}).join('')+'</select>':'')+
+      '<select id="fe-dias" aria-label="Validade do crédito" style="width:100%" onchange="ui.fe.dias=parseInt(this.value,10)">'+[15,30,60,90].map(function(n){return '<option value="'+n+'"'+(f.dias===n?' selected':'')+'>Vale por '+n+' dias após o último dia</option>'}).join('')+'</select>':'')+
     (f.repor===false?'<div class="mut" style="font-size:13.5px">O aluno não ganha crédito por essas aulas.</div>':'')+
     '<div class="btns" style="margin-top:14px"><button type="button" class="b p" onclick="fecharAgenda()">Fechar agenda</button><button type="button" class="b" onclick="ui.fe=null;snap()">Cancelar</button></div>';
   var g=fechadosGrupos();

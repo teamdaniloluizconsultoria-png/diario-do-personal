@@ -195,6 +195,7 @@
 ---
 
 ## 6.2 Instagram diário (@diariodopersonal.app)
+- **Mudança em 2026-12-25 (Danilo: "vamos fazer uns dias sem reels", "focar mais na funcionalidade"):** até ele pedir a volta, **nenhum Reels**; a tarefa da tarde está pausada e a da manhã publica **1 carrossel por dia mostrando uma função do app com telas reais** (uma função por post, passo a passo, sem piada). Modelo em `/ferramentas/marketing/modelos/carrossel-funcao/`, pauta em `/marketing/PAUTA.md`. As regras de Reels abaixo valem quando eles voltarem.
 - **Pedido do Danilo (2026-12-06):** todo dia **2 Reels + 1 carrossel** (manhã: Reels + carrossel às 6h52; fim de tarde: Reels no ar por volta das 17h50 — a tarefa começa às 17h22; mudado em 2026-12-11 a pedido do Danilo, porque às 14h52 o público está trabalhando), **só no @diariodopersonal.app**, analisando os números antes (`/marketing/APRENDIZADOS.md`), com **padrão de exigência elevadíssimo**, inovando (pesquisa de tendências antes de criar) e **nunca** publicando sem revisar quadro a quadro / slide a slide. O Danilo não revisa antes; ele só é avisado quando estiver no ar.
 - Tarefas agendadas diárias (6h52 e 17h22, Brasília) geram e publicam. Publicação pelo conector **Windsor.ai** (`instagram`, conta `17841466712068683`; host `mcp.windsor.ai` liberado no ambiente).
 - Passo a passo, padrão de qualidade e comandos: `/ferramentas/marketing/LEIA-ME.md`. Mídia publicada em `/marketing/AAAA-MM-DD/` (link público pelo `raw.githubusercontent.com` com o SHA do commit). Histórico para não repetir tema: `/marketing/HISTORICO.md`.

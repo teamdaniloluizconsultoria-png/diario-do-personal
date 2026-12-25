@@ -1,5 +1,31 @@
 # Pauta — pedidos do Danilo (prioridade sobre a escolha livre de tema)
 
+## Desde 26/12/2026: Reels em pausa, carrossel de função (pedido do Danilo em 25/12)
+Um carrossel por dia, uma função por post, telas reais. Ordem sugerida (trocar se a data pedir):
+- 26/12 **Fechar agenda** (Ano Novo) — **pronto** em `marketing/2026-12-26/`, 7 slides revisados em 25/12. Legenda abaixo.
+- 27/12 Horários de reposição (o Personal libera, o aluno marca)
+- 28/12 Cobrar hoje
+- 29/12 Falta avisada e o prazo para avisar
+- 30/12 Pausar aluno (viagem de janeiro)
+- 31/12 Monte sua semana (começar o ano com a grade pronta)
+
+Legenda de 26/12:
+> Vai folgar no Ano Novo? Feche a agenda em 1 minuto. 📅
+>
+> 1. Escolha os dias
+> 2. Escreva o motivo
+> 3. Diga se vai repor ou não
+>
+> As aulas saem da agenda, a mensalidade não muda e quem usa o app vê o aviso ao abrir. Se você for repor, o aluno marca a aula nos horários que você liberou.
+>
+> 💬 Você para no dia 31 ou dá aula?
+>
+> Teste o Diário do Personal grátis por 30 dias, sem cartão e sem compromisso: crie sua conta pelo link na bio. 👆
+>
+> Quem trabalha por hora, não tem tempo pra perder!
+>
+> #personaltrainer #personaltrainerbrasil #agendapersonal #gestaodealunos #anonovo
+
 Ler antes de criar. Ao publicar um item, marcar como feito com a data.
 
 ## ⚠️ REGRA FIXA (Danilo, 21/12): os temas estavam repetitivos — escolher o tema em `marketing/TEMAS.md`
