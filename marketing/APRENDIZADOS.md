@@ -324,3 +324,7 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **O link da bio leva à pesquisa (`/pesquisa/?o=ig`), não ao cadastro**, enquanto todo post diz "crie sua conta pelo link na bio". Só o Danilo pode trocar.
 - **Decisão do Danilo:** alguns dias sem Reels e foco na funcionalidade. Sabemos que carrossel sozinho chega a poucas pessoas; nesses dias o ganho esperado é um perfil que explica o app, não alcance. Medir de novo em 02/01.
 - O carrossel da carta para o Papai Noel (25/12) não foi publicado: era piada e foge da nova direção.
+
+## Análise de 2026-12-26
+- **"Eu já paguei, prof!" (VAR, 25/12 tarde):** 57 de alcance na leitura da manhã de 26/12, 59,6% de pulo, 6,3 s, sem curtida. A briga no quadro 0 não segurou: pior que a meta de 37% e 8 s. "Feliz Natal, prof!": 103 e 57,4%.
+- Últimos carrosséis (22 a 24/12): 1, 2 e 2 de alcance. Essa é a base para comparar os carrosséis de função que começam hoje com "Fechar agenda".
