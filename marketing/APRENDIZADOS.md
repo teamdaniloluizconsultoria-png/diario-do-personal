@@ -265,3 +265,66 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - Reels da manhã de 22/12 (churrasco e mensalidade): 109 de alcance, 46,8% de pulo, 9,4 s no mesmo dia. Segundo maior tempo médio desde 18/12; o pulo segue alto.
 - 21/12 tarde 102 / 49% / 7,0 s · 21/12 manhã 113 / 43% / 7,4 s · 20/12 tarde 105 / 52% / 4,3 s · 20/12 manhã 158 / 39% / 7,6 s · 19/12 tarde 163 / 36% / 7,7 s · 19/12 manhã 120 / 48% / 14,7 s · 18/12 tarde 102 / 52% / 7,1 s.
 - Carrosséis: 1 a 4 de alcance.
+
+## Análise de 2026-12-23 (manhã)
+- **Churrasco e mensalidade (22/12 manhã, 1º Reels fora de falta/reposição): 111 de alcance, 45,9% de pulo, 9,4 s.** Alcance igual ao da semana (102 a 163); tempo assistido entre os melhores. Trocar só o assunto não aumentou o alcance.
+- **Vídeos do anúncio como post comum: 5 e 2 de alcance, 80% e 100% de pulo** nas primeiras horas (saíram à noite; número pequeno demais para concluir). O vídeo de anúncio não substitui o Reels do dia: usar no tráfego pago.
+- Os 5 Reels de menor pulo desde 16/12 (36 a 40%) têm uma cobrança direta do aluno logo no começo ("te avisei ontem às 23h!", "repõe hoje?", "sexta é Natal!", "como assim não tem reposição?", "e aquelas 5 aulas?"). É hipótese, não regra: "Cheguei, prof! Cadê você?" também começava assim e teve 52%.
+- Tema de época com data certa rendeu bem em 19/12 (163 de alcance, 36% de pulo). Carrosséis seguem de 1 a 14 de alcance e 0 compartilhamentos.
+- Pesquisa da semana: nada específico de dezembro; dados gerais de 2026 dizem que carrossel é o formato mais compartilhado e que vale testar vários ganchos.
+- **Testes de hoje:**
+  1. **Reels:** fala do dia ("amanhã tem aula?" na antevéspera do Natal), 1 mensagem só no quadro 0 e **pilha de mensagens com contador e som de aviso**, em vez de tela dividida. Telas reais do app (captura), não redesenhadas. Comparar o pulo com 39% e o tempo médio com 9 s.
+  2. **Carrossel bingo:** cartela feita para print e Stories. Comparar compartilhamentos e salvamentos com zero.
+
+## Análise de 2026-12-23 (fim de tarde)
+- **"Prof, amanhã tem aula?" (hoje cedo), 10 h depois: 173 de alcance, 35,6% de pulo, 8,4 s, 3 curtidas.** Maior alcance e menor pulo desde 19/12. Bateu a meta de pulo (39%); o tempo médio ficou um pouco abaixo dos 9 s.
+- Os dois melhores da semana (19/12 "sexta é Natal!" e este) têm a mesma receita: **fala do aluno + data da semana + 1 frase só no quadro 0**. Repetir na virada do ano (30 e 31/12).
+- Carrossel Bingo: 2 de alcance em 10 h, sem compartilhamento. O formato novo não mudou a entrega; carrossel nesta conta quase não é distribuído para quem não segue.
+- Versão vertical do anúncio (22/12 à noite): 9 de alcance e 78% de pulo. Versão 4:5: 3 de alcance. Confirmado: vídeo de anúncio não vai para o perfil.
+- **Manhã × tarde (19 a 23/12, Reels normais):** manhã 111 a 173 (mediana 120); tarde 103 a 163 (mediana 105, só 3 posts). Diferença pequena e poucos posts: ainda não dá para dizer que um horário é melhor.
+- **Teste da tarde:** mistério para resolver ("Quem é Sandra?") em visual de detetive, com a resposta só aos 19 s e o sobrenome como pista. Comparar o tempo médio com 8 s e ver se alguém comenta "SANDRA" (1ª chamada de comentário com uma palavra só).
+
+## Análise de 2026-12-24 (manhã)
+- **"Prof, amanhã tem aula?" (23/12 manhã) subiu para 226 de alcance**, 37,3% de pulo, 8,0 s e 4 curtidas em ~24 h: segundo maior alcance desde 10/12 (atrás só dos 520 de 16/12). A receita "fala do aluno + data da semana + 1 frase no quadro 0" segue sendo a melhor aposta.
+- **"Quem é Sandra?" (23/12 tarde): 54 de alcance, 45,6% de pulo, 6,2 s, nenhum comentário** em ~14 h. O mistério não segurou (meta era 8 s) e a chamada de comentar uma palavra não funcionou. O gancho não tinha fala de aluno: começava pela pergunta do Personal.
+- Bingo de Natal: 2 de alcance, 0 compartilhamentos. Carrossel continua sem entrega.
+- Pesquisa da semana: legendas de Natal das grandes marcas foram para memória e tradição e saíram do "compre" (estudo Macfor); em 2026, "mostre primeiro, explique depois".
+- **Testes de hoje:**
+  1. **Reels:** fala do aluno no quadro 0 ("Meu personal? Vive perdido!"), data de hoje (na ceia) e **duas versões da mesma cena com rebobinar**. Comparar o pulo com 37% e o tempo com 8 s. A chamada de comentário agora é "1 ou 2".
+  2. **Carrossel:** 5 cartões de Natal para tirar print e mandar ao aluno. Comparar compartilhamentos e salvamentos com zero.
+
+## Análise de 2026-12-24 (fim de tarde)
+- O Reels da ceia só entrou no ar às **13h33** (o pedido de aprovação do Windsor ficou esperando): 5 de alcance, 80% de pulo e 4,5 s em 4 h. Pouco para concluir; rever amanhã. O carrossel dos cartões não saiu de manhã pelo mesmo motivo.
+- **"Quem é Sandra?" fechou o 1º dia com 102 de alcance**, 49,5% de pulo, 6,2 s, sem comentário. "Prof, amanhã tem aula?": 226, 37,3%, 8,1 s.
+- **Manhã × tarde (19 a 23/12, sem os vídeos de anúncio):** manhã 112 a 226 (mediana 120); tarde 102 a 163 (mediana 104, 4 posts). A manhã vai um pouco melhor também no pulo, ainda com poucos posts.
+- **Teste da tarde:** a fala do aluno ("Depois do Natal eu acerto, prof!") com a data de hoje no quadro 0, e **troca de cenário e fantasia a cada 2 s** (Natal, Ano Novo, férias, Carnaval, Páscoa). Comparar o pulo com 37% e o tempo com 8 s.
+
+## Análise de 2026-12-25 (manhã)
+- **"Depois do Natal eu acerto, prof!" (24/12 tarde): 109 de alcance em ~13 h**, 45% de pulo, 6,5 s, 1 curtida. A troca de cenário a cada 2 s não segurou mais (meta era 37% e 8 s).
+- **Reels da ceia (24/12, no ar às 13h33): 106 de alcance**, 52,8% de pulo, 4,6 s. Recuperou o alcance depois das 5 pessoas das primeiras horas, mas teve o pior tempo da semana. A cena abria com alguém falando **do** Personal, não **com** ele.
+- **"Prof, amanhã tem aula?" segue o melhor da semana:** 226, 37,3%, 8,1 s, 4 curtidas. "Quem é Sandra?" parou em 104. Cartões de Natal: 1 de alcance em 11 h (saiu às 19h50).
+- Leitura: os posts comuns param em 100 a 120 de alcance. O único acima disso nesta semana era uma **pergunta que o aluno realmente manda naquele dia**, repetida por vários alunos.
+- Pesquisa da semana: em dezembro seguem fortes as retrospectivas em carrossel; gancho específico rende mais que genérico; formatos simples e com cara de gente ganham espaço.
+- **Testes de hoje:**
+  1. **Reels:** a mensagem que o Personal recebe hoje ("Feliz Natal, prof! Aproveitando…") repetida por 4 alunos, com **caixas de presente que abrem e soltam o pedido**. Comparar o pulo com 37% e o tempo com 8 s. Comentário pedido: um número.
+  2. **Carrossel:** carta escrita à mão para o Papai Noel, com resposta dele. Comparar compartilhamentos com zero.
+
+## Análise de 2026-12-25 (fim de tarde)
+- **"Feliz Natal, prof! Aproveitando…" (hoje cedo, no ar às 8h57): 103 de alcance em ~8 h, 57,4% de pulo, 5,6 s, sem curtida.** Ficou longe da meta (37% e 8 s). O quadro 0 mostrava só "Feliz Natal, prof!": simpático, mas sem conflito nem pergunta; o pedido só aparecia depois de 2 s.
+- **Lição:** a fala do aluno no quadro 0 precisa já trazer o problema ("Prof, amanhã tem aula?", "Eu já paguei"), não um cumprimento.
+- Reels da ceia: 108 e 53,6% de pulo. "Depois do Natal eu acerto": 110 e 45,5%. "Prof, amanhã tem aula?": 226 e 37,3%.
+- **Manhã × tarde (19 a 25/12, sem os vídeos de anúncio e sem o Reels da ceia, que saiu às 13h33):** manhã mediana 114 (5 posts, 103 a 226), tarde mediana 104 (5 posts, 102 a 163). Diferença pequena: o assunto pesa mais que o horário.
+- O carrossel da carta para o Papai Noel não saiu de manhã (pedido de aprovação sem resposta).
+- **Teste da tarde:** briga já no quadro 0 ("Eu já paguei, prof!") e **linguagem de futebol (VAR, placar)**, com a virada aos 11 s (o Pix era de novembro). Comparar o pulo com 37% e o tempo com 8 s. Comentário pedido: "confiro" ou "confio".
+
+## Balanço de 30 dias (25/12/2026), depois do "precisamos melhorar demais nossos posts"
+- **46 Reels: 4.387 de alcance somado, mediana 104, 73 curtidas, 1 comentário, 1 compartilhamento, 3 salvamentos.** 24 carrosséis: 135 de alcance somado, mediana 4.
+- Perfil com 21 seguidores. De 5 a 24/12, nenhum toque nos botões do perfil registrado pelo Instagram.
+- **Leitura:** quase todo Reels para na mesma faixa (100 a 120), com qualquer tema, piada ou formato. Só um passou de 500 ("eu te avisei ontem às 23h!", 16/12). Trocar a piada todo dia não mudou isso, e as pessoas riem mas não veem o produto.
+- **O link da bio leva à pesquisa (`/pesquisa/?o=ig`), não ao cadastro**, enquanto todo post diz "crie sua conta pelo link na bio". Só o Danilo pode trocar.
+- **Decisão do Danilo:** alguns dias sem Reels e foco na funcionalidade. Sabemos que carrossel sozinho chega a poucas pessoas; nesses dias o ganho esperado é um perfil que explica o app, não alcance. Medir de novo em 02/01.
+- O carrossel da carta para o Papai Noel (25/12) não foi publicado: era piada e foge da nova direção.
+
+## Análise de 2026-12-26
+- **"Eu já paguei, prof!" (VAR, 25/12 tarde):** 57 de alcance na leitura da manhã de 26/12, 59,6% de pulo, 6,3 s, sem curtida. A briga no quadro 0 não segurou: pior que a meta de 37% e 8 s. "Feliz Natal, prof!": 103 e 57,4%.
+- Últimos carrosséis (22 a 24/12): 1, 2 e 2 de alcance. Essa é a base para comparar os carrosséis de função que começam hoje com "Fechar agenda".

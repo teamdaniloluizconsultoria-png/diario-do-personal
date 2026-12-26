@@ -1,5 +1,7 @@
 # Instagram diário — @diariodopersonal.app
 
+> **Desde 25/12/2026 (pedido do Danilo): Reels em pausa e foco na funcionalidade.** Só 1 carrossel por dia, uma função por post, com telas reais do app. Modelo em `modelos/carrossel-funcao/`: `cap.js` (telas com dados fictícios, em 3x, navegador em pt-BR para a data sair certa; `node cap.js cap`), `mk.py` (monta `carrossel.html` com `crop()` ampliando o pedaço da tela) e depois `node ../../slides.js carrossel.html sl`. As regras de Reels abaixo valem quando ele pedir a volta.
+
 **Meta:** crescer o perfil, cair no Explorar e ganhar seguidores. Público: Personal Trainer presencial com agenda cheia.
 
 **Fases (Danilo, 2026-12-06):**
