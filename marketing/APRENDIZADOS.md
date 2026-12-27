@@ -328,3 +328,9 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 ## Análise de 2026-12-26
 - **"Eu já paguei, prof!" (VAR, 25/12 tarde):** 57 de alcance na leitura da manhã de 26/12, 59,6% de pulo, 6,3 s, sem curtida. A briga no quadro 0 não segurou: pior que a meta de 37% e 8 s. "Feliz Natal, prof!": 103 e 57,4%.
 - Últimos carrosséis (22 a 24/12): 1, 2 e 2 de alcance. Essa é a base para comparar os carrosséis de função que começam hoje com "Fechar agenda".
+
+## Análise de 2026-12-27
+- **1º carrossel de função ("Fechar agenda", 26/12):** 3 pessoas alcançadas e 9 visualizações em ~22 h, sem curtida. Igual aos carrosséis anteriores (1, 2 e 2): o formato ainda não mudou o alcance. Uma amostra só; comparar de novo em 02/01.
+- "Eu já paguei, prof!" (VAR) fechou melhor que a leitura de ontem: 103 de alcance, 48,5% de pulo e 7,3 s (ontem 57, 59,6% e 6,3 s). Só ler pulo e tempo depois de 24 h.
+- Sem Reels, o alcance do perfil fica perto de zero: os 4 Reels de 24 e 25/12 somam 425 (103 a 111 cada).
+- Capa: mostrar o RESULTADO na tela (a reposição já marcada na agenda), não a tela de configuração.

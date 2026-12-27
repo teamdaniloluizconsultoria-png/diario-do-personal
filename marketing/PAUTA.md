@@ -3,7 +3,7 @@
 ## Desde 26/12/2026: Reels em pausa, carrossel de função (pedido do Danilo em 25/12)
 Um carrossel por dia, uma função por post, telas reais. Ordem sugerida (trocar se a data pedir):
 - 26/12 **Fechar agenda** (Ano Novo) — ✅ publicado em 26/12 (18671768356053378). Legenda abaixo.
-- 27/12 Horários de reposição (o Personal libera, o aluno marca)
+- 27/12 Horários de reposição (o Personal libera, o aluno marca) ✅ publicado (17898332232685416)
 - 28/12 Cobrar hoje
 - 29/12 Falta avisada e o prazo para avisar
 - 30/12 Pausar aluno (viagem de janeiro)
