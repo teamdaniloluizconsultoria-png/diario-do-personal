@@ -334,3 +334,8 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - "Eu já paguei, prof!" (VAR) fechou melhor que a leitura de ontem: 103 de alcance, 48,5% de pulo e 7,3 s (ontem 57, 59,6% e 6,3 s). Só ler pulo e tempo depois de 24 h.
 - Sem Reels, o alcance do perfil fica perto de zero: os 4 Reels de 24 e 25/12 somam 425 (103 a 111 cada).
 - Capa: mostrar o RESULTADO na tela (a reposição já marcada na agenda), não a tela de configuração.
+
+## Análise de 2026-12-28
+- **Carrosséis de função:** "Fechar agenda" (26/12) parou em 3 pessoas e 9 visualizações; "Horários de reposição" (27/12) 2 pessoas e 3 visualizações em ~23 h. Sem Reels, o perfil alcança quase ninguém.
+- Danilo gostou do modelo "pessoa falando + tela dividida com o app" (vídeo de referência de 28/12) e quer gravar: roteiro em `marketing/roteiros/tela-dividida-01.md`. Aguardando os blocos 1 e 4 dele para o teste.
+- Conferir sempre a janela do recorte: a linha da Júlia saiu cortada na 1ª versão do slide 3.
