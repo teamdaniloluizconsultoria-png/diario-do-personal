@@ -206,9 +206,9 @@ const FX = `
       async () => { await destaque(btnNoCard('Tiago Mendes', 'Falta avisada'), 2200); },
       async () => {
         await tap(aba('Reposições'), { semScroll: true, depois: 900 });
-        const hd = page.locator('.collapse-hd', { hasText: 'A agendar' });
-        await tap(hd, { depois: 800 });
-        await destaque(page.locator('#app .card', { hasText: 'Tiago Mendes' }), 2600);
+        const al = page.locator('#app .rep-al', { hasText: 'Tiago Mendes' });
+        await tap(al.locator('.al-item'), { depois: 800 });
+        await destaque(al, 2600);
       }
     ],
     a1: [

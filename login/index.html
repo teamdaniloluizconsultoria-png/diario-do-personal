@@ -597,6 +597,15 @@ input:focus,select:focus{
 .al-item .al-tags{display:flex;gap:4px;flex-wrap:wrap}
 .al-item .al-seta{flex:0 0 auto;font-size:22px;color:var(--mut);line-height:1}
 .venc-mes{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:8px;border-top:1px dashed var(--ln)}
+.rep-al{margin-bottom:8px;border-radius:18px;border:1px solid var(--glass-edge);background:var(--sf);box-shadow:var(--glass-shadow);overflow:hidden}
+.rep-al .al-item{border:0;border-radius:0;box-shadow:none;background:none}
+.rep-al .al-seta{font-size:14px;transition:transform .2s ease}
+.rep-al.on .al-seta{transform:rotate(180deg)}
+.rep-al-in{padding:0 10px 10px}
+.rep-al-in .swipe-wrap{margin-bottom:8px;border-radius:14px}
+.rep-al-in .rep-aula{padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--bg);border:1px solid var(--ln);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.rep-al-in .rep-aula.on{border-color:var(--ac)}
+.rep-al-in .rep-aula .btns{margin-top:8px}
 .venc-item{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;font-size:14.5px}
 .collapse-hd .chev{font-size:13px;color:var(--mut);transition:transform .2s ease}
 .collapse-hd.open .chev{transform:rotate(180deg)}
@@ -3232,7 +3241,7 @@ async function concederCredito(){
   if(res.error){werr(res.error.message);return}
   ['cr-aluno','cr-motivo'].forEach(function(x){var e=document.getElementById(x);if(e)e.value=''});
   ui.credOpen=false;
-  ui.pendOpen=true;
+  ui.repAluno=aid;
   await refreshAll();
   showMsg(qtd+' crédito'+(qtd>1?'s':'')+' de aula para '+firstName(a)+', válido'+(qtd>1?'s':'')+' até '+dmy(validade)+'. '+firstName(a)+' já pode agendar no app, nos seus horários livres. Para avisar, use ☰ Menu → Mensagens rápidas → Aulas para repor.');
 }
@@ -3282,7 +3291,9 @@ async function schedSlot(h){
     await pushAlunoNotif(targetRep.a,'Agendou reposição para '+fd(ui.day)+' às '+normTime(h)+'.');
   }
   ui.sel=null;
+  var ta=targetRep&&OWNER&&ui.role!=='a'?al(targetRep.a):null,td=ui.day;
   await refreshAll();
+  if(ta)toast('Reposição de '+firstName(ta)+' marcada: '+fd(td)+' às '+normTime(h));
 }
 
 async function schedExtra(){
@@ -3990,6 +4001,55 @@ function monthNav(d){
 }
 function pickDay(ds){ui.day=ds;snap()}
 function pickDayFull(ds){ui.day=ds;ui.mon={y:parseInt(ds.slice(0,4),10),m:parseInt(ds.slice(5,7),10)-1};snap()}
+/* Personal: reposições agrupadas por aluno (toca no nome e abre a caixinha com as aulas dele) */
+function toggleRepAluno(id){
+  var abrir=ui.repAluno!==id;
+  ui.repAluno=abrir?id:null;
+  ui.sel=null;
+  snap();
+}
+function agendarRepAluno(id){
+  selRep(id);
+  if(ui.sel!==id)return;
+  var el=document.getElementById('rep-cal'),hd=document.querySelector('header');
+  if(el)window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-(hd?hd.offsetHeight:0)-10),behavior:'smooth'});
+}
+function repPorAluno(pend,sch,pick,ocultos){
+  var g={};
+  var de=function(r){return g[r.a]||(g[r.a]={a:al(r.a),p:[],s:[]})};
+  pend.forEach(function(r){de(r).p.push(r)});
+  sch.forEach(function(r){de(r).s.push(r)});
+  var l=Object.keys(g).map(function(k){return g[k]}).sort(function(x,y){return byNome(x.a,y.a)});
+  var h='<h2 class="h">Reposições por aluno'+(l.length?' ('+l.length+')':'')+'</h2>';
+  if(!l.length)h+='<div class="empty">Nenhuma aula para repor.</div>';
+  l.forEach(function(x){
+    var id=x.a.id,on=ui.repAluno===id;
+    h+='<div class="rep-al'+(on?' on':'')+'"><button type="button" class="al-item" data-id="'+esc(id)+'" aria-expanded="'+(on?'true':'false')+'" onclick="toggleRepAluno(this.dataset.id)"><span class="al-txt"><span class="al-nome">'+esc(x.a.nome)+'</span><span class="al-tags">'+
+      (x.p.length?'<span class="tag warn">'+x.p.length+' a agendar</span>':'')+
+      (x.s.length?'<span class="tag rep">'+plural(x.s.length,'agendada','agendadas')+'</span>':'')+
+      '</span></span><span class="al-seta" aria-hidden="true">▾</span></button>';
+    if(on){
+      h+='<div class="rep-al-in">';
+      x.s.forEach(function(r){
+        h+='<div class="rep-aula"><div class="row"><b>'+fd(r.data)+' às '+esc(r.h)+'</b><span class="tag rep">Agendada</span></div><div class="btns"><button class="b sm" onclick="unsched(\''+r.id+'\')">Desmarcar</button></div></div>';
+      });
+      if(x.p.length)h+='<div class="mut" style="font-size:12.5px;margin:0 4px 8px;text-align:right">← Deslize uma aula para ocultar da sua tela</div>';
+      x.p.sort(function(p,q){return repPrazo(p).localeCompare(repPrazo(q))}).forEach(function(r){
+        var sel=pick===r.id;
+        var nome=r.manual?repNome(r):(r.orig?'Falta de '+fd(r.orig)+(r.origH?' às '+esc(String(r.origH).slice(0,5)):''):'Aula perdida');
+        h+='<div class="swipe-wrap" data-rep-id="'+r.id+'"><div class="swipe-bg" aria-hidden="true"><span>Ocultar da tela</span></div>'+
+          '<div class="rep-aula swipe-fg'+(sel?' on':'')+'"><div class="row"><b>'+nome+'</b><span class="mut">repor até '+dmy(repPrazo(r)).slice(0,5)+'</span></div>'+
+          (r.manual&&r.motivo?'<div class="mut" style="font-size:13px;margin-top:2px">'+ic('usuario')+' '+esc(r.motivo)+'</div>':'')+
+          '<div class="btns"><button class="b sm '+(sel?'p':'')+'" onclick="agendarRepAluno(\''+r.id+'\')">'+(sel?'Selecionada':'Agendar')+'</button>'+
+          (r.manual?'<button class="b sm" onclick="removerCredito(\''+r.id+'\')">Remover crédito</button>':'')+'</div></div></div>';
+      });
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  if(ocultos>0)h+='<div style="text-align:center;margin:4px 0 12px"><span class="mut">'+plural(ocultos,'oculta','ocultas')+' da sua tela · </span><button type="button" class="b sm" onclick="restoreDismissedRep()">Mostrar novamente</button></div>';
+  return h;
+}
 function repArea(aluno){
   var t=hoje(),curM=mes();
   if(!ui.mon){var n=new Date();ui.mon={y:n.getFullYear(),m:n.getMonth()}}
@@ -4030,14 +4090,14 @@ function repArea(aluno){
 
   var slots=slotsFor(ui.day,aluno?12:0);
   var outOfDeadline=!!(aluno&&pickObj&&ui.day>repPrazo(pickObj));
-  var h=aluno?comoAgendarCard():concederCard();
-  h+='<div class="card">'+calHTML(all,maxDate)+'</div>';
+  var h=aluno?comoAgendarCard():concederCard()+repPorAluno(pend,sch,pick,hiddenCount);
+  h+='<div class="card" id="rep-cal">'+calHTML(all,maxDate)+'</div>';
   h+='<div class="card"><div class="free-hd"><b>Horários livres</b><span class="free-day">'+fd(ui.day)+'</span></div>';
   if(aluno)h+='<div class="mut free-hint">Mínimo de 12h de antecedência · '+(pickObj&&pickObj.manual?'crédito válido até '+dmy(repPrazo(pickObj)).slice(0,5):'prazo de 15 dias após a falta')+'.</div>';
   if(!pend.length){
     h+='<p class="mut free-hint">Nenhuma reposição pendente para agendar'+(aluno?' dentro do prazo':'')+'.</p>';
   }else if(!pick){
-    h+='<p class="mut free-hint">'+(!aluno&&!ui.pendOpen?'Abra <b>A agendar</b> abaixo e toque em <b>Selecionar</b> na reposição que vai marcar.':'Escolha abaixo a reposição que vai agendar.')+'</p>';
+    h+='<p class="mut free-hint">'+(aluno?'Escolha abaixo a reposição que vai agendar.':'Toque no nome do aluno, acima, e depois em <b>Agendar</b> na aula que vai marcar.')+'</p>';
   }else if(pickObj){
     var pa=al(pickObj.a);
     h+='<div class="free-pick">✓ Agendando: '+(aluno?(pickObj.fech?'aula de '+fd(pickObj.fech):pickObj.manual?'aula extra':'aula perdida'):esc(pa?firstName(pa):''))+(pickObj.manual?' · crédito até '+dmy(repPrazo(pickObj)).slice(0,5):(pickObj.orig?' · falta de '+dmy(pickObj.orig).slice(0,5):''))+'</div>';
@@ -4077,31 +4137,14 @@ function repArea(aluno){
   }
   h+='</div>';
 
-  var pendAberto=aluno||!!ui.pendOpen;
-  if(pend.length&&!aluno){
-    h+='<button type="button" class="collapse-hd'+(pendAberto?' open':'')+'" onclick="ui.pendOpen=!ui.pendOpen;snap()" aria-expanded="'+(pendAberto?'true':'false')+'"><span class="ttl">A agendar ('+pend.length+')</span><span class="chev">▾</span></button>';
-    if(pendAberto)h+='<div class="mut" style="font-size:12.5px;margin:-4px 4px 10px;text-align:right">← Deslize um card para ocultar da sua tela</div>';
-  }
-  if(pend.length&&pendAberto){
-    if(aluno)h+='<div class="row" style="margin:20px 2px 10px"><h2 class="h" style="margin:0">A agendar ('+pend.length+')</h2></div>';
+  if(aluno&&pend.length){
+    h+='<div class="row" style="margin:20px 2px 10px"><h2 class="h" style="margin:0">A agendar ('+pend.length+')</h2></div>';
     h+=pend.map(function(r){
-      var a=al(r.a),on=pick===r.id,pz=repPrazo(r);
-      var meta=r.manual?(r.fech?(aluno?'Agenda fechada':'Agenda fechada em '+dmy(r.fech).slice(0,5)):'Crédito manual')+' · até '+dmy(pz).slice(0,5):(r.orig?'Falta em '+fd(r.orig)+' · até '+dmy(pz).slice(0,5):'Validade de 15 dias');
-      var cardInner='<div class="row"><b>'+(aluno?repNome(r):esc(a?a.nome:''))+'</b><span class="mut">'+meta+'</span></div>'+
-        (!aluno&&r.manual&&r.motivo?'<div class="mut" style="font-size:13px;margin-top:2px">'+ic('usuario')+' '+esc(r.motivo)+'</div>':'')+
-        '<div class="btns"><button class="b sm '+(on?'p':'')+'" onclick="selRep(\''+r.id+'\')">'+(on?'Selecionada':'Selecionar para agendar')+'</button>'+
-        (!aluno&&r.manual?'<button class="b sm" onclick="removerCredito(\''+r.id+'\')">Remover crédito</button>':'')+'</div>';
-      if(aluno){
-        return '<div class="card">'+cardInner+'</div>';
-      }
-      return '<div class="swipe-wrap" data-rep-id="'+r.id+'">'+
-        '<div class="swipe-bg" aria-hidden="true"><span>Ocultar da tela</span></div>'+
-        '<div class="card swipe-fg">'+cardInner+'</div>'+
-      '</div>';
+      var on=pick===r.id,pz=repPrazo(r);
+      var meta=r.manual?(r.fech?'Agenda fechada':'Crédito manual')+' · até '+dmy(pz).slice(0,5):(r.orig?'Falta em '+fd(r.orig)+' · até '+dmy(pz).slice(0,5):'Validade de 15 dias');
+      return '<div class="card"><div class="row"><b>'+repNome(r)+'</b><span class="mut">'+meta+'</span></div>'+
+        '<div class="btns"><button class="b sm '+(on?'p':'')+'" onclick="selRep(\''+r.id+'\')">'+(on?'Selecionada':'Selecionar para agendar')+'</button></div></div>';
     }).join('');
-  }
-  if(hiddenCount>0){
-    h+='<div style="text-align:center;margin:4px 0 12px"><span class="mut">'+plural(hiddenCount,'oculto','ocultos')+' da sua tela · </span><button type="button" class="b sm" onclick="restoreDismissedRep()">Mostrar novamente</button></div>';
   }
   if(expiredCount>0){
     h+='<div class="card"><span class="mut">'+(expiredCount===1?'1 aula para repor passou do prazo e expirou.':expiredCount+' aulas para repor passaram do prazo e expiraram.')+'</span></div>';
