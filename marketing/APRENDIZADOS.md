@@ -339,3 +339,14 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 - **Carrosséis de função:** "Fechar agenda" (26/12) parou em 3 pessoas e 9 visualizações; "Horários de reposição" (27/12) 2 pessoas e 3 visualizações em ~23 h. Sem Reels, o perfil alcança quase ninguém.
 - Danilo gostou do modelo "pessoa falando + tela dividida com o app" (vídeo de referência de 28/12) e quer gravar: roteiro em `marketing/roteiros/tela-dividida-01.md`. Aguardando os blocos 1 e 4 dele para o teste.
 - Conferir sempre a janela do recorte: a linha da Júlia saiu cortada na 1ª versão do slide 3.
+
+## Análise de 2026-12-29 (carrosséis de função, sem Reels)
+| Post | Alcance | Views |
+|---|---|---|
+| Carrossel 26/12 Fechar agenda | 3 | 9 |
+| Carrossel 27/12 Horários de reposição | 2 | 4 |
+| Carrossel 28/12 Cobrar hoje | 2 | 4 |
+| Reels de 24 e 25/12 (os 4) | 103 a 111 | 118 a 125 |
+
+- Os 3 carrosséis de função ficam em 2–3 pessoas, igual aos carrosséis antigos: o formato não leva o perfil para gente nova. Servem de vitrine para quem já chegou ao perfil. Quem distribui é o Reels.
+- Próximo teste combinado com o Danilo: vídeo dele falando, com a tela do app em cima (`marketing/roteiros/tela-dividida-01.md`).
