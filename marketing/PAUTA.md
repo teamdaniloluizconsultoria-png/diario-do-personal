@@ -5,7 +5,7 @@ Um carrossel por dia, uma função por post, telas reais. Ordem sugerida (trocar
 - 26/12 **Fechar agenda** (Ano Novo) — ✅ publicado em 26/12 (18671768356053378). Legenda abaixo.
 - 27/12 Horários de reposição (o Personal libera, o aluno marca) ✅ publicado (17898332232685416)
 - 28/12 Cobrar hoje ✅ publicado (18111274943566464)
-- 29/12 Lembretes automáticos (trocado: o prazo para avisar falta saiu no Reels de 20/12)
+- 29/12 Lembretes automáticos ✅ publicado (18096358823236388) (trocado: o prazo para avisar falta saiu no Reels de 20/12)
 - 30/12 Avisos no celular do Personal (última vez 16/12)
 - 31/12 Convite para o app pelo WhatsApp (começar o ano com os alunos dentro)
 - 02/01 Pausar aluno (última vez 19/12)
