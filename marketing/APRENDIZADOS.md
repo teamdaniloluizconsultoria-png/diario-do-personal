@@ -350,3 +350,6 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 
 - Os 3 carrosséis de função ficam em 2–3 pessoas, igual aos carrosséis antigos: o formato não leva o perfil para gente nova. Servem de vitrine para quem já chegou ao perfil. Quem distribui é o Reels.
 - Próximo teste combinado com o Danilo: vídeo dele falando, com a tela do app em cima (`marketing/roteiros/tela-dividida-01.md`).
+
+## Análise de 2026-12-30
+- Carrosséis de função: 26/12 = 3 de alcance e 9 views; 27/12 = 2 e 4; 28/12 = 2 e 4; 29/12 (Lembretes automáticos) = 2 e 7. Nenhuma curtida, salvamento ou envio. Continua valendo a conclusão de 29/12: sem Reels, o perfil não chega a gente nova.
