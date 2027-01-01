@@ -32,7 +32,7 @@ const MOCK=fs.readFileSync(REPO+'/ferramentas/videos/mock.js','utf8').replace(" 
 // op: mud(D) muda os dados; agora = data e hora da tela; espera = seletor que indica a tela pronta
 async function abrir(b,sess,op){
   op=op||{};const theme=op.tema||'light',mud=op.mud;
-  const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,locale:'pt-BR',timezoneId:'America/Sao_Paulo'});
+  const ctx=await b.newContext({viewport:{width:op.w||390,height:op.h||844},deviceScaleFactor:op.esc||3,locale:'pt-BR',timezoneId:'America/Sao_Paulo'});
   const page=await ctx.newPage(); const D=dados();if(mud)mud(D);
   page.on('pageerror',e=>console.log('ERRO',e.message));
   await page.route('**/*',async r=>{const u=r.request().url();

@@ -523,7 +523,7 @@ input:focus,select:focus{
 .cal-wrap{max-width:340px;margin:0 auto}
 .cal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:6px}
 .cal-hdr h2{font-size:18px;text-align:center;letter-spacing:-.01em}
-.cal-hdr .b.sm{min-height:30px;padding:2px 11px;font-size:15px}
+.cal-hdr .b.sm{min-height:36px;min-width:36px;padding:2px 11px;font-size:15px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cal .dw{font:600 11px var(--font-sans);text-transform:uppercase;color:var(--mut);padding:2px 0 6px}
 .cal button{
@@ -3035,18 +3035,24 @@ function rmAluno(id){
 
 function selRep(id){ui.sel=ui.sel===id?null:id;snap()}
 
-async function unsched(id){
+function unsched(id){
   var oldRep=S.rep.find(function(r){return r.id===id});
   if((!OWNER||ui.role==='a')&&oldRep&&oldRep.data&&oldRep.data<hoje()){
     showMsg('Não é possível desmarcar reposições de datas passadas.');
     return;
   }
-  var res=await sb.rpc('desmarcar_reposicao',{p_reposicao_id:id});
-  if(res.error){werr(res.error.message);return}
-  if(oldRep&&oldRep.data&&(!OWNER||ui.role==='a')){
-    await pushAlunoNotif(oldRep.a,'Desmarcou reposição de '+fd(oldRep.data)+' às '+oldRep.h+'.');
-  }
-  await refreshAll();
+  /* confirma antes: o horário fica livre para outro aluno e pode não dar tempo de marcar de novo */
+  var dono=OWNER&&ui.role==='p',a=oldRep?al(oldRep.a):null,prazo=oldRep?repPrazo(oldRep):'';
+  var txt='Desmarcar a reposição'+(dono&&a?' de '+firstName(a):'')+(oldRep&&oldRep.data?' de '+fd(oldRep.data)+' às '+oldRep.h:'')+'? O horário fica livre'+
+    (prazo&&prazo<hoje()?' e, como o prazo para repor já acabou, a aula não poderá ser marcada de novo.':(prazo?' e a aula volta para "a agendar", com prazo até '+dmy(prazo).slice(0,5)+'.':'.'));
+  showMsg(txt,async function(){
+    var res=await sb.rpc('desmarcar_reposicao',{p_reposicao_id:id});
+    if(res.error){werr(res.error.message);return}
+    if(oldRep&&oldRep.data&&(!OWNER||ui.role==='a')){
+      await pushAlunoNotif(oldRep.a,'Desmarcou reposição de '+fd(oldRep.data)+' às '+oldRep.h+'.');
+    }
+    await refreshAll();
+  });
 }
 
 /* ---------- fechar a agenda (feriado, folga, viagem): só o Personal ---------- */
