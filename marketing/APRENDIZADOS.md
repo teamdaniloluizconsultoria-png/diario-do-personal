@@ -353,3 +353,15 @@ Atualizar sempre que analisar os números (Windsor, connector `instagram`, conta
 
 ## Análise de 2026-12-30
 - Carrosséis de função: 26/12 = 3 de alcance e 9 views; 27/12 = 2 e 4; 28/12 = 2 e 4; 29/12 (Lembretes automáticos) = 2 e 7. Nenhuma curtida, salvamento ou envio. Continua valendo a conclusão de 29/12: sem Reels, o perfil não chega a gente nova.
+
+## Análise de 2027-01-02 (1 semana de carrosséis de função, sem Reels)
+| Post | Alcance | Views |
+|---|---|---|
+| 26/12 Fechar agenda | 3 | 9 |
+| 27/12 Horários de reposição | 3 | 12 |
+| 28/12 Cobrar hoje | 2 | 4 |
+| 29/12 Lembretes automáticos | 2 | 7 |
+| 30/12 Avisos no celular | 2 | 14 |
+| Reels de 24 e 25/12 (os 4) | 103 a 111 | 118 a 125 |
+
+- Nenhuma curtida, salvamento ou envio nos 5 carrosséis. Resposta da comparação marcada para hoje: a função bem mostrada **não** aumenta o alcance; carrossel é vitrine de quem já chega ao perfil. Para gente nova, a aposta é o vídeo do Danilo falando com a tela do app.
