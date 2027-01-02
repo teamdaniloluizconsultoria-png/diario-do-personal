@@ -1015,7 +1015,8 @@ BEGIN
   PERFORM net.http_post(
     url := 'https://rncrapyjszmyokpiuaks.supabase.co/functions/v1/emails-personal',
     body := jsonb_build_object('tipo', 'boas_vindas', 'user_id', NEW.user_id),
-    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key),
+    timeout_milliseconds := 30000 -- o padrão (5 s) dava "tempo esgotado" quando a função demorava a acordar
   );
   RETURN NEW;
 EXCEPTION WHEN OTHERS THEN
@@ -1085,7 +1086,8 @@ BEGIN
   PERFORM net.http_post(
     url := 'https://rncrapyjszmyokpiuaks.supabase.co/functions/v1/push-personal',
     body := jsonb_build_object('user_id', p_user_id, 'title', p_titulo, 'body', p_corpo, 'tag', p_tag),
-    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key),
+    timeout_milliseconds := 30000 -- o padrão (5 s) dava "tempo esgotado" quando a função demorava a acordar
   );
 EXCEPTION WHEN OTHERS THEN
   RETURN; -- push nunca pode impedir a ação do aluno
@@ -1189,7 +1191,8 @@ BEGIN
   PERFORM net.http_post(
     url := 'https://rncrapyjszmyokpiuaks.supabase.co/functions/v1/emails-personal',
     body := jsonb_build_object('tipo', 'boas_vindas', 'user_id', p_user_id),
-    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key),
+    timeout_milliseconds := 30000 -- o padrão (5 s) dava "tempo esgotado" quando a função demorava a acordar
   );
 EXCEPTION WHEN OTHERS THEN
   RETURN; -- e-mail nunca pode impedir cadastro ou confirmação
@@ -2536,7 +2539,8 @@ BEGIN
   PERFORM net.http_post(
     url := 'https://rncrapyjszmyokpiuaks.supabase.co/functions/v1/push-personal',
     body := jsonb_build_object('user_id', p_user_id, 'title', p_titulo, 'body', p_corpo, 'tag', p_tag, 'url', p_url),
-    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key),
+    timeout_milliseconds := 30000 -- o padrão (5 s) dava "tempo esgotado" quando a função demorava a acordar
   );
 EXCEPTION WHEN OTHERS THEN
   RETURN; -- push nunca pode impedir a ação de quem chamou
@@ -2778,7 +2782,8 @@ BEGIN
   PERFORM net.http_post(
     url := 'https://rncrapyjszmyokpiuaks.supabase.co/functions/v1/emails-personal',
     body := jsonb_build_object('tipo', p_tipo, 'user_id', p_user_id),
-    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key)
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-webhook-key', v_key),
+    timeout_milliseconds := 30000 -- o padrão (5 s) dava "tempo esgotado" quando a função demorava a acordar
   );
 EXCEPTION WHEN OTHERS THEN
   RETURN;
